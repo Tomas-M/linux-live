@@ -23,6 +23,9 @@ DESKTOP
   shows the current workspace.
 - Click the speaker icon in the taskbar to open the volume slider and mute toggle.
   Scroll over the icon to adjust volume.
+- Click the panel clock to see the time with seconds and browse the calendar.
+  Use the arrows to change months. Today has a filled highlight. A date you
+  select has an outline in its own month. Right-click the clock for its properties.
 - On computers with a system battery, hover over the battery icon in the tray to
   see its charge and status.
 - Click EN (or the current layout label) in the taskbar to select a keyboard layout.

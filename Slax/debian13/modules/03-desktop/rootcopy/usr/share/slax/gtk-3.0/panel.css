@@ -7,3 +7,19 @@
 #launcher-1 button:hover:not(:active) { background-image: none; background-color: rgba(211,227,253,0.12); border-radius: 4px; }
 /* Separate the notification area from its neighboring panel items. */
 #systray-6 > box { padding: 0 8px; }
+
+/* Match the panel menu and keep the calendar text opaque. */
+#slax-clock-calendar, #slax-clock-calendar viewport { background: transparent; }
+#slax-clock-calendar .clock-card { margin: 0 6px 6px; padding: 14px 16px 10px; border: 1px solid #505050; border-radius: 12px; background: rgba(45,45,45,0.90); color: #eeeeee; }
+#slax-clock-calendar .clock-time { font-size: 36px; font-weight: 300; color: #f5f5f5; }
+#slax-clock-calendar .clock-date { font-size: 13px; color: #adc9ed; }
+#slax-clock-calendar separator { min-height: 1px; background: #484848; }
+#slax-clock-calendar .clock-navigation label { font-size: 14px; font-weight: 600; color: #eeeeee; }
+#slax-clock-calendar .clock-navigation button { min-width: 28px; min-height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; box-shadow: none; color: #adc9ed; }
+#slax-clock-calendar .clock-navigation button:hover { background: #414141; }
+#slax-clock-calendar calendar { padding: 0; border: 0; background: transparent; color: #eeeeee; font-size: 14px; }
+#slax-clock-calendar calendar.day-name, #slax-clock-calendar calendar.week-number { padding: 5px 0; color: #bdbdbd; font-size: 13px; }
+#slax-clock-calendar calendar.day-number { padding: 8px 0; }
+#slax-clock-calendar calendar:indeterminate { color: #999999; }
+#slax-clock-calendar calendar.slax-clock-days:active { background: #3265a0; color: #ffffff; border-radius: 6px; }
+#slax-clock-calendar calendar.slax-clock-days:selected { background: transparent; border: 1px solid #adc9ed; border-radius: 6px; color: #ffffff; }

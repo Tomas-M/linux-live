@@ -16,6 +16,8 @@ Slax
   Dropped windows stay selected for Enter. Click the panel's workspace preview
   to open the same overview.
 - Match Fluxbox menus to Slax's light GTK menus.
+- Give the panel calendar a larger, slightly translucent month view and live
+  seconds. Highlight today's date and outline manually selected days.
 - Group similar file fragments when packing the shipped SquashFS modules.
 - Animate windows toward their taskbar buttons on minimize and back on restore.
   Add a short settle animation after maximizing or restoring a window.

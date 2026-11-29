@@ -1310,6 +1310,17 @@ must follow the general Slax repair rules above.
   Consume ordinary pointer input before it reaches the miniature. Disable its
   workspaces' tooltips, scrolling and window drops. Keep Ctrl+click available
   for panel editing.
+  `panel-clock-calendar.diff` styles the clock's native GTK calendar as a card
+  with live seconds, a localized date and a combined month/year heading.
+  Use the clock plugin's time zone, run the time update only while visible,
+  retain week numbers and use the panel's popup anchor and dismissal. Allow the
+  calendar grid to scroll below the pinned header in short work areas.
+  `gtk3-clock-calendar.diff` centers the day numbers in the clock's own widget,
+  paints today's mark and outlines a manually selected date only in its own
+  month and year. Month changes reset the calendar's keyboard focus cell.
+  Clock properties remain in the panel context menu.
+  Scope styles in `03-desktop/rootcopy/usr/share/slax/gtk-3.0/panel.css`
+  and use the `slax-clock-popup` role for Picom's regular fades.
   `fluxbox-panel-focus.diff` advertises `_FLUXBOX_FOCUS_ROOT`. Desktop primary
   clicks and requests from `panel-clear-focus.diff` focus the WM's mapped
   input-only supporting window, leaving application stacking and visibility

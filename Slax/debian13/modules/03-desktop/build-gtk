@@ -15,6 +15,7 @@ patch -p1 < "$CWD/patches/gtk3-switch-track.diff"
 # Share native filesystem discovery and sidebar presentation with the file manager.
 patch -p1 < "$CWD/patches/gtk3-slax-chooser.diff"
 patch -p1 < "$CWD/patches/gtk3-check-selection.diff"
+patch -p1 < "$CWD/patches/gtk3-clock-calendar.diff"
 cp "$CWD/gtk-places.h" gtk/slax-places.h
 cp "$CWD/gtk-places-row.h" gtk/slax-places-row.h
 cp "$CWD/places-labels.h" gtk/slax-places-labels.h

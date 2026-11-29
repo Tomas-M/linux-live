@@ -1,0 +1,285 @@
+Description: Give Slax panel clocks a live calendar card
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/plugins/clock/clock.c
++++ b/plugins/clock/clock.c
+@@ -146,6 +146,13 @@
+ 
+   GtkWidget *calendar_window;
+   GtkWidget *calendar;
++  GtkWidget *calendar_time;
++  GtkWidget *calendar_date;
++  GtkWidget *calendar_month;
++  GtkScrolledWindow *calendar_scroll;
++  ClockTimeTimeout *calendar_timeout;
++  guint calendar_today;
++  GDate calendar_selection;
+ 
+   gchar *command;
+   guint show_week_numbers : 1;
+@@ -554,9 +561,8 @@
+ {
+   ClockPlugin *plugin = CLOCK_PLUGIN (panel_plugin);
+ 
+-  if (plugin->tooltip_timeout != NULL)
+-    clock_time_timeout_free (plugin->tooltip_timeout);
+-
++  g_clear_pointer (&plugin->tooltip_timeout, clock_time_timeout_free);
++  g_clear_pointer (&plugin->calendar_timeout, clock_time_timeout_free);
+   if (plugin->calendar_window != NULL)
+     gtk_widget_destroy (plugin->calendar_window);
+ 
+@@ -1322,13 +1328,107 @@
+ 
+ 
+ 
++/* Mark today only in its own month, independently of the native selection. */
++static void
++clock_plugin_calendar_mark_today (ClockPlugin *plugin,
++                                  GDateTime *now)
++{
++  GtkCalendar *calendar = GTK_CALENDAR (plugin->calendar);
++  guint year, month, day = 0;
++  gtk_calendar_get_date (calendar, &year, &month, NULL);
++  if (year == (guint) g_date_time_get_year (now) && month + 1 == (guint) g_date_time_get_month (now))
++    day = g_date_time_get_day_of_month (now);
++  if (day == plugin->calendar_today)
++    return;
++  if (plugin->calendar_today != 0)
++    gtk_calendar_unmark_day (calendar, plugin->calendar_today);
++  if (day != 0)
++    gtk_calendar_mark_day (calendar, day);
++  plugin->calendar_today = day;
++}
++
++
++
++/* Use the panel clock's time zone for both labels and keep their seconds in sync. */
++static gboolean
++clock_plugin_calendar_tick (gpointer user_data)
++{
++  ClockPlugin *plugin = CLOCK_PLUGIN (user_data);
++  g_autoptr (GDateTime) now = clock_time_get_time (plugin->time);
++  g_autofree gchar *time = g_date_time_format (now, "%X");
++  g_autofree gchar *date = g_date_time_format (now, C_ ("Date", "%A %d %B %Y"));
++
++  gtk_label_set_text (GTK_LABEL (plugin->calendar_time), time);
++  gtk_label_set_text (GTK_LABEL (plugin->calendar_date), date);
++  clock_plugin_calendar_mark_today (plugin, now);
++  return TRUE;
++}
++
++
++
++/* Remember the complete date so matching day numbers in other months never inherit it. */
++static void
++clock_plugin_calendar_day_selected (GtkCalendar *calendar,
++                                    ClockPlugin *plugin)
++{
++  guint year, month, day;
++  gtk_calendar_get_date (calendar, &year, &month, &day);
++  if (day != 0 && g_date_valid_dmy (day, month + 1, year))
++    g_date_set_dmy (&plugin->calendar_selection, day, month + 1, year);
++}
++
++
++
++/* Keep the combined heading in sync with both pointer and keyboard navigation. */
++static void
++clock_plugin_calendar_month_changed (GtkCalendar *calendar,
++                                     ClockPlugin *plugin)
++{
++  guint year, month;
++  gtk_calendar_get_date (calendar, &year, &month, NULL);
++  g_autoptr (GDateTime) first = g_date_time_new_utc (year, month + 1, 1, 0, 0, 0);
++  g_autofree gchar *label = first != NULL ? g_date_time_format (first, "%OB %Y") : NULL;
++  gtk_label_set_text (GTK_LABEL (plugin->calendar_month), label);
++  GDate *selected = &plugin->calendar_selection;
++  guint day = 0;
++  if (g_date_valid (selected) && g_date_get_year (selected) == year
++      && g_date_get_month (selected) == month + 1)
++    day = g_date_get_day (selected);
++  gtk_calendar_select_day (calendar, day);
++  g_autoptr (GDateTime) now = clock_time_get_time (plugin->time);
++  clock_plugin_calendar_mark_today (plugin, now);
++}
++
++
++
++/* Advance the native calendar by one calendar month. */
++static void
++clock_plugin_calendar_move_month (GtkButton *button,
++                                  GtkCalendar *calendar)
++{
++  guint year, month;
++  gint step = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (button), "month-step"));
++  gtk_calendar_get_date (calendar, &year, &month, NULL);
++  g_autoptr (GDateTime) first = g_date_time_new_utc (year, month + 1, 1, 0, 0, 0);
++  g_autoptr (GDateTime) target = first != NULL ? g_date_time_add_months (first, step) : NULL;
++  if (target == NULL)
++    return;
++  gtk_calendar_select_month (calendar, g_date_time_get_month (target) - 1,
++                             g_date_time_get_year (target));
++}
++
++
++
+ static void
+ clock_plugin_calendar_hide (GtkWidget *calendar_window,
+                             ClockPlugin *plugin)
+ {
+   panel_return_if_fail (XFCE_IS_PANEL_PLUGIN (plugin));
+ 
++  g_clear_pointer (&plugin->calendar_timeout, clock_time_timeout_free);
+   gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (plugin->button), FALSE);
++  if (plugin->tooltip_timeout != NULL)
++    clock_plugin_tooltip (plugin);
+ }
+ 
+ 
+@@ -1337,15 +1437,11 @@
+ clock_plugin_calendar_show (GtkWidget *calendar_window,
+                             ClockPlugin *plugin)
+ {
+-  GDateTime *time;
+-
+   panel_return_if_fail (XFCE_IS_PANEL_PLUGIN (plugin));
+ 
+-  time = clock_time_get_time (plugin->time);
+-  gtk_calendar_select_month (GTK_CALENDAR (plugin->calendar), g_date_time_get_month (time) - 1,
+-                             g_date_time_get_year (time));
+-  gtk_calendar_select_day (GTK_CALENDAR (plugin->calendar), g_date_time_get_day_of_month (time));
+-  g_date_time_unref (time);
++  plugin->calendar_timeout = clock_time_timeout_new (CLOCK_INTERVAL_SECOND, plugin->time,
++                                                     plugin->sleep_monitor,
++                                                     G_CALLBACK (clock_plugin_calendar_tick), plugin);
+ }
+ 
+ 
+@@ -1356,17 +1452,102 @@
+   if (plugin->calendar_window == NULL)
+     {
+       plugin->calendar_window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
++      GtkWindow *window = GTK_WINDOW (plugin->calendar_window);
++      GdkScreen *screen = gtk_widget_get_screen (GTK_WIDGET (plugin));
++      GdkVisual *visual = gdk_screen_get_rgba_visual (screen);
++      gtk_window_set_screen (window, screen);
++      if (visual != NULL)
++        gtk_widget_set_visual (plugin->calendar_window, visual);
++      gtk_window_set_role (window, "slax-clock-popup");
++      gtk_window_set_title (window, _("Calendar"));
++      gtk_widget_set_name (plugin->calendar_window, "slax-clock-calendar");
+       g_signal_connect (G_OBJECT (plugin->calendar_window), "show",
+                         G_CALLBACK (clock_plugin_calendar_show), plugin);
+       g_signal_connect (G_OBJECT (plugin->calendar_window), "hide",
+                         G_CALLBACK (clock_plugin_calendar_hide), plugin);
+ 
+       plugin->calendar = gtk_calendar_new ();
++      gtk_style_context_add_class (gtk_widget_get_style_context (plugin->calendar), "slax-clock-days");
+       clock_plugin_set_calendar_options (plugin);
+-      gtk_container_add (GTK_CONTAINER (plugin->calendar_window), plugin->calendar);
+-      gtk_widget_show (plugin->calendar);
+-    }
+-
++
++      GtkWidget *card = gtk_box_new (GTK_ORIENTATION_VERTICAL, 8);
++      gtk_style_context_add_class (gtk_widget_get_style_context (card), "clock-card");
++      gtk_container_add (GTK_CONTAINER (window), card);
++
++      GtkWidget *header = gtk_box_new (GTK_ORIENTATION_VERTICAL, 2);
++      plugin->calendar_time = gtk_label_new (NULL);
++      gtk_style_context_add_class (gtk_widget_get_style_context (plugin->calendar_time), "clock-time");
++      gtk_widget_set_halign (plugin->calendar_time, GTK_ALIGN_START);
++      gtk_box_pack_start (GTK_BOX (header), plugin->calendar_time, FALSE, FALSE, 0);
++      plugin->calendar_date = gtk_label_new (NULL);
++      gtk_style_context_add_class (gtk_widget_get_style_context (plugin->calendar_date), "clock-date");
++      gtk_widget_set_halign (plugin->calendar_date, GTK_ALIGN_START);
++      gtk_label_set_line_wrap (GTK_LABEL (plugin->calendar_date), TRUE);
++      gtk_box_pack_start (GTK_BOX (header), plugin->calendar_date, FALSE, FALSE, 0);
++      gtk_box_pack_start (GTK_BOX (card), header, FALSE, FALSE, 0);
++      gtk_box_pack_start (GTK_BOX (card), gtk_separator_new (GTK_ORIENTATION_HORIZONTAL), FALSE, FALSE, 2);
++
++      GtkWidget *nav = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 4);
++      gtk_style_context_add_class (gtk_widget_get_style_context (nav), "clock-navigation");
++      plugin->calendar_month = gtk_label_new (NULL);
++      gtk_widget_set_halign (plugin->calendar_month, GTK_ALIGN_START);
++      gtk_label_set_ellipsize (GTK_LABEL (plugin->calendar_month), PANGO_ELLIPSIZE_END);
++      gtk_box_pack_start (GTK_BOX (nav), plugin->calendar_month, TRUE, TRUE, 0);
++      for (gint step = -1; step <= 1; step += 2)
++        {
++          GtkWidget *button = gtk_button_new_from_icon_name (step < 0 ? "go-previous-symbolic" : "go-next-symbolic",
++                                                           GTK_ICON_SIZE_BUTTON);
++          const gchar *label = step < 0 ? _("Previous month") : _("Next month");
++          atk_object_set_name (gtk_widget_get_accessible (button), label);
++          gtk_widget_set_tooltip_text (button, label);
++          gtk_widget_set_focus_on_click (button, FALSE);
++          g_object_set_data (G_OBJECT (button), "month-step", GINT_TO_POINTER (step));
++          g_signal_connect (button, "clicked", G_CALLBACK (clock_plugin_calendar_move_month), plugin->calendar);
++          gtk_box_pack_start (GTK_BOX (nav), button, FALSE, FALSE, 0);
++        }
++      gtk_box_pack_start (GTK_BOX (card), nav, FALSE, FALSE, 0);
++      g_signal_connect (plugin->calendar, "month-changed", G_CALLBACK (clock_plugin_calendar_month_changed), plugin);
++      g_signal_connect (plugin->calendar, "day-selected", G_CALLBACK (clock_plugin_calendar_day_selected), plugin);
++
++      /* Keep the clock and month heading visible while a short popup scrolls. */
++      GtkWidget *scroll = gtk_scrolled_window_new (NULL, NULL);
++      plugin->calendar_scroll = GTK_SCROLLED_WINDOW (scroll);
++      gtk_scrolled_window_set_policy (plugin->calendar_scroll, GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
++      gtk_scrolled_window_set_overlay_scrolling (plugin->calendar_scroll, FALSE);
++      gtk_scrolled_window_set_propagate_natural_height (plugin->calendar_scroll, TRUE);
++      gtk_box_pack_start (GTK_BOX (card), scroll, FALSE, FALSE, 0);
++      gtk_container_add (GTK_CONTAINER (scroll), plugin->calendar);
++      gtk_widget_show_all (card);
++    }
++
++  g_date_clear (&plugin->calendar_selection, 1);
++
++  /* Fill the labels before measuring the card for the panel's popup anchor. */
++  g_autoptr (GDateTime) time = clock_time_get_time (plugin->time);
++  gtk_calendar_select_month (GTK_CALENDAR (plugin->calendar), g_date_time_get_month (time) - 1,
++                             g_date_time_get_year (time));
++  clock_plugin_calendar_tick (plugin);
++
++  GtkWidget *widget = GTK_WIDGET (plugin);
++  GtkWidget *card = gtk_bin_get_child (GTK_BIN (plugin->calendar_window));
++  GdkMonitor *monitor = gdk_display_get_monitor_at_window (gtk_widget_get_display (widget), gtk_widget_get_window (widget));
++  GdkRectangle area;
++  gdk_monitor_get_workarea (monitor, &area);
++  gint width = MIN (328, MAX (1, area.width - 12));
++  gint height, scroll_height;
++  gtk_widget_set_size_request (card, width, -1);
++  gtk_scrolled_window_set_max_content_height (plugin->calendar_scroll, -1);
++  gtk_widget_get_preferred_height_for_width (card, width, NULL, &height);
++  gtk_widget_get_preferred_height (GTK_WIDGET (plugin->calendar_scroll), NULL, &scroll_height);
++  gtk_scrolled_window_set_max_content_height (plugin->calendar_scroll,
++                                              MAX (1, area.height - 12 - height + scroll_height));
++  /* The panel positions popups from their minimum size. */
++  gtk_widget_get_preferred_height_for_width (card, width, NULL, &height);
++  gtk_widget_set_size_request (card, width, height);
++  gtk_adjustment_set_value (gtk_scrolled_window_get_vadjustment (plugin->calendar_scroll), 0);
++
++  gtk_widget_set_tooltip_markup (widget, NULL);
++  gtk_window_set_focus (GTK_WINDOW (plugin->calendar_window), plugin->calendar);
+   gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (plugin->button), TRUE);
+   xfce_panel_plugin_popup_window (XFCE_PANEL_PLUGIN (plugin),
+                                   GTK_WINDOW (plugin->calendar_window), NULL);
+@@ -1379,6 +1560,10 @@
+ {
+   ClockPlugin *plugin = CLOCK_PLUGIN (user_data);
+   gchar *string;
++
++  /* The header already shows the date while the calendar is open. */
++  if (plugin->calendar_window != NULL && gtk_widget_get_visible (plugin->calendar_window))
++    return TRUE;
+ 
+   /* set the tooltip */
+   string = clock_time_strdup_strftime (plugin->time, plugin->tooltip_format);
+@@ -1397,7 +1582,7 @@
+ static void
+ clock_plugin_set_calendar_options (ClockPlugin *plugin)
+ {
+-  GtkCalendarDisplayOptions options = GTK_CALENDAR_SHOW_HEADING | GTK_CALENDAR_SHOW_DAY_NAMES;
++  GtkCalendarDisplayOptions options = GTK_CALENDAR_SHOW_DAY_NAMES;
+   if (plugin->show_week_numbers)
+     options |= GTK_CALENDAR_SHOW_WEEK_NUMBERS;
+ 

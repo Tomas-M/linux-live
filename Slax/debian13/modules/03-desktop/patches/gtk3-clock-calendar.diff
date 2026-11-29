@@ -1,0 +1,79 @@
+Description: Keep day highlights and focus correct in the Slax clock calendar
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/gtk/gtkcalendar.c
++++ b/gtk/gtkcalendar.c
+@@ -993,6 +993,11 @@
+   gint row;
+   gint col;
+   gint day;
++
++  /* A keyboard focus cell describes a position only in the old month. */
++  if (priv->focus_row >= 0 &&
++      gtk_style_context_has_class (gtk_widget_get_style_context (GTK_WIDGET (calendar)), "slax-clock-days"))
++    priv->focus_row = priv->focus_col = -1;
+ 
+   year = priv->year;
+   month = priv->month + 1;
+@@ -2577,6 +2582,8 @@
+ 
+   gtk_style_context_save (context);
+ 
++  gboolean clock_days = gtk_style_context_has_class (context, "slax-clock-days");
++
+   state &= ~(GTK_STATE_FLAG_INCONSISTENT | GTK_STATE_FLAG_ACTIVE | GTK_STATE_FLAG_SELECTED | GTK_STATE_FLAG_DROP_ACTIVE);
+ 
+   if (priv->day_month[row][col] == MONTH_PREV ||
+@@ -2585,16 +2592,27 @@
+   else
+     {
+       if (priv->marked_date[day-1])
+-        state |= GTK_STATE_FLAG_ACTIVE;
++        {
++          state |= GTK_STATE_FLAG_ACTIVE;
++          if (clock_days)
++            {
++              gtk_style_context_set_state (context, state);
++              gtk_render_background (context, cr, day_rect.x, day_rect.y,
++                                     day_rect.width, day_rect.height);
++            }
++        }
+ 
+       if (priv->selected_day == day)
+         {
+           state |= GTK_STATE_FLAG_SELECTED;
+ 
+           gtk_style_context_set_state (context, state);
+-          gtk_render_background (context, cr,
+-                                 day_rect.x, day_rect.y,
+-                                 day_rect.width, day_rect.height);
++          if (!clock_days)
++            gtk_render_background (context, cr, day_rect.x, day_rect.y,
++                                   day_rect.width, day_rect.height);
++          else if (!priv->marked_date[day-1])
++            gtk_render_frame (context, cr, day_rect.x, day_rect.y,
++                              day_rect.width, day_rect.height);
+         }
+     }
+ 
+@@ -2622,11 +2640,19 @@
+ 
+   x_loc = day_rect.x + (day_rect.width - logical_rect.width) / 2;
+   y_loc = day_rect.y;
++  /* Center the visible digits in the larger clock cells. */
++  if (clock_days && !show_details)
++    {
++      PangoRectangle ink;
++      pango_layout_get_pixel_extents (layout, &ink, NULL);
++      x_loc = day_rect.x + (day_rect.width - ink.width) / 2 - ink.x;
++      y_loc = day_rect.y + (day_rect.height - ink.height) / 2 - ink.y;
++    }
+ 
+   gtk_render_layout (context, cr, x_loc, y_loc, layout);
+ 
+   if (priv->day_month[row][col] == MONTH_CURRENT &&
+-     (priv->marked_date[day-1] || (detail && !show_details)))
++     ((!clock_days && priv->marked_date[day-1]) || (detail && !show_details)))
+     gtk_render_layout (context, cr, x_loc - 1, y_loc, layout);
+ 
+   y_loc += priv->max_day_char_descent;
