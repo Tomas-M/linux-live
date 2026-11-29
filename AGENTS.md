@@ -1441,7 +1441,7 @@ must follow the general Slax repair rules above.
   and `xrender-outline-inactive-color` select RGB hex colors from actual window
   focus, independently of panel group selection. Normal/dialog rules opt in with `outline=true`;
   use `use-ewmh-active-win=true` to follow Fluxbox's active client and focus clearing.
-  maximized/fullscreen rules opt out. Reuse the window's corner mask, with
+  Maximized/fullscreen rules opt out of the outline. Reuse the window's corner mask, with
   `xrender-outline-radius=8` matching Slax's native CSD theme when Picom does
   not clip the client. Preserve native client alpha with ATOP compositing,
   fade/dim the outline with the window and release its cache with the image.
