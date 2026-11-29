@@ -998,6 +998,8 @@ must follow the general Slax repair rules above.
   the resolution list. Verify both columns at 800x600 and the menu at 1024x768.
   Give the title-bar context menu the `fluxbox-window-menu` role so it stays
   square; regular `fluxbox-menu` windows retain Picom's rounded upper corners.
+  Match light Adwaita with white menu bodies, a thin neutral border, blue row
+  selection and submenu arrows. Keep the style in the shared Slax Fluxbox theme.
   Slax defaults to the patched `RandomPlacement` policy. Place the full frame
   and external tabs inside the selected monitor's work area, respecting panel
   struts. Oversized windows keep their upper-left corner accessible. Preserve
