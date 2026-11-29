@@ -629,7 +629,30 @@ must follow the general Slax repair rules above.
   branch, with Debian's Chipmunk library and without GIF or JPEG support. Its X11
   and PNG runtime libraries are shared with the desktop. Start its daemon after Picom to retain previews
   of minimized windows; Alt+Tab and Alt+Shift+Tab switch within the current desktop.
-  Alt+F3 opens its four-workspace overview. Keep the caption and uncached preview
+  Alt+F3 opens its four-workspace overview. Clicking a window activates that
+  window. Clicking an empty part of a tile switches to its workspace. Use arrows
+  to select a workspace, Tab and Shift+Tab to select a window on it, and
+  Shift+arrow to move the selected window while keeping its screen position.
+  Use one guide below the tiles for controls, keyboard selection and drag
+  destination.
+  Give the active workspace a subtle border independent of navigation and drop
+  focus. Show newly opened windows while the overview is visible.
+  Raise hovered window thumbnails within the preview layer and keep their order
+  until another thumbnail is raised or the overview closes. Clicks and drag starts
+  use the visible thumbnail. Hover never restacks application windows.
+  Drag a window thumbnail within or between workspaces without switching
+  workspaces. Convert the drop
+  position to screen coordinates with the target page scale. Keep exact drop
+  coordinates and clip partly off-screen thumbnails at their page boundaries.
+  Lift the dragged thumbnail over workspace tiles. On drop, keep it at the
+  front of the preview stack and select it for Enter. Drag and keyboard moves
+  update the preview stack independently of application window stacking.
+  Highlight the drop target, split narrow inner gutters between neighboring
+  tiles when the window remains partly visible, and cancel outside the grid.
+  Escape cancels an in-progress drag. Track confirmed WM placement.
+  Preserve the scale when XRender replaces a preview's source on remap.
+  Keep the paging animation on a timed frame budget
+  and reuse damage subscriptions across frames. Keep the caption and uncached preview
   icons at 16 px. Disable the live screenshot icon overlay with `livepreview.icon=false`.
   Maintain source fixes in the sibling `../skippy-xd` repository and publish them
   to `Tomas-M/skippy-xd`. Download its current HEAD without manual version or
@@ -1280,6 +1303,11 @@ must follow the general Slax repair rules above.
   removing their configuration. Repeated crashes within sixty seconds wait
   one second before restarting. Fluxbox startup also supervises abnormal exits
   of the whole panel while X is available; a clean panel exit stops supervision.
+  `panel-workspace-overview.diff` keeps the pager's live miniature and uses its
+  full area to open the same Skippy overview as Alt+F3 with the session config.
+  Consume ordinary pointer input before it reaches the miniature. Disable its
+  workspaces' tooltips, scrolling and window drops. Keep Ctrl+click available
+  for panel editing.
   `fluxbox-panel-focus.diff` advertises `_FLUXBOX_FOCUS_ROOT`. Desktop primary
   clicks and requests from `panel-clear-focus.diff` focus the WM's mapped
   input-only supporting window, leaving application stacking and visibility

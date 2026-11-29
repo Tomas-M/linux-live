@@ -30,7 +30,7 @@ iconSize = 16
 [highlight]
 tint = #abcdff
 tintOpacity = 128
-tintBorder = 10
+tintBorder = 6
 
 [label]
 padding = 2
@@ -42,9 +42,9 @@ iconSize = 16
 width = 1.0
 
 [desktop-label]
-padding = 4
-margin = 8
-radius = 6
+padding = 6
+margin = 10
+radius = 8
 
 [panel]
 show = false

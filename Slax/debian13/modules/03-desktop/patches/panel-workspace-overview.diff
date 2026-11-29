@@ -1,0 +1,157 @@
+Description: Open Slax's workspace overview from the live panel miniature
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/plugins/pager/pager.c
++++ b/plugins/pager/pager.c
+@@ -117,6 +117,9 @@
+   XfcePanelPlugin __parent__;
+ 
+   GtkWidget *pager;
++  const gchar *overview_config;
++  GtkGesture *overview_click;
++  gint overview_x, overview_y;
+ 
+   XfwScreen *xfw_screen;
+   XfwWorkspaceGroup *workspace_group;
+@@ -224,6 +227,7 @@
+ pager_plugin_init (PagerPlugin *plugin)
+ {
+   PagerPlugin *master_plugin;
++  const gchar *config = g_getenv ("SLAX_SKIPPY_CONFIG");
+ 
+   plugin->xfw_screen = NULL;
+   plugin->scrolling = TRUE;
+@@ -234,6 +238,15 @@
+   plugin->pager = NULL;
+   plugin->sync_idle_id = 0;
+   plugin->sync_wait = TRUE;
++
++  /* Set up the event window before GTK realizes the miniature. */
++  if (WINDOWING_IS_X11 () && config != NULL && *config != '\0')
++    {
++      plugin->overview_config = config;
++      gtk_widget_add_events (GTK_WIDGET (plugin), GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK
++                             | GDK_SCROLL_MASK | GDK_SMOOTH_SCROLL_MASK);
++      gtk_event_box_set_above_child (GTK_EVENT_BOX (plugin), TRUE);
++    }
+ #ifdef ENABLE_X11
+ #if WNCK_CHECK_VERSION(43, 0, 0)
+   if (WINDOWING_IS_X11 ())
+@@ -423,7 +436,7 @@
+   panel_return_val_if_fail (XFW_IS_SCREEN (plugin->xfw_screen), FALSE);
+ 
+   /* leave when scrolling is not enabled */
+-  if (!plugin->scrolling)
++  if (plugin->overview_config != NULL || !plugin->scrolling)
+     return TRUE;
+ 
+   if (event->direction != GDK_SCROLL_SMOOTH)
+@@ -476,6 +489,66 @@
+ 
+ 
+ 
++/* Preserve the panel's editing shortcut while consuming ordinary secondary clicks. */
++static gboolean
++pager_plugin_overview_menu_event (GtkWidget *widget,
++                                 GdkEventButton *event)
++{
++  return (event->state & gtk_accelerator_get_default_mod_mask ()) != GDK_CONTROL_MASK;
++}
++
++
++
++/* Claim the click before the miniature's own workspace-selection handlers see it. */
++static void
++pager_plugin_overview_pressed (GtkGestureMultiPress *gesture,
++                               gint count, gdouble x, gdouble y,
++                               PagerPlugin *plugin)
++{
++  GdkModifierType state = 0;
++  gtk_get_current_event_state (&state);
++  gboolean edit_panel = (state & gtk_accelerator_get_default_mod_mask ()) == GDK_CONTROL_MASK;
++  if (!edit_panel)
++    {
++      plugin->overview_x = x;
++      plugin->overview_y = y;
++    }
++  gtk_gesture_set_state (GTK_GESTURE (gesture),
++                         edit_panel ? GTK_EVENT_SEQUENCE_DENIED : GTK_EVENT_SEQUENCE_CLAIMED);
++}
++
++
++
++/* Open the overview after a primary click that stayed within the miniature. */
++static void
++pager_plugin_overview_released (GtkGestureMultiPress *gesture,
++                                gint count, gdouble x, gdouble y,
++                                PagerPlugin *plugin)
++{
++  GtkWidget *widget = GTK_WIDGET (plugin);
++  gboolean inside_x = x >= 0 && x < gtk_widget_get_allocated_width (widget);
++  gboolean inside_y = y >= 0 && y < gtk_widget_get_allocated_height (widget);
++  if (!inside_x || !inside_y || gtk_drag_check_threshold (widget, plugin->overview_x, plugin->overview_y, x, y))
++    return;
++
++  /* Match Fluxbox's screen-qualified DISPLAY for Skippy's per-screen IPC. */
++  G_GNUC_BEGIN_IGNORE_DEPRECATIONS
++  gchar *display = gdk_screen_make_display_name (gtk_widget_get_screen (widget));
++  G_GNUC_END_IGNORE_DEPRECATIONS
++  gchar **env = g_environ_setenv (g_get_environ (), "DISPLAY", display, TRUE);
++  gchar *argv[] = { "skippy-xd", "--config", (gchar *) plugin->overview_config, "--paging", NULL };
++  GError *error = NULL;
++  if (!g_spawn_async (NULL, argv, env, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, &error))
++    {
++      g_warning ("Unable to open the workspace overview: %s", error->message);
++      g_error_free (error);
++    }
++  g_strfreev (env);
++  g_free (display);
++}
++
++
++
+ #ifdef ENABLE_X11
+ static void
+ pager_plugin_drag_begin_event (GtkWidget *widget,
+@@ -634,6 +707,12 @@
+       gtk_container_add (GTK_CONTAINER (plugin), plugin->pager);
+     }
+ 
++  if (plugin->overview_config != NULL)
++    {
++      /* DnD finds destinations in the widget tree, even behind an input window. */
++      gtk_drag_dest_unset (plugin->pager);
++      gtk_widget_set_has_tooltip (plugin->pager, FALSE);
++    }
+   gtk_widget_show (plugin->pager);
+ 
+   /* Poke the style-updated signal to set the correct background color for the newly
+@@ -699,7 +778,19 @@
+ 
+   xfce_panel_plugin_menu_show_configure (panel_plugin);
+ 
+-  if (WINDOWING_IS_X11 ())
++  if (plugin->overview_config != NULL)
++    {
++      GtkWidget *widget = GTK_WIDGET (plugin);
++      plugin->overview_click = gtk_gesture_multi_press_new (widget);
++      gtk_event_controller_set_propagation_phase (GTK_EVENT_CONTROLLER (plugin->overview_click), GTK_PHASE_CAPTURE);
++      g_signal_connect (plugin->overview_click, "pressed",
++                        G_CALLBACK (pager_plugin_overview_pressed), plugin);
++      g_signal_connect (plugin->overview_click, "released",
++                        G_CALLBACK (pager_plugin_overview_released), plugin);
++      g_signal_connect (widget, "button-press-event",
++                        G_CALLBACK (pager_plugin_overview_menu_event), NULL);
++    }
++  else if (WINDOWING_IS_X11 ())
+     {
+       mi = panel_image_menu_item_new_with_mnemonic (_("Workspace _Settings..."));
+       xfce_panel_plugin_menu_insert_item (panel_plugin, GTK_MENU_ITEM (mi));
+@@ -741,6 +832,7 @@
+   if (plugin->sync_idle_id != 0)
+     g_source_remove (plugin->sync_idle_id);
+ 
++  g_clear_object (&plugin->overview_click);
+   g_clear_object (&plugin->xfw_screen);
+ }
+ 

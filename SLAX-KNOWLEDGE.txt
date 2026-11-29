@@ -12,8 +12,15 @@ DESKTOP
 - Click a taskbar icon to select its application or restore a single minimized
   window. Hover for window previews and click a preview to restore or activate
   that window. Alt+Tab switches windows; Alt+Shift+Tab reverses.
-  Alt+F3 opens the window overview. The taskbar normally shows the current workspace.
-- Click the workspace pager near the clock to switch workspace.
+- Click the workspace preview near the clock or press Alt+F3 to open the
+  workspace overview. Click a window to open it or click an empty part of a
+  workspace to switch there. Hover over the visible part of a covered window
+  to keep its preview in front in the overview. Drag windows to place them
+  within or across workspaces. Esc cancels a drag or closes the overview. With the
+  keyboard, use arrows to choose a workspace, Tab or Shift+Tab to select a
+  window, and Enter to open the selected or just placed window. Shift+arrow
+  moves a selected window to the neighboring workspace. The taskbar normally
+  shows the current workspace.
 - Click the speaker icon in the taskbar to open the volume slider and mute toggle.
   Scroll over the icon to adjust volume.
 - On computers with a system battery, hover over the battery icon in the tray to
@@ -112,7 +119,7 @@ NETWORK, AUDIO AND KEYBOARD
 GLOBAL SHORTCUTS
   Alt+F1                Terminal (xterm).
   Alt+F2 / Ctrl+Esc     Application/command launcher; a bare Super tap also opens it.
-  Alt+F3               Window overview.
+  Alt+F3               Workspace overview.
   Alt+Tab              Next window; add Shift for previous.
   Alt+F4 / Alt+F9      Close / minimize window.
   Alt+F10 / Alt+F11    Maximize / fullscreen window.
