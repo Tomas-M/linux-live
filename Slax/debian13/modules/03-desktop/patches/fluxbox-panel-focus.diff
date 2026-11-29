@@ -61,14 +61,18 @@ Forwarded: no
          m_net->request_frame_extents,
  
          m_net->wm_moveresize,
-@@ -1063,7 +1066,11 @@
+@@ -1063,7 +1066,15 @@
  bool Ewmh::checkClientMessage(const XClientMessageEvent &ce,
                                BScreen * screen, WinClient * const winclient) {
  
 -    if (ce.message_type == m_net->wm_desktop) {
 +    if (ce.message_type == m_net->focus_root) {
-+        if (screen)
++        if (screen) {
++            // An optional one-based workspace selects its desktop with neutral focus.
 +            screen->clearFocus(ce.data.l[0]);
++            if (ce.data.l[1] > 0)
++                screen->changeWorkspaceID(ce.data.l[1] - 1, false);
++        }
 +        return true;
 +    } else if (ce.message_type == m_net->wm_desktop) {
          // ce.data.l[0] = workspace number

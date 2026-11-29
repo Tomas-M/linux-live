@@ -1,0 +1,649 @@
+Description: Animate whole workspaces and share composed frames with Skippy-XD
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/src/atom.h
++++ b/src/atom.h
+@@ -23,6 +23,10 @@
+ 	WM_CLIENT_LEADER, \
+ 	WM_CLIENT_MACHINE, \
+ 	_NET_ACTIVE_WINDOW, \
++	_NET_CURRENT_DESKTOP, \
++	_NET_NUMBER_OF_DESKTOPS, \
++	_NET_WM_DESKTOP, \
++	_SLAX_WORKSPACE_CAPTURE, \
+ 	_COMPTON_SHADOW, \
+ 	COMPTON_VERSION, \
+ 	_NET_WM_WINDOW_TYPE, \
+--- a/src/backend/xrender/xrender.c
++++ b/src/backend/xrender/xrender.c
+@@ -26,6 +26,7 @@
+ #include "utils/kernel.h"
+ #include "utils/misc.h"
+ #include "x.h"
++#include "xrender.h"
+ 
+ struct xrender_image_data_inner {
+ 	ivec2 size;
+@@ -558,6 +559,17 @@
+ 	return true;
+ }
+ 
++// Keep the frame actually on screen, including a partially completed workspace slide.
++void xrender_copy_presented(struct backend_base *base, image_handle image, ivec2 size) {
++	auto xd = (struct xrender_data *)base;
++	auto target = (struct xrender_image_data_inner *)image;
++	x_clear_picture_clip_region(base->c, xd->target);
++	x_clear_picture_clip_region(base->c, target->pict);
++	xcb_render_composite(base->c->c, XCB_RENDER_PICT_OP_SRC, xd->target, XCB_NONE,
++	                     target->pict, 0, 0, 0, 0, 0, 0,
++	                     to_u16_checked(size.width), to_u16_checked(size.height));
++}
++
+ static bool xrender_blur(struct backend_base *base, ivec2 origin,
+                          image_handle target_handle, const struct backend_blur_args *args) {
+ 	auto bctx = (struct xrender_blur_context *)args->blur_context;
+@@ -948,7 +960,8 @@
+ 
+ 	xd->target_win = target;
+ 	xcb_render_create_picture_value_list_t pa = {
+-	    .subwindowmode = XCB_SUBWINDOW_MODE_INCLUDE_INFERIORS,
++	    .subwindowmode = target == ps->overlay ? XCB_SUBWINDOW_MODE_CLIP_BY_CHILDREN
++	                                         : XCB_SUBWINDOW_MODE_INCLUDE_INFERIORS,
+ 	};
+ 	xd->target = x_create_picture_with_visual_and_pixmap(
+ 	    &ps->c, ps->c.screen_info->root_visual, xd->target_win,
+--- /dev/null
++++ b/src/backend/xrender/xrender.h
+@@ -0,0 +1,6 @@
++// SPDX-License-Identifier: MPL-2.0
++#pragma once
++
++#include <picom/backend.h>
++
++void xrender_copy_presented(struct backend_base *base, image_handle image, ivec2 size);
+--- a/src/common.h
++++ b/src/common.h
+@@ -170,6 +170,14 @@
+ 	int root_width;
+ 	/// Height of root window.
+ 	int root_height;
++	struct {
++		bool enabled, desktop_dirty, capture_dirty, start_slide, reverse_slide;
++		uint32_t desktop, previous, capture_desktop;
++		xcb_window_t cover;
++		xcb_pixmap_t capture;
++		ivec2 direction;
++		double elapsed_ms, cover_ms;
++	} workspace;
+ 	/// X Composite overlay window.
+ 	xcb_window_t overlay;
+ 	/// The target window for debug mode
+--- a/src/config.h
++++ b/src/config.h
+@@ -261,6 +261,7 @@
+ 	// === General ===
+ 	/// Use the legacy backends?
+ 	bool use_legacy_backends;
++	int workspace_slide_duration;
+ 	/// Path to write PID to.
+ 	char *write_pid_path;
+ 	/// Name of the backend
+--- a/src/config_libconfig.c
++++ b/src/config_libconfig.c
+@@ -794,6 +794,10 @@
+ 	if (config_lookup_int(&cfg, "fade-delta", &ival)) {
+ 		opt->fade_delta = ival;
+ 	}
++	if (config_lookup_int(&cfg, "workspace-slide-duration", &ival) && ival >= 0 &&
++	    ival <= 2000) {
++		opt->workspace_slide_duration = ival;
++	}
+ 	// -I (fade_in_step)
+ 	if (config_lookup_float(&cfg, "fade-in-step", &dval)) {
+ 		opt->fade_in_step = normalize_d(dval);
+--- a/src/event.c
++++ b/src/event.c
+@@ -445,6 +445,8 @@
+ 	if (w == NULL) {
+ 		return;
+ 	}
++	// A workspace map can arrive before its root PropertyNotify is handled.
++	ps->workspace.desktop_dirty = true;
+ 	win_set_flags(w, WIN_FLAGS_MAPPED);
+ 	// We set `ever_damaged` to false here, instead of in `map_win_start`,
+ 	// because we might receive damage events before that function is called
+@@ -478,6 +480,7 @@
+ 	}
+ 	auto w = wm_ref_deref(cursor);
+ 	if (w != NULL) {
++		ps->workspace.desktop_dirty = true;
+ 		unmap_win_start(w);
+ 	}
+ }
+@@ -568,7 +571,13 @@
+ 	}
+ 
+ 	if (ps->c.screen_info->root == ev->window) {
++		if (ev->atom == ps->atoms->a_NET_CURRENT_DESKTOP) {
++			ps->workspace.desktop_dirty = true;
++		}
++		if (ev->atom == ps->atoms->a_SLAX_WORKSPACE_CAPTURE) {
++			ps->workspace.capture_dirty = true;
++		}
+ 		if (ps->o.use_ewmh_active_win && ps->atoms->a_NET_ACTIVE_WINDOW == ev->atom) {
+ 			ev_update_focused(ps);
+ 		} else {
+ 			// Destroy the root "image" if the wallpaper probably changed
+--- a/src/picom.c
++++ b/src/picom.c
+@@ -830,7 +830,7 @@
+ 		            win_client_id(w, /*fallback_to_self=*/false) == ps->debug_window)) {
+ 			log_trace("|- is the debug window");
+ 			to_paint = false;
+-		} else if (!w->ever_damaged) {
++		} else if (!w->ever_damaged && !win_has_workspace_image(w)) {
+ 			log_trace("|- has not received any damages");
+ 			to_paint = false;
+ 		} else if (unlikely(w->g.x + w->g.width < 1 || w->g.y + w->g.height < 1 ||
+@@ -1233,6 +1233,18 @@
+ 		          "back to painting on root window.");
+ 	}
+ 	log_debug("overlay = %#010x", ps->overlay);
++	if (ps->overlay && !ps->o.use_legacy_backends &&
++	    strcmp(backend_name(ps->o.backend), "xrender") == 0) {
++		ps->workspace.enabled = true;
++		ps->workspace.desktop = UINT32_MAX;
++		ps->workspace.desktop_dirty = ps->workspace.capture_dirty = true;
++		// Advertise on the selection owner, so a compositor restart cannot leave a claim behind.
++		if (ps->reg_win) {
++			xcb_change_property(ps->c.c, XCB_PROP_MODE_REPLACE, ps->reg_win,
++			                    ps->atoms->a_SLAX_WORKSPACE_CAPTURE, XCB_ATOM_CARDINAL,
++			                    32, 1, &(uint32_t){1});
++		}
++	}
+ 
+ 	return true;
+ }
+@@ -1663,7 +1675,101 @@
+ 	queue_redraw(ps);
+ }
+ 
++// Covers are painted directly on the Composite overlay, outside the scene we render.
++static bool workspace_cover_exists(session_t *ps, xcb_window_t cover) {
++	if (!cover) {
++		return false;
++	}
++	auto tree = xcb_query_tree_reply(ps->c.c, xcb_query_tree(ps->c.c, cover), NULL);
++	bool valid = tree && tree->parent == ps->overlay;
++	free(tree);
++	return valid;
++}
++
++// Refresh the capture request and slide toward the destination tile in Skippy's grid.
++static void workspace_update(session_t *ps, double delta_t) {
++	auto ws = &ps->workspace;
++	if (!ws->enabled) {
++		return;
++	}
++	xcb_window_t root = ps->c.screen_info->root;
++	if (ws->cover) {
++		ws->cover_ms += delta_t * 1000;
++	}
++	if (ws->capture_dirty) {
++		auto prop = x_get_prop(&ps->c, root, ps->atoms->a_SLAX_WORKSPACE_CAPTURE, 3,
++		                       XCB_ATOM_CARDINAL, 32);
++		ws->cover = XCB_NONE;
++		ws->capture = XCB_NONE;
++		ws->cover_ms = 0;
++		if (prop.nitems == 3 && workspace_cover_exists(ps, prop.c32[0])) {
++			ws->cover = prop.c32[0];
++			ws->capture = prop.c32[1];
++			ws->capture_desktop = prop.c32[2];
++			log_debug("Workspace cover %#010x requests frame %#010x for desktop %u",
++			          ws->cover, ws->capture, ws->capture_desktop);
++		}
++		free_winprop(&prop);
++		ws->capture_dirty = false;
++	}
++
++	ws->start_slide = ws->reverse_slide = false;
++	ws->elapsed_ms += delta_t * 1000;
++	if (ws->cover && (ws->cover_ms > 2500 || !workspace_cover_exists(ps, ws->cover))) {
++		// A client that exits mid-transition must not leave the fades suppressed.
++		ws->cover = XCB_NONE;
++		ws->capture = XCB_NONE;
++	}
++	if (ws->cover || ws->elapsed_ms >= ps->o.workspace_slide_duration) {
++		ws->direction = (ivec2){0, 0};
++	}
++	bool waiting_for_desktop = ws->capture && ws->capture_desktop != UINT32_MAX &&
++	                           ws->capture_desktop != ws->desktop;
++	if (!ws->desktop_dirty && !waiting_for_desktop) {
++		return;
++	}
++	ws->desktop_dirty = false;
++	auto current = x_get_prop(&ps->c, root, ps->atoms->a_NET_CURRENT_DESKTOP, 1,
++	                          XCB_ATOM_CARDINAL, 32);
++	uint32_t desktop = current.nitems ? *current.c32 : UINT32_MAX;
++	free_winprop(&current);
++	if (desktop == ws->desktop) {
++		return;
++	}
++	// A reversal keeps both endpoint scenes and continues from the same offset.
++	ws->reverse_slide = desktop == ws->previous && (ws->direction.x || ws->direction.y);
++	ws->previous = ws->desktop;
++	ws->desktop = desktop;
++	log_debug("Workspace changed from %u to %u", ws->previous, ws->desktop);
++	ws->elapsed_ms = ws->reverse_slide ? ps->o.workspace_slide_duration - ws->elapsed_ms : 0;
++	if (ws->cover || ps->first_frame || !ps->redirected || !ps->o.workspace_slide_duration) {
++		return;
++	}
++
++	auto count = x_get_prop(&ps->c, root, ps->atoms->a_NET_NUMBER_OF_DESKTOPS, 1,
++	                        XCB_ATOM_CARDINAL, 32);
++	uint32_t desktops = count.nitems ? *count.c32 : 0;
++	free_winprop(&count);
++	if (desktop >= desktops || ws->previous >= desktops) {
++		ws->direction = (ivec2){0, 0};
++		return;
++	}
++	uint32_t columns = (uint32_t)ceil(sqrt(desktops));
++	uint32_t row = desktop / columns, old_row = ws->previous / columns;
++	uint32_t row_columns = min2(columns, desktops - row * columns);
++	uint32_t old_row_columns = min2(columns, desktops - old_row * columns);
++	// The last row can be shorter. Compare tile centers in screen coordinates.
++	int64_t center = (2LL * (desktop % columns) + 1) * old_row_columns;
++	int64_t old_center = (2LL * (ws->previous % columns) + 1) * row_columns;
++	ws->direction = (ivec2){
++	    .x = (center > old_center) - (center < old_center),
++	    .y = (row > old_row) - (row < old_row),
++	};
++	ws->start_slide = true;
++}
++
+ static void handle_pending_updates(struct session *ps, double delta_t) {
++	workspace_update(ps, delta_t);
+ 	// Process new windows, and maybe allocate struct managed_win for them
+ 	handle_new_windows(ps);
+ 
+@@ -1803,6 +1909,8 @@
+ 		log_fatal("Pre-render preparation has failed, exiting...");
+ 		exit(1);
+ 	}
++	bool sliding = ps->workspace.direction.x || ps->workspace.direction.y;
++	animation |= sliding;
+ 
+ 	ps->tmout_unredir_hit = false;
+ 
+@@ -1867,19 +1975,43 @@
+ 			layout_manager_append_layout(
+ 			    ps->layout_manager, ps->wm, ps->root_image_generation,
+ 			    (ivec2){.width = ps->root_width, .height = ps->root_height});
++			struct workspace_presentation workspace = {
++			    .covered = ps->workspace.cover != XCB_NONE,
++			    .start = ps->workspace.start_slide,
++			    .reverse = ps->workspace.reverse_slide,
++			    .direction = ps->workspace.direction,
++			    .progress = sliding ? ps->workspace.elapsed_ms / ps->o.workspace_slide_duration : 1,
++			};
++			bool capture = ps->workspace.capture &&
++			    (ps->workspace.capture_desktop == UINT32_MAX ||
++			     ps->workspace.capture_desktop == ps->workspace.desktop);
+ 			bool succeeded = renderer_render(
+ 			    ps->renderer, ps->backend_data, ps->root_image, ps->layout_manager,
+ 			    ps->command_builder, ps->backend_blur_context, render_start_us,
+-			    ps->sync_fence, ps->o.use_damage, ps->o.monitor_repaint,
++			    ps->sync_fence, ps->o.use_damage && !capture, ps->o.monitor_repaint,
+ 			    ps->o.force_win_blend, ps->o.blur_background_frame,
+ 			    ps->o.inactive_dim_fixed, ps->o.max_brightness,
+ 			    ps->o.crop_shadow_to_monitor ? &ps->monitors : NULL,
+-			    ps->shaders, &after_damage_us);
++			    ps->shaders, &after_damage_us, &workspace);
+ 			if (!succeeded) {
+ 				log_fatal("Render failure");
+ 				abort();
+ 			}
+-			did_render = true;
++			if (capture) {
++				xcb_pixmap_t pixmap = ps->workspace.capture;
++				ps->workspace.capture = XCB_NONE;
++				if (renderer_snapshot(ps->renderer, ps->backend_data, pixmap)) {
++					log_debug("Composed workspace frame %#010x for desktop %u", pixmap,
++					          ps->workspace.desktop);
++					xcb_change_property(ps->c.c, XCB_PROP_MODE_REPLACE, ps->workspace.cover,
++					                    ps->atoms->a_SLAX_WORKSPACE_CAPTURE, XCB_ATOM_CARDINAL,
++					                    32, 1, &pixmap);
++				}
++			} else if (ps->workspace.capture) {
++				// The workspace property and map notifications can arrive separately.
++				animation = true;
++			}
++			did_render = !workspace.covered;
+ 			if (ps->next_render > 0) {
+ 				log_verbose(
+ 				    "Render schedule deviation: %ld us (%s) %" PRIu64
+--- a/src/renderer/renderer.c
++++ b/src/renderer/renderer.c
+@@ -8,6 +8,7 @@
+ 
+ #include "backend/backend.h"
+ #include "backend/backend_common.h"
++#include "backend/xrender/xrender.h"
+ #include "command_builder.h"
+ #include "damage.h"
+ #include "layout.h"
+@@ -17,6 +18,8 @@
+ struct renderer {
+ 	/// Intermediate image to hold what will be presented to the back buffer.
+ 	image_handle back_image;
++	image_handle workspace_from;
++	bool workspace_covered;
+ 	/// 1x1 white image
+ 	image_handle white_image;
+ 	/// 1x1 black image
+@@ -56,6 +59,9 @@
+ 	if (r->back_image) {
+ 		backend->ops.release_image(backend, r->back_image);
+ 	}
++	if (r->workspace_from) {
++		backend->ops.release_image(backend, r->workspace_from);
++	}
+ 	if (r->monitor_repaint_pixel) {
+ 		backend->ops.release_image(backend, r->monitor_repaint_pixel);
+ 	}
+@@ -157,6 +163,10 @@
+ 	}
+ 	if (r->back_image) {
+ 		backend->ops.release_image(backend, r->back_image);
++	}
++	if (r->workspace_from) {
++		backend->ops.release_image(backend, r->workspace_from);
++		r->workspace_from = NULL;
+ 	}
+ 	if (r->back_buffer_copy) {
+ 		for (int i = 0; i < r->max_buffer_age; i++) {
+@@ -484,6 +494,31 @@
+ 	}
+ }
+ 
++// Copy the freshly composed scene to Skippy's pixmap. Its cover is outside the scene.
++bool renderer_snapshot(struct renderer *r, struct backend_base *backend, xcb_pixmap_t pixmap) {
++	auto c = backend->c;
++	auto info = xcb_get_geometry_reply(c->c, xcb_get_geometry(c->c, pixmap), NULL);
++	bool compatible = info && info->root == c->screen_info->root &&
++	                  info->depth == c->screen_info->root_depth &&
++	                  info->width == r->canvas_size.width && info->height == r->canvas_size.height;
++	free(info);
++	if (!compatible) {
++		return false;
++	}
++	auto visual = x_get_visual_info(c, c->screen_info->root_visual);
++	image_handle target = backend->ops.bind_pixmap(backend, pixmap, visual);
++	if (!target) {
++		return false;
++	}
++	region_t region;
++	pixman_region32_init_rect(&region, 0, 0, (unsigned)r->canvas_size.width,
++	                          (unsigned)r->canvas_size.height);
++	bool copied = backend->ops.copy_area(backend, (ivec2){0, 0}, target, r->back_image, &region);
++	pixman_region32_fini(&region);
++	backend->ops.release_image(backend, target);
++	return copied;
++}
++
+ /// @return true if a frame is rendered, false if this frame is skipped.
+ bool renderer_render(struct renderer *r, struct backend_base *backend,
+                      image_handle root_image, struct layout_manager *lm,
+@@ -491,7 +526,8 @@
+                      xcb_sync_fence_t xsync_fence, bool use_damage, bool monitor_repaint,
+                      bool force_blend, bool blur_frame, bool inactive_dim_fixed,
+                      double max_brightness, const struct x_monitors *monitors,
+-                     const struct shader_info *shaders, uint64_t *after_damage_us) {
++                     const struct shader_info *shaders, uint64_t *after_damage_us,
++                     const struct workspace_presentation *workspace) {
+ 	if (xsync_fence != XCB_NONE) {
+ 		// Trigger the fence but don't immediately wait on it. Let it run
+ 		// concurrent with our CPU tasks to save time.
+@@ -507,6 +543,25 @@
+ 	                            (ivec2){layout->size.width, layout->size.height})) {
+ 		log_error("Failed to allocate back image");
+ 		return false;
++	}
++	if (workspace->start && workspace->reverse && r->workspace_from) {
++		// Reuse the unshifted destination as the source instead of shifting a mixed frame.
++		image_handle previous = r->workspace_from;
++		r->workspace_from = r->back_image;
++		r->back_image = previous;
++	} else if (workspace->start) {
++		if (!r->workspace_from) {
++			r->workspace_from = backend->ops.new_image(backend, r->format, r->canvas_size);
++		}
++		if (r->workspace_from) {
++			xrender_copy_presented(backend, r->workspace_from, r->canvas_size);
++		}
++	}
++	bool full_scene = r->workspace_from || workspace->covered || r->workspace_covered;
++	r->workspace_covered = workspace->covered;
++	if (workspace->progress >= 1 && r->workspace_from) {
++		backend->ops.release_image(backend, r->workspace_from);
++		r->workspace_from = NULL;
+ 	}
+ 
+ 	renderer_ensure_images_ready(r, backend, monitor_repaint);
+@@ -538,8 +593,8 @@
+ 	if (backend->ops.get_blur_size && blur_context) {
+ 		backend->ops.get_blur_size(blur_context, &blur_size.width, &blur_size.height);
+ 	}
+-	auto buffer_age =
+-	    (use_damage || monitor_repaint) ? backend->ops.buffer_age(backend) : 0;
++	auto buffer_age = !full_scene && (use_damage || monitor_repaint)
++	                      ? backend->ops.buffer_age(backend) : 0;
+ 	if (buffer_age > 0 && global_debug_options.consistent_buffer_age &&
+ 	    buffer_age < r->max_buffer_age) {
+ 		int past_frame =
+@@ -617,20 +672,43 @@
+ 		backend->ops.blit(backend, (ivec2){}, r->back_image, &blit);
+ 	}
+ 
+-	backend->ops.copy_area_quantize(backend, (ivec2){}, backend->ops.back_buffer(backend),
+-	                                r->back_image, &damage_region);
+-
+-	if (global_debug_options.consistent_buffer_age) {
+-		region_t region;
+-		pixman_region32_init_rect(&region, 0, 0, (unsigned)r->canvas_size.width,
+-		                          (unsigned)r->canvas_size.height);
+-		backend->ops.copy_area(backend, (ivec2){}, r->back_buffer_copy[r->frame_index],
+-		                       backend->ops.back_buffer(backend), &region);
+-		pixman_region32_fini(&region);
+-	}
+-
+-	if (backend->ops.present && !backend->ops.present(backend)) {
+-		log_warn("Failed to present the frame");
++	// The cover owns the visible pixels. Keep rendering the scene off-screen for capture.
++	if (!workspace->covered) {
++		image_handle back = backend->ops.back_buffer(backend);
++		if (r->workspace_from) {
++			// Translate the two frames by complementary offsets so there is no seam.
++			double t = workspace->progress;
++			double eased = t * t * (3 - 2 * t);
++			int x = r->canvas_size.width * workspace->direction.x;
++			int y = r->canvas_size.height * workspace->direction.y;
++			ivec2 old = {.x = -(int)lround(x * eased), .y = -(int)lround(y * eased)};
++			ivec2 next = {.x = x + old.x, .y = y + old.y};
++			if (x && y) {
++				// The other two corners pass over the neighboring workspaces' wallpaper.
++				image_handle wallpaper = root_image ?: r->black_image;
++				backend->ops.copy_area(backend, (ivec2){next.x, old.y},
++				                       back, wallpaper, &screen_region);
++				backend->ops.copy_area(backend, (ivec2){old.x, next.y},
++				                       back, wallpaper, &screen_region);
++			}
++			backend->ops.copy_area(backend, old, back, r->workspace_from, &screen_region);
++			backend->ops.copy_area(backend, next, back, r->back_image, &screen_region);
++		} else {
++			backend->ops.copy_area_quantize(backend, (ivec2){}, back, r->back_image, &damage_region);
++		}
++
++		if (global_debug_options.consistent_buffer_age) {
++			region_t region;
++			pixman_region32_init_rect(&region, 0, 0, (unsigned)r->canvas_size.width,
++			                          (unsigned)r->canvas_size.height);
++			backend->ops.copy_area(backend, (ivec2){}, r->back_buffer_copy[r->frame_index],
++			                       backend->ops.back_buffer(backend), &region);
++			pixman_region32_fini(&region);
++		}
++
++		if (backend->ops.present && !backend->ops.present(backend)) {
++			log_warn("Failed to present the frame");
++		}
+ 	}
+ 
+ 	// "Un-cull" the render commands, so later damage calculation using those commands
+--- a/src/renderer/renderer.h
++++ b/src/renderer/renderer.h
+@@ -8,6 +8,14 @@
+ #include <picom/types.h>
+ 
+ struct renderer;
++
++struct workspace_presentation {
++	bool covered;
++	bool start;
++	bool reverse;
++	ivec2 direction;
++	double progress;
++};
+ struct layout_manager;
+ struct backend_base;
+ struct command_builder;
+@@ -27,4 +35,6 @@
+                      xcb_sync_fence_t xsync_fence, bool use_damage, bool monitor_repaint,
+                      bool force_blend, bool blur_frame, bool inactive_dim_fixed,
+                      double max_brightness, const struct x_monitors *monitors,
+-                     const struct shader_info *shaders, uint64_t *after_damage_us);
++                     const struct shader_info *shaders, uint64_t *after_damage_us,
++                     const struct workspace_presentation *workspace);
++bool renderer_snapshot(struct renderer *r, struct backend_base *backend, xcb_pixmap_t pixmap);
+--- a/src/wm/win.c
++++ b/src/wm/win.c
+@@ -202,6 +202,7 @@
+ 
+ /// Release the images attached to this window
+ static inline void win_release_pixmap(backend_t *base, struct win *w) {
++	w->workspace_image_size = (ivec2){};
+ 	log_debug("Releasing pixmap of window %#010x (%s)", win_id(w), w->name);
+ 	if (w->win_image) {
+ 		xcb_pixmap_t pixmap = XCB_NONE;
+@@ -537,6 +538,13 @@
+ 		return;
+ 	}
+ 
++	// Keep the last painted image until the slide or cover is gone and the client redraws.
++	auto ws = &ps->workspace;
++	bool moving = ws->cover || ws->direction.x || ws->direction.y;
++	if (win_has_workspace_image(w) && (moving || !w->ever_damaged)) {
++		return;
++	}
++
+ 	// Image needs to be updated, update it.
+ 	win_clear_flags(w, WIN_FLAGS_PIXMAP_STALE);
+ 
+@@ -795,9 +803,9 @@
+ 
+ 	// We are in unmap_win, this window definitely was viewable
+ 	if (ps->backend_data) {
+-		// Only the pixmap needs to be freed and reacquired when mapping.
+-		// Shadow image can be preserved.
+-		win_release_pixmap(ps->backend_data, w);
++		if (w->state == WSTATE_DESTROYED || !win_has_workspace_image(w)) {
++			win_release_pixmap(ps->backend_data, w);
++		}
+ 	} else {
+ 		assert(!w->win_image);
+ 		assert(!w->shadow_image);
+@@ -1867,6 +1875,37 @@
+ 		return false;
+ 	}
+ 	return true;
++}
++
++// A whole-workspace frame owns visibility changes during the handoff.
++static bool win_workspace_visibility(session_t *ps, struct win *w,
++                                     enum animation_trigger trigger) {
++	auto ws = &ps->workspace;
++	bool visibility = trigger == ANIMATION_TRIGGER_HIDE || trigger == ANIMATION_TRIGGER_SHOW ||
++	                  trigger == ANIMATION_TRIGGER_OPEN;
++	bool sliding = ws->direction.x || ws->direction.y;
++	bool unfinished = w->running_animation_instance &&
++	                  (ws->cover || ws->start_slide ||
++	                   (sliding && w->running_animation.is_generated));
++	if (w->state == WSTATE_DESTROYED || (!visibility && !unfinished)) {
++		return false;
++	}
++	if (!ws->cover && !sliding) {
++		return false;
++	}
++	// Fluxbox frames are override-redirect, so check their client workspace.
++	auto prop = x_get_prop(&ps->c, win_client_id(w, true), ps->atoms->a_NET_WM_DESKTOP,
++	                       1, XCB_ATOM_CARDINAL, 32);
++	uint32_t desktop = w->state == WSTATE_MAPPED ? ws->desktop : ws->previous;
++	bool matches = prop.nitems && *prop.c32 == desktop;
++	free_winprop(&prop);
++
++	// An X Composite frame can be remapped before its client has repainted.
++	if (matches && trigger == ANIMATION_TRIGGER_HIDE && ws->previous != ws->desktop &&
++	    w->win_image && w->ever_damaged && !win_check_flags_any(w, WIN_FLAGS_PIXMAP_STALE)) {
++		w->workspace_image_size = (ivec2){w->widthb, w->heightb};
++	}
++	return ws->cover || matches;
+ }
+ 
+ bool win_process_animation_and_state_change(struct session *ps, struct win *w, double delta_t) {
+@@ -1986,6 +2025,9 @@
+ 			trigger = maximize_trigger;
+ 		}
+ 	}
++	if (win_workspace_visibility(ps, w, trigger)) {
++		return true;
++	}
+ 	if (trigger == ANIMATION_TRIGGER_INVALID) {
+ 		// No state changes, if there's a animation running, we just continue it.
+ 		return win_advance_animation(w, delta_t, &win_ctx);
+--- a/src/wm/win.h
++++ b/src/wm/win.h
+@@ -102,9 +102,9 @@
+ struct win {
+ 	/// Reference back to the position of this window inside the window tree.
+ 	struct wm_ref *tree_ref;
+-	/// backend data attached to this window. Only available when
+-	/// `state` is not UNMAPPED
++	/// Backend image, also retained while a workspace hides the window.
+ 	image_handle win_image;
++	ivec2 workspace_image_size;
+ 	/// The old window image before the window image is refreshed. This is used for
+ 	/// animation, and is only kept alive for the duration of the animation.
+ 	image_handle saved_win_image;
+@@ -495,6 +495,12 @@
+ 	return wm_ref_client_of(w->tree_ref) == NULL && !w->a.override_redirect;
+ }
+ 
++/// The retained X Composite image can still be drawn at this window size.
++static inline bool win_has_workspace_image(const struct win *w) {
++	return w->win_image != NULL && w->workspace_image_size.width == w->widthb &&
++	       w->workspace_image_size.height == w->heightb;
++}
++
+ static inline xcb_window_t win_id(const struct win *w) {
+ 	return wm_ref_win_id(w->tree_ref);
+ }
+--- a/src/renderer/layout.c
++++ b/src/renderer/layout.c
+@@ -42,7 +42,7 @@
+ static bool layer_from_window(struct layer *out_layer, struct win *w, ivec2 size) {
+ 	bool to_paint = false;
+ 	auto w_opts = win_options(w);
+-	if (!w->ever_damaged || !w_opts.paint) {
++	if ((!w->ever_damaged && !win_has_workspace_image(w)) || !w_opts.paint) {
+ 		goto out;
+ 	}
+ 	if (w->win_image == NULL) {

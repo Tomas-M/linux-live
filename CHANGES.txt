@@ -12,9 +12,24 @@ Slax
 
 - Smooth the Alt+F3 workspace overview. Open windows directly from their
   previews, drag them into position or move them between workspaces by keyboard.
-  Hover or move a window to keep its preview in front within the overview.
-  Dropped windows stay selected for Enter. Click the panel's workspace preview
-  to open the same overview.
+  Keep dropped windows in front within the overview and selected for Enter.
+  Preserve their frame geometry.
+  The panel's miniature shows windows across tile boundaries. Click a tile
+  to switch to it and focus the selected window or the desktop. Hold briefly
+  to drag and move a real window live.
+- Fill the workspace overview with adjoining desktops and show opaque window
+  previews that can extend across tile boundaries. Include the shared panel
+  in each workspace preview.
+- Zoom the complete desktop into and out of the workspace overview. Slide the
+  whole scene, including the wallpaper, in the direction of the destination
+  tile when switching workspaces with Ctrl+F1 through Ctrl+F4.
+- Keep incoming windows opaque during workspace slides and overview zoom.
+  Reverse a slide without duplicating windows when switching straight back.
+  Overlapping window portions remain interactive when clicked in the overview
+  or when a drag leaves them on the active workspace.
+- Restore inactive workspace thumbnails from Picom after restarting the
+  overview. Show the complete window frame in live and cached previews, even
+  when a window manager recreates it. Show identifiers for uncaptured windows.
 - Match Fluxbox menus to Slax's light GTK menus.
 - Give the panel calendar a larger, slightly translucent month view and live
   seconds. Highlight today's date and outline manually selected days.

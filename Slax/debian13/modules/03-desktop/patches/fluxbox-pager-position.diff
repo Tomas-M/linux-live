@@ -1,0 +1,104 @@
+Description: Reuse workspace placement for live dragging in Slax
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/src/Ewmh.cc
++++ b/src/Ewmh.cc
+@@ -324,6 +324,7 @@
+         window_preview = XInternAtom(disp, "_FLUXBOX_WINDOW_PREVIEW", False);
+         workspace_overlap = XInternAtom(disp, "_FLUXBOX_WORKSPACE_OVERLAP", False);
+         workspace_move = XInternAtom(disp, "_SLAX_WORKSPACE_MOVE", False);
++        workspace_place = XInternAtom(disp, "_SLAX_WORKSPACE_PLACE", False);
+         focus_root = XInternAtom(disp, "_FLUXBOX_FOCUS_ROOT", False);
+         request_frame_extents = XInternAtom(disp,
+                 "_NET_REQUEST_FRAME_EXTENTS", False);
+@@ -406,6 +407,7 @@
+          window_preview,
+          workspace_overlap,
+          workspace_move,
++         workspace_place,
+          focus_root,
+          request_frame_extents;
+ 
+@@ -593,6 +595,7 @@
+         m_net->window_preview,
+         m_net->workspace_overlap,
+         m_net->workspace_move,
++        m_net->workspace_place,
+         m_net->focus_root,
+         m_net->request_frame_extents,
+ 
+@@ -1082,6 +1085,14 @@
+ 
+ 
+ // return true if we did handle the atom here
++// Preview a visible frame without activating or deiconifying its client.
++static void previewWindow(FluxboxWindow &win, bool show) {
++    if (!show || win.isVisible()) {
++        FbTk::LayerItem &item = win.layerItem();
++        item.getLayer().preview(item, show);
++    }
++}
++
+ bool Ewmh::checkClientMessage(const XClientMessageEvent &ce,
+                               BScreen * screen, WinClient * const winclient) {
+ 
+@@ -1228,22 +1239,26 @@
+         winclient->fbwindow()->moveResizeForClient(x, y, width, height,
+             win_gravity, winclient->old_bw);
+         return true;
+-    } else if (ce.message_type == m_net->workspace_move) {
+-        // The pager supplies a destination workspace and a position delta for the existing frame.
+-        if (ce.format == 32 && winclient && winclient->fbwindow()) {
+-            FluxboxWindow &win = *winclient->fbwindow();
+-            win.screen().moveWorkspaceWindow(win, ce.data.l[0], ce.data.l[1], ce.data.l[2]);
++    } else if (ce.message_type == m_net->workspace_move || ce.message_type == m_net->workspace_place) {
++        if (ce.format != 32 || !winclient || !winclient->fbwindow())
++            return true;
++
++        FluxboxWindow &win = *winclient->fbwindow();
++        const bool live_drag = ce.message_type == m_net->workspace_place;
++        int dx = ce.data.l[1], dy = ce.data.l[2];
++        const bool was_visible = win.isVisible();
++        if (live_drag) {
++            // The panel supplies an absolute frame position, so queued motions cannot accumulate error.
++            dx -= win.x();
++            dy -= win.y();
+         }
++        win.screen().moveWorkspaceWindow(win, ce.data.l[0], dx, dy);
++        if (live_drag && (ce.data.l[3] || was_visible != win.isVisible()))
++            previewWindow(win, win.isVisible());
+         return true;
+     } else if (ce.message_type == m_net->window_preview) {
+-        // Preview a visible frame without activating or deiconifying its client.
+-        if (winclient && winclient->fbwindow()) {
+-            FluxboxWindow &win = *winclient->fbwindow();
+-            if (!ce.data.l[0] || win.isVisible()) {
+-                FbTk::LayerItem &item = win.layerItem();
+-                item.getLayer().preview(item, ce.data.l[0] != 0);
+-            }
+-        }
++        if (winclient && winclient->fbwindow())
++            previewWindow(*winclient->fbwindow(), ce.data.l[0] != 0);
+         return true;
+     } else if (ce.message_type == m_net->restack_window) {
+ 
+--- a/src/Screen.cc
++++ b/src/Screen.cc
+@@ -980,11 +980,15 @@
+     if (projectWorkspaceWindow(win, destination, active, x, y))
+         destination = active;
+ 
++    if (destination == win.workspaceNumber()) {
++        win.move(x, y);
++        return;
++    }
++
+     Fluxbox *fluxbox = Fluxbox::instance();
+     fluxbox->grab();
+     win.move(x, y);
+-    if (destination != win.workspaceNumber())
+-        sendToWorkspace(destination, &win, false);
++    sendToWorkspace(destination, &win, false);
+     fluxbox->ungrab();
+ }
+ 

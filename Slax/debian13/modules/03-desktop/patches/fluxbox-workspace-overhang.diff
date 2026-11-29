@@ -1,0 +1,204 @@
+Description: Keep real windows visible across adjoining workspace viewports
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/src/Screen.cc
++++ b/src/Screen.cc
+@@ -104,6 +104,8 @@
+ #include <time.h>
+ #endif // HAVE_SYS_TIME_H
+ #endif // TIME_WITH_SYS_TIME
++
++#include <cmath>
+ 
+ #include <X11/Xatom.h>
+ #include <X11/keysym.h>
+@@ -919,6 +921,74 @@
+ }
+ 
+ 
++// Translate a frame position between the overview's adjoining viewports.
++bool BScreen::projectWorkspaceWindow(const FluxboxWindow &win, unsigned int source,
++                                     unsigned int destination, int &x, int &y) const {
++    const unsigned int count = numberOfWorkspaces();
++    if (source == destination || source >= count || destination >= count)
++        return false;
++    if (win.isStuck() || win.isIconic() || win.isFullscreen())
++        return false;
++    if (win.isMoving() || win.isResizing())
++        return false;
++
++    const int columns = static_cast<int>(std::ceil(std::sqrt(count)));
++    const int screen_width = width(), screen_height = height();
++    const auto tile_x = [count, columns, screen_width](int tile) {
++        int row_columns = std::min(columns, static_cast<int>(count) - tile / columns * columns);
++        return static_cast<int>((2LL * (tile % columns) + 1) * screen_width * columns / (2 * row_columns));
++    };
++    const int dx = tile_x(source) - tile_x(destination);
++    const int dy = (static_cast<int>(source) / columns - static_cast<int>(destination) / columns) * screen_height;
++    if ((dx && win.isMaximizedHorz()) || (dy && win.isMaximizedVert()))
++        return false;
++
++    const int left = x + dx, top = y + dy;
++    if (left >= screen_width || top >= screen_height)
++        return false;
++    if (left + static_cast<int>(win.width()) <= 0 || top + static_cast<int>(win.height()) <= 0)
++        return false;
++
++    x = left;
++    y = top;
++    return true;
++}
++
++
++// A workspace switch keeps the portion of each overlapping frame in view.
++void BScreen::rebaseWorkspaceWindow(FluxboxWindow &win, unsigned int destination) {
++    int x = win.x(), y = win.y();
++    if (projectWorkspaceWindow(win, win.workspaceNumber(), destination, x, y)) {
++        win.move(x, y);
++        reassociateWindow(&win, destination, true);
++    }
++}
++
++
++// Place the frame on its final workspace in one step so a visible window stays mapped.
++void BScreen::moveWorkspaceWindow(FluxboxWindow &win, unsigned int destination, int dx, int dy) {
++    if (destination >= numberOfWorkspaces() || win.isStuck() || win.isMoving() || win.isResizing())
++        return;
++
++    int x = win.x(), y = win.y();
++    if (!win.isFullscreen() && !win.isMaximizedHorz())
++        x += dx;
++    if (!win.isFullscreen() && !win.isMaximizedVert())
++        y += dy;
++
++    const unsigned int active = currentWorkspaceID();
++    if (projectWorkspaceWindow(win, destination, active, x, y))
++        destination = active;
++
++    Fluxbox *fluxbox = Fluxbox::instance();
++    fluxbox->grab();
++    win.move(x, y);
++    if (destination != win.workspaceNumber())
++        sendToWorkspace(destination, &win, false);
++    fluxbox->ungrab();
++}
++
++
+ void BScreen::changeWorkspaceID(unsigned int id, bool revert) {
+ 
+     if (! m_current_workspace || id >= m_workspaces_list.size() ||
+@@ -928,7 +998,9 @@
+     /* Ignore all EnterNotify events until the pointer actually moves */
+     this->focusControl().ignoreAtPointer();
+ 
+-    FbTk::App::instance()->sync(false);
++    // Publish the workspace and its windows as one scene to the compositor.
++    Fluxbox *fluxbox = Fluxbox::instance();
++    fluxbox->grab();
+ 
+     FluxboxWindow *focused = FocusControl::focusedFbWindow();
+ 
+@@ -939,6 +1011,14 @@
+     // set new workspace
+     Workspace *old = currentWorkspace();
+     m_current_workspace = getWorkspace(id);
++
++    for (unsigned int source = 0; source < numberOfWorkspaces(); ++source) {
++        if (source == id)
++            continue;
++        const Workspace::Windows windows = getWorkspace(source)->windowList();
++        for (auto *win : windows)
++            rebaseWorkspaceWindow(*win, id);
++    }
+ 
+     // we show new workspace first in order to appear faster
+     currentWorkspace()->showAll();
+@@ -966,9 +1046,9 @@
+ 
+     old->hideAll(false);
+ 
++    m_currentworkspace_sig.emit(*this);
++    fluxbox->ungrab();
+     FbTk::App::instance()->sync(false);
+-
+-    m_currentworkspace_sig.emit(*this);
+ 
+     // do this after atom handlers, so scripts can access new workspace number
+     Fluxbox::instance()->keys()->doAction(FocusIn, 0, 0, Keys::ON_DESKTOP);
+@@ -998,8 +1078,11 @@
+     if (id == currentWorkspace()->workspaceID() && !win->isIconic())
+         win->show();
+     else {
++        // Moving a background window must leave the pager or current client focused.
++        const bool was_focused = FocusControl::focusedFbWindow() == win;
+         win->hide(true);
+-        FocusControl::revertFocus(*this);
++        if (was_focused)
++            FocusControl::revertFocus(*this);
+     }
+ 
+     // send all the transients too
+--- a/src/Screen.hh
++++ b/src/Screen.hh
+@@ -336,6 +336,7 @@
+      */
+     void reassociateWindow(FluxboxWindow *window, unsigned int workspace_id,
+                            bool ignore_sticky);
++    void moveWorkspaceWindow(FluxboxWindow &win, unsigned int destination, int dx, int dy);
+ 
+ 
+     void reconfigure();
+@@ -449,6 +450,10 @@
+     int calRelativeDimensionHeight(int head, int i);
+ 
+ private:
++    bool projectWorkspaceWindow(const FluxboxWindow &win, unsigned int source,
++                                unsigned int destination, int &x, int &y) const;
++    void rebaseWorkspaceWindow(FluxboxWindow &win, unsigned int destination);
++
+     void setupConfigmenu(FbTk::Menu &menu);
+     void renderGeomWindow();
+     void renderPosWindow();
+--- a/src/Ewmh.cc
++++ b/src/Ewmh.cc
+@@ -322,6 +322,8 @@
+         moveresize_window = XInternAtom(disp, "_NET_MOVERESIZE_WINDOW", False);
+         restack_window = XInternAtom(disp, "_NET_RESTACK_WINDOW", False);
+         window_preview = XInternAtom(disp, "_FLUXBOX_WINDOW_PREVIEW", False);
++        workspace_overlap = XInternAtom(disp, "_FLUXBOX_WORKSPACE_OVERLAP", False);
++        workspace_move = XInternAtom(disp, "_SLAX_WORKSPACE_MOVE", False);
+         focus_root = XInternAtom(disp, "_FLUXBOX_FOCUS_ROOT", False);
+         request_frame_extents = XInternAtom(disp,
+                 "_NET_REQUEST_FRAME_EXTENTS", False);
+@@ -402,6 +404,8 @@
+          moveresize_window,
+          restack_window,
+          window_preview,
++         workspace_overlap,
++         workspace_move,
+          focus_root,
+          request_frame_extents;
+ 
+@@ -587,6 +591,8 @@
+         m_net->workarea,
+         m_net->restack_window,
+         m_net->window_preview,
++        m_net->workspace_overlap,
++        m_net->workspace_move,
+         m_net->focus_root,
+         m_net->request_frame_extents,
+ 
+@@ -1221,6 +1227,13 @@
+         int win_gravity=ce.data.l[0] & 0xFF;
+         winclient->fbwindow()->moveResizeForClient(x, y, width, height,
+             win_gravity, winclient->old_bw);
++        return true;
++    } else if (ce.message_type == m_net->workspace_move) {
++        // The pager supplies a destination workspace and a position delta for the existing frame.
++        if (ce.format == 32 && winclient && winclient->fbwindow()) {
++            FluxboxWindow &win = *winclient->fbwindow();
++            win.screen().moveWorkspaceWindow(win, ce.data.l[0], ce.data.l[1], ce.data.l[2]);
++        }
+         return true;
+     } else if (ce.message_type == m_net->window_preview) {
+         // Preview a visible frame without activating or deiconifying its client.

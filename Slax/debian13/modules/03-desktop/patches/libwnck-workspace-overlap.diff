@@ -1,0 +1,574 @@
+Description: Switch workspaces and move windows from Slax's panel miniature
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/libwnck/pager.c
++++ b/libwnck/pager.c
+@@ -58,6 +58,7 @@
+  */
+ 
+ #define N_SCREEN_CONNECTIONS 11
++#define SLAX_PAGER_HOLD_MS 150
+ 
+ struct _WnckPagerPrivate
+ {
+@@ -82,6 +83,11 @@
+   int drag_start_x;
+   int drag_start_y;
+   WnckWindow *drag_window;
++  guint32 drag_press_time;
++  guint drag_timer;
++  double drag_offset_x, drag_offset_y;
++  int drag_workspace, drag_x, drag_y;
++  GList *raised_windows;
+ 
+   GdkPixbuf *bg_cache;
+ 
+@@ -106,9 +112,11 @@
+ 
+ enum
+ {
+-  dummy, /* remove this when you add more signals */
++  SLAX_DRAG_ACTIVE,
+   LAST_SIGNAL
+ };
++
++static guint pager_signals[LAST_SIGNAL];
+ 
+ #define POINT_IN_RECT(xcoord, ycoord, rect) \
+  ((xcoord) >= (rect).x &&                   \
+@@ -200,6 +208,8 @@
+ static gboolean wnck_pager_set_layout_hint (WnckPager  *pager);
+ 
+ static void wnck_pager_clear_drag (WnckPager *pager);
++static gboolean wnck_pager_shows_window_overlap (WnckPager *pager);
++static gboolean wnck_pager_grab_broken (GtkWidget *widget, GdkEventGrabBroken *event);
+ static void wnck_pager_check_prelight (WnckPager *pager,
+ 				       gint	  x,
+ 				       gint	  y,
+@@ -236,6 +246,8 @@
+     pager->priv->screen_connections[i] = 0;
+ 
+   pager->priv->prelight = -1;
++  pager->priv->drag_start_x = pager->priv->drag_start_y = -1;
++  pager->priv->drag_workspace = -1;
+ 
+   pager->priv->layout_manager_token = WNCK_NO_MANAGER_TOKEN;
+ 
+@@ -328,6 +340,7 @@
+   widget_class->button_release_event = wnck_pager_button_release;
+   widget_class->scroll_event = wnck_pager_scroll_event;
+   widget_class->motion_notify_event = wnck_pager_motion;
++  widget_class->grab_broken_event = wnck_pager_grab_broken;
+   widget_class->leave_notify_event = wnck_pager_leave_notify;
+   widget_class->get_accessible = wnck_pager_get_accessible;
+   widget_class->drag_leave = wnck_pager_drag_motion_leave;
+@@ -339,6 +352,9 @@
+   widget_class->query_tooltip = wnck_pager_query_tooltip;
+ 
+   install_properties (object_class);
++  pager_signals[SLAX_DRAG_ACTIVE] =
++    g_signal_new ("slax-drag-active", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST,
++                  0, NULL, NULL, NULL, G_TYPE_NONE, 1, G_TYPE_BOOLEAN);
+ 
+   gtk_widget_class_set_css_name (widget_class, "wnck-pager");
+ }
+@@ -434,8 +450,9 @@
+   attributes.event_mask = gtk_widget_get_events (widget) | GDK_EXPOSURE_MASK |
+ 	  		  GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK |
+ 			  GDK_SCROLL_MASK |
+-			  GDK_LEAVE_NOTIFY_MASK | GDK_POINTER_MOTION_MASK |
+-			  GDK_POINTER_MOTION_HINT_MASK;
++			  GDK_LEAVE_NOTIFY_MASK | GDK_POINTER_MOTION_MASK;
++  if (!wnck_pager_shows_window_overlap (pager))
++    attributes.event_mask |= GDK_POINTER_MOTION_HINT_MASK;
+ 
+   attributes_mask = GDK_WA_X | GDK_WA_Y | GDK_WA_VISUAL;
+ 
+@@ -884,6 +901,15 @@
+     }
+ }
+ 
++/* Slax's interactive miniature shows windows across workspace boundaries. */
++static gboolean
++wnck_pager_shows_window_overlap (WnckPager *pager)
++{
++  return pager->priv->show_all_workspaces &&
++         pager->priv->display_mode == WNCK_PAGER_DISPLAY_CONTENT &&
++         g_object_get_data (G_OBJECT (pager), "slax-workspace-overlap") != NULL;
++}
++
+ static gboolean
+ wnck_pager_window_state_is_relevant (int state)
+ {
+@@ -935,6 +961,7 @@
+ static void
+ get_window_rect (WnckWindow         *window,
+                  const GdkRectangle *workspace_rect,
++                 gboolean            clip,
+                  GdkRectangle       *rect)
+ {
+   double width_ratio, height_ratio;
+@@ -954,8 +981,8 @@
+ 
+   x += wnck_workspace_get_viewport_x (workspace);
+   y += wnck_workspace_get_viewport_y (workspace);
+-  x = x * width_ratio + 0.5;
+-  y = y * height_ratio + 0.5;
++  x = floor (x * width_ratio + 0.5);
++  y = floor (y * height_ratio + 0.5);
+   width = width * width_ratio + 0.5;
+   height = height * height_ratio + 0.5;
+ 
+@@ -972,7 +999,10 @@
+   unclipped_win_rect.width = width;
+   unclipped_win_rect.height = height;
+ 
+-  gdk_rectangle_intersect ((GdkRectangle *) workspace_rect, &unclipped_win_rect, rect);
++  if (clip)
++    gdk_rectangle_intersect (workspace_rect, &unclipped_win_rect, rect);
++  else
++    *rect = unclipped_win_rect;
+ }
+ 
+ static void
+@@ -1098,7 +1128,7 @@
+       WnckWindow *win = WNCK_WINDOW (tmp->data);
+       GdkRectangle winrect;
+ 
+-      get_window_rect (win, space_rect, &winrect);
++      get_window_rect (win, space_rect, TRUE, &winrect);
+ 
+       if (POINT_IN_RECT (x, y, winrect))
+         {
+@@ -1229,7 +1259,8 @@
+                            cairo_t      *cr,
+                            int           workspace,
+                            GdkRectangle *rect,
+-                           GdkPixbuf    *bg_pixbuf)
++                           GdkPixbuf    *bg_pixbuf,
++                           gboolean      overlap)
+ {
+   GList *windows;
+   GList *tmp;
+@@ -1369,6 +1400,9 @@
+ 
+   if (pager->priv->display_mode == WNCK_PAGER_DISPLAY_CONTENT)
+     {
++      if (overlap)
++        return;
++
+       windows = get_windows_for_workspace_in_bottom_to_top (pager->priv->screen,
+ 							    wnck_screen_get_workspace (pager->priv->screen,
+ 										       workspace));
+@@ -1380,7 +1414,7 @@
+           GdkRectangle winrect;
+           gboolean translucent;
+ 
+-          get_window_rect (win, rect, &winrect);
++          get_window_rect (win, rect, TRUE, &winrect);
+ 
+           translucent = (win == pager->priv->drag_window) && pager->priv->dragging;
+           draw_window (cr, widget, win, &winrect, state, translucent);
+@@ -1428,6 +1462,107 @@
+                            MAX (0, rect->width - 1), MAX (0, rect->height - 1));
+       cairo_stroke (cr);
+     }
++}
++
++/* Merge drag promotions with the window manager's stacking order. */
++static GList *
++wnck_pager_grid_stack (WnckPager *pager)
++{
++  GList *stack = g_list_copy (wnck_screen_get_windows_stacked (pager->priv->screen));
++  for (GList *item = pager->priv->raised_windows; item != NULL; item = item->next)
++    {
++      GList *link = g_list_find (stack, item->data);
++      if (link && link->next)
++        stack = g_list_concat (g_list_remove_link (stack, link), link);
++    }
++  return stack;
++}
++
++/* Use the same unclipped rectangle for drawing and hit-testing a window fragment. */
++static int
++wnck_pager_grid_window_rect (WnckPager *pager, WnckWindow *win, GdkRectangle *rect)
++{
++  int workspace = wnck_pager_window_get_workspace (win, TRUE);
++  if (workspace >= 0)
++    {
++      GdkRectangle tile;
++      get_workspace_rect (pager, workspace, &tile);
++      get_window_rect (win, &tile, FALSE, rect);
++    }
++  return workspace;
++}
++
++/* The topmost visible rectangle at the pointer owns the next press. */
++static WnckWindow *
++wnck_pager_grid_window_at (WnckPager *pager, int x, int y)
++{
++  if (workspace_at_point (pager, x, y, NULL, NULL) < 0)
++    return NULL;
++
++  WnckWindow *window = NULL;
++  GList *stack = wnck_pager_grid_stack (pager);
++  for (GList *item = g_list_last (stack); item != NULL; item = item->prev)
++    {
++      GdkRectangle rect;
++      if (wnck_pager_grid_window_rect (pager, item->data, &rect) >= 0 && POINT_IN_RECT (x, y, rect))
++        {
++          window = item->data;
++          break;
++        }
++    }
++  g_list_free (stack);
++  return window;
++}
++
++/* Keep the moved silhouette in front of other previews. */
++static void
++wnck_pager_raise_grid_window (WnckPager *pager, WnckWindow *window)
++{
++  if (!window)
++    return;
++  GList *last = g_list_last (pager->priv->raised_windows);
++  if (last && last->data == window)
++    return;
++  pager->priv->raised_windows = g_list_append (g_list_remove (pager->priv->raised_windows, window), window);
++  gtk_widget_queue_draw (GTK_WIDGET (pager));
++}
++
++/* Paint each window once, above every workspace background in preview order. */
++static void
++wnck_pager_draw_grid_windows (WnckPager *pager, cairo_t *cr, int n_spaces)
++{
++  WnckScreen *screen = pager->priv->screen;
++  WnckWorkspace *active = wnck_screen_get_active_workspace (screen);
++  GdkRectangle rect;
++
++  cairo_save (cr);
++  cairo_new_path (cr);
++  for (int i = 0; i < n_spaces; i++)
++    {
++      get_workspace_rect (pager, i, &rect);
++      /* Join both sides of the one-pixel separators for window silhouettes. */
++      cairo_rectangle (cr, rect.x - 0.5, rect.y - 0.5, rect.width + 1, rect.height + 1);
++    }
++  cairo_clip (cr);
++
++  GList *stack = wnck_pager_grid_stack (pager);
++  for (GList *item = stack; item != NULL; item = item->next)
++    {
++      WnckWindow *win = item->data;
++      int i = wnck_pager_grid_window_rect (pager, win, &rect);
++      if (i < 0)
++        continue;
++
++      GtkStateFlags state = GTK_STATE_FLAG_NORMAL;
++      if (active && i == wnck_workspace_get_number (active))
++        state = GTK_STATE_FLAG_SELECTED;
++      else if (i == pager->priv->prelight)
++        state = GTK_STATE_FLAG_PRELIGHT;
++
++      draw_window (cr, GTK_WIDGET (pager), win, &rect, state, FALSE);
++    }
++  g_list_free (stack);
++  cairo_restore (cr);
+ }
+ 
+ static gboolean
+@@ -1449,6 +1584,7 @@
+   active_space = wnck_screen_get_active_workspace (pager->priv->screen);
+   bg_pixbuf = NULL;
+   first = TRUE;
++  gboolean overlap = wnck_pager_shows_window_overlap (pager);
+ 
+   state = gtk_widget_get_state_flags (widget);
+   context = gtk_widget_get_style_context (widget);
+@@ -1504,13 +1640,112 @@
+               first = FALSE;
+             }
+ 
+-	  wnck_pager_draw_workspace (pager, cr, i, &rect, bg_pixbuf);
++	  wnck_pager_draw_workspace (pager, cr, i, &rect, bg_pixbuf, overlap);
+ 	}
+ 
+       ++i;
+     }
+ 
++  if (overlap)
++    wnck_pager_draw_grid_windows (pager, cr, n_spaces);
++
+   return FALSE;
++}
++
++/* Invert the miniature's workspace projection, including viewport offsets. */
++static void
++wnck_pager_grid_position (WnckPager *pager, WnckWorkspace *space, double x, double y,
++                         double *screen_x, double *screen_y)
++{
++  GdkRectangle tile;
++  get_workspace_rect (pager, wnck_workspace_get_number (space), &tile);
++  *screen_x = (x - tile.x) * wnck_workspace_get_width (space) / tile.width -
++              wnck_workspace_get_viewport_x (space);
++  *screen_y = (y - tile.y) * wnck_workspace_get_height (space) / tile.height -
++              wnck_workspace_get_viewport_y (space);
++}
++
++/* Send a Slax window manager request to this pager's screen. */
++static void
++wnck_pager_window_message (WnckPager *pager, Window window, const char *message,
++                           long first, long x, long y, long begin)
++{
++  Screen *screen = WNCK_SCREEN_XSCREEN (pager->priv->screen);
++  Display *display = DisplayOfScreen (screen);
++  Window root = RootWindowOfScreen (screen);
++  XEvent event = { 0 };
++  event.xclient.type = ClientMessage;
++  event.xclient.window = window != None ? window : root;
++  event.xclient.message_type = XInternAtom (display, message, False);
++  event.xclient.format = 32;
++  event.xclient.data.l[0] = first;
++  event.xclient.data.l[1] = x;
++  event.xclient.data.l[2] = y;
++  event.xclient.data.l[3] = begin;
++  XSendEvent (display, root, False,
++              SubstructureRedirectMask | SubstructureNotifyMask, &event);
++  XFlush (display);
++}
++
++/* Keep the point grabbed by the pointer anchored to the frame as it moves. */
++static void
++wnck_pager_place_drag (WnckPager *pager, int x, int y)
++{
++  WnckPagerPrivate *priv = pager->priv;
++  priv->dragging = TRUE;
++  int workspace = workspace_at_point (pager, x, y, NULL, NULL);
++  if (!priv->drag_window || workspace < 0)
++    return;
++
++  WnckWorkspace *space = wnck_screen_get_workspace (priv->screen, workspace);
++  double screen_x, screen_y;
++  wnck_pager_grid_position (pager, space, x, y, &screen_x, &screen_y);
++  int frame_x = lround (screen_x - priv->drag_offset_x);
++  int frame_y = lround (screen_y - priv->drag_offset_y);
++  if (workspace == priv->drag_workspace && frame_x == priv->drag_x && frame_y == priv->drag_y)
++    return;
++
++  gboolean begin = priv->drag_workspace < 0;
++  priv->drag_workspace = workspace;
++  priv->drag_x = frame_x;
++  priv->drag_y = frame_y;
++  if (begin)
++    {
++      GtkWidget *widget = GTK_WIDGET (pager);
++      GdkCursor *cursor = gdk_cursor_new_from_name (gtk_widget_get_display (widget), "move");
++      gdk_window_set_cursor (gtk_widget_get_window (widget), cursor);
++      g_clear_object (&cursor);
++      wnck_pager_raise_grid_window (pager, priv->drag_window);
++      g_signal_emit (pager, pager_signals[SLAX_DRAG_ACTIVE], 0, TRUE);
++    }
++  wnck_pager_window_message (pager, wnck_window_get_xid (priv->drag_window), "_SLAX_WORKSPACE_PLACE",
++                             workspace, frame_x, frame_y, begin);
++}
++
++/* A small logical-pixel threshold makes a drag practical even in a single-row panel. */
++static gboolean
++wnck_pager_drag_threshold (WnckPagerPrivate *priv, int x, int y)
++{
++  return ABS (x - priv->drag_start_x) >= 3 || ABS (y - priv->drag_start_y) >= 3;
++}
++
++/* Start a move if the pointer already crossed the threshold during the hold. */
++static gboolean
++wnck_pager_hold_ready (gpointer data)
++{
++  WnckPager *pager = data;
++  WnckPagerPrivate *priv = pager->priv;
++  GtkWidget *widget = GTK_WIDGET (pager);
++  GdkSeat *seat = gdk_display_get_default_seat (gtk_widget_get_display (widget));
++  int x, y;
++  GdkModifierType state;
++
++  priv->drag_timer = 0;
++  gdk_window_get_device_position (gtk_widget_get_window (widget), gdk_seat_get_pointer (seat),
++                                  &x, &y, &state);
++  if ((state & GDK_BUTTON1_MASK) && wnck_pager_drag_threshold (priv, x, y))
++    wnck_pager_place_drag (pager, x, y);
++  return G_SOURCE_REMOVE;
+ }
+ 
+ static gboolean
+@@ -1526,6 +1761,33 @@
+     return FALSE;
+ 
+   pager = WNCK_PAGER (widget);
++
++  if (wnck_pager_shows_window_overlap (pager))
++    {
++      if ((event->state & gtk_accelerator_get_default_mod_mask ()) == GDK_CONTROL_MASK)
++        return FALSE;
++      if (event->type != GDK_BUTTON_PRESS)
++        return TRUE;
++
++      wnck_pager_clear_drag (pager);
++      pager->priv->drag_start_x = event->x;
++      pager->priv->drag_start_y = event->y;
++      pager->priv->drag_press_time = event->time;
++      WnckWindow *window = wnck_pager_grid_window_at (pager, event->x, event->y);
++      WnckWorkspace *owner = window ? wnck_window_get_workspace (window) : NULL;
++      if (owner && wnck_screen_net_wm_supports (pager->priv->screen, "_SLAX_WORKSPACE_PLACE"))
++        {
++          int x, y;
++          double screen_x, screen_y;
++          wnck_window_get_geometry (window, &x, &y, NULL, NULL);
++          wnck_pager_grid_position (pager, owner, event->x, event->y, &screen_x, &screen_y);
++          pager->priv->drag_offset_x = screen_x - x;
++          pager->priv->drag_offset_y = screen_y - y;
++          pager->priv->drag_window = window;
++          pager->priv->drag_timer = g_timeout_add (SLAX_PAGER_HOLD_MS, wnck_pager_hold_ready, pager);
++        }
++      return TRUE;
++    }
+ 
+   space_number = workspace_at_point (pager, event->x, event->y, NULL, NULL);
+ 
+@@ -1577,6 +1839,13 @@
+                                  gint       i)
+ {
+   GdkRectangle rect;
++
++  /* Moving, closing or minimizing a window can expose a neighboring tile. */
++  if (wnck_pager_shows_window_overlap (pager))
++    {
++      gtk_widget_queue_draw (GTK_WIDGET (pager));
++      return;
++    }
+ 
+   if (i < 0)
+     return;
+@@ -1940,6 +2209,22 @@
+ 
+   pager = WNCK_PAGER (widget);
+ 
++  if (wnck_pager_shows_window_overlap (pager))
++    {
++      WnckPagerPrivate *priv = pager->priv;
++      if (!(event->state & GDK_BUTTON1_MASK))
++        {
++          if (priv->drag_start_x >= 0)
++            wnck_pager_clear_drag (pager);
++        }
++      else if (priv->drag_window && event->time - priv->drag_press_time >= SLAX_PAGER_HOLD_MS)
++        {
++          if (priv->dragging || wnck_pager_drag_threshold (priv, event->x, event->y))
++            wnck_pager_place_drag (pager, event->x, event->y);
++        }
++      return TRUE;
++    }
++
+   seat = gdk_display_get_default_seat (gtk_widget_get_display (widget));
+   window = gtk_widget_get_window (widget);
+   pointer = gdk_seat_get_pointer (seat);
+@@ -1981,9 +2266,43 @@
+ 
+   pager = WNCK_PAGER (widget);
+ 
+-  wnck_pager_check_prelight (pager, -1, -1, FALSE);
++  if (!wnck_pager_shows_window_overlap (pager))
++    wnck_pager_check_prelight (pager, -1, -1, FALSE);
+ 
+   return FALSE;
++}
++
++/* Losing the pointer grab ends the live move at its last valid position. */
++static gboolean
++wnck_pager_grab_broken (GtkWidget *widget, GdkEventGrabBroken *event)
++{
++  WnckPager *pager = WNCK_PAGER (widget);
++  if (!event->keyboard && wnck_pager_shows_window_overlap (pager))
++    wnck_pager_clear_drag (pager);
++  return FALSE;
++}
++
++/* Select the pressed tile and focus its topmost silhouette, if any. */
++static void
++wnck_pager_select_grid_point (WnckPager *pager, guint32 time)
++{
++  WnckPagerPrivate *priv = pager->priv;
++  int workspace = workspace_at_point (pager, priv->drag_start_x, priv->drag_start_y, NULL, NULL);
++  if (workspace < 0)
++    return;
++
++  WnckWorkspace *space = wnck_screen_get_workspace (priv->screen, workspace);
++  WnckWindow *window = wnck_pager_grid_window_at (pager, priv->drag_start_x, priv->drag_start_y);
++  if (!window && wnck_screen_net_wm_supports (priv->screen, "_FLUXBOX_FOCUS_ROOT"))
++    {
++      wnck_pager_window_message (pager, None, "_FLUXBOX_FOCUS_ROOT", 0, workspace + 1, 0, 0);
++      return;
++    }
++
++  if (space != wnck_screen_get_active_workspace (priv->screen))
++    wnck_workspace_activate (space, time);
++  if (window)
++    wnck_window_activate (window, time);
+ }
+ 
+ static gboolean
+@@ -2001,6 +2320,22 @@
+     return FALSE;
+ 
+   pager = WNCK_PAGER (widget);
++
++  if (wnck_pager_shows_window_overlap (pager))
++    {
++      WnckPagerPrivate *priv = pager->priv;
++      if (priv->drag_start_x < 0)
++        return FALSE;
++
++      gboolean click = event->time - priv->drag_press_time < SLAX_PAGER_HOLD_MS;
++      if (click)
++        wnck_pager_select_grid_point (pager, event->time);
++      else if (priv->drag_window &&
++               (priv->dragging || wnck_pager_drag_threshold (priv, event->x, event->y)))
++        wnck_pager_place_drag (pager, event->x, event->y);
++      wnck_pager_clear_drag (pager);
++      return TRUE;
++    }
+ 
+   if (!pager->priv->dragging)
+     {
+@@ -2630,6 +2965,7 @@
+ 
+   if (pager->priv->drag_window == window)
+     wnck_pager_clear_drag (pager);
++  pager->priv->raised_windows = g_list_remove (pager->priv->raised_windows, window);
+ 
+   wnck_pager_queue_draw_window (pager, window);
+ }
+@@ -2888,6 +3224,7 @@
+       g_signal_handlers_disconnect_by_func (space, G_CALLBACK (workspace_name_changed_callback), pager);
+     }
+ 
++  g_clear_pointer (&pager->priv->raised_windows, g_list_free);
+   for (tmp = wnck_screen_get_windows (pager->priv->screen); tmp; tmp = tmp->next)
+     {
+       wnck_pager_disconnect_window (pager, WNCK_WINDOW (tmp->data));
+@@ -2918,7 +3255,16 @@
+ static void
+ wnck_pager_clear_drag (WnckPager *pager)
+ {
+-  if (pager->priv->dragging)
++  g_clear_handle_id (&pager->priv->drag_timer, g_source_remove);
++  if (pager->priv->drag_workspace >= 0)
++    {
++      wnck_pager_window_message (pager, wnck_window_get_xid (pager->priv->drag_window),
++                                 "_FLUXBOX_WINDOW_PREVIEW", 0, 0, 0, 0);
++      gdk_window_set_cursor (gtk_widget_get_window (GTK_WIDGET (pager)), NULL);
++      pager->priv->drag_workspace = -1;
++      g_signal_emit (pager, pager_signals[SLAX_DRAG_ACTIVE], 0, FALSE);
++    }
++  if (pager->priv->dragging && pager->priv->drag_window)
+     wnck_pager_queue_draw_window (pager, pager->priv->drag_window);
+ 
+   pager->priv->dragging = FALSE;

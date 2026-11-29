@@ -16,6 +16,8 @@ exposeCycleDesktops = false
 
 [appearance]
 animationDuration = 150
+pagingZoomDuration = 240
+pagingFlat = true
 background = #00000088
 includeFrame = true
 cornerRadius = 9
@@ -48,6 +50,7 @@ radius = 8
 
 [panel]
 show = false
+showInPaging = true
 reserveSpace = true
 
 [desktop]

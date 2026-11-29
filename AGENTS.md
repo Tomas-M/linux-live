@@ -633,26 +633,55 @@ must follow the general Slax repair rules above.
   window. Clicking an empty part of a tile switches to its workspace. Use arrows
   to select a workspace, Tab and Shift+Tab to select a window on it, and
   Shift+arrow to move the selected window while keeping its screen position.
-  Use one guide below the tiles for controls, keyboard selection and drag
-  destination.
-  Give the active workspace a subtle border independent of navigation and drop
-  focus. Show newly opened windows while the overview is visible.
-  Raise hovered window thumbnails within the preview layer and keep their order
-  until another thumbnail is raised or the overview closes. Clicks and drag starts
-  use the visible thumbnail. Hover never restacks application windows.
+  Slax enables Skippy-XD's flat paging layout. Four adjoining, unlabelled
+  wallpaper tiles fill the screen. Snapshot the shared panel onto each tile
+  as the overview opens. Draw application previews at their original
+  opacity without selection tints. Show newly opened windows while the
+  overview is visible.
+  Clicks and drag starts use the topmost visible thumbnail at the pointer.
+  Pointer motion alone leaves the overview stack in place.
   Drag a window thumbnail within or between workspaces without switching
   workspaces. Convert the drop
   position to screen coordinates with the target page scale. Keep exact drop
-  coordinates and clip partly off-screen thumbnails at their page boundaries.
+  coordinates and show overhanging portions of thumbnails on adjacent tiles.
+  Submit position and workspace together to Fluxbox. Move the existing frame
+  without resizing or remapping it when it remains visible.
+  Enable `libwnck-workspace-overlap.diff` only for Slax's panel miniature.
+  Use the same silhouettes and ordering for painting and pointer hit-testing.
+  A primary press shorter than 150 ms activates the tile at the press point.
+  Use the window manager's workspace switch and focus the clicked window or
+  the desktop. An empty tile selection uses the root-focus request with a
+  destination, skipping automatic app focus restoration on arrival. Pointer
+  hover leaves preview stacking alone. A longer press allows live dragging
+  after the motion threshold.
+  During a drag, send absolute frame positions through `_SLAX_WORKSPACE_PLACE`
+  and use the same Fluxbox placement and overlap projection as Alt+F3. Keep the
+  current workspace and retain focus if the focused window stays there.
+  Temporarily show the moving window above its ordinary layer stack when visible,
+  then restore that stack on release.
+  Clicking an overhanging preview switches to the clicked tile and activates
+  its window there when Fluxbox advertises workspace overlap support. Fluxbox
+  rebases overlapping frames without resizing them on workspace switches and
+  after a pager drop that leaves part of a window on the active workspace.
+  Preserve ordinary focus, membership and minimization outside the overlap.
   Lift the dragged thumbnail over workspace tiles. On drop, keep it at the
   front of the preview stack and select it for Enter. Drag and keyboard moves
   update the preview stack independently of application window stacking.
-  Highlight the drop target, split narrow inner gutters between neighboring
-  tiles when the window remains partly visible, and cancel outside the grid.
   Escape cancels an in-progress drag. Track confirmed WM placement.
   Preserve the scale when XRender replaces a preview's source on remap.
-  Keep the paging animation on a timed frame budget
-  and reuse damage subscriptions across frames. Keep the caption and uncached preview
+  Include all four sides of the visible X11 frame in live and cached previews.
+  Revalidate the client-to-frame binding before capture. Discard snapshots and
+  redirects when the capture source changes.
+  Offset live window coordinates to the outside of the border. Named pixmaps
+  already start at that edge. Crop invisible GTK shadow margins on borderless windows.
+  Zoom between the composited desktop and its tile over 240 ms. Scale the entire
+  grid around that tile, keep the live previews for interaction and draw a scaled
+  wallpaper in each tile. Keep a temporary X Composite overlay child visible
+  while Fluxbox switches workspaces or activates a window. Picom supplies the
+  finished destination frame from below it. Use the opaque desktop frame for
+  the moving tile during zoom and XRender pixmaps within a timed frame budget.
+  Preserve the regular paging path with other compositors.
+  Reuse damage subscriptions across frames. Keep the caption and uncached preview
   icons at 16 px. Disable the live screenshot icon overlay with `livepreview.icon=false`.
   Maintain source fixes in the sibling `../skippy-xd` repository and publish them
   to `Tomas-M/skippy-xd`. Download its current HEAD without manual version or
@@ -1305,11 +1334,10 @@ must follow the general Slax repair rules above.
   removing their configuration. Repeated crashes within sixty seconds wait
   one second before restarting. Fluxbox startup also supervises abnormal exits
   of the whole panel while X is available; a clean panel exit stops supervision.
-  `panel-workspace-overview.diff` keeps the pager's live miniature and uses its
-  full area to open the same Skippy overview as Alt+F3 with the session config.
-  Consume ordinary pointer input before it reaches the miniature. Disable its
-  workspaces' tooltips, scrolling and window drops. Keep Ctrl+click available
-  for panel editing.
+  `panel-workspace-overview.diff` passes primary gestures to Slax's Wnck
+  miniature. A short click switches to the selected workspace. Alt+F3 opens
+  the full overview. Disable workspace tooltips, scrolling and standard drop
+  targets. Keep Ctrl+click available for panel editing.
   `panel-clock-calendar.diff` styles the clock's native GTK calendar as a card
   with live seconds, a localized date and a combined month/year heading.
   Use the clock plugin's time zone, run the time update only while visible,
@@ -1445,6 +1473,24 @@ must follow the general Slax repair rules above.
   `xrender-outline-radius=8` matching Slax's native CSD theme when Picom does
   not clip the client. Preserve native client alpha with ATOP compositing,
   fade/dim the outline with the window and release its cache with the image.
+  `picom-workspace-transitions.diff` slides the complete XRender scene, including
+  the wallpaper and panel, on native workspace switches. Match the direction
+  between the centers of the overview tiles, including diagonal transitions.
+  Paint the exposed neighboring quadrants with wallpaper. Reverse an unfinished
+  slide using the same two scene buffers and the complementary progress. Start
+  a slide to a third workspace from the currently presented image.
+  Advertise `_SLAX_WORKSPACE_CAPTURE` on the compositor selection owner and
+  acknowledge captures only after rendering below the verified Skippy overlay.
+  Publish a workspace switch atomically from Fluxbox. Picom checks the current
+  workspace when window visibility changes and suppresses their individual
+  animations during the slide. Retain the last X Composite image of normal
+  windows hidden by a workspace switch. Reuse it during the return animation
+  until the client has repainted, and release it on resize or destruction.
+  Share retained XRender pixmaps for hidden windows through
+  `_SLAX_WINDOW_PREVIEW`, including when a window is moved to an inactive
+  workspace. Skippy takes its own picture reference and checks the live
+  compositor owner and frame dimensions. Use the title or icon if a window
+  has never had a captured image.
   Build its Debian package with `picom-top-corners.diff`;
   install only the rebuilt package in the runtime branch. Remove Debian's
   unused `python3` dependency from its control file: Picom and picom-inspect

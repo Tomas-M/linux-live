@@ -10,7 +10,7 @@ sh "$CWD/build-connman-gtk" "$OUTPUT"
 sh "$CWD/build-libfm" "$OUTPUT"
 sh "$CWD/build-pcmanfm" "$OUTPUT"
 sh "$CWD/build-skippy" "$OUTPUT"
-apt-get build-dep --yes --no-install-recommends fluxbox picom xfce4-panel xfce4-docklike-plugin
+apt-get build-dep --yes --no-install-recommends fluxbox picom libwnck3 xfce4-panel xfce4-docklike-plugin
 apt-get install --yes --no-install-recommends build-essential dpkg-dev git quilt libimlib2-dev libgtk2.0-dev libjson-glib-dev libudev-dev libmount-dev libblkid-dev libnotify-dev libstartup-notification0-dev libxcursor-dev libxfixes-dev libxi-dev libfontconfig-dev libxkbcommon-dev
 mkdir -p /tmp/fluxbox-rebuild
 cd /tmp/fluxbox-rebuild
@@ -31,12 +31,25 @@ cp "$CWD/patches/fluxbox-struts.diff" debian/patches/
 cp "$CWD/patches/fluxbox-head-menu.diff" debian/patches/
 cp "$CWD/patches/fluxbox-close-frame.diff" debian/patches/
 cp "$CWD/patches/fluxbox-maximize-pair.diff" debian/patches/
-printf 'fluxbox-slax.diff\nfluxbox-preview.diff\nfluxbox-panel-focus.diff\nfluxbox-assistant-title.diff\nfluxbox-desktop-dialogs.diff\nfluxbox-struts.diff\nfluxbox-head-menu.diff\nfluxbox-close-frame.diff\nfluxbox-maximize-pair.diff\n' >> debian/patches/series
+cp "$CWD/patches/fluxbox-workspace-overhang.diff" debian/patches/
+cp "$CWD/patches/fluxbox-pager-position.diff" debian/patches/
+printf 'fluxbox-slax.diff\nfluxbox-preview.diff\nfluxbox-panel-focus.diff\nfluxbox-assistant-title.diff\nfluxbox-desktop-dialogs.diff\nfluxbox-struts.diff\nfluxbox-head-menu.diff\nfluxbox-close-frame.diff\nfluxbox-maximize-pair.diff\nfluxbox-workspace-overhang.diff\nfluxbox-pager-position.diff\n' >> debian/patches/series
 quilt push -a
 cp "$CWD/patches/imlib2-config" /usr/bin/imlib2-config
 chmod 755 /usr/bin/imlib2-config
 dpkg-buildpackage -b -us -uc
 cp ../fluxbox_*.deb "$OUTPUT/"
+
+# Build the X11 workspace miniature's existing renderer with Slax's overlap support.
+mkdir -p /tmp/wnck-rebuild
+cd /tmp/wnck-rebuild
+apt-get source libwnck3
+cd libwnck3-*/
+mkdir -p debian/patches
+cp "$CWD/patches/libwnck-workspace-overlap.diff" debian/patches/
+printf '%s\n' libwnck-workspace-overlap.diff >> debian/patches/series
+dpkg-buildpackage -b -us -uc
+cp ../libwnck-3-0_*_amd64.deb "$OUTPUT/"
 
 # Build Slax's panel behavior with Debian's original package version.
 mkdir -p /tmp/panel-rebuild
@@ -69,7 +82,9 @@ cp "$CWD/patches/picom-top-corners.diff" debian/patches/
 cp "$CWD/patches/picom-window-outline.diff" debian/patches/
 cp "$CWD/patches/picom-taskbar-animation.diff" debian/patches/
 cp "$CWD/patches/picom-maximize-animation.diff" debian/patches/
-printf 'picom-top-corners.diff\npicom-window-outline.diff\npicom-taskbar-animation.diff\npicom-maximize-animation.diff\n' >> debian/patches/series
+cp "$CWD/patches/picom-workspace-transitions.diff" debian/patches/
+cp "$CWD/patches/picom-workspace-preview.diff" debian/patches/
+printf 'picom-top-corners.diff\npicom-window-outline.diff\npicom-taskbar-animation.diff\npicom-maximize-animation.diff\npicom-workspace-transitions.diff\npicom-workspace-preview.diff\n' >> debian/patches/series
 dpkg-buildpackage -b -us -uc
 cp ../picom_*.deb "$OUTPUT/"
 

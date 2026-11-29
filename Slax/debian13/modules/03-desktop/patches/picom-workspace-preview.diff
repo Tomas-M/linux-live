@@ -1,0 +1,168 @@
+Description: Share retained workspace window images with the overview
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/src/atom.h
++++ b/src/atom.h
+@@ -27,6 +27,7 @@
+ 	_NET_NUMBER_OF_DESKTOPS, \
+ 	_NET_WM_DESKTOP, \
+ 	_SLAX_WORKSPACE_CAPTURE, \
++	_SLAX_WINDOW_PREVIEW, \
+ 	_COMPTON_SHADOW, \
+ 	COMPTON_VERSION, \
+ 	_NET_WM_WINDOW_TYPE, \
+--- a/src/backend/xrender/xrender.c
++++ b/src/backend/xrender/xrender.c
+@@ -559,6 +559,11 @@
+ 	return true;
+ }
+ 
++// The workspace preview uses a server-side reference to the named pixmap.
++xcb_pixmap_t xrender_window_pixmap(image_handle image) {
++	return ((struct xrender_image_data_inner *)image)->pixmap;
++}
++
+ // Keep the frame actually on screen, including a partially completed workspace slide.
+ void xrender_copy_presented(struct backend_base *base, image_handle image, ivec2 size) {
+ 	auto xd = (struct xrender_data *)base;
+--- a/src/backend/xrender/xrender.h
++++ b/src/backend/xrender/xrender.h
+@@ -3,4 +3,6 @@
+ 
+ #include <picom/backend.h>
+ 
++xcb_pixmap_t xrender_window_pixmap(image_handle image);
++
+ void xrender_copy_presented(struct backend_base *base, image_handle image, ivec2 size);
+--- a/src/picom.c
++++ b/src/picom.c
+@@ -463,7 +463,7 @@
+ 		// animation but we haven't had a chance to start it because
+ 		// `win_process_animation_and_state_change` hasn't been called.)
+ 		// TBH, this assertion is probably too complex than what it's worth.
+-		assert(!w->win_image || w->state == WSTATE_MAPPED ||
++		assert(!w->win_image || w->workspace_image_size.width || w->state == WSTATE_MAPPED ||
+ 		       w->running_animation_instance != NULL || w->previous.state != w->state);
+ 		// Wrapping up animation in progress
+ 		free(w->running_animation_instance);
+@@ -478,7 +478,7 @@
+ 			//      could happen if we received a root ConfigureNotify
+ 			//      _immidiately_ after we redirected.
+ 			win_clear_flags(w, WIN_FLAGS_PIXMAP_STALE);
+-			win_release_images(ps->backend_data, w);
++			win_release_images(ps, w);
+ 		}
+ 		free_paint(ps, &w->paint);
+ 
+--- a/src/wm/win.h
++++ b/src/wm/win.h
+@@ -435,7 +435,7 @@
+ void win_release_saved_win_image(backend_t *base, struct win *w);
+ /// Release images bound with a window, set the *_NONE flags on the window. Only to be
+ /// used when de-initializing the backend outside of win.c
+-void win_release_images(struct backend_base *backend, struct win *w);
++void win_release_images(struct session *ps, struct win *w);
+ winmode_t attr_pure win_calc_mode_raw(const struct win *w);
+ // TODO(yshui) `win_calc_mode` is only used by legacy backends
+ winmode_t attr_pure win_calc_mode(const struct win *w);
+--- a/src/wm/win.c
++++ b/src/wm/win.c
+@@ -19,6 +19,7 @@
+ #include <picom/types.h>
+ 
+ #include "atom.h"
++#include "backend/xrender/xrender.h"
+ #include "c2.h"
+ #include "common.h"
+ #include "compiler.h"
+@@ -201,8 +202,13 @@
+ }
+ 
+ /// Release the images attached to this window
+-static inline void win_release_pixmap(backend_t *base, struct win *w) {
++static inline void win_release_pixmap(session_t *ps, struct win *w) {
++	if (w->workspace_image_size.width && w->state != WSTATE_DESTROYED) {
++		x_set_error_action_ignore(&ps->c, xcb_delete_property(
++		    ps->c.c, win_id(w), ps->atoms->a_SLAX_WINDOW_PREVIEW));
++	}
+ 	w->workspace_image_size = (ivec2){};
++	auto base = ps->backend_data;
+ 	log_debug("Releasing pixmap of window %#010x (%s)", win_id(w), w->name);
+ 	if (w->win_image) {
+ 		xcb_pixmap_t pixmap = XCB_NONE;
+@@ -247,13 +253,14 @@
+ 	}
+ }
+ 
+-void win_release_images(struct backend_base *backend, struct win *w) {
++void win_release_images(struct session *ps, struct win *w) {
+ 	// We don't want to decide what we should do if the image we want to
+ 	// release is stale (do we clear the stale flags or not?) But if we are
+ 	// not releasing any images anyway, we don't care about the stale flags.
+ 	assert(w->win_image == NULL || !win_check_flags_all(w, WIN_FLAGS_PIXMAP_STALE));
+ 
+-	win_release_pixmap(backend, w);
++	win_release_pixmap(ps, w);
++	auto backend = ps->backend_data;
+ 	win_release_shadow(backend, w);
+ 	win_release_mask(backend, w);
+ 	win_release_saved_win_image(backend, w);
+@@ -565,7 +572,7 @@
+ 	log_debug("New named pixmap for %#010x (%s) : %#010x", win_id(w), w->name, pixmap);
+ 
+ 	// Must release images first, otherwise breaks NVIDIA driver
+-	win_release_pixmap(ps->backend_data, w);
++	win_release_pixmap(ps, w);
+ 	w->win_image = ps->backend_data->ops.bind_pixmap(
+ 	    ps->backend_data, pixmap, x_get_visual_info(&ps->c, w->a.visual));
+ 	if (!w->win_image) {
+@@ -796,6 +803,35 @@
+ 	return opacity;
+ }
+ 
++/// Keep window pixels when a window is sent to an inactive workspace too.
++static void win_cache_offscreen_image(session_t *ps, struct win *w) {
++	if (!ps->workspace.enabled || w->state != WSTATE_UNMAPPED || win_has_workspace_image(w)) {
++		return;
++	}
++	if (!w->win_image || !w->ever_damaged || win_check_flags_any(w, WIN_FLAGS_PIXMAP_STALE)) {
++		return;
++	}
++	auto client = win_client_id(w, true);
++	auto prop = x_get_prop(&ps->c, client, ps->atoms->a_NET_WM_DESKTOP, 1, XCB_ATOM_CARDINAL, 32);
++	bool offscreen = prop.nitems && *prop.c32 != UINT32_MAX && *prop.c32 != ps->workspace.desktop;
++	free_winprop(&prop);
++	if (offscreen) {
++		w->workspace_image_size = (ivec2){w->widthb, w->heightb};
++	}
++}
++
++/// Publish the pixmap with its compositor owner and dimensions for the overview.
++static void win_share_workspace_image(session_t *ps, const struct win *w) {
++	if (!ps->reg_win) {
++		return;
++	}
++	const uint32_t data[] = {ps->reg_win, xrender_window_pixmap(w->win_image),
++	                         (uint32_t)w->widthb, (uint32_t)w->heightb};
++	x_set_error_action_ignore(&ps->c, xcb_change_property(
++	    ps->c.c, XCB_PROP_MODE_REPLACE, win_id(w), ps->atoms->a_SLAX_WINDOW_PREVIEW,
++	    XCB_ATOM_CARDINAL, 32, 4, data));
++}
++
+ /// Finish the unmapping of a window (e.g. after fading has finished).
+ /// Doesn't free `w`
+ void unmap_win_finish(session_t *ps, struct win *w) {
+@@ -803,8 +839,11 @@
+ 
+ 	// We are in unmap_win, this window definitely was viewable
+ 	if (ps->backend_data) {
+-		if (w->state == WSTATE_DESTROYED || !win_has_workspace_image(w)) {
+-			win_release_pixmap(ps->backend_data, w);
++		win_cache_offscreen_image(ps, w);
++		if (w->state != WSTATE_DESTROYED && win_has_workspace_image(w)) {
++			win_share_workspace_image(ps, w);
++		} else {
++			win_release_pixmap(ps, w);
+ 		}
+ 	} else {
+ 		assert(!w->win_image);
