@@ -4,7 +4,7 @@ forceIconSize=true
 iconSize=32
 indicatorColor=rgb(138,180,248)
 inactiveColor=rgb(138,180,248)
-onlyDisplayVisible=true
+onlyDisplayVisible=false
 # Fit thumbnails within both logical-pixel limits, preserving their aspect ratio.
 previewMaxWidth=215
 previewMaxHeight=150

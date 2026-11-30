@@ -11,7 +11,8 @@ DESKTOP
   with the sidebar. Esc dismisses it.
 - Click a taskbar icon to select its application or restore a single minimized
   window. Hover for window previews and click a preview to restore or activate
-  that window. Alt+Tab switches windows; Alt+Shift+Tab reverses.
+  that window. The taskbar shows applications from all workspaces by default.
+  Alt+Tab switches windows; Alt+Shift+Tab reverses.
 - Click a tile in the workspace miniature near the clock to switch to it.
   Click a window rectangle to focus the application. Click an empty part of a
   tile to focus the desktop. Hold the primary button for 150 ms on a window
@@ -25,8 +26,7 @@ DESKTOP
   within or across workspaces. Esc cancels a drag or closes the
   overview. Use arrows to choose a workspace, Tab or Shift+Tab to select a
   window, and Enter to open the selected or just placed window. Shift+arrow
-  moves a selected window to the neighboring workspace. The taskbar normally
-  shows the current workspace.
+  moves a selected window to the neighboring workspace.
 - Click the speaker icon in the taskbar to open the volume slider and mute toggle.
   Scroll over the icon to adjust volume.
 - Click the panel clock to see the time with seconds and browse the calendar.

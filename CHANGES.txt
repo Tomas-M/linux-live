@@ -5,7 +5,7 @@ Linux Live Kit
 --------------
 
 - Add a standalone tool for grouping similar file fragments when building SquashFS images.
-- Put the hybrid ISO data partition instructions only on the FAT partition.
+- Store the hybrid ISO instructions in a 128 KiB FAT12 data partition.
 
 Slax
 ----
@@ -17,6 +17,7 @@ Slax
   The panel's miniature shows windows across tile boundaries. Click a tile
   to switch to it and focus the selected window or the desktop. Hold briefly
   to drag and move a real window live.
+- Show taskbar application icons from all workspaces by default.
 - Fill the workspace overview with adjoining desktops and show opaque window
   previews that can extend across tile boundaries. Include the shared panel
   in each workspace preview.
@@ -30,6 +31,7 @@ Slax
 - Restore inactive workspace thumbnails from Picom after restarting the
   overview. Show the complete window frame in live and cached previews, even
   when a window manager recreates it. Show identifiers for uncaptured windows.
+- Use the shared picture icon for Image Viewer.
 - Match Fluxbox menus to Slax's light GTK menus.
 - Give the panel calendar a larger, slightly translucent month view and live
   seconds. Highlight today's date and outline manually selected days.

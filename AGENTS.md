@@ -837,8 +837,7 @@ must follow the general Slax repair rules above.
   each size. Run `sh render-network-tray-icons` there to export native-size PNGs
   with rsvg-convert. Do not downscale raster masters or add rendering to the build.
   Keep the `slax-net-manager` application icon separate. Volume status icons come
-  from Debian's AdwaitaLegacy theme; larger feh icons are rendered from their
-  original SVG assets.
+  from Debian's AdwaitaLegacy theme.
 - Keep cbatticon's white battery artwork in the private `SlaxBattery` icon theme.
   Select it only for cbatticon through the shared GTK module. Draw square corners
   and one-pixel outlines on the native 22 px grid. Keep the fill levels, plug for
@@ -849,8 +848,9 @@ must follow the general Slax repair rules above.
   desktop starts cbatticon only for a present system battery.
 - Xarchiver requests a 24 px window icon. Store its selected 128 px artwork
   in the 24 px icon path too; GTK retains its resolution without rebuilding
-  Xarchiver. Keep feh's desktop entry available for icon lookup and MIME
-  handling with `NoDisplay=true`; xlunch must respect that field.
+  Xarchiver. Use the shared `image-x-generic` artwork for feh. Keep its desktop
+  entry available for icon lookup and MIME handling with `NoDisplay=true`; xlunch
+  must respect that field.
 - Maintain xlunch changes in the sibling `../xlunch` repository. Slax downloads
   the tagged upstream release (currently `v5.10.6`); do not carry a duplicate
   local xlunch patch. Commit the fix and version update separately there,
@@ -1425,6 +1425,8 @@ must follow the general Slax repair rules above.
   focus notifications that precede window registration without inserting null
   entries into the window store.
   Its defaults live in `03-desktop/rootcopy/root/.config/xfce4/panel/docklike-2.rc`.
+  Show application groups from every workspace by default with
+  `onlyDisplayVisible=false`.
   Keep the panel's `icon-size` automatic so xlunch retains its launcher size;
   set only Docklike's icons to 32 px. Its native indicator uses the same blue
   for every running group; pinned launchers without windows have no indicator.
@@ -1772,8 +1774,8 @@ must follow the general Slax repair rules above.
   file-copy USB installation without an existing EFI image or partition.
   Pass `isohybrid-readme.txt` to `makeiso.sh` through `ISOHYBRID_README` from outside
   the ISO file tree. `genslaxiso` uses the Slax copy in `/usr/share/slax-media`.
-  The data partition contains it as README.txt. Hybrid images append a FAT16
-  partition after the ESP, with a 2222 KiB FAT payload. Derive the GPT name
+  The data partition contains it as README.txt. Hybrid images append a 128 KiB
+  FAT12 partition after the ESP. Derive the GPT name
   and FAT label from the image name (SLAX-DATA for Slax). Slax uses its own
   README source in `Slax/debian13`. Document
   replacing only SLAX-DATA with a full-size data partition in Partition Manager.
@@ -1788,9 +1790,8 @@ must follow the general Slax repair rules above.
   an old backup GPT at the physical disk end. Clearing old signatures before a
   raw write and relocating the new backup afterward belong to disk-writing tools;
   ISO creation cannot know the eventual target disk's capacity.
-  Append the 300 KiB CD read-ahead padding inside the setup partition,
-  beyond its FAT filesystem, and disable xorriso's separate trailing padding to
-  avoid a Windows-visible `Gap1` partition with xorriso 1.5.6.
+  Disable xorriso's trailing padding to avoid a Windows-visible `Gap1`
+  partition with xorriso 1.5.6.
   `tools/grub.create` supplies the matching MBR image; `genslaxiso` must copy
   it when recreating an ISO. Raw writes to a whole disk must boot on BIOS and
   UEFI without running an installer, while the existing file-copy USB setup remains valid.
