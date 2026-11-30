@@ -1,5 +1,5 @@
 SLAX USER KNOWLEDGE
-Scope: Slax 2026.11, Debian 13 (trixie), 64-bit x86; shipped defaults.
+Shipped defaults for Slax 2026.12 on Debian 13 (trixie), 64-bit x86.
 Prefer graphical instructions for desktop users. Users can customize defaults;
 check the running system when needed. Older Slax guides may describe other versions.
 
@@ -104,12 +104,14 @@ FILES AND DRIVES
   The installer reserves them for EFI boot files; choose a separate data partition for Slax.
 - Right-click a local .iso > Mount to browse it read-only under /media/ISO-...;
   its sidebar entry has an unmount button.
+- Open JPEG, PNG and GIF files in File Manager to view them with Image viewer (feh).
 - Print Screen (fbprintscreen) saves a screenshot in ~/Pictures and opens a viewer.
 
 NETWORK, AUDIO AND KEYBOARD
 - Open Net Manager from the launcher or network tray icon to select wired/Wi-Fi
-  connections and enter credentials. ConnMan provides networking and time sync;
-  connmanctl is its command-line interface.
+  connections and enter credentials. Use the gear beside a connection to edit
+  its settings. ConnMan provides networking and time sync. Its command-line
+  interface is connmanctl.
 - By default, the SSH server does not start automatically. To enable it for this run,
   use systemctl start ssh as root.
 - Moving the volume slider unmutes; mute remembers the selected level.
@@ -173,6 +175,12 @@ BOOT AND PERSISTENCE
 - Slax boots from CD/DVD, USB or an installed disk through BIOS or UEFI. Debian's
   signed UEFI chain supports Secure Boot. Esc during the five-second countdown
   reveals the full boot menu.
+- To change the boot source for one start, highlight an entry in the full boot
+  menu and press e. Append the options to its linux line and press Ctrl+X.
+  Use from=ask to pick the drive containing the slax folder, or from=/slax.iso
+  for an ISO at that path on a local drive. Over wired Ethernet, use
+  from=http://server/path/slax.iso ip=dhcp to load an ISO from an HTTP server
+  that supports byte-range requests.
 - Slax detects graphics hardware at each startup. If automatic desktop startup
   fails, it tries a basic framebuffer display when available; this may limit
   screen resolution. This fallback is not remembered across boots.
@@ -218,7 +226,8 @@ BOOT AND PERSISTENCE
   read-only check. Review errors before choosing Attempt Btrfs repair: repair
   requires a separate confirmation and can cause unrecoverable data loss.
   All Btrfs member devices must be connected and available for offline checking.
-  NTFS must be checked and repaired in Windows with drive error checking or chkdsk.
+  For NTFS, Slax Status offers How to check. Repair the drive in Windows with
+  drive error checking or chkdsk.
   After a successful manual check, mount the drive and run, as root,
   /run/initramfs/persistence enable /media/DEVICE/slax/changes before restarting,
   replacing the directory with the actual saved-changes location.
@@ -226,21 +235,18 @@ BOOT AND PERSISTENCE
   enough memory is available. If it cannot read the live files or cannot release
   the drive, start Slax from another medium to check the affected drive.
 - Saved changes use slax/changes/changes.dat directly on the selected drive,
-  including on Linux filesystems. DynFileFS grows its data parts as needed;
-  all files beside changes.dat and its snapshots directory belong together.
+  including on Linux filesystems. DynFileFS grows its data parts as needed within
+  the available space. All files beside changes.dat and its snapshots directory
+  belong together.
   Back up the complete changes directory while inactive, after a normal shutdown.
   Slax imports the previously selected old DynFileFS session on first use of
   that drive. Other numbered sessions stay on disk. An imported history may
   have no clean Initial state.
 - Open Saved states from the Slax Status tray bubble to manage the history
   on the currently used drive. Current session and You are here identify this run.
-  Show removed states in the bottom bar includes deleted states.
   Go to now selects and reveals Current session.
   The separate Current session section at the bottom right controls whether this
   run’s changes are kept after restart, regardless of the selected saved state.
-  Sizes beside deletable states show space reusable for new changes after deletion.
-  These sizes are not additive: deleting several states can free more space than
-  their individual sizes suggest. The storage files reuse space rather than shrinking.
   In a RAM run, this window offers mounted drives. Select a writable drive and
   Enable and restart to start saving changes from the next Slax run. Future runs
   can keep apps, settings and files and create saved states. The current RAM run
@@ -273,6 +279,11 @@ BOOT AND PERSISTENCE
   as an automatic state. Existing saved history stays available.
   Fresh start at boot and restoring Initial state return to the original Slax
   while keeping existing saved states.
+- To delete a saved state, close any open view of its files, select it in
+  Saved states, click Delete and confirm. Sizes beside deletable states show
+  how much space becomes reusable inside the store. Deleting several states can
+  free more than the sum of their individual sizes. Show removed states in the
+  bottom bar displays deleted entries as history markers.
 - Open files opens a saved state's complete filesystem root read-only in File
   Manager. Copy files out before closing it. The view disconnects automatically
   after its last File Manager window closes. If another application is still
@@ -288,21 +299,31 @@ BOOT AND PERSISTENCE
 
 INSTALLATION AND DISKS
 - Open Slax Installer or run slax-install-linux to launch it from the running
-  Slax data, including a copy in RAM. Media paths:
-  /slax/installer/slax-install-linux on Linux; slax-install.exe beside it on Windows.
+  Slax data. On installation media, run /slax/installer/slax-install-linux
+  as root, or run slax-install.exe from the same folder as an administrator
+  on Windows XP or later.
 - Linux installer requirements: glibc 2.27 or newer, GTK 3.22 or newer, libudev,
   libblkid and liblzma5.
 - Wizard: Welcome > Slax source > Target drive > Installation > Finish.
   Browse selects an ISO or Slax directory (a parent containing slax also works).
-  The running source can be detected, including copy-to-RAM. Choose a target,
-  press Next, review the plan and approve the installation.
+  The installer can detect the running source, including a copy in RAM or an
+  optical disc on Linux. On Linux you can also enter an optical device path
+  such as /dev/cdrom. Press Next after the source check, then choose a target
+  and press Next to review the plan.
+- The target list shows partitions larger than 1 GB. Whole-disk entries cover
+  bare disks and disks whose partitions are 1 GB or smaller. If a disk has a
+  formatted partition above that size, only formatted partitions are listed for it.
 - Erase unchecked preserves unrelated files and existing systems. Updating an
   existing slax directory replaces matching source files, retaining unmatched
   files and the complete slax/changes tree.
-- Erase entire selected disk affects ALL its partitions, including hidden ones;
-  check the disk and sibling list in the confirmation. Eligible target partitions
-  are larger than 1 GB. Boot options depend on the actual layout. After completion,
-  reboot and select the target drive in the computer's boot menu.
+- Select a disk or any of its listed partitions and enable Erase entire selected
+  disk to repartition it. This erases every partition on that disk, including hidden
+  ones. Review the disk and partition list before confirming. Erase creates a FAT32
+  data partition, which requires each file to be smaller than 4 GiB.
+- The installation plan shows the available boot options. Disks with 4096-byte
+  logical sectors require UEFI boot. After installation, restart and choose
+  Slax Linux in the boot menu set up by the installer, or select the target disk
+  from the computer's boot menu for a standalone installation.
 - In Partition Manager, select a filesystem and choose Rename to change its
   volume label. Mounted writable ext4, XFS and single-device Btrfs support this
   directly. Unmount FAT32, exFAT and NTFS first. New and formatted filesystems
@@ -312,10 +333,14 @@ INSTALLATION AND DISKS
   Other partitions on the same disk can stay mounted. Use Unmount affected
   partitions when a planned change requires it. Slax Installer copies Slax and
   prepares booting.
-- A USB made by directly writing the ISO has separate instructions on SLAX-DATA.
-  In Partition Manager, apply Repair layout if offered. Unmount and delete
-  SLAX-DATA, then create a FAT32 partition in the entire unallocated space
-  after EFI. Review and apply the plan, keeping the ISO and EFI partitions.
+- On a USB made by directly writing the ISO, open README.txt on SLAX-DATA
+  for instructions on using the rest of the disk. In Partition Manager, apply
+  Repair layout if offered. Unmount and delete SLAX-DATA, then create a FAT32
+  partition in the unallocated space after EFI with Use all space. Review and
+  apply the plan, keeping the ISO and EFI partitions. In Windows Disk Management,
+  delete only SLAX-DATA and create a New Simple Volume at the maximum size
+  using exFAT or FAT32 if offered.
+  Use Slax if Windows cannot delete that volume or see the remaining space.
 
 MODULES AND CUSTOMIZATION
 - .sb files are compressed SquashFS filesystem modules. The shipped layers are
@@ -351,8 +376,9 @@ Filesystem/module commands run as root; quote paths containing spaces.
     Initramfs mode ignores [output]; other image names need the direct helpers below.
     rmsbdir FILE.sb (or sb rm FILE.sb / sb rmdir FILE.sb) discards that tree.
   genslaxiso [-e exclude_regex] [-r rootcopy_dir] target.iso [module.sb ...]
-    Recreate a BIOS/UEFI ISO from the boot source; add supplied modules and
-    optionally replace rootcopy. Saved profiles are excluded. Example:
+    Recreate a BIOS/UEFI ISO from the boot source. You can add modules and
+    replace rootcopy. The ISO supports modules larger than 4 GiB and omits saved
+    changes. For example, to package a rootcopy directory and a module, run
     genslaxiso -r /path/rootcopy /media/DRIVE/custom.iso /path/99-custom.sb
   fbappselect / fbprintscreen / fblogout
     Open launcher / take screenshot / open session actions.
@@ -372,13 +398,16 @@ added modules at the next boot instead.
 QUICK DIAGNOSTICS AND SETTINGS
 - If boot stops with "Could not locate slax data", photograph the diagnostic
   screen. It shows the preferred filesystem, device search results and storage
-  errors.
-  In the recovery shell, more /var/log/live-data.log opens the complete report;
-  this report is in RAM and disappears after reboot.
+  errors. In the recovery shell, more /var/log/live-data.log opens the complete
+  report, and mc opens Mini Commander to browse files. The report is in RAM
+  and disappears after reboot.
 - System: cat /etc/slax-version; uname -r; cat /proc/cmdline.
-- Disks/space: lsblk -f; findmnt /; df -h. Boot logs: /var/log/boot.log,
-  journalctl -b. Network: ip addr; ip route; connmanctl services; rfkill list.
-  Audio devices: aplay -l. Terminal tools include htop and Midnight Commander (mc).
+- Use lsblk -f, findmnt / and df -h to inspect disks and free space. For early
+  boot diagnostics, check /var/log/boot.log, /var/log/livedbg and /var/log/from.log
+  when present. Use journalctl -b for this boot's system log.
+- Use ip addr, ip route, connmanctl services and rfkill list for network
+  diagnostics. Use aplay -l to list audio devices. Terminal tools include htop
+  and Midnight Commander (mc).
 - timedatectl set-timezone REGION/CITY changes timezone (default UTC).
 - Saved keyboard: ~/.config/slax/keyboard (or $XDG_CONFIG_HOME/slax/keyboard);
   window shortcuts: ~/.fluxbox/keys; launcher appearance: /etc/xlunch/focus.ini.
