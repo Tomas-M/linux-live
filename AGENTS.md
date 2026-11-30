@@ -455,9 +455,8 @@ must follow the general Slax repair rules above.
   otherwise use the next available number for that year and month.
   Save the requested release and checksum as soon as the image passes content
   and layout checks, then finish boot tests.
-  Keep earlier releases. Create a release only when Tomas asks, and size it to
-  exactly 512 MiB by enlarging the EFI FAT16 filesystem, preserving the size of
-  SLAX-DATA. Never append bytes outside the image's partition layout.
+  Keep earlier releases. Create a release only when Tomas asks. Use the image
+  size produced by the build and preserve its partition layout.
   References to `release` or `releases` mean this local directory. Remote publishing
   is a separate explicit request; never infer a release server from this wording.
 
