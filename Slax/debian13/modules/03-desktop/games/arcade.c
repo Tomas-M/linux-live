@@ -68,8 +68,9 @@ void dot(cairo_t *cr, double x, double y, double r, guint rgb, double alpha)
    cairo_fill(cr);
 }
 
-/* Use the installed UI font and allow left, centered and right-aligned labels. */
-void text(cairo_t *cr, double x, double y, int size, guint rgb, gboolean bold, double align, const char *label)
+/* Fit text to a fixed game panel while preserving its proportions. */
+static void fitted_text(cairo_t *cr, double x, double y, int size, guint rgb, gboolean bold,
+                        double align, const char *label, int max_width, int max_height)
 {
    PangoLayout *layout=pango_cairo_create_layout(cr);
    PangoFontDescription *font=pango_font_description_new();
@@ -79,13 +80,26 @@ void text(cairo_t *cr, double x, double y, int size, guint rgb, gboolean bold, d
    pango_layout_set_font_description(layout, font);
    pango_layout_set_text(layout, label, -1);
    pango_layout_set_alignment(layout, align==0.5 ? PANGO_ALIGN_CENTER : PANGO_ALIGN_LEFT);
-   int width;
-   pango_layout_get_pixel_size(layout, &width, NULL);
-   cairo_move_to(cr, x-width*align, y);
+   int width, height;
+   pango_layout_get_pixel_size(layout, &width, &height);
+   double scale=1;
+   if (max_width && width>max_width) scale=(double)max_width/width;
+   if (max_height && height>max_height) scale=MIN(scale,(double)max_height/height);
+   cairo_save(cr);
+   cairo_translate(cr, x-width*align*scale, y);
+   cairo_scale(cr, scale, scale);
+   cairo_move_to(cr, 0, 0);
    ink(cr, rgb, 1);
    pango_cairo_show_layout(cr, layout);
+   cairo_restore(cr);
    pango_font_description_free(font);
    g_object_unref(layout);
+}
+
+/* Use the installed UI font for ordinary unconstrained labels. */
+void text(cairo_t *cr, double x, double y, int size, guint rgb, gboolean bold, double align, const char *label)
+{
+   fitted_text(cr,x,y,size,rgb,bold,align,label,0,0);
 }
 
 /* Draw numeric counters with the same baseline as other text. */
@@ -146,7 +160,7 @@ static void button(Session *s, cairo_t *cr, double x, double y, double w, const 
    guint fill=primary && enabled ? (hover ? INK : accent) : (hover ? 0x28374e : 0x1b2537);
    box(cr, x, y, w, 46, 9, fill);
    if (!primary || !enabled) ring(cr, x+0.5, y+0.5, w-1, 45, 9, 0x33435c);
-   text(cr, x+w/2, y+13, 15, !enabled ? 0x687a93 : primary ? 0x131b29 : INK, TRUE, 0.5, caption);
+   fitted_text(cr, x+w/2, y+13, 15, !enabled ? 0x687a93 : primary ? 0x131b29 : INK, TRUE, 0.5, caption, w-16, 25);
 }
 
 /* Prompt only when play is paused or waiting for the next round. */
@@ -174,7 +188,7 @@ static void overlay(Session *s, cairo_t *cr)
    ring(cr, x+0.5, y+0.5, 479, 201, 18, 0x384c67);
    box(cr, mid-22, y+20, 44, 4, 2, a->game->accent);
    text(cr, mid, y+36, 27, INK, TRUE, 0.5, title);
-   text(cr, mid, y+81, 15, MUTED, FALSE, 0.5, message);
+   fitted_text(cr, mid, y+81, 15, MUTED, FALSE, 0.5, message, 438, 46);
    button(s, cr, mid-94, y+137, 188, action, TRUE, TRUE);
 }
 
@@ -227,7 +241,7 @@ static gboolean draw(GtkWidget *widget, cairo_t *cr, gpointer data)
 
    box(cr, SIDE_X, 371, SIDE_W, 178, 14, 0x1b2639);
    text(cr, SIDE_X+16, 387, 14, INK, TRUE, 0, "Controls");
-   text(cr, SIDE_X+16, 412, 14, MUTED, FALSE, 0, a->game->controls);
+   fitted_text(cr, SIDE_X+16, 412, 14, MUTED, FALSE, 0, a->game->controls, SIDE_W-32, 104);
    text(cr, SIDE_X+16, 521, 13, MUTED, FALSE, 0, "Esc: pause  ·  R: new game");
    button(s, cr, SIDE_X, BUTTON_Y, 106, a->phase==PAUSED ? "Resume" : "Pause", FALSE,
           a->phase==PLAYING || a->phase==PAUSED);
