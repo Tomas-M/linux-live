@@ -6,3 +6,8 @@ Linux Live Kit
 
 Slax
 ----
+
+- Add the Games app to the launcher. Choose and play Pulse Breaker, Stack Circuit,
+  Prism Shift or Maze Relay from one window. The offline games use vector graphics
+  and save personal bests locally. Collect a violet surge in Maze Relay to catch
+  flashing drones for bonus points.

@@ -148,6 +148,11 @@ APPLICATIONS AND PACKAGES
 - Included: Web Browser (Chromium), File Manager (PCManFM), Terminal (xterm),
   Text Editor (SciTE), Calculator (galculator), X Archiver, Net Manager,
   Partition Manager, Slax Installer and Slax Assistant.
+- Open the Games app from the launcher and choose Pulse Breaker, Stack Circuit, Prism Shift
+  or Maze Relay. The games run offline. Use Games (G) to return to the chooser
+  and continue a game later in the same window. Esc pauses or resumes play. R starts
+  a new run. Personal bests carry over with saved changes. In Maze Relay, collect
+  a violet lightning bolt and catch the flashing drones while the surge lasts.
 - Click-to-install entries: Drawing, Video Player (VLC), Remote Desktop (Remmina),
   Task Manager (LXTask), Document Scanner (Simple Scan), CD/DVD Burner (Xfburn),
   Mines and Sudoku. Click normally: fbinstall downloads the required packages

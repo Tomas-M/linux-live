@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Games
+Comment=Play four offline arcade games
+Exec=slax-games
+TryExec=slax-games
+Icon=slax-arcade
+Terminal=false
+StartupNotify=true
+StartupWMClass=org.slax.Arcade
+Categories=GTK;Game;ArcadeGame;
+Keywords=arcade;games;blocks;prisms;maze;

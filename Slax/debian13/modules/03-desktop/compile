@@ -116,6 +116,8 @@ cc -Os -s -o "$PACKAGE/usr/bin/fbkeyboard" "$CWD/fbkeyboard.c" $(pkg-config --cf
 cc -Os -s -o "$PACKAGE/usr/bin/slax-status" "$CWD/slax-status.c" $(pkg-config --cflags --libs gtk+-3.0 gio-unix-2.0 json-glib-1.0 x11) -lm
 cc -Os -s -o "$PACKAGE/usr/bin/slax-statusd" "$CWD/slax-statusd.c" $(pkg-config --cflags --libs gio-unix-2.0 json-glib-1.0)
 cc -Os -s -o "$PACKAGE/usr/libexec/slax-places" "$CWD/slax-places.c" $(pkg-config --cflags --libs gio-unix-2.0 libudev mount blkid)
+cc -std=c11 -Os -s -Wall -Wextra -Wformat=2 -Wno-deprecated-declarations -o "$PACKAGE/usr/bin/slax-games" \
+   "$CWD"/games/*.c $(pkg-config --cflags --libs gtk+-3.0) -lm
 # Compile the current upstream Partition Manager in the disposable branch's tmpfs.
 PARTITION_MANAGER_BUILD=$(mktemp -d /tmp/partition-manager-build.XXXXXX)
 PARTITION_MANAGER_COMMIT=$(git ls-remote https://github.com/Tomas-M/partition-manager.git HEAD | cut -f1)
@@ -175,7 +177,7 @@ Architecture: any
 Description: Slax desktop launchers, software installer and battery indicator
 EOF
 DEPENDS=$(dpkg-shlibdeps -O "$PACKAGE/usr/bin/xlunch" \
-   "$PACKAGE/usr/bin/gtkdialog" "$PACKAGE/usr/bin/cbatticon" "$PACKAGE/usr/bin/fbinstall" "$PACKAGE/usr/bin/fbstartupnotify" "$PACKAGE/usr/bin/fbvboxpointer" "$PACKAGE/usr/bin/fbkeyboard" "$PACKAGE/usr/bin/slax-status" "$PACKAGE/usr/bin/slax-statusd" "$PACKAGE/usr/libexec/slax-places" "$PACKAGE/usr/bin/partition-manager")
+   "$PACKAGE/usr/bin/gtkdialog" "$PACKAGE/usr/bin/cbatticon" "$PACKAGE/usr/bin/fbinstall" "$PACKAGE/usr/bin/fbstartupnotify" "$PACKAGE/usr/bin/fbvboxpointer" "$PACKAGE/usr/bin/fbkeyboard" "$PACKAGE/usr/bin/slax-status" "$PACKAGE/usr/bin/slax-statusd" "$PACKAGE/usr/libexec/slax-places" "$PACKAGE/usr/bin/partition-manager" "$PACKAGE/usr/bin/slax-games")
 cat > "$PACKAGE/DEBIAN/control" <<EOF
 Package: slax-desktop-tools
 Version: 1
