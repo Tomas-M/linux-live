@@ -8,11 +8,14 @@
 #define BOARD_W 632
 #define BOARD_H 512
 #define SIDE_W 232
+/* Stats panel origin in board coordinates. */
+#define STATS_X (BOARD_W+16)
+#define STATS_Y 124
 #define INK 0xf2f5fc
 #define MUTED 0xaabbd2
 
 typedef enum { PLAYING, PAUSED, STAGE_DONE, GAME_OVER } Phase;
-typedef enum { MOVE, PRESS, RELEASE, LEAVE } PointerEvent;
+typedef enum { MOVE, PRESS, RELEASE, LEAVE, SECONDARY_PRESS, WHEEL_DOWN } PointerEvent;
 typedef struct Arcade Arcade;
 
 typedef struct
@@ -43,6 +46,7 @@ extern const Game prism_shift;
 extern const Game maze_relay;
 
 gboolean held(const Arcade *a, guint key);
+gboolean inside(double x, double y, double left, double top, double w, double h);
 void ink(cairo_t *cr, guint rgb, double alpha);
 void rounded(cairo_t *cr, double x, double y, double w, double h, double r);
 void box(cairo_t *cr, double x, double y, double w, double h, double r, guint rgb);

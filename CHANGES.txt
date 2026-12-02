@@ -13,6 +13,10 @@ Slax
   and save personal bests locally. Collect a violet surge in Maze Relay to catch
   flashing drones for bonus points.
 - Stack Circuit uses the seven standard four-cell tetrominoes.
+- Preview and click a destination in Maze Relay, then right-click to dash.
+  Stack Circuit follows the mouse across the grid, with right-click to rotate,
+  left-click to drop, wheel down to lower, and clickable Held piece and
+  Overload panels.
 - Add arcade sound effects and arrangements of familiar melodies to all four
   games. The soundtracks run for over a minute before repeating. Press M
   during a game to toggle music and effects.

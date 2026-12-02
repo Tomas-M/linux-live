@@ -6,7 +6,7 @@
 #define APP_TITLE "Games"
 #define APP_ICON "slax-arcade"
 
-enum { WIDTH=928, HEIGHT=638, HOME_W=624, HOME_H=412, BOARD_X=24, BOARD_Y=100, SIDE_X=672, BUTTON_Y=562,
+enum { WIDTH=928, HEIGHT=638, HOME_W=624, HOME_H=412, BOARD_X=24, BOARD_Y=100, SIDE_X=BOARD_X+STATS_X, BUTTON_Y=562,
        GAMES_X=792, GAMES_Y=26, GAMES_W=112, SOUND_X=526, SOUND_W=126 };
 static const Game *const games[]={&pulse_breaker, &stack_circuit, &prism_shift, &maze_relay};
 
@@ -16,7 +16,7 @@ typedef struct
    GtkWidget *window, *stack, *home, *canvas, *cards[G_N_ELEMENTS(games)];
    guint tick;
    gint64 frame_time;
-   double pointer_x, pointer_y;
+   double pointer_x, pointer_y, scroll_delta;
    gboolean muted;
 } Session;
 
@@ -148,7 +148,7 @@ static double transform(GtkWidget *widget, double *x, double *y)
 }
 
 /* Test a control after converting the pointer to logical coordinates. */
-static gboolean inside(double x, double y, double left, double top, double w, double h)
+gboolean inside(double x, double y, double left, double top, double w, double h)
 {
    return x>=left && x<left+w && y>=top && y<top+h;
 }
@@ -235,9 +235,9 @@ static gboolean draw(GtkWidget *widget, cairo_t *cr, gpointer data)
    text(cr, SIDE_X+16, 180, 13, MUTED, FALSE, 0, "Best");
    number(cr, SIDE_X+SIDE_W-16, 175, 20, a->game->accent, 1, a->best);
 
-   box(cr, SIDE_X, 224, SIDE_W, 135, 14, 0x1b2639);
+   box(cr, SIDE_X, BOARD_Y+STATS_Y, SIDE_W, 135, 14, 0x1b2639);
    cairo_save(cr);
-   cairo_translate(cr, SIDE_X, 224);
+   cairo_translate(cr, SIDE_X, BOARD_Y+STATS_Y);
    a->game->stats(a, cr);
    cairo_restore(cr);
 
@@ -321,7 +321,11 @@ static void refresh(Session *s)
       s->frame_time=gdk_frame_clock_get_frame_time(gtk_widget_get_frame_clock(s->canvas));
       s->tick=gtk_widget_add_tick_callback(s->canvas, tick, s, NULL);
    }
-   if (a->phase!=PLAYING) save_score(a);
+   if (a->phase!=PLAYING)
+   {
+      s->scroll_delta=0;
+      save_score(a);
+   }
    gtk_widget_queue_draw(s->canvas);
 }
 
@@ -352,6 +356,12 @@ static void advance(Arcade *a)
    else a->phase=PLAYING;
 }
 
+/* Clear hover and drag input when the board stops accepting it. */
+static void release_pointer(Arcade *a)
+{
+   if (a->game->pointer) a->game->pointer(a, RELEASE, -1, -1);
+}
+
 /* Freeze the current run while its board is hidden, keeping its progress. */
 static void leave_game(Session *s)
 {
@@ -359,8 +369,9 @@ static void leave_game(Session *s)
    if (!a) return;
    if (s->tick) gtk_widget_remove_tick_callback(s->canvas, s->tick);
    s->tick=0;
+   s->scroll_delta=0;
    memset(a->keys, 0, sizeof a->keys);
-   if (a->game->pointer) a->game->pointer(a, RELEASE, -1, -1);
+   release_pointer(a);
    save_score(a);
    s->arcade=NULL;
    sync_sound(s);
@@ -426,7 +437,11 @@ static void play_game(Session *s, guint index)
 /* Share the action between the side button and the pause shortcuts. */
 static void pause_game(Arcade *a)
 {
-   if (a->phase==PLAYING) a->phase=PAUSED;
+   if (a->phase==PLAYING)
+   {
+      a->phase=PAUSED;
+      release_pointer(a);
+   }
    else if (a->phase==PAUSED) a->phase=PLAYING;
 }
 
@@ -480,9 +495,29 @@ static gboolean focus_out(GtkWidget *widget, GdkEventFocus *event, gpointer data
    Arcade *a=s->arcade;
    if (!a) return FALSE;
    memset(a->keys, 0, sizeof a->keys);
-   if (a->phase==PLAYING) a->phase=PAUSED;
+   if (a->phase==PLAYING) pause_game(a);
    refresh(s);
    return FALSE;
+}
+
+/* Quantize smooth scrolling to the same steps as a mouse wheel. */
+static int wheel_steps(Session *s, GdkEvent *event)
+{
+   const GdkEventScroll *scroll=&event->scroll;
+   if (scroll->direction!=GDK_SCROLL_SMOOTH)
+   {
+      s->scroll_delta=0;
+      return scroll->direction==GDK_SCROLL_DOWN;
+   }
+   if (scroll->delta_y<=0 || gdk_event_is_scroll_stop_event(event))
+   {
+      s->scroll_delta=0;
+      return 0;
+   }
+   double amount=s->scroll_delta+scroll->delta_y;
+   int steps=(int)amount;
+   s->scroll_delta=amount-steps;
+   return steps;
 }
 
 /* Convert the window's pointer position before acting on shared or game controls. */
@@ -492,8 +527,13 @@ static gboolean pointer(GtkWidget *widget, GdkEvent *event, gpointer data)
    Arcade *a=s->arcade;
    if (!a) return FALSE;
    PointerEvent action=MOVE;
+   int steps=1;
    double x=-1, y=-1, left, top;
-   if (event->type==GDK_LEAVE_NOTIFY) action=LEAVE;
+   if (event->type==GDK_LEAVE_NOTIFY)
+   {
+      action=LEAVE;
+      s->scroll_delta=0;
+   }
    else
    {
       gdk_event_get_coords(event, &x, &y);
@@ -503,9 +543,24 @@ static gboolean pointer(GtkWidget *widget, GdkEvent *event, gpointer data)
       if (event->type==GDK_BUTTON_PRESS || event->type==GDK_BUTTON_RELEASE)
       {
          guint button_number;
-         if (!gdk_event_get_button(event, &button_number) || button_number!=1) return FALSE;
-         action=event->type==GDK_BUTTON_PRESS ? PRESS : RELEASE;
+         if (!gdk_event_get_button(event, &button_number)) return FALSE;
+         if (button_number==GDK_BUTTON_PRIMARY) action=event->type==GDK_BUTTON_PRESS ? PRESS : RELEASE;
+         else if (button_number==GDK_BUTTON_SECONDARY && event->type==GDK_BUTTON_PRESS) action=SECONDARY_PRESS;
+         else return FALSE;
       }
+      else if (event->type==GDK_SCROLL)
+      {
+         if (a->phase!=PLAYING) return FALSE;
+         if (!inside(x, y, BOARD_X, BOARD_Y, BOARD_W, BOARD_H))
+         {
+            s->scroll_delta=0;
+            return FALSE;
+         }
+         steps=wheel_steps(s, event);
+         if (!steps) return FALSE;
+         action=WHEEL_DOWN;
+      }
+      else if (event->type!=GDK_MOTION_NOTIFY) return FALSE;
    }
    s->pointer_x=x;
    s->pointer_y=y;
@@ -520,8 +575,9 @@ static gboolean pointer(GtkWidget *widget, GdkEvent *event, gpointer data)
    else if (action==PRESS && inside(x, y, SIDE_X+116, BUTTON_Y, 116, 46)) setup(a, TRUE);
    else if (action==PRESS && a->phase!=PLAYING && inside(x, y, BOARD_X+BOARD_W/2-94, BOARD_Y+284, 188, 46))
       advance(a);
-   else if (a->phase==PLAYING && a->game->pointer)
-      a->game->pointer(a, action, x-BOARD_X, y-BOARD_Y);
+   else if (a->game->pointer)
+      for (int i=0; i<steps && a->phase==PLAYING; i++)
+         a->game->pointer(a, action, x-BOARD_X, y-BOARD_Y);
    round_sound(a, before);
    refresh(s);
    return TRUE;
@@ -610,13 +666,15 @@ static void activate(GtkApplication *app, gpointer data)
    s->canvas=gtk_drawing_area_new();
    gtk_widget_set_size_request(s->canvas, 600, 412);
    gtk_widget_set_can_focus(s->canvas, TRUE);
-   gtk_widget_add_events(s->canvas, GDK_POINTER_MOTION_MASK|GDK_BUTTON_PRESS_MASK|GDK_BUTTON_RELEASE_MASK|GDK_LEAVE_NOTIFY_MASK);
+   gtk_widget_add_events(s->canvas, GDK_POINTER_MOTION_MASK|GDK_BUTTON_PRESS_MASK|GDK_BUTTON_RELEASE_MASK|
+                         GDK_LEAVE_NOTIFY_MASK|GDK_SCROLL_MASK|GDK_SMOOTH_SCROLL_MASK);
    gtk_stack_add_named(GTK_STACK(s->stack), s->canvas, "board");
    g_signal_connect(s->canvas, "draw", G_CALLBACK(draw), s);
    g_signal_connect(s->canvas, "motion-notify-event", G_CALLBACK(pointer), s);
    g_signal_connect(s->canvas, "button-press-event", G_CALLBACK(pointer), s);
    g_signal_connect(s->canvas, "button-release-event", G_CALLBACK(pointer), s);
    g_signal_connect(s->canvas, "leave-notify-event", G_CALLBACK(pointer), s);
+   g_signal_connect(s->canvas, "scroll-event", G_CALLBACK(pointer), s);
    g_signal_connect(s->window, "key-press-event", G_CALLBACK(key), s);
    g_signal_connect(s->window, "key-release-event", G_CALLBACK(key), s);
    g_signal_connect(s->window, "focus-out-event", G_CALLBACK(focus_out), s);

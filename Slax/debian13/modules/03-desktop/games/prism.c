@@ -446,6 +446,7 @@ static void key(Arcade *a, guint value)
 /* Click two cells or drag a prism directly to an adjacent slot. */
 static void pointer(Arcade *a, PointerEvent event, double x, double y)
 {
+   if (event==SECONDARY_PRESS || event==WHEEL_DOWN) return;
    Prism *p=a->state;
    gboolean in_grid=x>=FIELD_X && x<FIELD_X+COLS*CELL && y>=FIELD_Y && y<FIELD_Y+ROWS*CELL;
    int cell=in_grid ? (int)((y-FIELD_Y)/CELL)*COLS+(int)((x-FIELD_X)/CELL) : -1;

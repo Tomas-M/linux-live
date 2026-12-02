@@ -157,9 +157,16 @@ APPLICATIONS AND PACKAGES
   or Maze Relay. The games run offline. Use Games (G) to return to the chooser
   and continue a game later in the same window. Esc pauses or resumes play. R starts
   a new run. M toggles music and sound effects. Personal bests carry over with
-  saved changes. Stack Circuit uses the seven standard four-cell tetrominoes.
-  In Maze Relay, collect a violet lightning bolt and catch the flashing drones
-  while the surge lasts.
+  saved changes.
+- Stack Circuit uses the seven standard four-cell tetrominoes. Move the mouse
+  across the grid to steer the falling piece. Right-click to rotate, scroll
+  down to lower it one row per step, or left-click to drop it immediately. Click
+  Held piece to store or swap the piece once per placement. Click the charged
+  Overload meter to clear a row.
+- In Maze Relay, hover over the board to preview the route to a track cell.
+  Click to start traveling there or change your destination. The pilot stops
+  at the destination while drones keep moving. Right-click the board to dash.
+  Collect a violet lightning bolt and catch flashing drones during the surge.
 - Click-to-install entries: Drawing, Video Player (VLC), Remote Desktop (Remmina),
   Task Manager (LXTask), Document Scanner (Simple Scan), CD/DVD Burner (Xfburn),
   and Sudoku. Click normally: fbinstall downloads the required packages

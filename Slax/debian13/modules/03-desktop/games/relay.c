@@ -7,12 +7,14 @@ enum { COLS=19, ROWS=15, COUNT=COLS*ROWS, CELL=30,
 typedef enum { WALL, PATH, ENERGY, SIGNAL, BARRIER, SURGE } Tile;
 typedef enum { NORTH, EAST, SOUTH, WEST, NO_DIRECTION } Direction;
 typedef struct { int cell, next; Direction heading; double progress; } Pilot;
+typedef struct { int cell, distance[COUNT]; } Route;
 
 typedef struct
 {
    Tile map[COUNT];
    Pilot player, drones[3];
    Direction wanted;
+   Route route, preview;
    guint lives, remaining, total, drones_count, captured;
    double charge, dashing, invulnerable, surge, time;
    gboolean shield, started;
@@ -100,6 +102,7 @@ static void respawn(Relay *r)
    for (guint i=0; i<r->drones_count; i++) r->drones[i]=(Pilot){homes[i],-1,WEST,0};
    r->dashing=0;
    r->wanted=NO_DIRECTION;
+   r->route.cell=r->preview.cell=-1;
    r->started=FALSE;
 }
 
@@ -114,15 +117,6 @@ static void setup(Arcade *a)
    carve(r);
    populate(r);
    respawn(r);
-}
-
-/* The pilot can buffer a turn before reaching the intersection. */
-static Direction player_turn(Relay *r)
-{
-   int at=r->player.cell;
-   if (r->wanted!=NO_DIRECTION && r->map[at+increments[r->wanted]]) return r->wanted;
-   Direction heading=r->player.heading;
-   return r->map[at+increments[heading]] ? heading : NO_DIRECTION;
 }
 
 /* Measure path distance from a target using a bounded breadth-first search. */
@@ -143,6 +137,45 @@ static void paths(const Relay *r, int target, int distance[COUNT])
          queue[tail++]=next;
       }
    }
+}
+
+/* Follow a shortest route, preferring to continue straight when routes tie. */
+static Direction route_turn(int at, Direction heading, const Route *route)
+{
+   for (int i=0; i<4; i++)
+   {
+      Direction turn=(heading+i)%4;
+      if (route->distance[at+increments[turn]]<route->distance[at]) return turn;
+   }
+   return NO_DIRECTION;
+}
+
+/* Compare both ends of a partially traveled corridor. */
+static gboolean route_reverses(const Pilot *p, const Route *route)
+{
+   if (p->next<0) return FALSE;
+   double forward=1-p->progress+route->distance[p->next];
+   return p->progress+route->distance[p->cell]<forward;
+}
+
+/* Reverse direction while preserving the pilot's exact position. */
+static void reverse_pilot(Pilot *p)
+{
+   int previous=p->cell;
+   p->cell=p->next;
+   p->next=previous;
+   p->heading=(p->heading+2)%4;
+   p->progress=1-p->progress;
+}
+
+/* Keep following the clicked route until its destination or a keyboard turn. */
+static Direction player_turn(Relay *r)
+{
+   int at=r->player.cell;
+   Direction heading=r->player.heading;
+   if (r->route.cell>=0) return route_turn(at, heading, &r->route);
+   if (r->wanted!=NO_DIRECTION && r->map[at+increments[r->wanted]]) return r->wanted;
+   return r->map[at+increments[heading]] ? heading : NO_DIRECTION;
 }
 
 /* Drones seek their normal targets until a surge makes them flee the pilot. */
@@ -290,7 +323,7 @@ static void expire_surge(Relay *r, double dt)
    r->invulnerable=MAX(r->invulnerable, 0.6);
 }
 
-/* Keep the start safe until the pilot chooses a direction. */
+/* Keep the start safe until the pilot chooses a direction or destination. */
 static gboolean step(Arcade *a, double dt)
 {
    Relay *r=a->state;
@@ -340,6 +373,48 @@ static void tracks(cairo_t *cr, Relay *r)
    cairo_stroke(cr);
 }
 
+/* Trace the same steps the pilot would take from its current position. */
+static void draw_route(cairo_t *cr, const Relay *r, guint color)
+{
+   gboolean preview=r->preview.cell>=0 && r->preview.cell!=r->route.cell;
+   const Route *route=preview ? &r->preview : &r->route;
+   if (route->cell<0) return;
+   const Pilot *p=&r->player;
+   Direction heading=p->heading;
+   int at=p->cell;
+   if (p->next>=0)
+   {
+      if (route_reverses(p, route)) heading=(heading+2)%4;
+      else at=p->next;
+   }
+   cairo_save(cr);
+   double x, y;
+   position(p, &x, &y);
+   cairo_move_to(cr, FIELD_X+x*CELL, FIELD_Y+y*CELL);
+   while (TRUE)
+   {
+      x=FIELD_X+(at%COLS+0.5)*CELL;
+      y=FIELD_Y+(at/COLS+0.5)*CELL;
+      cairo_line_to(cr, x, y);
+      heading=route_turn(at, heading, route);
+      if (heading==NO_DIRECTION) break;
+      at+=increments[heading];
+   }
+   double dashes[]={4, 6};
+   if (preview) cairo_set_dash(cr, dashes, G_N_ELEMENTS(dashes), 0);
+   cairo_set_line_width(cr, 2.5);
+   cairo_set_line_join(cr, CAIRO_LINE_JOIN_ROUND);
+   ink(cr, color, preview ? 0.6 : 0.8);
+   cairo_stroke(cr);
+   cairo_set_dash(cr, NULL, 0, 0);
+   dot(cr, x, y, 14, color, 0.2);
+   cairo_arc(cr, x, y, 12.5, 0, 2*G_PI);
+   cairo_set_line_width(cr, 1.5);
+   ink(cr, color, 0.85);
+   cairo_stroke(cr);
+   cairo_restore(cr);
+}
+
 /* The small shuttle and the pursuers have distinct silhouettes. */
 static void ship(cairo_t *cr, const Pilot *pilot, gboolean player, guint color, double alpha)
 {
@@ -379,6 +454,7 @@ static void board(Arcade *a, cairo_t *cr)
    cairo_paint(cr);
    grid(cr, FIELD_X, FIELD_Y, COLS*CELL, ROWS*CELL, CELL, 0x16283b);
    tracks(cr, r);
+   if (a->phase==PLAYING) draw_route(cr, r, a->game->accent);
    for (int i=0; i<COUNT; i++)
    {
       Tile tile=r->map[i];
@@ -447,10 +523,20 @@ static void stats(Arcade *a, cairo_t *cr)
    for (guint i=0; i<3; i++) dot(cr, SIDE_W-22-20*i, 109, 4.5, i<r->lives ? a->game->accent : 0x43526b, 1);
 }
 
+/* Spend a charge on the same dash from either input. */
+static void dash(Relay *r)
+{
+   if (!r->started || r->charge<45 || r->dashing>0) return;
+   r->dashing=0.36;
+   r->charge-=45;
+   sound_play(FX_DASH, 0);
+}
+
 /* Reverse within a corridor immediately and buffer turns for intersections. */
 static void key(Arcade *a, guint value)
 {
    Relay *r=a->state;
+   if (value==GDK_KEY_space) dash(r);
    Direction direction=NO_DIRECTION;
    if (value==GDK_KEY_Up || value==GDK_KEY_w) direction=NORTH;
    if (value==GDK_KEY_Right || value==GDK_KEY_d) direction=EAST;
@@ -462,26 +548,51 @@ static void key(Arcade *a, guint value)
       if (!r->started && !r->map[p->cell+increments[direction]]) return;
       r->started=TRUE;
       r->wanted=direction;
+      r->route.cell=r->preview.cell=-1;
       if (p->next>=0 && direction==(p->heading+2)%4)
-      {
-         int previous=p->cell;
-         p->cell=p->next;
-         p->next=previous;
-         p->heading=direction;
-         p->progress=1-p->progress;
-      }
+         reverse_pilot(p);
    }
-   if (value==GDK_KEY_space && r->started && r->charge>=45 && r->dashing<=0)
+}
+
+/* Preview a nearby track cell and commit that same route on a click. */
+static void pointer(Arcade *a, PointerEvent event, double x, double y)
+{
+   Relay *r=a->state;
+   if (!inside(x, y, 0, 0, BOARD_W, BOARD_H))
    {
-      r->dashing=0.36;
-      r->charge-=45;
-      sound_play(FX_DASH, 0);
+      r->preview.cell=-1;
+      return;
+   }
+   if (event==SECONDARY_PRESS) dash(r);
+   if (event!=MOVE && event!=PRESS) return;
+   int cell=START;
+   double closest=G_MAXDOUBLE;
+   for (int i=0; i<COUNT; i++)
+   {
+      if (r->map[i]==WALL) continue;
+      double dx=FIELD_X+(i%COLS+0.5)*CELL-x, dy=FIELD_Y+(i/COLS+0.5)*CELL-y;
+      double distance=dx*dx+dy*dy;
+      if (distance>=closest) continue;
+      closest=distance;
+      cell=i;
+   }
+   if (cell!=r->preview.cell)
+   {
+      r->preview.cell=cell;
+      paths(r, cell, r->preview.distance);
+   }
+   if (event==PRESS)
+   {
+      r->route=r->preview;
+      r->wanted=NO_DIRECTION;
+      r->started=TRUE;
+      if (route_reverses(&r->player, &r->route)) reverse_pilot(&r->player);
    }
 }
 
 const Game maze_relay={
    "maze-relay", "Maze Relay", "Maze",
    "Find relays to unlock the exit. Use a surge to catch drones.",
-   "Arrows / WASD   Steer\nSpace   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones",
-   0x84e8eb, TRACK_RELAY, sizeof(Relay), setup, step, board, stats, key, NULL
+   "Click   Move to target\nArrows / WASD   Steer\nSpace / right click   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones",
+   0x84e8eb, TRACK_RELAY, sizeof(Relay), setup, step, board, stats, key, pointer
 };

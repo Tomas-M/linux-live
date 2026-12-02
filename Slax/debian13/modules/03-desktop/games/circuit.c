@@ -2,6 +2,8 @@
 #include <string.h>
 
 enum { COLS=9, ROWS=16, CELL=29, FIELD_X=(BOARD_W-COLS*CELL)/2, FIELD_Y=24 };
+enum { HOLD_X=24, HOLD_Y=114, HOLD_W=132, HOLD_H=140 };
+enum { OVERLOAD_X=8, OVERLOAD_Y=41, OVERLOAD_W=SIDE_W-16, OVERLOAD_H=46 };
 enum { LINE, SQUARE, TILES=4 };
 typedef struct { int x,y; } Cell;
 typedef struct { guint color; Cell cells[TILES]; } Shape;
@@ -20,7 +22,7 @@ typedef struct
 {
    guint8 board[ROWS][COLS];
    int bag[G_N_ELEMENTS(shapes)], next[3], bag_index, reserve;
-   int kind, rotation, x, y, direction, flash_row;
+   int kind, rotation, x, y, column, direction, flash_row;
    gboolean used_reserve;
    guint lines, streak, charge;
    double fall, lock, repeat, flash;
@@ -47,6 +49,31 @@ static gboolean fits(const Circuit *c, int x, int y, int rotation)
       if (cell.y>=0 && c->board[cell.y][cell.x]) return FALSE;
    }
    return TRUE;
+}
+
+/* Move one column if all four tiles fit. */
+static gboolean slide(Circuit *c, int dx)
+{
+   if (!fits(c, c->x+dx, c->y, c->rotation)) return FALSE;
+   c->x+=dx;
+   return TRUE;
+}
+
+/* Bring the piece's middle column under the cursor through legal positions. */
+static void follow_column(Circuit *c)
+{
+   if (c->column<0) return;
+   int left=offset(c->kind, 0, c->rotation).x, right=left;
+   for (int i=1; i<TILES; i++)
+   {
+      int x=offset(c->kind, i, c->rotation).x;
+      left=MIN(left, x);
+      right=MAX(right, x);
+   }
+   int target=c->column-(left+(right-left)/2);
+   int direction=target>c->x ? 1 : -1;
+   while (c->x!=target)
+      if (!slide(c, direction)) break;
 }
 
 /* Every shuffled bag contains one of each piece. */
@@ -86,6 +113,7 @@ static void spawn(Arcade *a, int kind)
    c->y=0;
    c->fall=c->lock=0;
    if (!fits(c, c->x, c->y, 0)) a->phase=GAME_OVER;
+   else follow_column(c);
 }
 
 /* Seed the preview queue before the first active piece appears. */
@@ -93,7 +121,7 @@ static void setup(Arcade *a)
 {
    Circuit *c=a->state;
    c->bag_index=G_N_ELEMENTS(c->bag);
-   c->reserve=-1;
+   c->reserve=c->column=-1;
    for (guint i=0; i<G_N_ELEMENTS(c->next); i++) c->next[i]=take(c);
    spawn(a, next_piece(c));
 }
@@ -165,20 +193,62 @@ static int landing(const Circuit *c)
    return row;
 }
 
-/* A charged overload removes the densest settled row and frees room above it. */
-static void overload(Arcade *a)
+/* Gravity and soft drops use the same one-row movement. */
+static void descend(Arcade *a, gboolean soft)
 {
    Circuit *c=a->state;
-   if (c->charge<100) return;
-   int row=-1, occupied=0;
+   c->fall=0;
+   if (!fits(c, c->x, c->y+1, c->rotation)) return;
+   c->y++;
+   c->lock=0;
+   if (soft) a->score++;
+   follow_column(c);
+}
+
+/* Score the distance and lock the piece immediately. */
+static void hard_drop(Arcade *a)
+{
+   Circuit *c=a->state;
+   int end=landing(c);
+   a->score+=2*(end-c->y);
+   c->y=end;
+   lock_piece(a);
+}
+
+/* Store or swap the active piece once per placement. */
+static void hold_piece(Arcade *a)
+{
+   Circuit *c=a->state;
+   if (c->used_reserve) return;
+   int kind=c->reserve<0 ? next_piece(c) : c->reserve;
+   c->reserve=c->kind;
+   c->used_reserve=TRUE;
+   spawn(a, kind);
+   sound_play(FX_RESERVE, 0);
+}
+
+/* Find a row the charged Overload control can clear. */
+static int overload_row(const Circuit *c, int *occupied)
+{
+   *occupied=0;
+   if (c->charge<100) return -1;
+   int row=-1;
    for (int y=ROWS-1; y>=0; y--)
    {
       int count=0;
       for (int x=0; x<COLS; x++) count+=c->board[y][x]!=0;
-      if (count<=occupied) continue;
+      if (count<=*occupied) continue;
       row=y;
-      occupied=count;
+      *occupied=count;
    }
+   return row;
+}
+
+/* Remove the densest settled row and free room above it. */
+static void overload(Arcade *a)
+{
+   Circuit *c=a->state;
+   int occupied, row=overload_row(c, &occupied);
    if (row<0) return;
    memmove(c->board[1], c->board[0], row*sizeof c->board[0]);
    memset(c->board[0], 0, sizeof c->board[0]);
@@ -203,6 +273,7 @@ static void rotate(Circuit *c, int direction)
       c->x=x;
       c->y=y;
       c->rotation=rotation;
+      follow_column(c);
       sound_play(FX_ROTATE, direction>0 ? 0 : -5);
       return;
    }
@@ -220,23 +291,15 @@ static gboolean step(Arcade *a, double dt)
    }
    if (direction && (c->repeat-=dt)<=0)
    {
-      if (fits(c, c->x+direction, c->y, c->rotation)) c->x+=direction;
+      c->column=-1;
+      slide(c, direction);
       c->repeat=0.057;
    }
    c->flash=MAX(0, c->flash-dt);
    gboolean soft=held(a, GDK_KEY_Down);
    double interval=soft ? 0.052 : MAX(0.105, 0.71*pow(0.84, a->stage-1));
    c->fall+=dt;
-   if (c->fall>=interval)
-   {
-      c->fall=0;
-      if (fits(c, c->x, c->y+1, c->rotation))
-      {
-         c->y++;
-         c->lock=0;
-         if (soft) a->score++;
-      }
-   }
+   if (c->fall>=interval) descend(a, soft);
    if (fits(c, c->x, c->y+1, c->rotation)) c->lock=0;
    else if ((c->lock+=dt)>=0.34) lock_piece(a);
    return a->phase==PLAYING;
@@ -300,11 +363,11 @@ static void board(Arcade *a, cairo_t *cr)
    }
    cairo_restore(cr);
 
-   box(cr, 24, 114, 132, 140, 13, 0x192a34);
+   box(cr, HOLD_X, HOLD_Y, HOLD_W, HOLD_H, 13, 0x192a34);
    text(cr, 40, 130, 15, INK, TRUE, 0, "Held piece");
    if (c->reserve>=0) piece(cr, c->reserve, 0, 81, 182, 18, c->used_reserve);
    else ring(cr, 80, 183, 20, 20, 5, 0x41586a);
-   text(cr, 40, 218, 13, MUTED, FALSE, 0, c->used_reserve ? "Used this turn" : "C to hold");
+   text(cr, 40, 218, 13, MUTED, FALSE, 0, c->used_reserve ? "Used this turn" : "Click or press C");
 
    box(cr, 475, 74, 133, 303, 13, 0x192a34);
    text(cr, 492, 89, 15, INK, TRUE, 0, "Next pieces");
@@ -322,50 +385,63 @@ static void stats(Arcade *a, cairo_t *cr)
    Circuit *c=a->state;
    text(cr, 16, 15, 14, MUTED, TRUE, 0, "Rows cleared");
    number(cr, SIDE_W-16, 12, 19, INK, 1, c->lines);
+   int occupied;
+   gboolean ready=overload_row(c, &occupied)>=0;
+   if (ready) box(cr, OVERLOAD_X, OVERLOAD_Y, OVERLOAD_W, OVERLOAD_H, 7, 0x294239);
    text(cr, 16, 47, 14, MUTED, TRUE, 0, "Overload");
-   text(cr, SIDE_W-16, 47, 14, a->game->accent, TRUE, 1, c->charge>=100 ? "Ready" : "X");
+   text(cr, SIDE_W-16, 47, 14, a->game->accent, TRUE, 1, ready ? "Click / X" : "X");
    meter(cr, 16, 73, SIDE_W-32, c->charge/100.0, a->game->accent);
    text(cr, 16, 100, 14, INK, FALSE, 0, "Clear streak");
    number(cr, SIDE_W-16, 97, 17, INK, 1, c->streak);
 }
 
-/* Handle rotation, one hold per piece, and the two immediate drop actions. */
+/* Dispatch keyboard actions and prime held movement. */
 static void key(Arcade *a, guint value)
 {
    Circuit *c=a->state;
    if (value==GDK_KEY_Left || value==GDK_KEY_Right)
    {
       int dx=value==GDK_KEY_Right ? 1 : -1;
-      if (fits(c, c->x+dx, c->y, c->rotation))
-      {
-         c->x+=dx;
-         sound_play(FX_SLIDE, 0);
-      }
+      c->column=-1;
+      if (slide(c, dx)) sound_play(FX_SLIDE, 0);
       c->direction=dx;
       c->repeat=0.15;
    }
-   else if (value==GDK_KEY_Up || value==GDK_KEY_z) rotate(c, value==GDK_KEY_z ? -1 : 1);
-   else if (value==GDK_KEY_space)
+   else if (value==GDK_KEY_Up || value==GDK_KEY_z)
    {
-      int end=landing(c);
-      a->score+=2*(end-c->y);
-      c->y=end;
-      lock_piece(a);
+      c->column=-1;
+      rotate(c, value==GDK_KEY_z ? -1 : 1);
    }
-   else if (value==GDK_KEY_c && !c->used_reserve)
-   {
-      int kind=c->reserve<0 ? next_piece(c) : c->reserve;
-      c->reserve=c->kind;
-      c->used_reserve=TRUE;
-      spawn(a, kind);
-      sound_play(FX_RESERVE, 0);
-   }
+   else if (value==GDK_KEY_space) hard_drop(a);
+   else if (value==GDK_KEY_c) hold_piece(a);
    else if (value==GDK_KEY_x) overload(a);
+}
+
+/* Aim inside the grid and keep the two panel actions in their own hit areas. */
+static void pointer(Arcade *a, PointerEvent event, double x, double y)
+{
+   Circuit *c=a->state;
+   if (!inside(x, y, FIELD_X, FIELD_Y, COLS*CELL, ROWS*CELL))
+   {
+      c->column=-1;
+      if (event!=PRESS) return;
+      if (inside(x, y, HOLD_X, HOLD_Y, HOLD_W, HOLD_H)) hold_piece(a);
+      else if (inside(x-STATS_X, y-STATS_Y, OVERLOAD_X, OVERLOAD_Y, OVERLOAD_W, OVERLOAD_H)) overload(a);
+      return;
+   }
+   if (event==MOVE)
+   {
+      c->column=(int)((x-FIELD_X)/CELL);
+      follow_column(c);
+   }
+   else if (event==SECONDARY_PRESS) rotate(c, 1);
+   else if (event==PRESS) hard_drop(a);
+   else if (event==WHEEL_DOWN) descend(a, TRUE);
 }
 
 const Game stack_circuit={
    "stack-circuit", "Stack Circuit", "Level",
    "Fit falling pieces together and overload crowded rows.",
-   "← →   Move    ↓   Drop faster\n↑ / Z   Rotate right / left\nSpace   Drop now\nC   Hold    X   Overload",
-   0xa4ebad, TRACK_CIRCUIT, sizeof(Circuit), setup, step, board, stats, key, NULL
+   "Mouse / ← →   Move\nRight click / ↑ / Z   Rotate\nLeft click / Space   Drop\nWheel down / ↓   Lower\nHeld piece / C   Hold\nOverload / X   Clear row",
+   0xa4ebad, TRACK_CIRCUIT, sizeof(Circuit), setup, step, board, stats, key, pointer
 };
