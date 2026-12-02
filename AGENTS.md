@@ -1657,12 +1657,16 @@ must follow the general Slax repair rules above.
   even when booting from CD. `sync` does not replace unmounting. Use VirtualBox
   `controlvm ... poweroff` only when no writable filesystems remain mounted.
   Shut the Debian work VM down normally.
-- Once SSH has been started in a local test VM, leave it running between tasks.
-  Do not stop it or remove its key authorization after individual transfers or
-  previews; reuse the existing connection unless Tomas asks to stop it. The current
-  Slax preview helper uses root, port 2222 and the local `VM/id_ed25519` key.
-  Discover the current guest address through VirtualBox guest properties. Keep this
-  development access in the running VM, separate from shipped Slax configuration.
+- For live work in a local Slax VirtualBox VM, first reuse any existing SSH
+  connection. If setup is needed, switch to tty2, log in with the default Slax
+  root credentials root/toor, and start SSH or any helpers needed
+  for the task. Return to the graphical session after setup. Tomas authorizes
+  this directly for the local test guest.
+  Leave SSH, its key authorization and any loopback-only NAT forwarding in
+  place between tasks unless Tomas asks to stop them. The preview helper uses
+  root, port 2222 and the local `VM/id_ed25519` key. For direct connections,
+  discover the current guest address through VirtualBox guest properties.
+  Keep this access in the running test VM, separate from shipped Slax configuration.
 - Capture live UI with full-screen `scrot`, cropping the saved image locally when
   needed. Avoid its window-capture modes during QA: `scrot -u -b` raises the
   decoration frame directly, bypassing Fluxbox's logical stack and leaving
