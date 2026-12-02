@@ -571,9 +571,9 @@ must follow the general Slax repair rules above.
 - Maintain Partition Manager in the sibling `../partition-manager` repository
   and publish it to `Tomas-M/partition-manager`. Slax downloads current HEAD
   without version or hash pins, runs `make check` and builds it into
-  `slax-desktop-tools`. Do not keep duplicate application sources or a design
-  mockup in Slax. Reuse Slax's drive artwork for its embedded app icon and
-  `slax-partition-manager` launcher icons.
+  `slax-desktop-tools`. Use the package's localized desktop entry and
+  `slax-partition-manager` icon. Keep application sources, launcher assets
+  and design mockups in the Partition Manager repository.
   Resolve HEAD before downloading its commit archive so GitHub's cached HEAD archive
   cannot package an older revision.
   Do not install GParted or its otherwise unused libparted libraries; retain
