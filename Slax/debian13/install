@@ -18,6 +18,13 @@ ntfs-3g rfkill file dnsmasq cpio busybox dvd+rw-tools usb-modeswitch pm-utils wg
 e2fsprogs exfatprogs btrfs-progs lvm2 cryptsetup-bin iputils-ping bind9-dnsutils traceroute ethtool iw usbutils tcpdump \
 linux-image-amd64
 
+# Compile selected locales while Debian's definitions and their includes are available.
+. /build/languages
+for LOCALE in $SLAX_LOCALES; do
+   UTF8_LOCALE=${LOCALE%%@*}.UTF-8
+   if [ "$LOCALE" != "${LOCALE%%@*}" ]; then UTF8_LOCALE="$UTF8_LOCALE@${LOCALE#*@}"; fi
+   localedef --no-archive -i "$LOCALE" -f UTF-8 "$UTF8_LOCALE"
+done
 
 ln -sf bash /bin/sh
 # Create the guest account with ALSA access for Chromium and VLC.

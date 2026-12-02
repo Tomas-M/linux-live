@@ -498,8 +498,13 @@ must follow the general Slax repair rules above.
   build host to group similar files and tails. Keep the priority list outside
   the module tree. Both tools use 1 MiB blocks; Zstandard scores the grouping
   candidates and XZ with the x86 BCJ filter compresses the finished module.
-  Cleanup preserves English man pages and removes info, documentation and most
-  translations. Service startup inside the chroot is blocked with `policy-rc.d`.
+  Cleanup preserves English man pages and removes info and unused documentation.
+  Service startup inside the chroot is blocked with `policy-rc.d`.
+- `Slax/debian13/languages` lists the exact UTF-8 locales to include. Compile
+  them before cleaning Debian's source definitions. After each layer's
+  rootcopy, keep resources for those locales and their generic language
+  catalogs. Build the xlunch snapshots after pruning the final desktop files.
+  Keep the English fallback for Fluxbox, Chromium and desktop entries.
 - Slax boots with OverlayFS. Generic Live Kit still supports AUFS when available,
   and `UNIONFS=overlay` explicitly selects OverlayFS. `slax activate/deactivate`
   require an available AUFS driver and an AUFS root; otherwise explain that live

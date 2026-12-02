@@ -41,6 +41,10 @@ DESKTOP
   Ctrl+Shift, Alt+Shift and Super+Space switch layouts when the keys are released.
 - The desktop and application launcher use bundled fallback fonts for Thai and
   CJK text.
+- Slax includes Czech, German, Spanish, Portuguese, French and Russian locale
+  data and available application translations. English is the default.
+  Set LANG in /etc/locale.conf, for example LANG=pt_PT.UTF-8, and start a new
+  desktop session to change the language. Run locale -a to list available locales.
 - To reorder tray icons, run xfce4-panel --preferences, open Items, select Status
   Tray Plugin and open its settings. In Systray Icons, select an item and use the
   up/down arrows.

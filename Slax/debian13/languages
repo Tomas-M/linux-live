@@ -1,0 +1,16 @@
+# List the exact locale identifiers to include, without the UTF-8 suffix.
+SLAX_LOCALES="cs_CZ de_DE es_ES pt_PT fr_FR ru_RU"
+
+# Keep each selected locale and its generic language catalog.
+keep_language()
+{
+   TRANSLATION_CODE=$1
+   TRANSLATION_STEM=${TRANSLATION_CODE%%@*}
+   if [ "$TRANSLATION_STEM" != "${TRANSLATION_STEM%.UTF-8}" ] || [ "$TRANSLATION_STEM" != "${TRANSLATION_STEM%.utf8}" ]; then
+      TRANSLATION_CODE="${TRANSLATION_STEM%.*}${TRANSLATION_CODE#"$TRANSLATION_STEM"}"
+   fi
+   for KEEP_LOCALE in $SLAX_LOCALES; do
+      if [ "$TRANSLATION_CODE" = "$KEEP_LOCALE" ] || [ "$TRANSLATION_CODE" = "${KEEP_LOCALE%%[_@]*}" ]; then return 0; fi
+   done
+   return 1
+}

@@ -1,6 +1,9 @@
 #!/bin/sh
 set -e
 apt-get update
-apt-get install --yes --no-install-recommends chromium chromium-sandbox
+. /build/languages
+set -- chromium chromium-sandbox
+if [ -n "$SLAX_LOCALES" ]; then set -- "$@" chromium-l10n; fi
+apt-get install --yes --no-install-recommends "$@"
 rm -rf /usr/share/icons/gnome/256x256
 rm -f /root/.config/slax/keyboard /root/.gtk-bookmarks

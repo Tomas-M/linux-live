@@ -112,6 +112,7 @@ chroot "$UNION" env DEBIAN_FRONTEND=noninteractive LC_ALL=C apt-get install -y -
 chroot "$UNION" apt-mark hold xfsprogs cifs-utils
 in_root /build cleanup
 in_root /build copy
+in_root /build prune-translations
 cp "$RUN/sources.list" "$UNION/etc/apt/sources.list"
 pin_held_packages
 chroot "$UNION" dpkg-query -W -f='${binary:Package}\t${Version}\n' > "$WORK/manifests/01-core.packages"
@@ -139,9 +140,13 @@ for RECIPE in "$THIS"/modules/*; do
    elif [ -d "$RECIPE/rootcopy" ]; then
       chroot "$UNION" cp -a "/build/modules/$NAME/rootcopy/." /
    fi
+   in_root /build prune-translations
    pin_held_packages
    chroot "$UNION" dpkg-query -W -f='${binary:Package}\t${Version}\n' > "$WORK/manifests/$NAME.packages"
 done
+
+# Build launcher snapshots from the final desktop files after pruning translations.
+in_root /build/modules/04-chromium cache-launcher
 
 # Build the initramfs against the target Debian modules, independently of the host kernel.
 KERNEL=$(basename "$RUN"/boot/vmlinuz-*)

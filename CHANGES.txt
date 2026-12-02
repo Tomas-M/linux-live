@@ -25,3 +25,5 @@ Slax
   only US English has been saved.
 - Include Garuda for Thai text and enable Pango font fallback in the application
   launcher.
+- Include Czech, German, Spanish, Portuguese, French and Russian translations
+  and their selected UTF-8 locales.

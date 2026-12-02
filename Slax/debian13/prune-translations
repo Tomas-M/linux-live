@@ -1,0 +1,67 @@
+#!/bin/sh
+set -e
+if [ ! -f /build/buildmods ]; then
+   echo "Run Slax's build script instead of prune-translations." >&2
+   exit 1
+fi
+. /build/languages
+
+# Preserve locale.alias and the native C fallback while removing unused catalogs.
+for DIR in /usr/share/locale/* /usr/local/share/locale/* /usr/share/fluxbox/nls/*; do
+   if [ -d "$DIR" ] || [ -L "$DIR" ]; then
+      NAME=${DIR##*/}
+      if [ "$NAME" = locale.alias ]; then continue; fi
+      if [ "${NAME%%.*}" = C ] || [ "$NAME" = POSIX ]; then continue; fi
+      if ! keep_language "$NAME"; then rm -rf "$DIR"; fi
+   fi
+done
+
+# GTK embeds its English emoji data. Midnight Commander ships English help without a suffix.
+for FILE in /usr/share/gtk-[34].0/emoji/*.gresource; do
+   NAME=${FILE##*/}
+   if ! keep_language "${NAME%.gresource}"; then rm -f "$FILE"; fi
+done
+for FILE in /usr/share/mc/help/mc.hlp.* /usr/share/mc/hints/mc.hint.* /usr/share/mc/mc.menu.*; do
+   if ! keep_language "${FILE##*.}"; then rm -f "$FILE"; fi
+done
+
+# Chromium uses en-US as its built-in fallback, including its locale variants.
+for FILE in /usr/lib/chromium/locales/*.pak /usr/lib/chromium/locales/*.pak.info; do
+   NAME=${FILE##*/}
+   TAG=${NAME%%[._]*}
+   if [ "$TAG" = en-US ] || keep_language "$(printf '%s' "$TAG" | tr '-' '_')"; then continue; fi
+   rm -f "$FILE"
+done
+
+# Drop localized desktop keys after rootcopy. Write only changed files to avoid copy-up.
+set --
+for DIR in /usr/share /usr/local/share /etc/xdg /etc/skel /root/.config /home/guest/.config; do
+   if [ -d "$DIR" ]; then set -- "$@" "$DIR"; fi
+done
+find "$@" -type f \( -name '*.desktop' -o -name '*.directory' \) -exec awk -v locales="$SLAX_LOCALES" '
+   BEGIN {
+      count = split(locales, codes)
+      for (i = 1; i <= count; i++) {
+         keep[codes[i]] = 1
+         sub(/[_@].*$/, "", codes[i])
+         keep[codes[i]] = 1
+      }
+   }
+   function write_file() {
+      if (removed) {
+         printf "%s", contents > file
+         close(file)
+      }
+      contents = ""
+      removed = 0
+   }
+   FNR == 1 { write_file(); file = FILENAME }
+   /^[[:blank:]]*[A-Za-z0-9-]+\[[^]]+\][[:blank:]]*=/ {
+      code = substr($0, index($0, "[") + 1)
+      code = substr(code, 1, index(code, "]") - 1)
+      sub(/\.[^@]*/, "", code)
+      if (!(code in keep)) { removed = 1; next }
+   }
+   { contents = contents $0 "\n" }
+   END { write_file() }
+' {} +
