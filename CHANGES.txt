@@ -27,3 +27,5 @@ Slax
   launcher.
 - Include Czech, German, Spanish, Portuguese, French and Russian translations
   and their selected UTF-8 locales.
+- Compile the parallel fragment-sort from GitHub during Slax builds to speed up
+  SquashFS module packing.

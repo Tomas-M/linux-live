@@ -494,10 +494,11 @@ must follow the general Slax repair rules above.
   Use a disposable compiler upper layer and discard it before runtime cleanup.
   Disable index, metacopy, redirects and xino in build overlays; the resulting
   layers are repacked as SquashFS, with whiteouts and opaque xattrs preserved.
-  Before packing each Slax module, use the bundled amd64 `fragment-sort` on the
-  build host to group similar files and tails. Keep the priority list outside
-  the module tree. Both tools use 1 MiB blocks; Zstandard scores the grouping
-  candidates and XZ with the x86 BCJ filter compresses the finished module.
+  Compile the pinned parallel `fragment-sort` revision from GitHub in temporary
+  build storage for every Slax build. Use it on the build host to group similar
+  files and tails before packing each module. Keep its sources, binary and priority
+  list outside the module trees and ISO. Both tools use 1 MiB blocks; Zstandard
+  scores the grouping candidates and XZ with the x86 BCJ filter compresses the module.
   Cleanup preserves English man pages and removes info and unused documentation.
   Service startup inside the chroot is blocked with `policy-rc.d`.
 - `Slax/debian13/languages` lists the exact UTF-8 locales to include. Compile

@@ -20,7 +20,8 @@ modprobe overlay
 grep -qw overlay /proc/filesystems
 apt-get update
 apt-get install -y --no-install-recommends debootstrap squashfs-tools xorriso dosfstools \
-   grub-pc-bin grub-efi-amd64-bin grub-common fdisk xz-utils cpio git make gcc libc6-dev sbsigntool upx-ucl
+   grub-pc-bin grub-efi-amd64-bin grub-common fdisk xz-utils cpio git make gcc g++ libc6-dev \
+   ca-certificates libzstd-dev sbsigntool upx-ucl
 
 BUILD=$(mktemp -d /tmp/slax-build.XXXXXX)
 trap 'rm -r "$BUILD"' 0
