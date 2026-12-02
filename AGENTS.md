@@ -61,8 +61,8 @@ reporting progress.
   GTK reads these shared X resources at startup; do not override font rendering
   separately in Partition Manager.
 - `03-desktop/fbkeyboard.c` supplies the GTK 3 keyboard tray and `fbsetkb` selection.
-  Default to US English, displayed as white `EN`; other layouts use two-letter
-  uppercase identifiers. Share the existing labels and flags through
+  Display US English as white `EN` and other layouts as two-letter uppercase
+  identifiers. Share the existing labels and flags through
   `/usr/share/slax/keyboard-layouts.tsv`, supplementing them from installed XKB
   layouts. Keep layout selection in the tray only; do not generate a Fluxbox submenu.
   Ctrl+Shift, Alt+Shift and Super+Space initially cycle only layouts with flags.
@@ -78,17 +78,23 @@ reporting progress.
   across multiple families.
   Dock the tray before font analysis. Run the font/XKB check in a separate worker
   with nice 19 and idle I/O priority, then update entry visibility on GTK's thread
-  without rebuilding the tray or changing layout indexes, selection or input.
+  without rebuilding the tray or changing layout indexes or user selections.
+  Apply a pending locale default only after the font check and only if the
+  layout has not been selected or changed in the meantime.
   Align the Show all label with the main list's flags and use a separate themed arrow.
-  A menu selection or thirty continuous
-  seconds on a non-English layout remembers the alternate;
-  thereafter the shortcut toggles English and that alternate. English alone never
-  ends exploration. Menu selections replace the alternate. Start each login in
-  the last active layout and retain the alternate. Save both as two lines of XKB
-  identifiers in `~/.config/slax/keyboard` (respecting `XDG_CONFIG_HOME`) whenever
-  either changes, and restore them at startup. Observe modifier
-  chords without grabbing application input; Ctrl+Shift plus another key must not
-  change layouts. Keep the tray synchronized with external XKB changes.
+  A menu selection or thirty continuous seconds on a non-English layout
+  remembers the alternate. The shortcut then toggles US English and that
+  alternate. US English alone never ends exploration. Menu selections replace
+  the alternate. Restore the active layout and alternate at login. Treat a
+  saved US layout with no valid alternate as the default. With no saved choice,
+  use `LANG` in `/etc/locale.conf` to select an available regional or language
+  layout and fall back to US English.
+  Keep the automatic default out of the saved settings.
+  Save manual or external layout changes and the alternate as two lines of XKB
+  identifiers in `~/.config/slax/keyboard` (respecting `XDG_CONFIG_HOME`). Observe
+  modifier chords without grabbing application input. Ctrl+Shift plus another
+  key leaves the layout unchanged. Keep the tray synchronized with external
+  XKB changes.
   The tray handles either bare Super key on release to open `fbappselect`, suppressing
   it for combinations. Fluxbox binds Super+Space to `Exec true` so the focused app
   receives no space. Preserve its other Super shortcuts and AltGr typing.

@@ -35,6 +35,9 @@ DESKTOP
 - On computers with a system battery, hover over the battery icon in the tray to
   see its charge and status.
 - Click EN (or the current layout label) in the taskbar to select a keyboard layout.
+  Slax restores your saved layout at login. With no saved layout or only US
+  English saved, it uses the keyboard for the system locale when available.
+  US English is the fallback.
   Ctrl+Shift, Alt+Shift and Super+Space switch layouts when the keys are released.
 - To reorder tray icons, run xfce4-panel --preferences, open Items, select Status
   Tray Plugin and open its settings. In Systray Icons, select an item and use the

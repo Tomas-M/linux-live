@@ -22,6 +22,7 @@ static GtkStyleContext *bubble_style;
 static int arrow_x;
 static gboolean arrow_bottom;
 static int current, preferred=-1, input_opcode;
+static int startup_layout;
 static guint remember_timer;
 static gboolean pressed[256], chord, cancelled, super_tap;
 static char *saved_path;
@@ -33,6 +34,48 @@ static int find_layout(const char *code)
     for (guint i=0; i<layouts->len; i++)
         if (g_array_index(layouts, Layout, i).available && !strcmp(g_array_index(layouts, Layout, i).code, code)) return i;
     return -1;
+}
+
+/* Prefer the regional keyboard, then match the locale's language to an XKB code. */
+static int layout_for_locale(const char *locale)
+{
+    static const char *const aliases[][2]={
+        {"ar", "ara"}, {"be", "by"}, {"ca", "es"}, {"cs", "cz"}, {"da", "dk"}, {"el", "gr"},
+        {"en", "us"}, {"et", "ee"}, {"fa", "ir"}, {"gl", "es"}, {"he", "il"}, {"hi", "in"},
+        {"ja", "jp"}, {"ka", "ge"}, {"nb", "no"}, {"nn", "no"}, {"sl", "si"}, {"sq", "al"},
+        {"sr", "rs"}, {"sv", "se"}, {"uk", "ua"}, {"vi", "vn"}
+    };
+    g_autofree char *language=g_ascii_strdown(locale, strcspn(locale, ".@"));
+    char *region=strchr(language, '_');
+    if (region) *region++=0;
+    size_t length=strspn(language, "abcdefghijklmnopqrstuvwxyz");
+    if ((length!=2 && length!=3) || language[length]) return 0;
+    int index=region ? find_layout(region) : -1;
+    if (index>=0) return index;
+    if (region && !strcmp(language, "es")) return MAX(0, find_layout("latam"));
+    for (guint i=0; i<G_N_ELEMENTS(aliases); i++)
+        if (!strcmp(language, aliases[i][0])) return MAX(0, find_layout(aliases[i][1]));
+    return MAX(0, find_layout(language));
+}
+
+/* Read the last LANG assignment without executing locale.conf. */
+static int configured_layout(void)
+{
+    g_autofree char *contents=NULL;
+    if (!g_file_get_contents("/etc/locale.conf", &contents, NULL, NULL)) return 0;
+    g_auto(GStrv) lines=g_strsplit(contents, "\n", -1);
+    for (guint i=g_strv_length(lines); i>0; i--)
+    {
+        char *key=lines[i-1], *value=strchr(key, '=');
+        if (!value) continue;
+        *value++=0;
+        if (strcmp(g_strstrip(key), "LANG")) continue;
+        g_auto(GStrv) words=NULL;
+        int count;
+        if (!g_shell_parse_argv(value, &count, &words, NULL) || count!=1) return 0;
+        return layout_for_locale(words[0]);
+    }
+    return 0;
 }
 
 /* Require font fallback for normal/Shift text; optional symbols do not hide a language. */
@@ -176,6 +219,7 @@ static gboolean remember_timeout(gpointer data)
 /* Update the indicator and restart dwell timing only when the actual layout changes. */
 static void show_layout(int index)
 {
+    startup_layout=0;
     current=index;
     if (remember_timer) g_source_remove(remember_timer);
     remember_timer=0;
@@ -185,7 +229,7 @@ static void show_layout(int index)
 }
 
 /* Apply a catalog entry without shell quoting or resetting unrelated XKB options. */
-static gboolean select_layout(int index, gboolean remember)
+static gboolean apply_layout(int index)
 {
     Layout *layout=&g_array_index(layouts, Layout, index);
     if (!layout->available) return FALSE;
@@ -200,8 +244,14 @@ static gboolean select_layout(int index, gboolean remember)
         g_clear_error(&error);
         return FALSE;
     }
-    current=index;
-    if (remember && current) preferred=current;
+    return TRUE;
+}
+
+/* Save an explicit layout change and remember a non-English menu choice. */
+static gboolean select_layout(int index, gboolean remember)
+{
+    if (!apply_layout(index)) return FALSE;
+    if (remember && index) preferred=index;
     show_layout(index);
     return TRUE;
 }
@@ -403,7 +453,7 @@ static void update_font_buttons(GtkWidget *widget, gpointer data)
     if (GTK_IS_CONTAINER(widget)) gtk_container_foreach(GTK_CONTAINER(widget), update_font_buttons, NULL);
 }
 
-/* Apply completed font results on GTK's thread while preserving the selected layout. */
+/* Apply font results on GTK's thread and finish any pending startup selection. */
 static void fonts_checked(GObject *source, GAsyncResult *result, gpointer data)
 {
     (void)data;
@@ -412,6 +462,7 @@ static void fonts_checked(GObject *source, GAsyncResult *result, gpointer data)
     gboolean ok=g_subprocess_communicate_utf8_finish(G_SUBPROCESS(source), result, &output, NULL, &error);
     if (ok && g_subprocess_get_successful(G_SUBPROCESS(source)))
     {
+        if (startup_layout) read_layout();
         char **codes=g_strsplit(output, "\n", -1);
         for (guint i=0; i<layouts->len; i++)
         {
@@ -419,6 +470,11 @@ static void fonts_checked(GObject *source, GAsyncResult *result, gpointer data)
             layout->available=g_strv_contains((const char *const *)codes, layout->code);
         }
         g_strfreev(codes);
+        if (startup_layout && apply_layout(startup_layout))
+        {
+            current=startup_layout;
+            draw_label();
+        }
         if (preferred>=0 && !g_array_index(layouts, Layout, preferred).available)
         {
             preferred=-1;
@@ -431,6 +487,7 @@ static void fonts_checked(GObject *source, GAsyncResult *result, gpointer data)
         }
     }
     else g_warning("Cannot check keyboard fonts: %s", error ? error->message : "worker failed");
+    startup_layout=0;
     g_clear_error(&error);
     g_free(output);
     g_clear_object(&font_process);
@@ -716,16 +773,28 @@ int main(int argc, char **argv)
     saved_path=g_build_filename(config_dir, "keyboard", NULL);
     g_free(config_dir);
     char *saved=NULL;
+    int saved_layout=-1;
     if (g_file_get_contents(saved_path, &saved, NULL, NULL))
     {
         char **codes=g_strsplit(saved, "\n", 3);
-        if (codes[0]) current=MAX(0, find_layout(codes[0]));
+        if (codes[0]) saved_layout=find_layout(codes[0]);
         if (codes[0] && codes[1]) preferred=find_layout(codes[1]);
         if (!preferred) preferred=-1;
         g_strfreev(codes);
         g_free(saved);
     }
-    if (!select_layout(current, FALSE)) return 1;
+    /* A saved US layout alone is the automatic default. */
+    if (saved_layout==0 && preferred<0) saved_layout=-1;
+    if (saved_layout<0) saved_layout=preferred;
+    if (saved_layout>=0)
+    {
+        if (!select_layout(saved_layout, FALSE)) return 1;
+    }
+    else
+    {
+        startup_layout=configured_layout();
+        if (!apply_layout(0)) return 1;
+    }
     rules_atom=XInternAtom(display, "_XKB_RULES_NAMES", False);
     XSelectInput(display, DefaultRootWindow(display), PropertyChangeMask|StructureNotifyMask);
     char *tray_name=g_strdup_printf("_NET_SYSTEM_TRAY_S%d", DefaultScreen(display));
