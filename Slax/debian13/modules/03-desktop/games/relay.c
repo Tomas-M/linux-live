@@ -185,15 +185,25 @@ static void arrive(Arcade *a)
    {
       r->charge=MIN(100, r->charge+25);
       a->score+=18;
+      sound_play(FX_ENERGY, 0);
    }
    if (tile==SIGNAL)
    {
       r->remaining--;
       r->charge=MIN(100, r->charge+35);
       a->score+=160;
+      sound_play(FX_SIGNAL, 0);
    }
-   if (tile==BARRIER) r->shield=TRUE;
-   if (tile==SURGE) r->surge=SURGE_SECONDS;
+   if (tile==BARRIER)
+   {
+      r->shield=TRUE;
+      sound_play(FX_SHIELD, 0);
+   }
+   if (tile==SURGE)
+   {
+      r->surge=SURGE_SECONDS;
+      sound_play(FX_SURGE, 0);
+   }
    r->map[at]=PATH;
    if (at==EXIT && !r->remaining)
    {
@@ -256,6 +266,7 @@ static void contact(Arcade *a)
       {
          r->captured|=bit;
          a->score+=240;
+         sound_play(FX_CAPTURE, 0);
          continue;
       }
       if (r->dashing>0 || r->invulnerable>0) return;
@@ -263,6 +274,7 @@ static void contact(Arcade *a)
       if (r->shield) r->shield=FALSE;
       else if (--r->lives) respawn(r);
       else a->phase=GAME_OVER;
+      if (a->phase==PLAYING) sound_play(FX_IMPACT, 0);
       return;
    }
 }
@@ -463,6 +475,7 @@ static void key(Arcade *a, guint value)
    {
       r->dashing=0.36;
       r->charge-=45;
+      sound_play(FX_DASH, 0);
    }
 }
 
@@ -470,5 +483,5 @@ const Game maze_relay={
    "maze-relay", "Maze Relay", "Maze",
    "Find relays to unlock the exit. Use a surge to catch drones.",
    "Arrows / WASD   Steer\nSpace   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones",
-   0x84e8eb, sizeof(Relay), setup, step, board, stats, key, NULL
+   0x84e8eb, TRACK_RELAY, sizeof(Relay), setup, step, board, stats, key, NULL
 };

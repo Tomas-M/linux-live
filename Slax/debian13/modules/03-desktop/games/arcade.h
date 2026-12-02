@@ -3,6 +3,7 @@
 
 #include <gtk/gtk.h>
 #include <math.h>
+#include "sound.h"
 
 #define BOARD_W 632
 #define BOARD_H 512
@@ -18,6 +19,7 @@ typedef struct
 {
    const char *id, *title, *stage_label, *summary, *controls;
    guint accent;
+   Soundtrack track;
    gsize size;
    void (*setup)(Arcade *);
    gboolean (*step)(Arcade *, double);

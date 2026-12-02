@@ -237,8 +237,13 @@ static gboolean step(Arcade *a, double dt)
             p->moves--;
             p->chain=1;
             p->animation=BREAKING;
+            sound_play(FX_MATCH, 0);
          }
-         else p->animation=RETURNING;
+         else
+         {
+            p->animation=RETURNING;
+            sound_play(FX_RETURN, 0);
+         }
          break;
       case RETURNING:
          exchange(p, p->from, p->to);
@@ -251,8 +256,10 @@ static gboolean step(Arcade *a, double dt)
       case FALLING:
          if (plan_clear(p, FALSE))
          {
+            const int pitches[]={0,2,5,7,12};
             p->chain++;
             p->animation=BREAKING;
+            sound_play(FX_MATCH, pitches[MIN(p->chain-1, G_N_ELEMENTS(pitches)-1)]);
          }
          else
          {
@@ -406,8 +413,13 @@ static void select_cell(Prism *p, int cell)
       p->elapsed=0;
       p->selected=p->hints[0]=p->hints[1]=-1;
       p->shuffled=FALSE;
+      sound_play(FX_SWAP, 0);
    }
-   else p->selected=p->selected==cell ? -1 : cell;
+   else
+   {
+      p->selected=p->selected==cell ? -1 : cell;
+      if (p->selected>=0) sound_play(FX_SELECT, 0);
+   }
 }
 
 /* The same selection path supports action keys and arrow navigation. */
@@ -417,7 +429,7 @@ static void key(Arcade *a, guint value)
    if (p->animation!=STILL) return;
    if (value==GDK_KEY_h)
    {
-      find_move(p, p->hints);
+      if (find_move(p, p->hints)) sound_play(FX_HINT, 0);
       return;
    }
    int x=p->cursor%COLS, y=p->cursor/COLS;
@@ -461,5 +473,5 @@ const Game prism_shift={
    "prism-shift", "Prism Shift", "Stage",
    "Swap colorful prisms, build cascades and meet both targets.",
    "Click / drag   Swap prisms\nArrows   Move selection\nEnter   Select or swap\nH   Hint\n4 in a line   Beam\n5 in a line   Burst",
-   0xd5abff, sizeof(Prism), setup, step, board, stats, key, pointer
+   0xd5abff, TRACK_PRISM, sizeof(Prism), setup, step, board, stats, key, pointer
 };

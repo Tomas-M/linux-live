@@ -144,8 +144,13 @@ static void lock_piece(Arcade *a)
       a->score+=100*lines*lines+35*(c->streak-1);
       a->stage=1+c->lines/6;
       c->flash=0.28;
+      sound_play(FX_LINES, lines>1 ? 5 : 0);
    }
-   else c->streak=0;
+   else
+   {
+      c->streak=0;
+      sound_play(FX_LOCK, 0);
+   }
    c->used_reserve=FALSE;
    spawn(a, next_piece(c));
 }
@@ -180,6 +185,7 @@ static void overload(Arcade *a)
    c->flash=0.35;
    c->flash_row=row;
    a->score+=30*occupied;
+   sound_play(FX_OVERLOAD, 0);
 }
 
 /* Permit a small correction against a wall or stack during rotation. */
@@ -194,6 +200,7 @@ static void rotate(Circuit *c, int direction)
       c->x=x;
       c->y=y;
       c->rotation=rotation;
+      sound_play(FX_ROTATE, direction>0 ? 0 : -5);
       return;
    }
 }
@@ -326,7 +333,11 @@ static void key(Arcade *a, guint value)
    if (value==GDK_KEY_Left || value==GDK_KEY_Right)
    {
       int dx=value==GDK_KEY_Right ? 1 : -1;
-      if (fits(c, c->x+dx, c->y, c->rotation)) c->x+=dx;
+      if (fits(c, c->x+dx, c->y, c->rotation))
+      {
+         c->x+=dx;
+         sound_play(FX_SLIDE, 0);
+      }
       c->direction=dx;
       c->repeat=0.15;
    }
@@ -344,6 +355,7 @@ static void key(Arcade *a, guint value)
       c->reserve=c->kind;
       c->used_reserve=TRUE;
       spawn(a, kind);
+      sound_play(FX_RESERVE, 0);
    }
    else if (value==GDK_KEY_x) overload(a);
 }
@@ -352,5 +364,5 @@ const Game stack_circuit={
    "stack-circuit", "Stack Circuit", "Level",
    "Fit falling pieces together and overload crowded rows.",
    "← →   Move    ↓   Drop faster\n↑ / Z   Rotate right / left\nSpace   Drop now\nC   Hold    X   Overload",
-   0xa4ebad, sizeof(Circuit), setup, step, board, stats, key, NULL
+   0xa4ebad, TRACK_CIRCUIT, sizeof(Circuit), setup, step, board, stats, key, NULL
 };

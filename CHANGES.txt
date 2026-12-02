@@ -12,3 +12,5 @@ Slax
   Prism Shift or Maze Relay from one window. The offline games use vector graphics
   and save personal bests locally. Collect a violet surge in Maze Relay to catch
   flashing drones for bonus points.
+- Add original background music and action sounds to all four games. Press M
+  during a game to mute or unmute it.

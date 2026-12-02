@@ -75,6 +75,7 @@ static void serve(Arcade *a)
    double speed=MIN(470, 343+a->stage*23.0);
    double angle=serve_angle(b);
    b->balls[0]=(Ball){b->paddle,PADDLE_Y-RADIUS-2,speed*sin(angle),-speed*cos(angle),TRUE};
+   sound_play(FX_SERVE, 0);
 }
 
 /* Damage a block and release its bonus only when it breaks. */
@@ -87,8 +88,11 @@ static void hit(Arcade *a, int row, int col)
    {
       a->score+=15;
       b->charge=MIN(100, b->charge+4);
+      sound_play(FX_ARMOR, 0);
       return;
    }
+   const int pitches[]={12,10,7,5,3,0};
+   sound_play(FX_BRICK, pitches[row]);
    b->chain++;
    a->score+=60+12*MIN(b->chain-1, 12);
    b->left--;
@@ -112,6 +116,7 @@ static void fire(Arcade *a)
    for (int row=0; row<ROWS; row++) hit(a, row, col);
    b->beam_x=FIELD_X+col*PITCH_X+BRICK_W/2;
    b->pulse=0.28;
+   sound_play(FX_BEAM, 0);
 }
 
 /* Preserve the original ball's velocity while adding diverging shots. */
@@ -178,11 +183,13 @@ static void move_ball(Arcade *a, Ball *ball, double dt)
    {
       ball->x=CLAMP(ball->x, 12+RADIUS, BOARD_W-12-RADIUS);
       ball->vx=-ball->vx;
+      sound_play(FX_WALL, 0);
    }
    if (ball->y<12+RADIUS)
    {
       ball->y=12+RADIUS;
       ball->vy=fabs(ball->vy);
+      sound_play(FX_WALL, 0);
    }
    double pad=half_paddle(b), bounce_y=PADDLE_Y-RADIUS;
    if (ball->vy>0 && last_y<=bounce_y && ball->y>=bounce_y && fabs(ball->x-b->paddle)<pad+RADIUS)
@@ -194,12 +201,14 @@ static void move_ball(Arcade *a, Ball *ball, double dt)
       ball->vy=-speed*cos(angle);
       ball->y=bounce_y;
       b->chain=0;
+      sound_play(FX_PADDLE, 0);
    }
    if (b->shield && ball->y>BOARD_H-21-RADIUS && ball->vy>0)
    {
       ball->y=BOARD_H-21-RADIUS;
       ball->vy=-ball->vy;
       b->shield=FALSE;
+      sound_play(FX_PADDLE, 7);
    }
    if (ball->y>BOARD_H+RADIUS) ball->live=FALSE;
    if (ball->y<FIELD_Y+ROWS*PITCH_Y+RADIUS) bounce_block(a, ball, last_x, last_y);
@@ -219,6 +228,7 @@ static void move_drops(Breaker *b, double dt)
          if (drop->boost==WIDE) b->wide=15;
          if (drop->boost==SPLIT) split(b);
          if (drop->boost==SHIELD) b->shield=TRUE;
+         sound_play(FX_BOOST, 0);
          drop->boost=NO_BOOST;
       }
       if (drop->y>BOARD_H+12) drop->boost=NO_BOOST;
@@ -252,6 +262,7 @@ static gboolean step(Arcade *a, double dt)
    {
       b->chain=0;
       if (!--b->lives) a->phase=GAME_OVER;
+      else sound_play(FX_MISS, 0);
    }
    gboolean falling=FALSE;
    for (guint i=0; i<G_N_ELEMENTS(b->drops); i++) falling|=b->drops[i].boost!=NO_BOOST;
@@ -357,5 +368,5 @@ const Game pulse_breaker={
    "pulse-breaker", "Pulse Breaker", "Wave",
    "Break blocks, catch boosts and fire a charged pulse.",
    "Mouse / ← →   Move paddle\nSpace / click   Serve\nX   Fire charged pulse\n+  Wide    2  Split    S  Shield",
-   0xff8ca4, sizeof(Breaker), setup, step, board, stats, key, pointer
+   0xff8ca4, TRACK_BREAKER, sizeof(Breaker), setup, step, board, stats, key, pointer
 };

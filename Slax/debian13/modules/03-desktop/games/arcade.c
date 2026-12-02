@@ -7,7 +7,7 @@
 #define APP_ICON "slax-arcade"
 
 enum { WIDTH=928, HEIGHT=638, HOME_W=624, HOME_H=412, BOARD_X=24, BOARD_Y=100, SIDE_X=672, BUTTON_Y=562,
-       GAMES_X=792, GAMES_Y=26, GAMES_W=112 };
+       GAMES_X=792, GAMES_Y=26, GAMES_W=112, SOUND_X=526, SOUND_W=126 };
 static const Game *const games[]={&pulse_breaker, &stack_circuit, &prism_shift, &maze_relay};
 
 typedef struct
@@ -17,6 +17,7 @@ typedef struct
    guint tick;
    gint64 frame_time;
    double pointer_x, pointer_y;
+   gboolean muted;
 } Session;
 
 /* Keyboard state is shared by the continuous movement games. */
@@ -215,6 +216,7 @@ static gboolean draw(GtkWidget *widget, cairo_t *cr, gpointer data)
    text(cr, 46, 28, 32, INK, TRUE, 0, a->game->title);
    text(cr, 769, 23, 14, MUTED, TRUE, 1, a->game->stage_label);
    number(cr, 769, 42, 27, a->game->accent, 1, a->stage);
+   button(s, cr, SOUND_X, GAMES_Y, SOUND_W, s->muted ? "Unmute (M)" : "Mute (M)", FALSE, TRUE);
    button(s, cr, GAMES_X, GAMES_Y, GAMES_W, "Games (G)", FALSE, TRUE);
    cairo_save(cr);
    rounded(cr, BOARD_X, BOARD_Y, BOARD_W, BOARD_H, 14);
@@ -268,6 +270,23 @@ static void save_score(Arcade *a)
       a->saved_best=a->best;
 }
 
+/* Keep the chooser, paused games and unfocused windows silent. */
+static void sync_sound(Session *s)
+{
+   Arcade *a=s->arcade;
+   gboolean ready=a && !s->muted && gtk_window_is_active(GTK_WINDOW(s->window));
+   sound_set(a ? a->game->track : TRACK_NONE, ready && a->phase!=PAUSED, ready && a->phase==PLAYING);
+}
+
+/* Transpose the shared round cues to each soundtrack's tonic. */
+static void round_sound(const Arcade *a, Phase before)
+{
+   if (a->phase==before) return;
+   const int transpose[]={ [TRACK_BREAKER]=2, [TRACK_PRISM]=3, [TRACK_RELAY]=-3 };
+   if (a->phase==STAGE_DONE) sound_play(FX_CLEAR, transpose[a->game->track]);
+   if (a->phase==GAME_OVER) sound_play(FX_LOST, transpose[a->game->track]);
+}
+
 /* Stop requesting frames when a game is idle or its state has changed. */
 static gboolean tick(GtkWidget *widget, GdkFrameClock *clock, gpointer data)
 {
@@ -276,7 +295,13 @@ static gboolean tick(GtkWidget *widget, GdkFrameClock *clock, gpointer data)
    gint64 now=gdk_frame_clock_get_frame_time(clock);
    double dt=CLAMP((now-s->frame_time)/1000000.0, 0, 0.045);
    s->frame_time=now;
+   Phase before=a->phase;
    gboolean more=a->phase==PLAYING && a->game->step(a, dt);
+   if (a->phase!=before)
+   {
+      round_sound(a, before);
+      sync_sound(s);
+   }
    a->best=MAX(a->best, a->score);
    gtk_widget_queue_draw(widget);
    if (more && a->phase==PLAYING) return G_SOURCE_CONTINUE;
@@ -289,6 +314,7 @@ static gboolean tick(GtkWidget *widget, GdkFrameClock *clock, gpointer data)
 static void refresh(Session *s)
 {
    Arcade *a=s->arcade;
+   sync_sound(s);
    a->best=MAX(a->best, a->score);
    if (!s->tick && a->phase==PLAYING)
    {
@@ -337,6 +363,7 @@ static void leave_game(Session *s)
    if (a->game->pointer) a->game->pointer(a, RELEASE, -1, -1);
    save_score(a);
    s->arcade=NULL;
+   sync_sound(s);
 }
 
 /* Keep the window centered around its current position during page changes. */
@@ -425,12 +452,23 @@ static gboolean key(GtkWidget *widget, GdkEventKey *event, gpointer data)
       show_home(s);
       return TRUE;
    }
-   if (value==GDK_KEY_Escape || value==GDK_KEY_p) pause_game(a);
+   Phase before=a->phase;
+   if (value==GDK_KEY_m) s->muted=!s->muted;
+   else if (value==GDK_KEY_Escape || value==GDK_KEY_p) pause_game(a);
    else if (value==GDK_KEY_r) setup(a, TRUE);
    else if (a->phase==PLAYING) a->game->key(a, value);
    else if (value==GDK_KEY_space || value==GDK_KEY_Return || value==GDK_KEY_KP_Enter) advance(a);
+   round_sound(a, before);
    refresh(s);
    return TRUE;
+}
+
+/* Restore audio only when the game window is active again. */
+static void active_changed(GObject *window, GParamSpec *property, gpointer data)
+{
+   (void)window;
+   (void)property;
+   sync_sound(data);
 }
 
 /* Pausing on focus loss prevents a workspace switch from costing the player a run. */
@@ -476,12 +514,15 @@ static gboolean pointer(GtkWidget *widget, GdkEvent *event, gpointer data)
       show_home(s);
       return TRUE;
    }
-   if (action==PRESS && inside(x, y, SIDE_X, BUTTON_Y, 106, 46)) pause_game(a);
+   Phase before=a->phase;
+   if (action==PRESS && inside(x, y, SOUND_X, GAMES_Y, SOUND_W, 46)) s->muted=!s->muted;
+   else if (action==PRESS && inside(x, y, SIDE_X, BUTTON_Y, 106, 46)) pause_game(a);
    else if (action==PRESS && inside(x, y, SIDE_X+116, BUTTON_Y, 116, 46)) setup(a, TRUE);
    else if (action==PRESS && a->phase!=PLAYING && inside(x, y, BOARD_X+BOARD_W/2-94, BOARD_Y+284, 188, 46))
       advance(a);
    else if (a->phase==PLAYING && a->game->pointer)
       a->game->pointer(a, action, x-BOARD_X, y-BOARD_Y);
+   round_sound(a, before);
    refresh(s);
    return TRUE;
 }
@@ -579,6 +620,7 @@ static void activate(GtkApplication *app, gpointer data)
    g_signal_connect(s->window, "key-press-event", G_CALLBACK(key), s);
    g_signal_connect(s->window, "key-release-event", G_CALLBACK(key), s);
    g_signal_connect(s->window, "focus-out-event", G_CALLBACK(focus_out), s);
+   g_signal_connect(s->window, "notify::is-active", G_CALLBACK(active_changed), s);
    gtk_widget_show_all(s->window);
 }
 
@@ -617,6 +659,7 @@ int main(int argc, char **argv)
    g_signal_connect(app, "activate", G_CALLBACK(activate), &s);
    g_signal_connect(app, "command-line", G_CALLBACK(command_line), &s);
    int result=g_application_run(G_APPLICATION(app), argc, argv);
+   sound_stop();
    g_object_unref(app);
    for (guint i=0; i<G_N_ELEMENTS(s.runs); i++)
    {
