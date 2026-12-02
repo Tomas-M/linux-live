@@ -805,6 +805,8 @@ must follow the general Slax repair rules above.
   packaged copyright as `/usr/share/fonts/truetype/wqy/LICENSE` before cleanup,
   disable its generic family preference in `copy` so Latin defaults stay intact,
   and include it in the existing final Fontconfig refresh.
+- Install Debian's `fonts-tlwg-garuda-ttf` for Thai fallback. Preserve its
+  copyright as `/usr/share/fonts/truetype/tlwg/Garuda.LICENSE` before cleanup.
 - Keep Slax application desktop overrides in their module's
   `rootcopy/usr/local/share/applications`, with the exact Debian desktop filename
   (including case). Preserve the package's `/usr/share/applications` original:
@@ -857,8 +859,10 @@ must follow the general Slax repair rules above.
   entry available for icon lookup and MIME handling with `NoDisplay=true`; xlunch
   must respect that field.
 - Maintain xlunch changes in the sibling `../xlunch` repository. Slax downloads
-  the tagged upstream release (currently `v5.10.6`); do not carry a duplicate
-  local xlunch patch. Commit the fix and version update separately there,
+  the tagged upstream release (currently `v5.11.0`) and builds it with
+  `make PANGO=1` for Fontconfig fallback and shaping. Upstream's default build
+  uses Imlib2. Keep the xlunch implementation in its upstream repository.
+  Commit the fix and version update separately there,
   regenerate `docs/usage.txt` from the compiled program and tag the release.
   Fullscreen xlunch sets `_NET_WM_STATE_FULLSCREEN` and `_NET_WM_STATE_SKIP_PAGER`
   before mapping its window, so workspace previews never briefly list it. Do not

@@ -11,7 +11,7 @@ sh "$CWD/build-libfm" "$OUTPUT"
 sh "$CWD/build-pcmanfm" "$OUTPUT"
 sh "$CWD/build-skippy" "$OUTPUT"
 apt-get build-dep --yes --no-install-recommends fluxbox picom libwnck3 xfce4-panel xfce4-docklike-plugin
-apt-get install --yes --no-install-recommends build-essential dpkg-dev gettext git quilt libimlib2-dev libgtk2.0-dev libjson-glib-dev libudev-dev libmount-dev libblkid-dev libnotify-dev libstartup-notification0-dev libxcursor-dev libxfixes-dev libxi-dev libfontconfig-dev libxkbcommon-dev libasound2-dev
+apt-get install --yes --no-install-recommends build-essential dpkg-dev gettext git quilt libimlib2-dev libgtk2.0-dev libpango1.0-dev libjson-glib-dev libudev-dev libmount-dev libblkid-dev libnotify-dev libstartup-notification0-dev libxcursor-dev libxfixes-dev libxi-dev libfontconfig-dev libxkbcommon-dev libasound2-dev
 mkdir -p /tmp/fluxbox-rebuild
 cd /tmp/fluxbox-rebuild
 apt-get source fluxbox
@@ -134,10 +134,11 @@ make -C "$PARTITION_MANAGER_BUILD/source" DESTDIR="$PACKAGE" install
 cc -Os -shared -fPIC -s -o "$OUTPUT/libslax-app-style.so" \
    "$CWD/gtk-app-style.c" $(pkg-config --cflags --libs gtk+-3.0)
 cd /tmp
-wget -O xlunch.tar.gz https://github.com/Tomas-M/xlunch/archive/v5.10.6.tar.gz
+XLUNCH_VERSION=5.11.0
+wget -O xlunch.tar.gz "https://github.com/Tomas-M/xlunch/archive/v$XLUNCH_VERSION.tar.gz"
 tar -xf xlunch.tar.gz
-cd xlunch-5.10.6
-make
+cd "xlunch-$XLUNCH_VERSION"
+make PANGO=1 GENERATE_ENTRIES=0
 # Reject releases without Focus support before packaging the launcher profile.
 ./xlunch --check-ui-config "$CWD/rootcopy/etc/xlunch/focus.ini"
 cp xlunch "$PACKAGE/usr/bin/"

@@ -19,3 +19,5 @@ Slax
 - Translate launcher names, descriptions and the file manager's ISO mount action.
 - Choose the initial keyboard layout from the system locale when no layout or
   only US English has been saved.
+- Include Garuda for Thai text and enable Pango font fallback in the application
+  launcher.

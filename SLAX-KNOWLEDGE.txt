@@ -39,6 +39,8 @@ DESKTOP
   English saved, it uses the keyboard for the system locale when available.
   US English is the fallback.
   Ctrl+Shift, Alt+Shift and Super+Space switch layouts when the keys are released.
+- The desktop and application launcher use bundled fallback fonts for Thai and
+  CJK text.
 - To reorder tray icons, run xfce4-panel --preferences, open Items, select Status
   Tray Plugin and open its settings. In Systray Icons, select an item and use the
   up/down arrows.

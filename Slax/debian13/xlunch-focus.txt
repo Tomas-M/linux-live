@@ -67,8 +67,9 @@ generic xlunch interface icons and logo and validates the Slax INI with the
 compiled binary before packaging. These files belong to the xlunch release,
 not to a copied local C patch inside Slax.
 
-03-desktop/compile downloads the published xlunch v5.8.0 release. The profile
-validation prevents an incompatible executable from being packaged.
+03-desktop/compile builds the published xlunch v5.11.0 release with PANGO=1.
+Pango uses the system's fallback fonts and shapes UTF-8 text in both interfaces.
+The profile validation prevents an incompatible executable from being packaged.
 
 For an incremental rebuild, replace the executable and assets in 03-desktop,
 apply the new rootcopy files, retain /usr/bin/fblogout and
