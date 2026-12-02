@@ -282,7 +282,7 @@ static void sync_sound(Session *s)
 static void round_sound(const Arcade *a, Phase before)
 {
    if (a->phase==before) return;
-   const int transpose[]={ [TRACK_BREAKER]=2, [TRACK_PRISM]=3, [TRACK_RELAY]=-3 };
+   const int transpose[]={ [TRACK_BREAKER]=-3, [TRACK_CIRCUIT]=2, [TRACK_PRISM]=0, [TRACK_RELAY]=-1 };
    if (a->phase==STAGE_DONE) sound_play(FX_CLEAR, transpose[a->game->track]);
    if (a->phase==GAME_OVER) sound_play(FX_LOST, transpose[a->game->track]);
 }

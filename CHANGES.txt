@@ -12,8 +12,10 @@ Slax
   Prism Shift or Maze Relay from one window. The offline games use vector graphics
   and save personal bests locally. Collect a violet surge in Maze Relay to catch
   flashing drones for bonus points.
-- Add original background music and action sounds to all four games. Press M
-  during a game to mute or unmute it.
+- Stack Circuit uses the seven standard four-cell tetrominoes.
+- Add arcade sound effects and arrangements of familiar melodies to all four
+  games. The soundtracks run for over a minute before repeating. Press M
+  during a game to toggle music and effects.
 - Translate launcher names, descriptions and the file manager's ISO mount action.
 - Choose the initial keyboard layout from the system locale when no layout or
   only US English has been saved.

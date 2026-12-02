@@ -2,17 +2,18 @@
 #include <string.h>
 
 enum { COLS=9, ROWS=16, CELL=29, FIELD_X=(BOARD_W-COLS*CELL)/2, FIELD_Y=24 };
+enum { LINE, SQUARE, TILES=4 };
 typedef struct { int x,y; } Cell;
-typedef struct { guint color; int count; Cell cells[5]; } Shape;
+typedef struct { guint color; Cell cells[TILES]; } Shape;
+/* The seven tetrominoes: I, O, T, S, Z, J and L. */
 static const Shape shapes[]={
-   {0x8be4b0,3,{{-1,0},{0,0},{0,1}}},
-   {0x72c9f3,3,{{-1,0},{0,0},{1,0}}},
-   {0xff938c,4,{{-1,0},{0,0},{1,0},{1,1}}},
-   {0xf6ca7e,4,{{0,0},{1,0},{0,1},{1,1}}},
-   {0xbea6fa,5,{{-1,0},{0,0},{1,0},{0,-1},{0,1}}},
-   {0xf29dcd,5,{{-1,-1},{1,-1},{-1,0},{0,0},{1,0}}},
-   {0x9ca9f9,5,{{-2,0},{-1,0},{0,0},{1,0},{1,1}}},
-   {0x8ddacc,5,{{-1,-1},{0,-1},{0,0},{1,0},{1,1}}}
+   [LINE]={0x72c9f3,{{-1,0},{0,0},{1,0},{2,0}}},
+   [SQUARE]={0xf6ca7e,{{0,0},{1,0},{0,1},{1,1}}},
+   {0xbea6fa,{{0,-1},{-1,0},{0,0},{1,0}}},
+   {0x8be4b0,{{0,-1},{1,-1},{-1,0},{0,0}}},
+   {0xff938c,{{-1,-1},{0,-1},{0,0},{1,0}}},
+   {0x9ca9f9,{{-1,-1},{-1,0},{0,0},{1,0}}},
+   {0xf29dcd,{{1,-1},{-1,0},{0,0},{1,0}}}
 };
 
 typedef struct
@@ -25,18 +26,19 @@ typedef struct
    double fall, lock, repeat, flash;
 } Circuit;
 
-/* Rotate around each shape's defined origin, including its preview origin. */
+/* The line rotates around a half-cell pivot, the other moving pieces around a tile. */
 static Cell offset(int kind, int tile, int rotation)
 {
    Cell cell=shapes[kind].cells[tile];
-   while (rotation--) cell=(Cell){-cell.y,cell.x};
+   int shift=kind==LINE ? 1 : 0;
+   while (rotation--) cell=(Cell){shift-cell.y,cell.x};
    return cell;
 }
 
 /* Pieces can enter from above the lip, with solid sides and floor. */
 static gboolean fits(const Circuit *c, int x, int y, int rotation)
 {
-   for (int i=0; i<shapes[c->kind].count; i++)
+   for (int i=0; i<TILES; i++)
    {
       Cell cell=offset(c->kind, i, rotation);
       cell.x+=x;
@@ -124,13 +126,13 @@ static guint clear_lines(Circuit *c)
 static void lock_piece(Arcade *a)
 {
    Circuit *c=a->state;
-   for (int i=0; i<shapes[c->kind].count; i++)
+   for (int i=0; i<TILES; i++)
       if (c->y+offset(c->kind, i, c->rotation).y<0)
       {
          a->phase=GAME_OVER;
          return;
       }
-   for (int i=0; i<shapes[c->kind].count; i++)
+   for (int i=0; i<TILES; i++)
    {
       Cell cell=offset(c->kind, i, c->rotation);
       c->board[c->y+cell.y][c->x+cell.x]=c->kind+1;
@@ -191,6 +193,7 @@ static void overload(Arcade *a)
 /* Permit a small correction against a wall or stack during rotation. */
 static void rotate(Circuit *c, int direction)
 {
+   if (c->kind==SQUARE) return;
    const Cell shifts[]={{0,0},{-1,0},{1,0},{0,-1},{-2,0},{2,0}};
    int rotation=(c->rotation+direction+4)%4;
    for (guint i=0; i<G_N_ELEMENTS(shifts); i++)
@@ -261,7 +264,7 @@ static void tile(cairo_t *cr, double x, double y, double size, guint color, gboo
 /* Draw a piece relative to the center of its spawn or preview cell. */
 static void piece(cairo_t *cr, int kind, int rotation, double x, double y, double cell, gboolean ghost)
 {
-   for (int i=0; i<shapes[kind].count; i++)
+   for (int i=0; i<TILES; i++)
    {
       Cell point=offset(kind, i, rotation);
       tile(cr, x+point.x*cell, y+point.y*cell, cell, shapes[kind].color, ghost);

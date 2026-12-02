@@ -19,6 +19,7 @@ static const Instrument instruments[TIMBRES]={
    [GLASS]={{.76,0,.14,.08,.02},   .09,  3, 280, 220},
    [PAD]=  {{.68,.17,.08,.05,.02}, .82, 95, 320, 420},
    [PULSE]={{.73,.11,.11,.02,.03}, .38,  6, 105, 110},
+   [CHIP]= {{.75,0,.17,0,.08},    .54,  2,  45,  46},
    [WOOD]= {{.55,.24,.14,.05,.02}, .03,  2,  38,  60},
    [AIR]=  {{0},                  .04,  2,  44,  70}
 };
@@ -38,7 +39,7 @@ typedef struct
    float waves[TIMBRES][WAVE_SIZE];
    Voices song, effects;
    guint32 noise;
-   guint step, until_step;
+   guint section, step, until_step;
    float music_gain;
 } Mixer;
 
@@ -142,24 +143,29 @@ static void mix_voices(Mixer *mixer, Voices *voices, float gain, float *left, fl
 static void music_step(Mixer *mixer, Soundtrack track)
 {
    const Score *score=&scores[track];
+   const Section *section=&score->sections[mixer->section];
    guint bar=mixer->step/STEPS, step=mixer->step%STEPS;
    guint frames=(RATE*15+score->bpm/2)/score->bpm;
-   const guint8 *chord=score->chords[score->progression[bar]];
+   const guint8 *chord=score->chords[section->progression[bar]];
    const float volume=.0019f;
-   for (guint i=0; i<score->parts_count; i++)
+   for (guint i=0; i<section->parts_count; i++)
    {
-      const Part *p=&score->parts[i];
+      const Part *p=&section->parts[i];
       if (p->at==step)
          note(&mixer->song, p->timbre, chord[p->degree]+12*p->octave, 0,
               0, frames*p->length, p->velocity*volume, p->pan);
    }
-   for (guint i=0; i<G_N_ELEMENTS(*score->melody); i++)
+   for (guint i=0; i<G_N_ELEMENTS(*section->melody); i++)
    {
-      const Melody *m=&score->melody[bar][i];
+      const Melody *m=&section->melody[bar][i];
       if (m->pitch && m->at==step)
-         note(&mixer->song, score->lead, m->pitch, 0, 0, frames*m->length, m->velocity*volume, -8);
+         note(&mixer->song, section->lead, m->pitch+12*section->octave, 0, 0, frames*m->length, m->velocity*volume, -8);
    }
-   mixer->step=(mixer->step+1)%(BARS*STEPS);
+   if (++mixer->step==section->bars*STEPS)
+   {
+      mixer->step=0;
+      mixer->section=(mixer->section+1)%score->section_count;
+   }
    mixer->until_step=frames;
 }
 
@@ -290,7 +296,7 @@ static gpointer audio_worker(gpointer unused)
       }
       if (track!=current)
       {
-         mixer.song.count=mixer.step=mixer.until_step=0;
+         mixer.song.count=mixer.section=mixer.step=mixer.until_step=0;
          current=track;
       }
       if (!audible) continue;

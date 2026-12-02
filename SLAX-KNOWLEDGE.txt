@@ -155,8 +155,9 @@ APPLICATIONS AND PACKAGES
   or Maze Relay. The games run offline. Use Games (G) to return to the chooser
   and continue a game later in the same window. Esc pauses or resumes play. R starts
   a new run. M toggles music and sound effects. Personal bests carry over with
-  saved changes. In Maze Relay, collect a violet lightning bolt and catch the
-  flashing drones while the surge lasts.
+  saved changes. Stack Circuit uses the seven standard four-cell tetrominoes.
+  In Maze Relay, collect a violet lightning bolt and catch the flashing drones
+  while the surge lasts.
 - Click-to-install entries: Drawing, Video Player (VLC), Remote Desktop (Remmina),
   Task Manager (LXTask), Document Scanner (Simple Scan), CD/DVD Burner (Xfburn),
   and Sudoku. Click normally: fbinstall downloads the required packages
