@@ -155,7 +155,7 @@ APPLICATIONS AND PACKAGES
   a violet lightning bolt and catch the flashing drones while the surge lasts.
 - Click-to-install entries: Drawing, Video Player (VLC), Remote Desktop (Remmina),
   Task Manager (LXTask), Document Scanner (Simple Scan), CD/DVD Burner (Xfburn),
-  Mines and Sudoku. Click normally: fbinstall downloads the required packages
+  and Sudoku. Click normally: fbinstall downloads the required packages
   and launches the app. Subsequent launches open it directly. First use needs
   internet; persistent profiles retain installed applications.
 - Debian APT manages software: apt-get update; apt-get install PACKAGE.

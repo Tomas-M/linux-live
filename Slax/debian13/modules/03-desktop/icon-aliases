@@ -17,7 +17,6 @@ stock_xfburn slax-xfburn
 simple-scan slax-simple-scan
 org.gnome.SimpleScan slax-simple-scan
 com.github.maoschanz.drawing slax-drawing
-org.gnome.Mines slax-gnome-mines
 org.gnome.Sudoku slax-gnome-sudoku
 partition-manager slax-partition-manager
 org.remmina.Remmina slax-remmina

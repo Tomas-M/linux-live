@@ -7,6 +7,7 @@ Linux Live Kit
 Slax
 ----
 
+- Remove the click-to-install Mines entry from the launcher.
 - Add the Games app to the launcher. Choose and play Pulse Breaker, Stack Circuit,
   Prism Shift or Maze Relay from one window. The offline games use vector graphics
   and save personal bests locally. Collect a violet surge in Maze Relay to catch
