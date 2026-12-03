@@ -1,5 +1,17 @@
 #!/bin/sh
 set -e
 
+OUTPUT=/artifacts/04-chromium
 apt-get install --yes --no-install-recommends python3
-python3 build-locales /artifacts/04-chromium/chromium-l10n.deb
+python3 build-locales "$OUTPUT/chromium-l10n.deb"
+
+# Install the browser, sandbox and repacked resources together after this build layer is discarded.
+VERSION=$(dpkg-deb -f "$OUTPUT/chromium-l10n.deb" Version)
+DOWNLOAD=$(mktemp -d)
+chown _apt "$DOWNLOAD"
+(
+   cd "$DOWNLOAD"
+   apt-get download "chromium=$VERSION" "chromium-sandbox=$VERSION"
+)
+mv "$DOWNLOAD/"*.deb "$OUTPUT/"
+rmdir "$DOWNLOAD"
