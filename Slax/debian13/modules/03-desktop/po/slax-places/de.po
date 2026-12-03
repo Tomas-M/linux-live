@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: de\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Von Slax verwendet. Aushängen nicht möglich."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Dateisystemprüfung erforderlich"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Der Dateisystemvorgang ist fehlgeschlagen."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Der festgelegte Einhängepunkt enthält einen ungültigen Pfad."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Der Einhängepunkt muss ein systemeigenes Verzeichnis ohne symbolische Links sein."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Dieses Dateisystem ist nicht mehr verfügbar."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Das Dateisystem wurde geändert oder getrennt. Versuchen Sie es erneut."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Dieses Dateisystem kann hier nicht geändert werden."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Das Dateisystem wurde geändert. Warten Sie auf den aktuellen Eintrag und versuchen Sie es erneut."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Manuelles Aushängen konnte nicht gespeichert werden: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Dateisystem konnte nicht gesperrt werden: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Freigegebener Ordner konnte nicht eingehängt werden: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Ungültige Dateisystemanfrage.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Dateisystem (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Prüfung nötig"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Eingehängt"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Nicht eingehängt"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Prüfung läuft …"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Wird eingehängt …"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Wird ausgehängt …"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Orte"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Geräte"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Cloud-Speicher"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Lesezeichen"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Weitere Orte"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Freigegebene Ordner"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Datenträgerabbilder"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Dateisystem konnte nicht ausgehängt werden"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Dateisystem konnte nicht eingehängt werden"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Kein Zugriff auf das Dateisystem"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Aushängen"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Einhängen"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Zurück"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Vor"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Verlauf"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Zum übergeordneten Ordner"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Zu diesem Ort"

@@ -1,0 +1,260 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-games\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: it\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: games/arcade.c:6
+msgid "Games"
+msgstr "Giochi"
+
+#: games/arcade.c:177
+msgid "Paused"
+msgstr "In pausa"
+
+#: games/arcade.c:177
+msgid "Resume with Space or Esc."
+msgstr "Riprendi con Spazio o Esc."
+
+#: games/arcade.c:177 games/arcade.c:254
+msgid "Resume"
+msgstr "Riprendi"
+
+#: games/arcade.c:180
+msgid "Stage cleared"
+msgstr "Livello superato"
+
+#: games/arcade.c:181
+msgid "Your score carries forward to the next stage."
+msgstr "Il punteggio passa al livello successivo."
+
+#: games/arcade.c:182
+msgid "Continue"
+msgstr "Continua"
+
+#: games/arcade.c:186
+msgid "Game over"
+msgstr "Partita finita"
+
+#: games/arcade.c:187
+msgid "Start a new run to beat your best score."
+msgstr "Inizia una nuova partita per battere il record."
+
+#: games/arcade.c:188
+msgid "Play again"
+msgstr "Rigioca"
+
+#: games/arcade.c:225
+msgid "Unmute (M)"
+msgstr "Attiva audio (M)"
+
+#: games/arcade.c:225
+msgid "Mute (M)"
+msgstr "Silenzia (M)"
+
+#: games/arcade.c:226
+msgid "Games (G)"
+msgstr "Giochi (G)"
+
+#: games/arcade.c:239
+msgid "Score"
+msgstr "Punti"
+
+#: games/arcade.c:241
+msgid "Best"
+msgstr "Record"
+
+#: games/arcade.c:251
+msgid "Controls"
+msgstr "Comandi"
+
+#: games/arcade.c:253
+msgid "Esc: pause  ·  R: new game"
+msgstr "Esc: pausa  ·  R: nuova partita"
+
+#: games/arcade.c:254
+msgid "Pause"
+msgstr "Pausa"
+
+#: games/arcade.c:256
+msgid "New game"
+msgstr "Nuova partita"
+
+#: games/arcade.c:603
+msgid "Choose a game"
+msgstr "Scegli un gioco"
+
+#: games/arcade.c:712
+msgid "Usage: slax-games [GAME]\n"
+msgstr "Uso: slax-games [GAME]\n"
+
+#: games/breaker.c:340 games/relay.c:521
+msgid "Lives"
+msgstr "Vite"
+
+#: games/breaker.c:342
+msgid "Column pulse"
+msgstr "Impulso di colonna"
+
+#: games/breaker.c:343
+msgid "Ready"
+msgstr "Pronto"
+
+#: games/breaker.c:345
+msgid "Floor shield active"
+msgstr "Scudo inferiore attivo"
+
+#: games/breaker.c:345
+msgid "Wide paddle active"
+msgstr "Barra allargata"
+
+#: games/breaker.c:345
+msgid "Chain"
+msgstr "Serie"
+
+#: games/breaker.c:368
+msgid "Pulse Breaker"
+msgstr "Pulse Breaker"
+
+#: games/breaker.c:368
+msgid "Wave"
+msgstr "Ondata"
+
+#: games/breaker.c:369
+msgid "Break blocks, catch boosts and fire a charged pulse."
+msgstr "Rompi i blocchi, raccogli i bonus e spara un impulso carico."
+
+#: games/breaker.c:370
+msgid "Mouse / ← →   Move paddle\nSpace / click   Serve\nX   Fire charged pulse\n+  Wide    2  Split    S  Shield"
+msgstr "Mouse / ← →   Sposta la barra\nSpazio / clic   Lancia la pallina\nX   Spara l’impulso\n+  Allarga   2  Sdoppia   S  Scudo"
+
+#: games/circuit.c:367
+msgid "Held piece"
+msgstr "Pezzo in riserva"
+
+#: games/circuit.c:370
+msgid "Used this turn"
+msgstr "Già usato nel turno"
+
+#: games/circuit.c:370
+msgid "Click or press C"
+msgstr "Clic o tasto C"
+
+#: games/circuit.c:373
+msgid "Next pieces"
+msgstr "Prossimi pezzi"
+
+#: games/circuit.c:386
+msgid "Rows cleared"
+msgstr "Righe eliminate"
+
+#: games/circuit.c:391
+msgid "Overload"
+msgstr "Sovraccarico"
+
+#: games/circuit.c:392
+msgid "Click / X"
+msgstr "Clic / X"
+
+#: games/circuit.c:394
+msgid "Clear streak"
+msgstr "Serie di righe"
+
+#: games/circuit.c:443
+msgid "Stack Circuit"
+msgstr "Stack Circuit"
+
+#: games/circuit.c:443
+msgid "Level"
+msgstr "Livello"
+
+#: games/circuit.c:444
+msgid "Fit falling pieces together and overload crowded rows."
+msgstr "Incastra i pezzi che cadono e usa il sovraccarico per liberare le righe affollate."
+
+#: games/circuit.c:445
+msgid "Mouse / ← →   Move\nRight click / ↑ / Z   Rotate\nLeft click / Space   Drop\nWheel down / ↓   Lower\nHeld piece / C   Hold\nOverload / X   Clear row"
+msgstr "Mouse / ← →   Sposta\nClic destro / ↑ / Z   Ruota\nClic sinistro / Spazio   Lascia cadere\nRotella giù / ↓   Abbassa\nPezzo in riserva / C   Metti in riserva\nSovraccarico / X   Elimina una riga"
+
+#: games/prism.c:391
+msgid "Moves left"
+msgstr "Mosse rimaste"
+
+#: games/prism.c:393
+msgid "Targets"
+msgstr "Obiettivi"
+
+#: games/prism.c:400
+#, c-format
+msgid "Cascade ×%u"
+msgstr "Cascata ×%u"
+
+#: games/prism.c:401
+msgid "Board reshuffled"
+msgstr "Griglia rimescolata"
+
+#: games/prism.c:401
+msgid "H to show a hint"
+msgstr "H mostra un aiuto"
+
+#: games/prism.c:474
+msgid "Prism Shift"
+msgstr "Prism Shift"
+
+#: games/prism.c:474
+msgid "Stage"
+msgstr "Livello"
+
+#: games/prism.c:475
+msgid "Swap colorful prisms, build cascades and meet both targets."
+msgstr "Scambia i prismi colorati, crea cascate e raggiungi entrambi gli obiettivi."
+
+#: games/prism.c:476
+msgid "Click / drag   Swap prisms\nArrows   Move selection\nEnter   Select or swap\nH   Hint\n4 in a line   Beam\n5 in a line   Burst"
+msgstr "Clic / trascina   Scambia prismi\nFrecce   Sposta selezione\nInvio   Seleziona o scambia\nH   Aiuto\n4 in fila   Raggio\n5 in fila   Esplosione"
+
+#: games/relay.c:514
+msgid "Relays found"
+msgstr "Relè trovati"
+
+#: games/relay.c:514
+msgid "Exit unlocked"
+msgstr "Uscita sbloccata"
+
+#: games/relay.c:516
+msgid "Dash charge"
+msgstr "Carica scatto"
+
+#: games/relay.c:518
+#, c-format
+msgid "Surge %us"
+msgstr "Potenziamento %u s"
+
+#: games/relay.c:519
+msgid "Surge"
+msgstr "Potenziamento"
+
+#: games/relay.c:521
+msgid "Shield active"
+msgstr "Scudo attivo"
+
+#: games/relay.c:593
+msgid "Maze Relay"
+msgstr "Maze Relay"
+
+#: games/relay.c:593
+msgid "Maze"
+msgstr "Labirinto"
+
+#: games/relay.c:594
+msgid "Find relays to unlock the exit. Use a surge to catch drones."
+msgstr "Trova i relè per sbloccare l’uscita. Con il potenziamento puoi catturare i droni."
+
+#: games/relay.c:595
+msgid "Click   Move to target\nArrows / WASD   Steer\nSpace / right click   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones"
+msgstr "Clic   Vai al punto\nFrecce / WASD   Direzione\nSpazio / clic destro   Scatto\nOro   Relè\nBlu   Ricarica\nVerde   Scudo\nViola   Cattura droni"

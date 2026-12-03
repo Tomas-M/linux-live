@@ -15,9 +15,9 @@ static const char *repair_tool(const char *filesystem)
 /* Keep repair availability and Windows guidance identical for both entry points. */
 static const char *repair_error(const char *filesystem, const char *uuid)
 {
-   if (!uuid || !*uuid) return "Slax could not identify the filesystem safely. Check the drive from another system.";
-   if (!g_strcmp0(filesystem,"ntfs") || !g_strcmp0(filesystem,"ntfs3")) return "Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it.";
-   if (!repair_tool(filesystem)) return "Automatic repair is not available for this filesystem.";
+   if (!uuid || !*uuid) return N_("Slax could not identify the filesystem safely. Check the drive from another system.");
+   if (!g_strcmp0(filesystem,"ntfs") || !g_strcmp0(filesystem,"ntfs3")) return N_("Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it.");
+   if (!repair_tool(filesystem)) return N_("Automatic repair is not available for this filesystem.");
    return "";
 }
 
@@ -76,7 +76,7 @@ static JsonObject *repair_place(const char *id, GError **error)
       if (match) break;
    }
    g_variant_unref(places);
-   if (!result) fail(error,ESTALE,"This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again.");
+   if (!result) fail(error,ESTALE,N_("This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again."));
    return result;
 }
 
@@ -94,7 +94,7 @@ static int repair_check(const char *tool, const char *option, int device, int lo
    if (!process) return -1;
    gboolean ok=g_subprocess_wait(process,NULL,error);
    int code=ok && g_subprocess_get_if_exited(process) ? g_subprocess_get_exit_status(process) : -1;
-   if (ok && code<0) fail(error,EIO,"The filesystem checker was interrupted. The drive remains blocked.");
+   if (ok && code<0) fail(error,EIO,N_("The filesystem checker was interrupted. The drive remains blocked."));
    dprintf(log,"\nChecker exit status: %d\n",code); g_object_unref(process); return code;
 }
 
@@ -109,7 +109,7 @@ static int repair_directory(const char *mount, const char *relative, GError **er
       int child=openat(fd,*part,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC); close(fd); fd=child;
    }
    g_strfreev(parts);
-   if (fd<0) fail(error,ESTALE,"The saved-changes directory is missing or linked. The drive remains blocked.");
+   if (fd<0) fail(error,ESTALE,N_("The saved-changes directory is missing or linked. The drive remains blocked."));
    return fd;
 }
 
@@ -119,7 +119,7 @@ static gboolean repair_identity(int fd, const char *device, const char *uuid, co
    struct stat pinned,current;
    gboolean same=!fstat(fd,&pinned) && !stat(device,&current) && S_ISBLK(current.st_mode);
    if (same) same=pinned.st_rdev==current.st_rdev && pinned.st_ino==current.st_ino && pinned.st_dev==current.st_dev;
-   if (!same) return fail(error,ESTALE,"The selected drive changed or was disconnected.");
+   if (!same) return fail(error,ESTALE,N_("The selected drive changed or was disconnected."));
    const char *argv[]={"/sbin/blkid","-p","-o","export","/proc/self/fd/198",NULL};
    char *output=command_at(argv,fd,error);
    if (!output) return FALSE;
@@ -130,7 +130,7 @@ static gboolean repair_identity(int fd, const char *device, const char *uuid, co
       if (g_str_has_prefix(*line,"TYPE=")) same_type=!strcmp(*line+5,filesystem);
    }
    g_strfreev(lines); g_free(output);
-   return same_uuid && same_type ? TRUE : fail(error,ESTALE,"The selected filesystem was replaced or cannot be identified.");
+   return same_uuid && same_type ? TRUE : fail(error,ESTALE,N_("The selected filesystem was replaced or cannot be identified."));
 }
 
 /* Hold the parent disk's standard lock, shared by udev and Slax's automounter. */
@@ -148,7 +148,7 @@ static int repair_lock(dev_t number, GArray *locks, GError **error)
       if (!fstat(fd,&current) && !fstat(g_array_index(locks,int,i),&held) && current.st_rdev==held.st_rdev)
       { close(fd); return dup(g_array_index(locks,int,i)); }
    if (fd<0 || flock(fd,LOCK_EX|LOCK_NB))
-   { if (fd>=0) close(fd); fail(error,EBUSY,"Another disk operation is using this drive. Try again after it finishes."); return -1; }
+   { if (fd>=0) close(fd); fail(error,EBUSY,N_("Another disk operation is using this drive. Try again after it finishes.")); return -1; }
    return fd;
 }
 
@@ -198,7 +198,7 @@ static gboolean repair_flush(GError **error)
    gboolean ok=root>=0 && !fstatvfs(root,&status);
    if (ok) ok=!(status.f_flag&ST_RDONLY) && !syncfs(root);
    if (root>=0) close(root);
-   return ok || fail(error,EIO,"The filesystem reported a writeback error. The drive remains blocked.");
+   return ok || fail(error,EIO,N_("The filesystem reported a writeback error. The drive remains blocked."));
 }
 
 /* Verify the native clean state of the pinned device after checking or closing it. */
@@ -212,7 +212,7 @@ static gboolean repair_inspect(int fd, const char *filesystem, GError **error)
 static JsonObject *repair_filesystem(const char *id, gboolean btrfs_repair, GError **error)
 {
    JsonObject *recovery=id ? repair_place(id,error) : repair_state();
-   if (!recovery) { if (!error || !*error) fail(error,ENOENT,"There is no recorded drive to check."); return NULL; }
+   if (!recovery) { if (!error || !*error) fail(error,ENOENT,N_("There is no recorded drive to check.")); return NULL; }
    if (!boolean(recovery,"canRepair")) { fail(error,ENOTSUP,string(recovery,"error")); json_object_unref(recovery); return NULL; }
    const char *device=string(recovery,"device"),*filesystem=string(recovery,"filesystem"),*tool=repair_tool(filesystem);
    gboolean interrupted=json_object_has_member(recovery,"issue");
@@ -230,7 +230,7 @@ static JsonObject *repair_filesystem(const char *id, gboolean btrfs_repair, GErr
    char *kind=read_file(BOOT "/kind",NULL);
    gboolean ram=kind && !strcmp(g_strchomp(kind),"ram");
    gboolean active_changes=!ram || (active_path && *active_path);
-   if (ok && interrupted && active_changes) ok=fail(error,EBUSY,"Filesystem repair is available only while changes are in RAM.");
+   if (ok && interrupted && active_changes) ok=fail(error,EBUSY,N_("Filesystem repair is available only while changes are in RAM."));
    g_free(kind);
    if (ok && btrfs)
    {
@@ -243,13 +243,13 @@ static JsonObject *repair_filesystem(const char *id, gboolean btrfs_repair, GErr
    {
       int member=open(paths[i],O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_NOFOLLOW); struct stat st;
       if (member<0 || fstat(member,&st) || !S_ISBLK(st.st_mode))
-      { if (member>=0) close(member); ok=fail(error,ENODEV,"A filesystem device is unavailable."); break; }
+      { if (member>=0) close(member); ok=fail(error,ENODEV,N_("A filesystem device is unavailable.")); break; }
       g_array_append_val(devices,member);
       int lock=repair_lock(st.st_rdev,locks,error); ok=lock>=0;
       if (ok) g_array_append_val(locks,lock);
       if (!strcmp(paths[i],device)) fd=member;
    }
-   if (ok && fd<0) ok=fail(error,ESTALE,"The selected drive is missing from its filesystem.");
+   if (ok && fd<0) ok=fail(error,ESTALE,N_("The selected drive is missing from its filesystem."));
    if (ok && id)
    {
       /* A replacement device must not inherit an approval for the previous catalogue entry. */
@@ -265,14 +265,14 @@ static JsonObject *repair_filesystem(const char *id, gboolean btrfs_repair, GErr
       char **lines=g_strsplit(output ? output : "","\n",-1);
       for (char **line=lines;*line;line++) if (g_str_has_prefix(*line,"num_devices")) total=g_ascii_strtoull(*line+11,NULL,10);
       g_strfreev(lines); g_free(output);
-      if (ok && (!total || total!=devices->len)) ok=fail(error,ENODEV,"Btrfs members are missing or ambiguous. Connect every member before checking this filesystem.");
+      if (ok && (!total || total!=devices->len)) ok=fail(error,ENODEV,N_("Btrfs members are missing or ambiguous. Connect every member before checking this filesystem."));
    }
    while (ok)
    {
       char *path=repair_mount(devices);
       if (!path) break;
-      if (!interrupted) ok=fail(error,EBUSY,"The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes.");
-      else if (umount(path)) ok=fail(error,EBUSY,"The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first.");
+      if (!interrupted) ok=fail(error,EBUSY,N_("The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."));
+      else if (umount(path)) ok=fail(error,EBUSY,N_("The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."));
       g_free(path);
    }
    if (ok) ok=repair_members(devices,paths,uuid,filesystem,error);
@@ -315,9 +315,9 @@ static JsonObject *repair_filesystem(const char *id, gboolean btrfs_repair, GErr
       ok=ok && completed;
       if (ok && fsync(fd)) ok=fail(error,errno,g_strerror(errno));
       if (ok) ok=repair_check(tool,ext ? "-fn" : "-n",fd,log,error)==0;
-      if (!ok && (!error || !*error)) fail(error,EIO,"The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report.");
+      if (!ok && (!error || !*error)) fail(error,EIO,N_("The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report."));
    }
-   if (!ok && (!error || !*error)) fail(error,EIO,"The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report.");
+   if (!ok && (!error || !*error)) fail(error,EIO,N_("The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report."));
    if (ok) ok=repair_members(devices,paths,uuid,filesystem,error);
    if (ok && !needs_repair)
    {
@@ -325,7 +325,7 @@ static JsonObject *repair_filesystem(const char *id, gboolean btrfs_repair, GErr
       if (ok)
       {
          mounted_here=repair_attach(fd,filesystem);
-         ok=mounted_here ? repair_flush(error) : fail(error,errno,"The checked filesystem could not be mounted. The drive remains blocked.");
+         ok=mounted_here ? repair_flush(error) : fail(error,errno,N_("The checked filesystem could not be mounted. The drive remains blocked."));
       }
    }
    if (ok && !needs_repair && *relative)
@@ -347,7 +347,7 @@ static JsonObject *repair_filesystem(const char *id, gboolean btrfs_repair, GErr
          const char *argv[]={"/run/initramfs/persistence","open","/proc/self/fd/198",NULL};
          char *output=folder>=0 ? command_at(argv,folder,NULL) : NULL; g_free(output); if (folder>=0) close(folder);
       }
-      if (ok) ok=fail(error,EBUSY,"The repaired filesystem could not be closed. Restart only after resolving the storage error.");
+      if (ok) ok=fail(error,EBUSY,N_("The repaired filesystem could not be closed. Restart only after resolving the storage error."));
    }
    if (ok && !needs_repair)
    {
@@ -367,9 +367,9 @@ static JsonObject *repair_filesystem(const char *id, gboolean btrfs_repair, GErr
       }
    if (log>=0)
    {
-      const char *status="Final check passed. You can mount the drive in File Manager.";
+      const char *status=N_("Final check passed. You can mount the drive in File Manager.");
       if (needs_repair) status="Read-only check failed. The filesystem remains blocked; no repair was attempted.";
-      if (!ok) status=error && *error ? (*error)->message : "The check failed. The filesystem remains blocked.";
+      if (!ok) status=error && *error ? (*error)->message : N_("The check failed. The filesystem remains blocked.");
       dprintf(log,"\n%s\n",status); close(log);
    }
    g_array_unref(devices); g_array_unref(locks); g_strfreev(paths); g_free(listing); g_free(uuid); g_free(relative);

@@ -1,6 +1,6 @@
 /* Shared layout and input method selector for the tray and greeter. */
 #include "fbkeyboard.h"
-#include "cnjp/mode.h"
+#include "cjk/mode.h"
 #include <gtk/gtkx.h>
 #include <gdk/gdkx.h>
 #include <X11/Xatom.h>
@@ -25,14 +25,15 @@
 #define FBKEYBOARD_MENU "/usr/share/slax/keyboard-menu.ini"
 #endif
 
-typedef struct { char *locale, *code; gboolean available; } Layout;
+enum { MAX_LAYOUT_CHOICES=4 };
+typedef struct { char *locale, *code; gboolean available; GtkWidget *entry, *check; } Layout;
 static GArray *layouts;
-static Layout *language, *startup_layout;
+static Layout *language, *startup_layout, *last_layout;
 static GKeyFile *menu_labels;
 static Display *display;
 static Atom command_atom, rules_atom;
 static GtkWidget *tray, *label, *popup, *body, *items;
-static GtkWidget *language_entry, *english_check, *language_check, *methods, *method_checks[MODE_COUNT];
+static GtkWidget *methods, *method_checks[MODE_COUNT];
 static Atom tray_selection, manager_atom, method_atom, method_selection;
 static int selection_event=-1, input_opcode;
 static enum Mode mode, pending_mode;
@@ -57,6 +58,32 @@ static Layout *find_language(const char *locale)
         }
     }
     return &g_array_index(layouts, Layout, 0);
+}
+
+/* Offer the extra direct layouts in an English desktop session. */
+static guint layout_choices(Layout *session, Layout *choices[MAX_LAYOUT_CHOICES])
+{
+    choices[0]=&g_array_index(layouts, Layout, 0);
+    if (session==choices[0] && !greeter)
+    {
+        choices[1]=find_language("de_DE");
+        choices[2]=find_language("fr_FR");
+        choices[3]=find_language("es_ES");
+        return MAX_LAYOUT_CHOICES;
+    }
+    if (session==choices[0] || locale_mode(session->locale)!=DIRECT) return 1;
+    choices[1]=session;
+    return 2;
+}
+
+/* Restrict explicit selections to the same layouts as the tray. */
+static Layout *layout_choice(Layout *session, const char *code)
+{
+    Layout *choices[MAX_LAYOUT_CHOICES];
+    guint count=layout_choices(session, choices);
+    for (guint i=0; i<count; i++)
+        if (!strcmp(code, choices[i]->code)) return choices[i];
+    return NULL;
 }
 
 #ifndef FBKEYBOARD_EMBEDDED
@@ -133,7 +160,7 @@ static void load_layouts(void)
         if (!**line || **line=='#') continue;
         g_auto(GStrv) fields=g_strsplit(*line, "\t", 5);
         if (g_strv_length(fields)!=5) g_error("Invalid sign-in language catalog.");
-        Layout entry={g_strdup(fields[0]), g_strdup(fields[4]), TRUE};
+        Layout entry={.locale=g_strdup(fields[0]), .code=g_strdup(fields[4]), .available=TRUE};
         g_array_append_val(layouts, entry);
     }
 }
@@ -149,16 +176,16 @@ static void draw_label(void)
 {
     if (!label) return;
     gboolean direct=mode==DIRECT || direct_indicator;
-    gboolean english=!strcmp(current_layout, "us");
     g_autofree char *code=layout_abbreviation(current_layout);
     gtk_label_set_text(GTK_LABEL(label), direct ? code : input_methods[mode].label);
-    if (english_check) gtk_widget_set_opacity(english_check, direct && english);
-    if (language_entry)
+    for (guint i=0; i<layouts->len; i++)
     {
-        gboolean visible=fonts_ready && language->available;
-        gtk_widget_set_no_show_all(language_entry, !visible);
-        gtk_widget_set_visible(language_entry, visible);
-        gtk_widget_set_opacity(language_check, direct && !strcmp(current_layout, language->code));
+        Layout *entry=&g_array_index(layouts, Layout, i);
+        if (!entry->entry) continue;
+        gboolean visible=i==0 || (fonts_ready && entry->available);
+        gtk_widget_set_no_show_all(entry->entry, !visible);
+        gtk_widget_set_visible(entry->entry, visible);
+        gtk_widget_set_opacity(entry->check, direct && !strcmp(current_layout, entry->code));
     }
     if (methods)
     {
@@ -183,6 +210,13 @@ static char *menu_text(const char *key)
     return text ? text : g_key_file_get_string(menu_labels, "en_US", key, NULL);
 }
 
+/* Name the local keyboard in the session language and the English choices by code. */
+static const char *layout_menu_key(const Layout *entry)
+{
+    if (!strcmp(entry->code, "us")) return "english";
+    return entry==language ? "keyboard" : entry->code;
+}
+
 /* Keep the indicator's tooltip clear of its open menu. */
 static gboolean keyboard_tooltip(GtkWidget *widget, int x, int y, gboolean keyboard, GtkTooltip *tip, gpointer data)
 {
@@ -190,8 +224,11 @@ static gboolean keyboard_tooltip(GtkWidget *widget, int x, int y, gboolean keybo
     if (popup && gtk_widget_get_visible(popup)) return FALSE;
     const char *key=NULL;
     if (mode!=DIRECT) key=input_methods[mode].translation_key;
-    else if (!strcmp(current_layout, "us")) key="english";
-    else if (!strcmp(current_layout, language->code)) key="keyboard";
+    else
+    {
+        Layout *entry=layout_choice(language, current_layout);
+        if (entry) key=layout_menu_key(entry);
+    }
     g_autofree char *name=key ? menu_text(key) : NULL;
     gtk_tooltip_set_text(tip, name ? name : current_layout);
     return TRUE;
@@ -261,10 +298,11 @@ static gboolean apply_layout(Layout *entry)
     return TRUE;
 }
 
-/* Select either English or the current session's direct layout. */
+/* Remember the last direct layout selected in the session. */
 static gboolean select_layout(Layout *entry)
 {
     if (!apply_layout(entry)) return FALSE;
+    if (strcmp(entry->code, "us")) last_layout=entry;
     startup_layout=NULL;
     request_mode(DIRECT, FALSE);
     return TRUE;
@@ -280,7 +318,9 @@ static void toggle_layout(void)
     }
     else
     {
-        Layout *next=!strcmp(current_layout, "us") ? language : english;
+        Layout *alternate=language;
+        if (language==english && last_layout && !greeter) alternate=last_layout;
+        Layout *next=!strcmp(current_layout, "us") ? alternate : english;
         if (strcmp(current_layout, next->code)) select_layout(next);
     }
 }
@@ -384,9 +424,8 @@ static gboolean x_events(GIOChannel *channel, GIOCondition condition, gpointer d
         else if (event.type==ClientMessage && event.xclient.message_type==command_atom)
         {
             char *code=XGetAtomName(display, event.xclient.data.l[0]);
-            Layout *english=&g_array_index(layouts, Layout, 0);
-            if (code && !strcmp(code, english->code)) select_layout(english);
-            else if (code && !strcmp(code, language->code)) select_layout(language);
+            Layout *entry=code ? layout_choice(language, code) : NULL;
+            if (entry) select_layout(entry);
             XFree(code);
         }
         else if (event.type==ClientMessage && event.xclient.message_type==manager_atom &&
@@ -567,7 +606,12 @@ static void tray_destroyed(GtkWidget *widget, gpointer data)
     (void)widget; (void)data;
     if (popup) gtk_widget_destroy(popup);
     g_clear_object(&bubble_style);
-    tray=label=popup=body=items=methods=language_entry=english_check=language_check=NULL;
+    tray=label=popup=body=items=methods=NULL;
+    for (guint i=0; i<layouts->len; i++)
+    {
+        Layout *entry=&g_array_index(layouts, Layout, i);
+        entry->entry=entry->check=NULL;
+    }
     memset(method_checks, 0, sizeof(method_checks));
 }
 
@@ -618,28 +662,27 @@ static void build_keyboard_menu(void)
     gtk_container_add(GTK_CONTAINER(popup), body);
     items=gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_container_add(GTK_CONTAINER(body), items);
-    Layout *english=&g_array_index(layouts, Layout, 0);
-    GtkWidget *entry=choice_button("EN", "english", &english_check);
-    g_signal_connect(entry, "clicked", G_CALLBACK(menu_select), english);
-    gtk_box_pack_start(GTK_BOX(items), entry, FALSE, FALSE, 0);
+    Layout *choices[MAX_LAYOUT_CHOICES];
+    guint count=layout_choices(language, choices);
+    for (guint i=0; i<count; i++)
+    {
+        Layout *entry=choices[i];
+        g_autofree char *code=layout_abbreviation(entry->code);
+        entry->entry=choice_button(code, layout_menu_key(entry), &entry->check);
+        g_signal_connect(entry->entry, "clicked", G_CALLBACK(menu_select), entry);
+        gtk_box_pack_start(GTK_BOX(items), entry->entry, FALSE, FALSE, 0);
+    }
     if (locale_mode(language->locale)!=DIRECT)
     {
         methods=gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
         for (enum Mode item=JAPANESE; item<MODE_COUNT; item++)
         {
             const InputMethod *method=&input_methods[item];
-            entry=choice_button(method->label, method->translation_key, &method_checks[item]);
+            GtkWidget *entry=choice_button(method->label, method->translation_key, &method_checks[item]);
             g_signal_connect(entry, "clicked", G_CALLBACK(method_select), GINT_TO_POINTER(item));
             gtk_box_pack_start(GTK_BOX(methods), entry, FALSE, FALSE, 0);
         }
         gtk_box_pack_start(GTK_BOX(items), methods, FALSE, FALSE, 0);
-    }
-    else if (language!=english)
-    {
-        g_autofree char *code=layout_abbreviation(language->code);
-        language_entry=choice_button(code, "keyboard", &language_check);
-        g_signal_connect(language_entry, "clicked", G_CALLBACK(menu_select), language);
-        gtk_box_pack_start(GTK_BOX(items), language_entry, FALSE, FALSE, 0);
     }
     gtk_widget_show_all(body);
     draw_label();
@@ -814,9 +857,8 @@ int main(int argc, char **argv)
     if (argc==3 && !strcmp(argv[1], "--select"))
     {
         check_layout_fonts();
-        Layout *entry=find_language(session_locale());
-        gboolean allowed=!strcmp(argv[2], "us") || (entry->available && !strcmp(argv[2], entry->code));
-        if (!allowed || !owner) { g_printerr("This layout is unavailable in the current session.\n"); return 1; }
+        Layout *entry=layout_choice(find_language(session_locale()), argv[2]);
+        if (!entry || !entry->available || !owner) { g_printerr("This layout is unavailable in the current session.\n"); return 1; }
         XEvent event={0};
         event.xclient.type=ClientMessage;
         event.xclient.window=owner;

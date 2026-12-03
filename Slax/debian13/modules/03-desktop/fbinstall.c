@@ -1,15 +1,17 @@
-/* Build: cc -Os -s -o fbinstall fbinstall.c $(pkg-config --cflags --libs gtk+-2.0)
+/* Build: cc -Os -s -o fbinstall fbinstall.c $(pkg-config --cflags --libs gtk+-2.0 gio-unix-2.0)
  * Usage: fbinstall [--user guest] APP_ID ICON NAME "PACKAGE..." "COMMAND [ARGUMENT...]" [ARGUMENT...]
  * APP_ID is the desktop entry ID without the .desktop suffix.
  * Commands use shell quoting for arguments, but are executed without a shell.
  */
 #include <gtk/gtk.h>
+#include <gio/gdesktopappinfo.h>
 #include <glib-unix.h>
 #include <errno.h>
 #include <signal.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include "ui-translations.h"
 
 static GtkWidget *window, *progress, *status_label, *message_label;
 static gchar **packages, **command;
@@ -40,8 +42,8 @@ static gboolean close_install(GtkWidget *widget, GdkEvent *event, gpointer data)
     if (!apt_child) gtk_main_quit();
     else
     {
-        gtk_window_set_title(GTK_WINDOW(window), "Closing after current operation");
-        gtk_label_set_text(GTK_LABEL(message_label), "This window will close when the current package operation finishes.");
+        gtk_window_set_title(GTK_WINDOW(window), _("Closing after current operation"));
+        gtk_label_set_text(GTK_LABEL(message_label), _("This window will close when the current package operation finishes."));
         gtk_widget_set_sensitive(gtk_dialog_get_content_area(GTK_DIALOG(window)), FALSE);
     }
     return TRUE;
@@ -73,7 +75,7 @@ static void launch_command(void)
 static void show_error(const gchar *message)
 {
     GtkWidget *dialog=gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, "%s", message);
-    gtk_window_set_title(GTK_WINDOW(dialog), "Installation error");
+    gtk_window_set_title(GTK_WINDOW(dialog), _("Installation error"));
     gtk_window_set_gravity(GTK_WINDOW(dialog), GDK_GRAVITY_CENTER);
     gtk_window_set_position(GTK_WINDOW(dialog), GTK_WIN_POS_CENTER_ALWAYS);
     if (window) gtk_widget_hide(window);
@@ -125,7 +127,7 @@ static gboolean read_output(GIOChannel *channel, GIOCondition condition, gpointe
                 if (phase==INSTALL && (package_status || download_status))
                 {
                     gdouble percent=g_ascii_strtod(fields[2], NULL);
-                    gchar *text=g_strdup_printf("%s: %.0f%%", package_status ? "Installing" : "Downloading", percent);
+                    gchar *text=g_strdup_printf(_("%s: %.0f%%"), package_status ? _("Installing") : _("Downloading"), percent);
                     if (pulse_timer) g_source_remove(pulse_timer);
                     pulse_timer=0;
                     gtk_progress_bar_set_fraction(GTK_PROGRESS_BAR(progress), CLAMP(percent/100, 0, 1));
@@ -189,7 +191,7 @@ static void apt_finished(GPid pid, gint status, gpointer data)
             }
         }
         g_string_append_printf(output, "\n%s\n", error->message);
-        show_error(phase==UPDATE ? "Could not update package lists." : "Package installation failed.");
+        show_error(phase==UPDATE ? _("Could not update package lists.") : _("Package installation failed."));
         g_error_free(error);
         gtk_main_quit();
         return;
@@ -203,7 +205,7 @@ static void apt_finished(GPid pid, gint status, gpointer data)
         return;
     }
     launch_command();
-    gchar *message=g_strdup_printf("Could not start %s: %s", command[0], g_strerror(errno));
+    gchar *message=g_strdup_printf(_("Could not start %s: %s"), command[0], g_strerror(errno));
     show_error(message);
     g_free(message);
     gtk_main_quit();
@@ -247,8 +249,8 @@ static gboolean start_apt(gpointer data)
     g_ptr_array_add(arguments, NULL);
     g_string_truncate(output, 0);
     gtk_progress_bar_set_fraction(GTK_PROGRESS_BAR(progress), 0);
-    gtk_progress_bar_set_text(GTK_PROGRESS_BAR(progress), phase==UPDATE ? "Updating package lists..." : "Preparing installation...");
-    gtk_label_set_text(GTK_LABEL(status_label), "Please wait...");
+    gtk_progress_bar_set_text(GTK_PROGRESS_BAR(progress), phase==UPDATE ? _("Updating package lists…") : _("Preparing installation…"));
+    gtk_label_set_text(GTK_LABEL(status_label), _("Please wait…"));
     if (pipe(status_pipe)!=0)
     {
         show_error(g_strerror(errno));
@@ -290,6 +292,7 @@ static gboolean start_apt(gpointer data)
 /* Create the GTK2 installer window and start installation without confirmation. */
 int main(int argc, char **argv)
 {
+    slax_ui_translations("fbinstall");
     GError *error=NULL;
     GdkPixbuf *icon;
     if (argc>2 && g_str_equal(argv[1], "--user") && g_str_equal(argv[2], "guest"))
@@ -300,7 +303,7 @@ int main(int argc, char **argv)
     }
     if (argc<6)
     {
-        fprintf(stderr, "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n");
+        fputs(_("Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"), stderr);
         return 2;
     }
     /* Shared helper classes would match an arbitrary installer desktop entry. */
@@ -319,14 +322,15 @@ int main(int argc, char **argv)
     {
         g_free(program);
         launch_command();
-        fprintf(stderr, "Could not start %s: %s\n", command[0], g_strerror(errno));
+        g_autofree char *message=g_strdup_printf(_("Could not start %s: %s"), command[0], g_strerror(errno));
+        fprintf(stderr, "%s\n", message);
         return 1;
     }
     gtk_init(NULL, NULL);
     gdk_set_program_class(argv[1]);
     if (geteuid()!=0)
     {
-        show_error("Package installation requires root privileges.");
+        show_error(_("Package installation requires root privileges."));
         return 1;
     }
     if (!g_shell_parse_argv(argv[4], NULL, &packages, &error))
@@ -345,7 +349,7 @@ int main(int argc, char **argv)
     }
     window=gtk_dialog_new();
     gtk_dialog_set_has_separator(GTK_DIALOG(window), FALSE);
-    gtk_window_set_title(GTK_WINDOW(window), "Installing software");
+    gtk_window_set_title(GTK_WINDOW(window), _("Installing software"));
     /* Keep the window frame centered as progress text changes its size. */
     gtk_window_set_gravity(GTK_WINDOW(window), GDK_GRAVITY_CENTER);
     gtk_window_set_position(GTK_WINDOW(window), GTK_WIN_POS_CENTER_ALWAYS);
@@ -358,12 +362,16 @@ int main(int argc, char **argv)
     GtkWidget *box=gtk_vbox_new(FALSE, 12);
     GtkWidget *header=gtk_hbox_new(FALSE, 16);
     GtkWidget *image=gtk_image_new_from_pixbuf(icon);
-    gchar *message=g_strdup_printf("%s will be downloaded and installed, please wait...", argv[3]);
+    g_autofree char *desktop_id=g_strconcat(argv[1], ".desktop", NULL);
+    g_autoptr(GDesktopAppInfo) app=g_desktop_app_info_new(desktop_id);
+    const gchar *name=app ? g_app_info_get_display_name(G_APP_INFO(app)) : argv[3];
+    gchar *message=g_strdup_printf(_("Downloading and installing %s…"), name);
     message_label=gtk_label_new(message);
     g_free(message);
     g_object_unref(icon);
     gtk_widget_set_size_request(image, 64, 64);
     gtk_label_set_line_wrap(GTK_LABEL(message_label), TRUE);
+    gtk_label_set_line_wrap_mode(GTK_LABEL(message_label), PANGO_WRAP_WORD_CHAR);
     gtk_misc_set_alignment(GTK_MISC(message_label), 0, 0.5);
     gtk_widget_set_size_request(message_label, 320, -1);
     gtk_box_pack_start(GTK_BOX(header), image, FALSE, FALSE, 0);
@@ -371,6 +379,7 @@ int main(int argc, char **argv)
     gtk_box_pack_start(GTK_BOX(box), header, FALSE, FALSE, 0);
     status_label=gtk_label_new("");
     gtk_label_set_line_wrap(GTK_LABEL(status_label), TRUE);
+    gtk_label_set_line_wrap_mode(GTK_LABEL(status_label), PANGO_WRAP_WORD_CHAR);
     gtk_label_set_width_chars(GTK_LABEL(status_label), 48);
     gtk_misc_set_alignment(GTK_MISC(status_label), 0, 0.5);
     gtk_box_pack_start(GTK_BOX(box), status_label, FALSE, FALSE, 0);

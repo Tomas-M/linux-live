@@ -1,0 +1,990 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-status\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: ro\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-status.c:140
+msgid "Initial state"
+msgstr "Stare inițială"
+
+#: slax-status.c:141
+msgid "Saved on restart"
+msgstr "Salvată la repornire"
+
+#: slax-status.c:294 slax-status.c:328
+msgid "The storage service returned an invalid reply."
+msgstr "Serviciul de stocare a returnat un răspuns nevalid."
+
+#: slax-status.c:322
+msgid "The storage service closed the connection."
+msgstr "Serviciul de stocare a închis conexiunea."
+
+#: slax-status.c:376
+msgid "The restart request could not be cancelled. Do not restart until the storage problem is resolved."
+msgstr "Cererea de repornire nu a putut fi anulată. Reporniți numai după ce rezolvați problema de stocare."
+
+#: slax-status.c:376
+msgid "Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged."
+msgstr "Slax nu a repornit. Restaurarea solicitată a fost anulată. Opțiunea „Păstrează modificările după repornire” rămâne neschimbată."
+
+#: slax-status.c:378 slax-status.c:1389
+msgid "Cannot restart Slax"
+msgstr "Slax nu poate fi repornit"
+
+#: slax-status.c:384
+msgid "Cannot check filesystem"
+msgstr "Sistemul de fișiere nu poate fi verificat"
+
+#: slax-status.c:385
+msgid "The action could not be completed"
+msgstr "Acțiunea nu a putut fi terminată"
+
+#: slax-status.c:543 slax-status.c:724 slax-status.c:1259
+msgid "Loading…"
+msgstr "Se încarcă…"
+
+#: slax-status.c:571 slax-status.c:574
+msgid "Keep changes after restart"
+msgstr "Păstrează modificările după repornire"
+
+#: slax-status.c:592
+msgid "Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup."
+msgstr "La următoarea pornire, Slax va relua lucrul de unde ați rămas, cu modificările acestei sesiuni."
+
+#: slax-status.c:593
+msgid "Next time Slax starts, it will return to the state it started from at the beginning of this session."
+msgstr "La următoarea pornire, Slax va reveni la starea de la începutul acestei sesiuni."
+
+#: slax-status.c:594
+msgid "Changes stay in RAM until shutdown."
+msgstr "Modificările rămân în RAM până la oprire."
+
+#: slax-status.c:595 slax-statusd.c:933
+msgid "This run cannot change its save setting."
+msgstr "Opțiunea de salvare nu poate fi schimbată în această sesiune."
+
+#: slax-status.c:688 slax-status.c:713 slax-status.c:1240 slax-status.c:1244
+#: slax-status.c:1611
+msgid "Slax Status"
+msgstr "Stare Slax"
+
+#: slax-status.c:714
+msgid "Close popup"
+msgstr "Închide fereastra flotantă"
+
+#: slax-status.c:716 slax-status.c:1167
+msgid "Running from"
+msgstr "Sistemul pe"
+
+#: slax-status.c:717 slax-status.c:1167 slax-status.c:1242
+msgid "Changes on"
+msgstr "Modificările pe"
+
+#: slax-status.c:720 slax-status.c:745 slax-status.c:1254
+msgid "Check and repair…"
+msgstr "Verifică și repară…"
+
+#: slax-status.c:726
+msgid "Space used"
+msgstr "Spațiu utilizat"
+
+#: slax-status.c:734 slax-status.c:1155 slax-status.c:1175
+#: slax-status-ram.h:120
+msgid "Saved states"
+msgstr "Stări salvate"
+
+#: slax-status.c:740 slax-status.c:1298
+msgid "Space is running low"
+msgstr "Spațiu liber insuficient"
+
+#: slax-status.c:740
+msgid "Dismiss notification"
+msgstr "Închide notificarea"
+
+#: slax-status.c:746
+msgid "Review storage"
+msgstr "Vezi stocarea"
+
+#: slax-status.c:747
+msgid "Remind in 15 min"
+msgstr "Amintește peste 15 min"
+
+#: slax-status.c:932 slax-status.c:1185
+msgid "Go to now ↑"
+msgstr "La starea curentă ↑"
+
+#: slax-status.c:934
+msgid "Saved states are available when changes are saved on a drive."
+msgstr "Stările salvate sunt disponibile când modificările se salvează pe un disc."
+
+#: slax-status.c:934 slax-status-ram.h:106 slax-status-ram.h:116
+msgid "Loading storage…"
+msgstr "Se încarcă datele de stocare…"
+
+#: slax-status.c:935
+msgid "Loading saved states…"
+msgstr "Se încarcă stările salvate…"
+
+#: slax-status.c:968 slax-status.c:1021
+msgid "Current session"
+msgstr "Sesiune curentă"
+
+#: slax-status.c:969 slax-status.c:1039
+msgid "Removed"
+msgstr "Eliminată"
+
+#: slax-status.c:969
+msgid "Latest saved state"
+msgstr "Ultima stare salvată"
+
+#: slax-status.c:970 slax-status.c:1038
+msgid "You are here"
+msgstr "Sunteți aici"
+
+#: slax-status.c:1004
+msgid "This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from."
+msgstr "Nu mai puteți porni Slax din această stare sau răsfoi fișierele ei. Starea rămâne în arbore pentru a arăta originea stărilor ulterioare."
+
+#: slax-status.c:1006
+msgid "Restore"
+msgstr "Restaurează"
+
+#: slax-status.c:1007 slax-status.c:1060
+msgid "Rename"
+msgstr "Redenumește"
+
+#: slax-status.c:1008 slax-status.c:1059
+msgid "Delete"
+msgstr "Șterge"
+
+#: slax-status.c:1009
+msgid "Open files"
+msgstr "Deschide fișierele"
+
+#: slax-status.c:1012
+msgid "Save a named state…"
+msgstr "Salvează starea cu nume…"
+
+#: slax-status.c:1013
+msgid "Return to this state later, even after making more changes."
+msgstr "Puteți reveni la această stare și după alte modificări."
+
+#: slax-status.c:1016
+msgid "Started from a removed saved state."
+msgstr "Pornit dintr-o stare eliminată."
+
+#: slax-status.c:1039
+msgid "Saved state"
+msgstr "Stare salvată"
+
+#: slax-status.c:1042
+msgid "Current changes"
+msgstr "Modificări curente"
+
+#: slax-status.c:1046
+msgid "Kept until you delete it"
+msgstr "Păstrată până la ștergere"
+
+#: slax-status.c:1047
+msgid "Start with Slax’s original apps, settings and files. Other saved states stay available."
+msgstr "Pornește Slax cu aplicațiile, configurările și fișierele inițiale. Celelalte stări salvate rămân disponibile."
+
+#: slax-status.c:1048
+msgid "Saved automatically"
+msgstr "Salvată automat"
+
+#: slax-status.c:1059
+msgid "Deleting…"
+msgstr "Se șterge…"
+
+#: slax-status.c:1060
+msgid "Renaming…"
+msgstr "Se redenumește…"
+
+#: slax-status.c:1182
+msgid "Show removed states"
+msgstr "Arată stările eliminate"
+
+#: slax-status.c:1240
+msgid "Temporary run"
+msgstr "Sesiune temporară"
+
+#: slax-status.c:1241
+msgid "Saving changes"
+msgstr "Se salvează modificările"
+
+#: slax-status.c:1241
+msgid "Changes will be discarded"
+msgstr "Modificările vor fi abandonate"
+
+#: slax-status.c:1242
+msgid "Changes in"
+msgstr "Modificări în"
+
+#: slax-status.c:1247
+msgid "The previous run ended unexpectedly"
+msgstr "Sesiunea precedentă s-a încheiat neașteptat"
+
+#: slax-status.c:1247
+msgid "Saved changes were not closed properly"
+msgstr "Modificările salvate nu au fost închise corect"
+
+#: slax-status.c:1248
+msgid "A drive could not be mounted"
+msgstr "Un disc nu a putut fi montat"
+
+#: slax-status.c:1248
+msgid "Slax could not mount the filesystem"
+msgstr "Slax nu a putut monta sistemul de fișiere"
+
+#: slax-status.c:1249
+msgid "A filesystem needs checking"
+msgstr "Un sistem de fișiere trebuie verificat"
+
+#: slax-status.c:1249
+msgid "The filesystem reports pending recovery or errors"
+msgstr "Sistemul de fișiere indică erori sau o recuperare în așteptare"
+
+#: slax-status.c:1252 slax-status-repair-ui.h:160 slax-status-repair-ui.h:218
+msgid "Check and repair"
+msgstr "Verifică și repară"
+
+#: slax-status.c:1252
+msgid "How to check"
+msgstr "Instrucțiuni de verificare"
+
+#: slax-status.c:1254
+msgid "How to check…"
+msgstr "Instrucțiuni de verificare…"
+
+#: slax-status.c:1272
+#, c-format
+msgid "%s available"
+msgstr "%s disponibil"
+
+#: slax-status.c:1280 slax-status.c:1283
+msgid "Working…"
+msgstr "Se procesează…"
+
+#: slax-status.c:1280
+msgid "Storage service unavailable"
+msgstr "Serviciul de stocare nu este disponibil"
+
+#: slax-status.c:1280
+msgid "Storage is read-only"
+msgstr "Stocarea este doar pentru citire"
+
+#: slax-status.c:1280 slax-status.c:1309
+msgid "Storage needs attention"
+msgstr "Stocarea trebuie verificată"
+
+#: slax-status.c:1280
+msgid "Alerts snoozed · 15 min"
+msgstr "Notificări amânate 15 min"
+
+#: slax-status.c:1281 slax-status.c:1283
+msgid "Checking filesystem…"
+msgstr "Se verifică sistemul de fișiere…"
+
+#: slax-status.c:1284
+msgid "Preparing restart…"
+msgstr "Se pregătește repornirea…"
+
+#: slax-status.c:1284 slax-status-ram.h:104
+msgid "Restarting…"
+msgstr "Se repornește…"
+
+#: slax-status.c:1291
+#, c-format
+msgid "Slax Status · %s · %s available"
+msgstr "Stare Slax · %s · %s disponibil"
+
+#: slax-status.c:1304
+#, c-format
+msgid "%s (%s%s%s). Changes are in RAM. %s"
+msgstr "%s (%s%s%s). Modificările sunt în RAM. %s"
+
+#: slax-status.c:1304
+msgid "Check and repair the filesystem before restarting."
+msgstr "Verificați și reparați sistemul de fișiere înainte de repornire."
+
+#: slax-status.c:1306
+msgid "Available memory is low"
+msgstr "Memorie disponibilă redusă"
+
+#: slax-status.c:1306
+#, c-format
+msgid "About %s of RAM is available. Save important files to a drive and close unused applications."
+msgstr "Sunt disponibili aproximativ %s de RAM. Salvați fișierele importante pe un disc și închideți aplicațiile nefolosite."
+
+#: slax-status.c:1307
+msgid "Changes cannot be saved"
+msgstr "Modificările nu pot fi salvate"
+
+#: slax-status.c:1307
+msgid "The changes drive became read-only. Save important files to another writable drive and check the storage device."
+msgstr "Discul pentru modificări a devenit accesibil doar pentru citire. Salvați fișierele importante pe alt disc inscriptibil și verificați dispozitivul de stocare."
+
+#: slax-status.c:1308
+msgid "Storage status is unavailable"
+msgstr "Starea stocării nu este disponibilă"
+
+#: slax-status.c:1308
+msgid "The storage service could not be reached. Open Slax Status to review the error."
+msgstr "Serviciul de stocare nu a putut fi contactat. Deschideți Stare Slax pentru a vedea eroarea."
+
+#: slax-status.c:1310
+#, c-format
+msgid "About %s is available for changes. Free drive space or remove unneeded saved states."
+msgstr "Sunt disponibili aproximativ %s pentru modificări. Eliberați spațiu sau ștergeți stările salvate inutile."
+
+#: slax-status.c:1337 slax-status.c:1368 slax-status.c:1438
+#: slax-status-ram.h:157 slax-status-repair-ui.h:108
+#: slax-status-repair-ui.h:161 slax-status-repair-ui.h:218
+msgid "Cancel"
+msgstr "Anulează"
+
+#: slax-status.c:1346
+msgid "Save this run’s changes as another saved state before restarting. You can restore them later."
+msgstr "Salvează modificările sesiunii ca stare separată înainte de repornire. Le puteți restaura mai târziu."
+
+#: slax-status.c:1347
+msgid "Discard this run’s changes when restarting. Previously saved states will remain available."
+msgstr "Abandonează modificările sesiunii la repornire. Stările salvate anterior vor rămâne disponibile."
+
+#: slax-status.c:1353
+msgid "Start fresh?"
+msgstr "Porniți din starea inițială?"
+
+#: slax-status.c:1353
+#, c-format
+msgid "Restore “%s”?"
+msgstr "Restaurați „%s”?"
+
+#: slax-status.c:1355
+msgid "Start fresh"
+msgstr "Pornește din starea inițială"
+
+#: slax-status.c:1355
+msgid "Restore saved state"
+msgstr "Restaurează starea salvată"
+
+#: slax-status.c:1356
+msgid "Slax will restart with its original programs, settings and files. Existing saved states will stay available."
+msgstr "Slax va reporni cu programele, configurările și fișierele inițiale. Stările salvate vor rămâne disponibile."
+
+#: slax-status.c:1357
+msgid "Slax will restart with the installed programs, settings and files from this saved state."
+msgstr "Slax va reporni cu programele instalate, configurările și fișierele din această stare."
+
+#: slax-status.c:1358
+#, c-format
+msgid "%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work."
+msgstr "%s\n\nSalvați mai întâi documentele. Stările salvate nu includ ferestrele deschise și lucrul nesalvat."
+
+#: slax-status.c:1368
+msgid "Start fresh and restart"
+msgstr "Repornește în starea inițială"
+
+#: slax-status.c:1368
+msgid "Restore and restart"
+msgstr "Restaurează și repornește"
+
+#: slax-status.c:1388
+#, c-format
+msgid "%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start."
+msgstr "%s\n\nSesiunea rămâne în RAM și nu va fi transferată. Configurarea discului, dacă s-a încheiat, va intra în vigoare la următoarea pornire."
+
+#: slax-status.c:1401
+msgid "Save your open documents and try Restart from the desktop menu."
+msgstr "Salvați documentele deschise și încercați să reporniți din meniul desktopului."
+
+#: slax-status.c:1417
+msgid "Enter a name for this saved state."
+msgstr "Introduceți un nume pentru această stare."
+
+#: slax-status.c:1418
+msgid "Use a shorter name (at most 250 UTF-8 bytes)."
+msgstr "Alegeți un nume mai scurt (cel mult 250 de octeți în UTF-8)."
+
+#: slax-status.c:1419
+msgid "This prefix is reserved for Slax’s automatically saved states."
+msgstr "Acest prefix este rezervat stărilor salvate automat de Slax."
+
+#: slax-status.c:1420
+msgid "Do not end the name with a dot or space."
+msgstr "Numele nu se poate termina cu un punct sau un spațiu."
+
+#: slax-status.c:1424
+msgid "Do not use control characters, path separators or < > : \" | ? *."
+msgstr "Nu folosiți caractere de control, separatori de cale ori < > : \" | ? *."
+
+#: slax-status.c:1427
+msgid "A saved state with this name already exists."
+msgstr "Există deja o stare salvată cu acest nume."
+
+#: slax-status.c:1436
+msgid "Rename saved state"
+msgstr "Redenumește starea salvată"
+
+#: slax-status.c:1436
+msgid "Save a named state"
+msgstr "Salvează starea cu nume"
+
+#: slax-status.c:1441
+msgid "Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included."
+msgstr "Salvați programele instalate, configurările și fișierele salvate pentru a le restaura mai târziu. Ferestrele deschise și lucrul nesalvat nu sunt incluse."
+
+#: slax-status.c:1442
+msgid "Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off."
+msgstr "Salvați programele instalate, configurările și fișierele salvate. Ferestrele deschise și lucrul nesalvat nu sunt incluse. Starea se păstrează chiar dacă „Păstrează modificările după repornire” este dezactivată."
+
+#: slax-status.c:1443
+msgid "Give this saved state a name you will recognize."
+msgstr "Dați stării un nume ușor de recunoscut."
+
+#: slax-status.c:1444
+msgid "Give this automatically saved state a name to keep it until you choose to delete it."
+msgstr "Dați un nume stării salvate automat pentru a o păstra până când o ștergeți."
+
+#: slax-status.c:1445
+msgid "Name"
+msgstr "Nume"
+
+#: slax-status.c:1446
+msgid "e.g. Before upgrade"
+msgstr "De ex. Înainte de actualizare"
+
+#: slax-status.c:1490
+#, c-format
+msgid "Cannot start the file manager: %s\n"
+msgstr "Nu s-a putut porni administratorul de fișiere: %s\n"
+
+#: slax-status.c:1501
+msgid "The file manager stopped unexpectedly."
+msgstr "Administratorul de fișiere s-a închis neașteptat."
+
+#: slax-status.c:1503 slax-status.c:1570
+msgid "Cannot open saved state files"
+msgstr "Fișierele stării salvate nu pot fi deschise"
+
+#: slax-status.c:1554
+#, c-format
+msgid "Delete “%s”?"
+msgstr "Ștergeți „%s”?"
+
+#: slax-status.c:1555
+msgid "You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept."
+msgstr "Nu veți mai putea porni Slax din această stare sau deschide fișierele sale. Programele instalate, configurările, fișierele salvate și celelalte stări salvate se păstrează."
+
+#: slax-status.c:1556
+msgid "Delete saved state"
+msgstr "Șterge starea salvată"
+
+#: slax-status.c:1698
+msgid "Usage: slax-status [--manage | --check PLACE_ID]\n"
+msgstr "Utilizare: slax-status [--manage | --check PLACE_ID]\n"
+
+#: slax-statusd.c:67 slax-statusd.c:1165
+msgid "The storage operation failed."
+msgstr "Operația de stocare a eșuat."
+
+#: slax-statusd.c:88
+msgid "Expected a JSON object."
+msgstr "Se aștepta un obiect JSON."
+
+#: slax-statusd.c:90
+msgid "The storage report is too large."
+msgstr "Raportul de stocare este prea mare."
+
+#: slax-statusd.c:121
+msgid "Invalid storage metadata."
+msgstr "Metadate de stocare nevalide."
+
+#: slax-statusd.c:131
+msgid "Could not read storage metadata."
+msgstr "Metadatele de stocare nu au putut fi citite."
+
+#: slax-statusd.c:196
+msgid "Use a name of at most 250 UTF-8 bytes."
+msgstr "Folosiți un nume de cel mult 250 de octeți în UTF-8."
+
+#: slax-statusd.c:198
+msgid "Names cannot contain control characters."
+msgstr "Numele nu pot conține caractere de control."
+
+#: slax-statusd.c:201
+msgid "Choose a saved state name without reserved prefixes, path punctuation or a final dot or space."
+msgstr "Alegeți un nume fără prefixe rezervate, caractere de cale sau punct ori spațiu la sfârșit."
+
+#: slax-statusd.c:304
+msgid "The running changes storage is unavailable."
+msgstr "Spațiul de stocare al modificărilor curente nu este disponibil."
+
+#: slax-statusd.c:310
+msgid "The store drive changed or was disconnected."
+msgstr "Discul de stocare s-a schimbat sau a fost deconectat."
+
+#: slax-statusd.c:317
+msgid "The store drive was replaced."
+msgstr "Discul de stocare a fost înlocuit."
+
+#: slax-statusd.c:320
+msgid "The store drive is read-only."
+msgstr "Discul de stocare este doar pentru citire."
+
+#: slax-statusd.c:474
+msgid "The storage metadata is not a regular file."
+msgstr "Metadatele de stocare nu sunt într-un fișier obișnuit."
+
+#: slax-statusd.c:524
+msgid "The running changes filesystem is no longer mounted."
+msgstr "Sistemul de fișiere al modificărilor curente nu mai este montat."
+
+#: slax-statusd.c:583
+msgid "Live system"
+msgstr "Sistem live"
+
+#: slax-statusd.c:615
+msgid "Check this filesystem before enabling saved changes"
+msgstr "Verificați sistemul de fișiere înainte de a activa salvarea modificărilor"
+
+#: slax-statusd.c:617
+msgid "This filesystem has no stable UUID"
+msgstr "Acest sistem de fișiere nu are un UUID stabil"
+
+#: slax-statusd.c:621
+msgid "This filesystem is not supported for saved changes"
+msgstr "Acest sistem de fișiere nu acceptă salvarea modificărilor"
+
+#: slax-statusd.c:622
+msgid "No space available"
+msgstr "Nu este spațiu disponibil"
+
+#: slax-statusd.c:640
+msgid "Mount the filesystem root to use this drive"
+msgstr "Montați rădăcina sistemului de fișiere pentru a folosi acest disc"
+
+#: slax-statusd.c:685 slax-statusd.c:954 slax-statusd.c:1018
+msgid "The current run save policy could not be read."
+msgstr "Opțiunea de salvare a sesiunii curente nu a putut fi citită."
+
+#: slax-statusd.c:697
+msgid "The changes storage cannot control automatically saved states."
+msgstr "Spațiul pentru modificări nu poate gestiona stările salvate automat."
+
+#: slax-statusd.c:787
+msgid "The Slax system modules for this saved-state view are unavailable."
+msgstr "Modulele de sistem Slax necesare pentru afișarea acestei stări nu sunt disponibile."
+
+#: slax-statusd.c:806
+msgid "Invalid saved state identity."
+msgstr "Identificator de stare salvată nevalid."
+
+#: slax-statusd.c:808
+msgid "The file browser is no longer running."
+msgstr "Administratorul de fișiere nu mai rulează."
+
+#: slax-statusd.c:810 slax-statusd.c:969 slax-statusd.c:1014
+msgid "The saved state is no longer available."
+msgstr "Starea salvată nu mai este disponibilă."
+
+#: slax-statusd.c:811
+msgid "Files from this saved state are already open."
+msgstr "Fișierele acestei stări sunt deja deschise."
+
+#: slax-statusd.c:880
+msgid "Close applications using saved-state files and try again. Slax has not restarted."
+msgstr "Închideți aplicațiile care folosesc fișiere din stări salvate și încercați din nou. Slax nu a repornit."
+
+#: slax-statusd.c:985 slax-statusd.c:1030
+msgid "The restore request could not be cancelled."
+msgstr "Cererea de restaurare nu a putut fi anulată."
+
+#: slax-statusd.c:1009 slax-statusd.c:1061
+msgid "Invalid restore request."
+msgstr "Cerere de restaurare nevalidă."
+
+#: slax-statusd.c:1010
+msgid "Choose whether to save this run."
+msgstr "Alegeți dacă salvați sesiunea curentă."
+
+#: slax-statusd.c:1037
+msgid "The previous save setting could not be restored."
+msgstr "Opțiunea de salvare anterioară nu a putut fi restabilită."
+
+#: slax-statusd.c:1049
+msgid "Missing operation."
+msgstr "Nicio operație specificată."
+
+#: slax-statusd.c:1052
+msgid "Invalid filesystem identity."
+msgstr "Identificator de sistem de fișiere nevalid."
+
+#: slax-statusd.c:1065
+msgid "Slax is preparing to restart."
+msgstr "Slax se pregătește să repornească."
+
+#: slax-statusd.c:1077
+msgid "Missing save setting."
+msgstr "Opțiunea de salvare lipsește."
+
+#: slax-statusd.c:1090
+msgid "This saved state cannot be renamed."
+msgstr "Această stare salvată nu poate fi redenumită."
+
+#: slax-statusd.c:1107
+msgid "This saved state is unavailable, protected or still in use."
+msgstr "Starea nu este disponibilă, este protejată sau încă se folosește."
+
+#: slax-statusd.c:1121
+msgid "Unknown operation."
+msgstr "Operație necunoscută."
+
+#: slax-statusd.c:1149
+msgid "The request is too large."
+msgstr "Cererea este prea mare."
+
+#: slax-status-check.h:31
+msgid "Slax Status is not running.\n"
+msgstr "Stare Slax nu rulează.\n"
+
+#: slax-status-check.h:46
+msgid "Slax Status closed before the filesystem check completed.\n"
+msgstr "Stare Slax s-a închis înainte de terminarea verificării sistemului de fișiere.\n"
+
+#: slax-status-check.h:50
+#, c-format
+msgid "Cannot mount the checked filesystem: %s\n"
+msgstr "Sistemul de fișiere verificat nu poate fi montat: %s\n"
+
+#: slax-status-history.h:85
+msgid "The saved-state history is incomplete or inconsistent."
+msgstr "Istoricul stărilor salvate este incomplet sau neconcordant."
+
+#: slax-status-ram.h:92
+#, c-format
+msgid "%s · %s · %s free"
+msgstr "%s · %s · %s liber"
+
+#: slax-status-ram.h:99 slax-status-ram.h:146
+msgid "Loading mounted drives…"
+msgstr "Se încarcă discurile montate…"
+
+#: slax-status-ram.h:99
+msgid "No mounted drives found. Mount a writable drive, then click Refresh."
+msgstr "Niciun disc montat. Montați un disc inscriptibil și apăsați „Actualizează”."
+
+#: slax-status-ram.h:103 slax-status-ram.h:148
+msgid "Enable and restart…"
+msgstr "Activează și repornește…"
+
+#: slax-status-ram.h:104
+msgid "Preparing…"
+msgstr "Se pregătește…"
+
+#: slax-status-ram.h:106
+msgid "This run keeps changes in RAM"
+msgstr "Modificările acestei sesiuni rămân în RAM"
+
+#: slax-status-ram.h:120
+msgid "Saving starts with your next run"
+msgstr "Salvarea începe cu următoarea sesiune"
+
+#: slax-status-ram.h:120
+msgid "Enable saving on a drive, then restart Slax. Your next run can keep apps, settings and files between restarts."
+msgstr "Activați salvarea pe un disc și reporniți Slax. Din următoarea sesiune veți putea păstra aplicațiile, configurările și fișierele între reporniri."
+
+#: slax-status-ram.h:120
+msgid "In those future runs, you can also save a working state and return to it later."
+msgstr "În sesiunile următoare puteți salva și o stare de lucru, apoi reveni la ea."
+
+#: slax-status-ram.h:120
+msgid "Open windows and unsaved work are not included."
+msgstr "Ferestrele deschise și lucrul nesalvat nu sunt incluse."
+
+#: slax-status-ram.h:132
+msgid "This RAM run cannot be saved."
+msgstr "Această sesiune din RAM nu poate fi salvată."
+
+#: slax-status-ram.h:133
+msgid "Its changes will not be transferred to the selected drive. Copy important files to a drive before restarting."
+msgstr "Modificările nu vor fi transferate pe discul selectat. Copiați fișierele importante pe un disc înainte de repornire."
+
+#: slax-status-ram.h:138
+msgid "Choose a drive"
+msgstr "Alegeți un disc"
+
+#: slax-status-ram.h:139
+msgid "The selected drive will store changes from future Slax runs."
+msgstr "Discul selectat va stoca modificările sesiunilor viitoare Slax."
+
+#: slax-status-ram.h:140
+msgid "Mounted drives"
+msgstr "Discuri montate"
+
+#: slax-status-ram.h:141
+msgid "Refresh"
+msgstr "Actualizează"
+
+#: slax-status-ram.h:157
+msgid "Enable saving"
+msgstr "Activează salvarea"
+
+#: slax-status-ram.h:157
+msgid "Enable and restart"
+msgstr "Activează și repornește"
+
+#: slax-status-ram.h:161
+msgid "Enable saving for future runs?"
+msgstr "Activați salvarea pentru sesiunile viitoare?"
+
+#: slax-status-ram.h:163
+#, c-format
+msgid "After restarting, Slax will save changes on <b>%s</b>."
+msgstr "După repornire, Slax va salva modificările pe <b>%s</b>."
+
+#: slax-status-ram.h:166
+msgid "This RAM run will be discarded."
+msgstr "Această sesiune din RAM va fi abandonată."
+
+#: slax-status-ram.h:167
+msgid "It will not be saved or transferred. Copy important files to a drive before restarting."
+msgstr "Nu va fi salvată sau transferată. Copiați fișierele importante pe un disc înainte de repornire."
+
+#: slax-status-repair-ui.h:76
+msgid "Btrfs check found a problem"
+msgstr "Verificarea Btrfs a găsit o problemă"
+
+#: slax-status-repair-ui.h:77
+msgid "The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair."
+msgstr "Verificarea în modul doar pentru citire nu s-a încheiat cu succes. Sistemul de fișiere rămâne blocat. Consultați detaliile înainte de o încercare de reparare."
+
+#: slax-status-repair-ui.h:78
+msgid "Attempt Btrfs repair…"
+msgstr "Încearcă repararea Btrfs…"
+
+#: slax-status-repair-ui.h:78 slax-status-repair-ui.h:251
+#: slax-status-repair-ui.h:270
+msgid "Close"
+msgstr "Închide"
+
+#: slax-status-repair-ui.h:84
+msgid "Could not restart Slax"
+msgstr "Slax nu a putut fi repornit"
+
+#: slax-status-repair-ui.h:85
+#, c-format
+msgid "%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first."
+msgstr "%s%sDiscul cu modificările salvate (%s) poate fi folosit din nou. Reporniți Slax pentru a continua cu modificările deja salvate pe el.\n\nSlax a pornit această sesiune în RAM deoarece discul trebuia verificat. Modificările din sesiunea temporară se vor pierde la repornire sau oprire. Copiați mai întâi pe un disc fișierele pe care doriți să le păstrați."
+
+#: slax-status-repair-ui.h:88
+msgid "Restart Slax"
+msgstr "Repornește Slax"
+
+#: slax-status-repair-ui.h:88
+msgid "Continue in RAM"
+msgstr "Continuă în RAM"
+
+#: slax-status-repair-ui.h:106
+msgid "Attempt Btrfs repair?"
+msgstr "Încercați să reparați Btrfs?"
+
+#: slax-status-repair-ui.h:107
+msgid "A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed."
+msgstr "O eroare a utilitarului sau de intrare/ieșire nu înseamnă neapărat că sistemul de fișiere este deteriorat. Repararea Btrfs poate provoca daune suplimentare și pierderi de date ireversibile. Faceți copii de siguranță ale datelor importante înainte de a continua. Se recomandă ajutorul unui specialist. Sistemul de fișiere rămâne blocat până când reușesc atât repararea, cât și verificarea finală în modul doar pentru citire."
+
+#: slax-status-repair-ui.h:108
+msgid "Attempt repair"
+msgstr "Încearcă repararea"
+
+#: slax-status-repair-ui.h:113
+msgid "Restarting Slax…"
+msgstr "Se repornește Slax…"
+
+#: slax-status-repair-ui.h:129
+msgid "Hide details"
+msgstr "Ascunde detaliile"
+
+#: slax-status-repair-ui.h:129 slax-status-repair-ui.h:148
+msgid "Show details"
+msgstr "Arată detaliile"
+
+#: slax-status-repair-ui.h:137
+msgid "Filesystem check and repair"
+msgstr "Verificarea și repararea sistemului de fișiere"
+
+#: slax-status-repair-ui.h:159
+msgid "Full report: /run/slax-status/fsck.log"
+msgstr "Raport complet: /run/slax-status/fsck.log"
+
+#: slax-status-repair-ui.h:171
+msgid "Repairing"
+msgstr "Se repară"
+
+#: slax-status-repair-ui.h:171
+msgid "Checking"
+msgstr "Se verifică"
+
+#: slax-status-repair-ui.h:173
+msgid "Keep the drive connected until the check finishes."
+msgstr "Țineți discul conectat până se termină verificarea."
+
+#: slax-status-repair-ui.h:201
+msgid "Filesystem check"
+msgstr "Verificarea sistemului de fișiere"
+
+#: slax-status-repair-ui.h:206
+#, c-format
+msgid "Check and repair %s?"
+msgstr "Verificați și reparați %s?"
+
+#: slax-status-repair-ui.h:210
+msgid "Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair."
+msgstr "Slax va verifica Btrfs în modul doar pentru citire. Dacă sunt raportate erori, consultați jurnalul înainte de a decide dacă încercați repararea."
+
+#: slax-status-repair-ui.h:211
+msgid "Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files."
+msgstr "Slax va verifica sistemul de fișiere și va remedia erorile care pot fi reparate în siguranță. Repararea poate recupera sau trunchia fișiere deteriorate."
+
+#: slax-status-repair-ui.h:213
+msgid "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
+msgstr "Închideți fișierele și terminalele care folosesc discul pentru ca Slax să-l poată demonta. Sesiunea curentă rămâne în RAM."
+
+#: slax-status-repair-ui.h:214
+msgid "The drive must remain unmounted during the check."
+msgstr "Discul trebuie să rămână demontat pe durata verificării."
+
+#: slax-status-repair-ui.h:249
+msgid "Filesystem check failed"
+msgstr "Verificarea sistemului de fișiere a eșuat"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check succeeded"
+msgstr "Verificarea discului a reușit"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check and repair succeeded"
+msgstr "Verificarea și repararea discului au reușit"
+
+#: slax-status-repair-ui.h:269
+msgid "The drive is ready to use again. You can open it in File Manager."
+msgstr "Discul poate fi folosit din nou. Îl puteți deschide în administratorul de fișiere."
+
+#: slax-status-repair.h:18
+msgid "Slax could not identify the filesystem safely. Check the drive from another system."
+msgstr "Slax nu a putut identifica sigur sistemul de fișiere. Verificați discul din alt sistem."
+
+#: slax-status-repair.h:19
+msgid "Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it."
+msgstr "Conectați discul la Windows. Folosiți verificarea erorilor de disc sau chkdsk înainte de montare."
+
+#: slax-status-repair.h:20
+msgid "Automatic repair is not available for this filesystem."
+msgstr "Repararea automată nu este disponibilă pentru acest sistem de fișiere."
+
+#: slax-status-repair.h:79
+msgid "This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again."
+msgstr "Sistemul de fișiere s-a schimbat, este montat sau nu mai necesită verificare. Selectați intrarea curentă și încercați din nou."
+
+#: slax-status-repair.h:97
+msgid "The filesystem checker was interrupted. The drive remains blocked."
+msgstr "Verificarea sistemului de fișiere a fost întreruptă. Discul rămâne blocat."
+
+#: slax-status-repair.h:112
+msgid "The saved-changes directory is missing or linked. The drive remains blocked."
+msgstr "Directorul cu modificările salvate lipsește sau este o legătură. Discul rămâne blocat."
+
+#: slax-status-repair.h:122 slax-status-setup.h:12
+msgid "The selected drive changed or was disconnected."
+msgstr "Discul selectat s-a schimbat sau a fost deconectat."
+
+#: slax-status-repair.h:133
+msgid "The selected filesystem was replaced or cannot be identified."
+msgstr "Sistemul de fișiere selectat a fost înlocuit sau nu poate fi identificat."
+
+#: slax-status-repair.h:151
+msgid "Another disk operation is using this drive. Try again after it finishes."
+msgstr "Altă operație folosește acest disc. Încercați din nou când se termină."
+
+#: slax-status-repair.h:201
+msgid "The filesystem reported a writeback error. The drive remains blocked."
+msgstr "Sistemul de fișiere a raportat o eroare la scrierea datelor din memoria tampon. Discul rămâne blocat."
+
+#: slax-status-repair.h:215
+msgid "There is no recorded drive to check."
+msgstr "Nu este înregistrat niciun disc de verificat."
+
+#: slax-status-repair.h:233
+msgid "Filesystem repair is available only while changes are in RAM."
+msgstr "Sistemul de fișiere poate fi reparat numai când modificările sunt în RAM."
+
+#: slax-status-repair.h:246
+msgid "A filesystem device is unavailable."
+msgstr "Un dispozitiv al sistemului de fișiere nu este disponibil."
+
+#: slax-status-repair.h:252
+msgid "The selected drive is missing from its filesystem."
+msgstr "Discul selectat lipsește din sistemul de fișiere."
+
+#: slax-status-repair.h:268
+msgid "Btrfs members are missing or ambiguous. Connect every member before checking this filesystem."
+msgstr "Lipsesc dispozitive Btrfs sau nu pot fi identificate fără echivoc. Conectați toate dispozitivele înainte de a verifica sistemul de fișiere."
+
+#: slax-status-repair.h:274
+msgid "The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."
+msgstr "Sistemul de fișiere este montat sau în uz. Demontați-l înainte să-l verificați. Dacă discul conține sistemul activ sau modificările salvate, porniți Slax de pe alt disc."
+
+#: slax-status-repair.h:275
+msgid "The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."
+msgstr "Discul este încă în uz. Închideți fișierele și terminalele care îl folosesc, apoi încercați din nou. Dacă Slax rulează de pe acest disc, porniți mai întâi Slax din RAM sau de pe alt suport."
+
+#: slax-status-repair.h:318
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report."
+msgstr "Verificarea sistemului de fișiere nu s-a încheiat cu succes. Sistemul de fișiere rămâne blocat. Raportul este în /run/slax-status/fsck.log."
+
+#: slax-status-repair.h:320
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report."
+msgstr "Verificarea sistemului de fișiere nu s-a încheiat cu succes. Sistemul de fișiere rămâne blocat. Deschideți detaliile pentru raport."
+
+#: slax-status-repair.h:328
+msgid "The checked filesystem could not be mounted. The drive remains blocked."
+msgstr "Sistemul de fișiere verificat nu a putut fi montat. Discul rămâne blocat."
+
+#: slax-status-repair.h:350
+msgid "The repaired filesystem could not be closed. Restart only after resolving the storage error."
+msgstr "Sistemul de fișiere reparat nu a putut fi închis. Reporniți numai după rezolvarea erorii de stocare."
+
+#: slax-status-repair.h:370
+msgid "Final check passed. You can mount the drive in File Manager."
+msgstr "Verificarea finală a reușit. Puteți monta discul în administratorul de fișiere."
+
+#: slax-status-repair.h:372
+msgid "The check failed. The filesystem remains blocked."
+msgstr "Verificarea a eșuat. Sistemul de fișiere rămâne blocat."
+
+#: slax-status-setup.h:6
+msgid "The selected drive is no longer available. Refresh the drive list."
+msgstr "Discul selectat nu mai este disponibil. Actualizați lista de discuri."
+
+#: slax-status-setup.h:19
+msgid "The selected filesystem was replaced."
+msgstr "Sistemul de fișiere selectat a fost înlocuit."
+
+#: slax-status-setup.h:35
+msgid "The slax/changes path is unavailable, linked or on another filesystem."
+msgstr "Calea slax/changes nu este disponibilă, este o legătură sau se află pe alt sistem de fișiere."
+
+#: slax-status-setup.h:54
+msgid "A saved-changes selection has an invalid timestamp."
+msgstr "Modificările salvate selectate au o marcă temporală nevalidă."
+
+#: slax-status-setup.h:89
+msgid "Drive setup is available only while changes are in RAM."
+msgstr "Discul poate fi configurat numai când modificările sunt în RAM."

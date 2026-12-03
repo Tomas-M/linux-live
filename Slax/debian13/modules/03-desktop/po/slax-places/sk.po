@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: sk\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax ho používa. Nedá sa odpojiť."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Vyžaduje kontrolu súborového systému"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Operácia so súborovým systémom zlyhala."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Nastavený bod pripojenia obsahuje neplatnú cestu."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Bod pripojenia musí byť priečinok vo vlastníctve systému bez symbolických odkazov."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Tento súborový systém už nie je dostupný."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Súborový systém sa zmenil alebo bol odpojený. Skúste to znova."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Tento súborový systém sa tu nedá zmeniť."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Súborový systém sa zmenil. Počkajte na aktualizáciu položky a skúste to znova."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Ručné odpojenie sa nepodarilo zaznamenať: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Súborový systém sa nepodarilo zamknúť: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Zdieľaný priečinok sa nepodarilo pripojiť: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Neplatná požiadavka na súborový systém.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Súborový systém (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Vyžaduje kontrolu"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Pripojené"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Nepripojené"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Kontroluje sa…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Pripája sa…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Odpája sa…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Miesta"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Zariadenia"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Cloudové úložiská"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Záložky"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Ďalšie umiestnenia"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Zdieľané priečinky"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Obrazy diskov"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Súborový systém sa nedá odpojiť"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Súborový systém sa nedá pripojiť"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Súborový systém sa nedá otvoriť"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Odpojiť"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Pripojiť"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Späť"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Dopredu"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "História"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Prejsť do nadradeného priečinka"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Prejsť na toto miesto"

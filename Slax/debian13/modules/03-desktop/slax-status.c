@@ -12,6 +12,7 @@
 #include <unistd.h>
 #include <math.h>
 #include <string.h>
+#include "ui-translations.h"
 #include "slax-status-history.h"
 
 typedef struct { GtkWidget *window, *body; int arrow; gboolean bottom; } Bubble;
@@ -78,6 +79,25 @@ static const char *str(JsonObject *object, const char *key)
 {
     const char *value=status_text(object,key);return value ? value : "";
 }
+
+/* The broker reports locale-neutral messages for each desktop to translate. */
+static const char *service_label(const char *text)
+{
+    return *text ? _(text) : text;
+}
+
+/* Nested storage errors carry one message per line. */
+static char *service_error(const char *text)
+{
+    g_auto(GStrv) lines=g_strsplit(text,"\n",-1);
+    GString *result=g_string_new(NULL);
+    for (char **line=lines;*line;line++)
+    {
+        if (line!=lines) g_string_append_c(result,'\n');
+        g_string_append(result,service_label(*line));
+    }
+    return g_string_free(result,FALSE);
+}
 static gboolean flag(JsonObject *object, const char *key) { return status_value(object,key,G_TYPE_BOOLEAN) && json_object_get_boolean_member(object,key); }
 static gint64 number(JsonObject *object, const char *key) { return status_value(object,key,G_TYPE_INT64) ? json_object_get_int_member(object,key) : 0; }
 static JsonObject *object(JsonObject *parent, const char *key)
@@ -115,7 +135,12 @@ static gboolean changing(const char *op)
     return !pending_request || !strcmp(str(pending_request,"op"),op);
 }
 
-static const char *point_name(JsonObject *item) { return flag(item,"automatic") ? "Saved on restart" : str(item,"name"); }
+static const char *point_name(JsonObject *item)
+{
+    if (flag(item,"initial")) return _("Initial state");
+    if (flag(item,"automatic")) return _("Saved on restart");
+    return str(item,"name");
+}
 static char *size_text(gint64 bytes) { return g_format_size_full(MAX((gint64)0,bytes),G_FORMAT_SIZE_DEFAULT); }
 /* Temporary file views do not hide the engine's reported reusable capacity. */
 static char *reclaimable_text(JsonObject *item)
@@ -131,7 +156,7 @@ static char *reclaimable_text(JsonObject *item)
 static char *date_text(gint64 seconds)
 {
     GDateTime *date=g_date_time_new_from_unix_local(seconds);
-    char *text=date ? g_date_time_format(date,"%e %b · %H:%M") : g_strdup("");
+    char *text=date ? g_date_time_format(date,"%x · %H:%M") : g_strdup("");
     if (date) g_date_time_unref(date);
     return text;
 }
@@ -180,7 +205,8 @@ static GtkWidget *paragraph(const char *text)
 /* Informational history messages are placeholders, never selectable saved-state rows. */
 static void history_placeholder(const char *text)
 {
-    GtkWidget *message=label(text,"muted");gtk_widget_set_size_request(message,-1,36);gtk_widget_set_valign(message,GTK_ALIGN_START);
+    GtkWidget *message=paragraph(text);gtk_widget_set_size_request(message,-1,36);gtk_widget_set_valign(message,GTK_ALIGN_START);
+    gtk_style_context_add_class(gtk_widget_get_style_context(message),"muted");
     gtk_list_box_set_placeholder(GTK_LIST_BOX(history_list),message);gtk_widget_show(message);
 }
 
@@ -265,7 +291,7 @@ static gboolean valid_reply(JsonObject *reply, const char *op, GError **error)
     if (!g_strcmp0(op,"files.open") && !g_path_is_absolute(str(value,"path"))) goto invalid;
     return TRUE;
 invalid:
-    g_set_error_literal(error,G_IO_ERROR,G_IO_ERROR_INVALID_DATA,"The storage service returned an invalid reply.");
+    g_set_error_literal(error,G_IO_ERROR,G_IO_ERROR_INVALID_DATA,_("The storage service returned an invalid reply."));
     return FALSE;
 }
 
@@ -293,13 +319,13 @@ static void request_worker(GTask *task, gpointer source, gpointer task_data, GCa
         gsize length=0;
         char *reply=g_data_input_stream_read_line_utf8(input,&length,cancel,&error);
         if (reply) json_parser_load_from_data(parser,reply,length,&error);
-        else if (!error) g_set_error_literal(&error,G_IO_ERROR,G_IO_ERROR_CLOSED,"The storage service closed the connection.");
+        else if (!error) g_set_error_literal(&error,G_IO_ERROR,G_IO_ERROR_CLOSED,_("The storage service closed the connection."));
         g_free(reply);g_object_unref(input);
     }
     g_io_stream_close(G_IO_STREAM(connection),NULL,NULL);g_object_unref(connection);
     JsonNode *root=json_parser_get_root(parser);
     if (!error && (!root || !JSON_NODE_HOLDS_OBJECT(root)))
-        g_set_error_literal(&error,G_IO_ERROR,G_IO_ERROR_INVALID_DATA,"The storage service returned an invalid reply.");
+        g_set_error_literal(&error,G_IO_ERROR,G_IO_ERROR_INVALID_DATA,_("The storage service returned an invalid reply."));
     if (!error) valid_reply(json_node_get_object(root),request->op,&error);
     if (error) g_task_return_error(task,error);
     else g_task_return_pointer(task,json_object_ref(json_node_get_object(root)),(GDestroyNotify)json_object_unref);
@@ -342,21 +368,21 @@ static void request_done(GObject *source, GAsyncResult *result, gpointer data)
     gboolean failed=error || !flag(reply,"ok");
     if (failed && (!strcmp(request->op,"restart.prepare") || !strcmp(request->op,"storage.prepare")))
     {
-        const char *detail=error ? error->message : str(object(reply,"error"),"message");
+        g_autofree char *detail=service_error(error ? error->message : str(object(reply,"error"),"message"));
         restart_failed(detail);
     }
     else if (restart_error && !strcmp(request->op,"restart.cancel"))
     {
-        char *text=g_strdup_printf("%s\n\n%s",restart_error,failed ? "The restart request could not be cancelled. Do not restart until the storage problem is resolved." : "Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged.");
+        char *text=g_strdup_printf("%s\n\n%s",restart_error,failed ? _("The restart request could not be cancelled. Do not restart until the storage problem is resolved.") : _("Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged."));
         g_clear_pointer(&restart_error,g_free);g_clear_pointer(&restart_request,json_object_unref);
-        message("Cannot restart Slax",text);g_free(text);
+        message(_("Cannot restart Slax"),text);g_free(text);
     }
     else if (failed)
     {
-        const char *detail=error ? error->message : str(object(reply,"error"),"message");
+        g_autofree char *detail=service_error(error ? error->message : str(object(reply,"error"),"message"));
         if (!strcmp(request->op,"storage.repair")) repair_failed(detail);
-        else if (!strcmp(request->op,"storage.check")) {repair_reply(FALSE);message("Cannot check filesystem",detail);}
-        else if (request->mutation) message("The action could not be completed",detail);
+        else if (!strcmp(request->op,"storage.check")) {repair_reply(FALSE);message(_("Cannot check filesystem"),detail);}
+        else if (request->mutation) message(_("The action could not be completed"),detail);
         else if (!strcmp(request->op,"state")) {g_free(connection_error);connection_error=g_strdup(detail);}
         else if (!strcmp(request->op,"history") && !g_strcmp0(selected,request->store))
         {
@@ -505,14 +531,16 @@ static GtkWidget *primary_button(const char *text, const char *op)
     return widget;
 }
 
-/* Hold a stable width and reserve a single line for changing descriptions. */
+/* Wrap localized headings while keeping device descriptions on one line. */
 static GtkWidget *location_row(const char *heading, Location *value)
 {
-    GtkWidget *row=box(GTK_ORIENTATION_HORIZONTAL,12);value->heading=label(heading,"muted");
-    gtk_widget_set_size_request(value->heading,98,-1);pack(row,value->heading,FALSE);
+    GtkWidget *row=box(GTK_ORIENTATION_HORIZONTAL,12);value->heading=paragraph(heading);
+    gtk_style_context_add_class(gtk_widget_get_style_context(value->heading),"muted");
+    gtk_widget_set_size_request(value->heading,98,-1);gtk_label_set_max_width_chars(GTK_LABEL(value->heading),12);
+    pack(row,value->heading,FALSE);
     GtkWidget *content=box(GTK_ORIENTATION_HORIZONTAL,6);
     value->icon=gtk_image_new_from_icon_name("slax-status-memory-symbolic",GTK_ICON_SIZE_MENU);gtk_image_set_pixel_size(GTK_IMAGE(value->icon),16);gtk_widget_set_no_show_all(value->icon,TRUE);
-    pack(content,value->icon,FALSE);value->text=label("Loading…",NULL);pack(content,value->text,TRUE);pack(row,content,TRUE);return row;
+    pack(content,value->icon,FALSE);value->text=label(_("Loading…"),NULL);pack(content,value->text,TRUE);pack(row,content,TRUE);return row;
 }
 
 /* Source and changes locations share the same device artwork in both views. */
@@ -540,10 +568,10 @@ static gboolean save_changed(GtkSwitch *widget, gboolean save, gpointer data)
 static GtkWidget *save_control(GtkWidget **toggle, GtkWidget **help)
 {
     GtkWidget *outer=box(GTK_ORIENTATION_VERTICAL,8),*row=box(GTK_ORIENTATION_HORIZONTAL,10);
-    GtkWidget *heading=label("Keep changes after restart",NULL);gtk_label_set_ellipsize(GTK_LABEL(heading),PANGO_ELLIPSIZE_NONE);
+    GtkWidget *heading=paragraph(_("Keep changes after restart"));
     pack(row,heading,TRUE);
     *toggle=gtk_switch_new();gtk_widget_set_valign(*toggle,GTK_ALIGN_CENTER);pack(row,*toggle,FALSE);
-    atk_object_set_name(gtk_widget_get_accessible(*toggle),"Keep changes after restart");
+    atk_object_set_name(gtk_widget_get_accessible(*toggle),_("Keep changes after restart"));
     pack(outer,row,FALSE);*help=paragraph("");gtk_style_context_add_class(gtk_widget_get_style_context(*help),"muted");pack(outer,*help,FALSE);
     return outer;
 }
@@ -561,10 +589,10 @@ static void update_save(GtkWidget *toggle, GtkWidget *help)
     }
     gtk_widget_set_sensitive(toggle,flag(run(),"canSetSave") && (!mutating || changing("run.save")) && !restart_request);
     const char *text=save
-        ? "Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup."
-        : "Next time Slax starts, it will return to the state it started from at the beginning of this session.";
-    if (!strcmp(str(run(),"kind"),"ram")) text="Changes stay in RAM until shutdown.";
-    else if (!flag(run(),"canSetSave")) text="This run cannot change its save setting.";
+        ? _("Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup.")
+        : _("Next time Slax starts, it will return to the state it started from at the beginning of this session.");
+    if (!strcmp(str(run(),"kind"),"ram")) text=_("Changes stay in RAM until shutdown.");
+    else if (!flag(run(),"canSetSave")) text=_("This run cannot change its save setting.");
     set_label(help,text);
 }
 
@@ -657,7 +685,7 @@ static gboolean popup_key(GtkWidget *widget, GdkEventKey *event, gpointer data)
 static void make_bubble(Bubble *bubble, const char *role)
 {
     bubble->window=gtk_window_new(bubble==&notice ? GTK_WINDOW_POPUP : GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(bubble->window),"Slax Status");gtk_window_set_role(GTK_WINDOW(bubble->window),role);
+    gtk_window_set_title(GTK_WINDOW(bubble->window),_("Slax Status"));gtk_window_set_role(GTK_WINDOW(bubble->window),role);
     gtk_window_set_accept_focus(GTK_WINDOW(bubble->window),bubble==&popup);gtk_window_set_focus_on_map(GTK_WINDOW(bubble->window),bubble==&popup);
     gtk_window_set_decorated(GTK_WINDOW(bubble->window),FALSE);
     gtk_window_set_skip_taskbar_hint(GTK_WINDOW(bubble->window),TRUE);gtk_window_set_skip_pager_hint(GTK_WINDOW(bubble->window),TRUE);
@@ -682,20 +710,20 @@ static void make_popups(void)
     make_bubble(&popup,"slax-status-popup");
     GtkWidget *header=box(GTK_ORIENTATION_HORIZONTAL,12),*titles=box(GTK_ORIENTATION_VERTICAL,2);
     pack(header,gtk_image_new_from_icon_name("slax-status",GTK_ICON_SIZE_LARGE_TOOLBAR),FALSE);
-    popup_title=label("Slax Status","title");pack(titles,popup_title,FALSE);
-    pack(header,titles,TRUE);pack(header,button("Close popup","window-close-symbolic","close-popup"),FALSE);pack(popup.body,header,FALSE);
+    popup_title=label(_("Slax Status"),"title");pack(titles,popup_title,FALSE);
+    pack(header,titles,TRUE);pack(header,button(_("Close popup"),"window-close-symbolic","close-popup"),FALSE);pack(popup.body,header,FALSE);
     pack(popup.body,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
-    GtkWidget *locations=box(GTK_ORIENTATION_VERTICAL,6);pack(locations,location_row("Running from",&popup_source),FALSE);
-    pack(locations,location_row("Changes on",&popup_storage),FALSE);pack(popup.body,locations,FALSE);
+    GtkWidget *locations=box(GTK_ORIENTATION_VERTICAL,6);pack(locations,location_row(_("Running from"),&popup_source),FALSE);
+    pack(locations,location_row(_("Changes on"),&popup_storage),FALSE);pack(popup.body,locations,FALSE);
     gtk_widget_set_margin_top(popup_source.icon,1);gtk_widget_set_margin_top(popup_storage.icon,1);
     popup_recovery=box(GTK_ORIENTATION_VERTICAL,8);popup_recovery_message=paragraph("");pack(popup_recovery,popup_recovery_message,FALSE);
-    popup_repair=button("Check and repair…",NULL,"repair");pack(popup_recovery,popup_repair,FALSE);pack(popup.body,popup_recovery,FALSE);
+    popup_repair=button(_("Check and repair…"),NULL,"repair");pack(popup_recovery,popup_repair,FALSE);pack(popup.body,popup_recovery,FALSE);
     pack(popup.body,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
     GtkWidget *capacity=box(GTK_ORIENTATION_HORIZONTAL,8);gtk_widget_set_halign(capacity,GTK_ALIGN_END);
     GtkWidget *available_label=label("available",NULL);gtk_widget_set_valign(available_label,GTK_ALIGN_END);gtk_widget_set_margin_bottom(available_label,4);pack(capacity,available_label,FALSE);
-    popup_space=label("Loading…","metric");pack(capacity,popup_space,FALSE);
+    popup_space=label(_("Loading…"),"metric");pack(capacity,popup_space,FALSE);
     GtkWidget *storage=box(GTK_ORIENTATION_VERTICAL,8);pack(storage,capacity,FALSE);
-    popup_meter=gtk_progress_bar_new();gtk_widget_set_tooltip_text(popup_meter,"Space used");pack(storage,popup_meter,FALSE);pack(popup.body,storage,FALSE);
+    popup_meter=gtk_progress_bar_new();gtk_widget_set_tooltip_text(popup_meter,_("Space used"));pack(storage,popup_meter,FALSE);pack(popup.body,storage,FALSE);
     pack(popup.body,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
     pack(popup.body,save_control(&popup_save,&popup_help),FALSE);
     gtk_label_set_max_width_chars(GTK_LABEL(popup_help),35);
@@ -703,20 +731,20 @@ static void make_popups(void)
     g_signal_connect(popup_save,"state-set",G_CALLBACK(save_changed),NULL);
     pack(popup.body,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
     GtkWidget *footer=box(GTK_ORIENTATION_HORIZONTAL,10);popup_status=label("","muted");pack(footer,popup_status,TRUE);
-    pack(footer,button("Saved states",NULL,"manager"),FALSE);pack(popup.body,footer,FALSE);
+    pack(footer,button(_("Saved states"),NULL,"manager"),FALSE);pack(popup.body,footer,FALSE);
     g_signal_connect(popup.window,"focus-out-event",G_CALLBACK(popup_focus_out),NULL);
     g_signal_connect(popup.window,"key-press-event",G_CALLBACK(popup_key),NULL);
     gtk_widget_add_events(popup.window,GDK_BUTTON_PRESS_MASK|GDK_KEY_PRESS_MASK);
     make_bubble(&notice,"slax-status-notification");
     header=box(GTK_ORIENTATION_HORIZONTAL,10);pack(header,gtk_image_new_from_icon_name("dialog-warning-symbolic",GTK_ICON_SIZE_BUTTON),FALSE);
-    notice_title=label("Space is running low","notice-title");pack(header,notice_title,TRUE);pack(header,button("Dismiss notification","window-close-symbolic","dismiss"),FALSE);pack(notice.body,header,FALSE);
+    notice_title=label(_("Space is running low"),"notice-title");pack(header,notice_title,TRUE);pack(header,button(_("Dismiss notification"),"window-close-symbolic","dismiss"),FALSE);pack(notice.body,header,FALSE);
     notice_message=gtk_label_new("");gtk_label_set_xalign(GTK_LABEL(notice_message),0);gtk_label_set_line_wrap(GTK_LABEL(notice_message),TRUE);
     gtk_label_set_line_wrap_mode(GTK_LABEL(notice_message),PANGO_WRAP_WORD_CHAR);gtk_label_set_lines(GTK_LABEL(notice_message),3);
     gtk_label_set_ellipsize(GTK_LABEL(notice_message),PANGO_ELLIPSIZE_END);gtk_widget_set_size_request(notice_message,400,42);pack(notice.body,notice_message,FALSE);
     footer=box(GTK_ORIENTATION_HORIZONTAL,10);
-    notice_repair=button("Check and repair…",NULL,"repair");pack(footer,notice_repair,FALSE);
-    notice_review=button("Review storage",NULL,"review");pack(footer,notice_review,FALSE);
-    notice_snooze=button("Remind in 15 min",NULL,"snooze");pack(footer,notice_snooze,FALSE);pack(notice.body,footer,FALSE);
+    notice_repair=button(_("Check and repair…"),NULL,"repair");pack(footer,notice_repair,FALSE);
+    notice_review=button(_("Review storage"),NULL,"review");pack(footer,notice_review,FALSE);
+    notice_snooze=button(_("Remind in 15 min"),NULL,"snooze");pack(footer,notice_snooze,FALSE);pack(notice.body,footer,FALSE);
     gtk_widget_show_all(popup.body);gtk_widget_show_all(notice.body);
 }
 
@@ -901,10 +929,10 @@ static void render_history(void)
     gtk_list_box_set_placeholder(GTK_LIST_BOX(history_list),NULL);
     clear_box(history_list);if (rows) g_ptr_array_unref(rows);rows=g_ptr_array_new_with_free_func(row_free);
     gtk_widget_hide(show_removed);gtk_widget_hide(history_footer);
-    gtk_button_set_label(GTK_BUTTON(history_latest),"Go to now ↑");
+    gtk_button_set_label(GTK_BUTTON(history_latest),_("Go to now ↑"));
     const char *placeholder=NULL;
-    if (!store()) placeholder=state ? "Saved states are available when changes are saved on a drive." : "Loading storage…";
-    else if (!history || g_strcmp0(history_store,selected)) placeholder="Loading saved states…";
+    if (!store()) placeholder=state ? _("Saved states are available when changes are saved on a drive.") : _("Loading storage…");
+    else if (!history || g_strcmp0(history_store,selected)) placeholder=_("Loading saved states…");
     if (placeholder)
     {
         history_placeholder(placeholder);updating=FALSE;return;
@@ -937,9 +965,9 @@ static void render_history(void)
         gboolean live=!strcmp(id,"current");
         row->widget=gtk_list_box_row_new();gtk_widget_set_size_request(row->widget,-1,36);
         GtkWidget *line=box(GTK_ORIENTATION_HORIZONTAL,8);gtk_widget_set_margin_start(line,36+row->depth*22);gtk_widget_set_margin_end(line,8);
-        GtkWidget *name=label(live ? "Current session" : point_name(row->point),live ? "strong" : NULL);row->name=name;pack(line,name,TRUE);
-        const char *badge=flag(row->point,"deleted") ? "Removed" : !strcmp(id,str(history,"currentParent")) ? "Latest saved state" : "";
-        if (live) badge="You are here";
+        GtkWidget *name=label(live ? _("Current session") : point_name(row->point),live ? "strong" : NULL);row->name=name;pack(line,name,TRUE);
+        const char *badge=flag(row->point,"deleted") ? _("Removed") : !strcmp(id,str(history,"currentParent")) ? _("Latest saved state") : "";
+        if (live) badge=_("You are here");
         if (*badge)
         {
             GtkWidget *status=label(badge,flag(row->point,"deleted") ? "muted" : "badge");
@@ -973,24 +1001,24 @@ static void make_inspector(void)
     inspector_saved=box(GTK_ORIENTATION_VERTICAL,12);pack(inspector,inspector_saved,FALSE);
     inspector_date=label("","muted");pack(inspector_saved,inspector_date,FALSE);
     inspector_origin=paragraph("");pack(inspector_saved,inspector_origin,FALSE);
-    inspector_removed=paragraph("This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from.");pack(inspector_saved,inspector_removed,FALSE);
+    inspector_removed=paragraph(_("This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from."));pack(inspector_saved,inspector_removed,FALSE);
     inspector_actions=box(GTK_ORIENTATION_VERTICAL,12);pack(inspector_saved,inspector_actions,FALSE);
-    inspector_use=primary_button("Restore","use-point");pack(inspector_actions,inspector_use,FALSE);
-    inspector_rename=button("Rename",NULL,"rename-point");pack(inspector_actions,inspector_rename,FALSE);
-    inspector_delete=button("Delete",NULL,"delete-point");pack(inspector_actions,inspector_delete,FALSE);
-    inspector_open=button("Open files",NULL,"open-files");pack(inspector_actions,inspector_open,FALSE);
+    inspector_use=primary_button(_("Restore"),"use-point");pack(inspector_actions,inspector_use,FALSE);
+    inspector_rename=button(_("Rename"),NULL,"rename-point");pack(inspector_actions,inspector_rename,FALSE);
+    inspector_delete=button(_("Delete"),NULL,"delete-point");pack(inspector_actions,inspector_delete,FALSE);
+    inspector_open=button(_("Open files"),NULL,"open-files");pack(inspector_actions,inspector_open,FALSE);
     inspector_current=box(GTK_ORIENTATION_VERTICAL,24);pack(inspector,inspector_current,FALSE);
     GtkWidget *named=box(GTK_ORIENTATION_VERTICAL,8);pack(inspector_current,named,FALSE);
-    inspector_create=primary_button("Save a named state…","create-point");pack(named,inspector_create,FALSE);
-    GtkWidget *help=paragraph("Return to this state later, even after making more changes.");
+    inspector_create=primary_button(_("Save a named state…"),"create-point");pack(named,inspector_create,FALSE);
+    GtkWidget *help=paragraph(_("Return to this state later, even after making more changes."));
     gtk_style_context_add_class(gtk_widget_get_style_context(help),"muted");pack(named,help,FALSE);
     /* Session policy stays separate from whichever saved state is selected above. */
-    inspector_start=paragraph("Started from a removed saved state.");pack(inspector_current,inspector_start,FALSE);
+    inspector_start=paragraph(_("Started from a removed saved state."));pack(inspector_current,inspector_start,FALSE);
     gtk_style_context_add_class(gtk_widget_get_style_context(inspector_start),"muted");
     GtkWidget *session=box(GTK_ORIENTATION_VERTICAL,12);inspector_session=session;
     gtk_style_context_add_class(gtk_widget_get_style_context(session),"session-policy");
     pack(session,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
-    pack(session,label("Current session","title"),FALSE);
+    pack(session,label(_("Current session"),"title"),FALSE);
     pack(session,save_control(&inspector_save,&inspector_help),FALSE);
     gtk_label_set_max_width_chars(GTK_LABEL(inspector_help),26);
     g_signal_connect(inspector_save,"state-set",G_CALLBACK(save_changed),NULL);
@@ -1007,16 +1035,17 @@ static void render_inspector(void)
     gboolean writable=flag(item,"writable") && !busy;
     gboolean initial=flag(saved,"initial"),removed=flag(saved,"deleted");
     gboolean files_open=flag(saved,"filesOpen") || g_hash_table_contains(file_browsers,str(saved,"id"));
-    const char *eyebrow="YOU ARE HERE";
-    if (saved) eyebrow=removed ? "REMOVED STATE" : "SAVED STATE";
+    const char *eyebrow=_("You are here");
+    if (saved) eyebrow=removed ? _("Removed") : _("Saved state");
     gtk_widget_set_visible(inspector_eyebrow,saved!=NULL);
-    set_label(inspector_eyebrow,eyebrow);set_label(inspector_title,saved ? point_name(saved) : "Current changes");
+    g_autofree char *badge=g_utf8_strup(eyebrow,-1);
+    set_label(inspector_eyebrow,badge);set_label(inspector_title,saved ? point_name(saved) : _("Current changes"));
     gtk_widget_set_visible(inspector_saved,saved!=NULL);gtk_widget_set_visible(inspector_current,saved==NULL);
     gtk_widget_set_visible(inspector_start,flag(find(array(history,"snapshots"),"id",str(history,"currentParent")),"deleted"));
     char *date=date_text(number(saved,"created"));set_label(inspector_date,date);g_free(date);
-    const char *origin="Kept until you delete it";
-    if (initial) origin="Start with Slax’s original apps, settings and files. Other saved states stay available.";
-    else if (flag(saved,"automatic")) origin="Saved automatically";
+    const char *origin=_("Kept until you delete it");
+    if (initial) origin=_("Start with Slax’s original apps, settings and files. Other saved states stay available.");
+    else if (flag(saved,"automatic")) origin=_("Saved automatically");
     set_label(inspector_origin,origin);
     GtkStyleContext *origin_style=gtk_widget_get_style_context(inspector_origin);
     if (initial) gtk_style_context_remove_class(origin_style,"muted");else gtk_style_context_add_class(origin_style,"muted");
@@ -1027,8 +1056,8 @@ static void render_inspector(void)
     /* Keep the edited state selected until its refreshed result is visible. */
     gtk_widget_set_sensitive(history_list,!deleting && !renaming);
     gtk_widget_set_sensitive(history_latest,!deleting && !renaming);gtk_widget_set_sensitive(show_removed,!deleting && !renaming);
-    button_activity(inspector_delete,deleting ? "Deleting…" : "Delete",deleting);
-    button_activity(inspector_rename,renaming ? "Renaming…" : "Rename",renaming);
+    button_activity(inspector_delete,deleting ? _("Deleting…") : _("Delete"),deleting);
+    button_activity(inspector_rename,renaming ? _("Renaming…") : _("Rename"),renaming);
     update_save(inspector_save,inspector_help);gtk_widget_set_sensitive(inspector_create,writable);
 }
 
@@ -1123,7 +1152,7 @@ static gboolean manager_key(GtkWidget *widget, GdkEventKey *event, gpointer data
 /* Ordinary GTK windows get the system's decoration; only the tray surfaces paint their own outline. */
 static void make_manager(void)
 {
-    manager=gtk_window_new(GTK_WINDOW_TOPLEVEL);gtk_window_set_title(GTK_WINDOW(manager),"Saved states");
+    manager=gtk_window_new(GTK_WINDOW_TOPLEVEL);gtk_window_set_title(GTK_WINDOW(manager),_("Saved states"));
     gtk_widget_set_name(manager,"slax-status-manager");
     g_signal_connect_after(manager,"window-state-event",G_CALLBACK(manager_state),NULL);
     g_signal_connect(manager,"notify::focus-visible",G_CALLBACK(manager_focus_visible),NULL);
@@ -1135,7 +1164,7 @@ static void make_manager(void)
     g_signal_connect(manager,"delete-event",G_CALLBACK(manager_close),NULL);g_signal_connect(manager,"key-press-event",G_CALLBACK(manager_key),NULL);
     manager_body=box(GTK_ORIENTATION_VERTICAL,0);gtk_container_add(GTK_CONTAINER(manager),manager_body);
     context_box=box(GTK_ORIENTATION_HORIZONTAL,12);gtk_container_set_border_width(GTK_CONTAINER(context_box),16);
-    pack(context_box,location_row("Running from",&manager_source),TRUE);pack(context_box,location_row("Changes on",&manager_storage),TRUE);pack(manager_body,context_box,FALSE);
+    pack(context_box,location_row(_("Running from"),&manager_source),TRUE);pack(context_box,location_row(_("Changes on"),&manager_storage),TRUE);pack(manager_body,context_box,FALSE);
     context_separator=gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);pack(manager_body,context_separator,FALSE);
     manager_content=gtk_stack_new();gtk_stack_set_homogeneous(GTK_STACK(manager_content),FALSE);pack(manager_body,manager_content,TRUE);
     gtk_stack_add_named(GTK_STACK(manager_content),make_ram_intro(),"intro");
@@ -1143,17 +1172,17 @@ static void make_manager(void)
     gtk_style_context_add_class(gtk_widget_get_style_context(main_layout),"storage-detail");
     history_layout=box(GTK_ORIENTATION_HORIZONTAL,18);pack(main_layout,history_layout,TRUE);
     history_box=box(GTK_ORIENTATION_VERTICAL,10);pack(history_layout,history_box,TRUE);
-    pack(history_box,label("Saved states","heading"),FALSE);
+    pack(history_box,label(_("Saved states"),"heading"),FALSE);
     history_scroll=gtk_scrolled_window_new(NULL,NULL);gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(history_scroll),GTK_POLICY_AUTOMATIC,GTK_POLICY_AUTOMATIC);pack(history_box,history_scroll,TRUE);
     g_signal_connect_after(history_scroll,"size-allocate",G_CALLBACK(reveal_history),NULL);
     history_list=gtk_list_box_new();gtk_list_box_set_selection_mode(GTK_LIST_BOX(history_list),GTK_SELECTION_SINGLE);
     gtk_style_context_add_class(gtk_widget_get_style_context(history_list),"history-list");gtk_container_add(GTK_CONTAINER(history_scroll),history_list);
     g_signal_connect(history_list,"row-selected",G_CALLBACK(history_selected),NULL);g_signal_connect_after(history_list,"draw",G_CALLBACK(draw_history),NULL);
     history_footer=box(GTK_ORIENTATION_HORIZONTAL,12);
-    show_removed=gtk_check_button_new_with_label("Show removed states");gtk_widget_set_halign(show_removed,GTK_ALIGN_START);gtk_widget_set_valign(show_removed,GTK_ALIGN_CENTER);
+    show_removed=gtk_check_button_new_with_label(_("Show removed states"));gtk_widget_set_halign(show_removed,GTK_ALIGN_START);gtk_widget_set_valign(show_removed,GTK_ALIGN_CENTER);
     gtk_widget_set_valign(gtk_bin_get_child(GTK_BIN(show_removed)),GTK_ALIGN_CENTER);
     g_signal_connect(show_removed,"toggled",G_CALLBACK(removed_changed),NULL);
-    history_latest=link_button("Go to now ↑","current");gtk_style_context_add_class(gtk_widget_get_style_context(history_latest),"history-jump");
+    history_latest=link_button(_("Go to now ↑"),"current");gtk_style_context_add_class(gtk_widget_get_style_context(history_latest),"history-jump");
     pack(history_footer,show_removed,FALSE);gtk_box_pack_end(GTK_BOX(history_footer),history_latest,FALSE,FALSE,0);
     inspector=box(GTK_ORIENTATION_VERTICAL,12);gtk_style_context_add_class(gtk_widget_get_style_context(inspector),"inspector");
     make_inspector();
@@ -1208,25 +1237,26 @@ static void update_ui(void)
 {
     if (!manager || !popup.window) return;
     JsonObject *active=find(array(state,"stores"),"id",str(run(),"storeId"));
-    const char *mode=state ? "Temporary run" : "Slax Status";
-    if (active) mode=flag(run(),"save") ? "Saving changes" : "Changes will be discarded";
-    set_label(popup_storage.heading,!strcmp(str(run(),"kind"),"ram") ? "Changes in" : "Changes on");
-    set_label(popup_title,"Slax Status");set_location(&popup_source,str(run(),"source"),str(run(),"sourceIcon"));set_location(&popup_storage,str(run(),"storage"),str(run(),"storageIcon"));
-    set_location(&manager_source,str(run(),"source"),str(run(),"sourceIcon"));set_location(&manager_storage,str(run(),"storage"),str(run(),"storageIcon"));
+    const char *mode=state ? _("Temporary run") : _("Slax Status");
+    if (active) mode=flag(run(),"save") ? _("Saving changes") : _("Changes will be discarded");
+    set_label(popup_storage.heading,!strcmp(str(run(),"kind"),"ram") ? _("Changes in") : _("Changes on"));
+    const char *source_text=service_label(str(run(),"source"));
+    set_label(popup_title,_("Slax Status"));set_location(&popup_source,source_text,str(run(),"sourceIcon"));set_location(&popup_storage,str(run(),"storage"),str(run(),"storageIcon"));
+    set_location(&manager_source,source_text,str(run(),"sourceIcon"));set_location(&manager_storage,str(run(),"storage"),str(run(),"storageIcon"));
     JsonObject *recovery=object(state,"recovery");
-    const char *issue=str(recovery,"issue"),*recovery_title="The previous run ended unexpectedly",*recovery_detail="Saved changes were not closed properly";
-    if (!strcmp(issue,"mount")) {recovery_title="A drive could not be mounted";recovery_detail="Slax could not mount the filesystem";}
-    else if (!strcmp(issue,"dirty")) {recovery_title="A filesystem needs checking";recovery_detail="The filesystem reports pending recovery or errors";}
+    const char *issue=str(recovery,"issue"),*recovery_title=_("The previous run ended unexpectedly"),*recovery_detail=_("Saved changes were not closed properly");
+    if (!strcmp(issue,"mount")) {recovery_title=_("A drive could not be mounted");recovery_detail=_("Slax could not mount the filesystem");}
+    else if (!strcmp(issue,"dirty")) {recovery_title=_("A filesystem needs checking");recovery_detail=_("The filesystem reports pending recovery or errors");}
     set_label(popup_recovery_message,recovery_detail);
     gtk_widget_set_visible(popup_recovery,recovery!=NULL);
-    char *repair_caption=g_strdup_printf("%s %s…",flag(recovery,"canRepair") ? "Check and repair" : "How to check",str(recovery,"device"));
+    char *repair_caption=g_strdup_printf("%s %s…",flag(recovery,"canRepair") ? _("Check and repair") : _("How to check"),str(recovery,"device"));
     gtk_button_set_label(GTK_BUTTON(popup_repair),repair_caption);g_free(repair_caption);
-    gtk_button_set_label(GTK_BUTTON(notice_repair),flag(recovery,"canRepair") ? "Check and repair…" : "How to check…");
+    gtk_button_set_label(GTK_BUTTON(notice_repair),flag(recovery,"canRepair") ? _("Check and repair…") : _("How to check…"));
     gtk_widget_set_sensitive(popup_repair,recovery && !mutating && !restart_request);
     gtk_widget_set_sensitive(notice_repair,recovery && !mutating && !restart_request);
     gint64 available=number(run(),"freeBytes")+number(run(),"reusableBytes");
     char *size=size_text(available);
-    set_label(popup_space,state ? size : "Loading…");
+    set_label(popup_space,state ? size : _("Loading…"));
     double total=number(run(),"totalBytes");gtk_progress_bar_set_fraction(GTK_PROGRESS_BAR(popup_meter),total>0 ? CLAMP(1-available/total,0,1) : 0);
     update_save(popup_save,popup_help);
     render_inspector();
@@ -1239,7 +1269,7 @@ static void update_ui(void)
     if (item)
     {
         char *free=size_text(number(item,"freeBytes")+number(item,"reusableBytes"));
-        char *text=g_strdup_printf("%s available",free);set_label(manager_space,text);g_free(free);g_free(text);
+        char *text=g_strdup_printf(_("%s available"),free);set_label(manager_space,text);g_free(free);g_free(text);
     }
     else set_label(manager_space,"");
     const char *warning=warning_kind();
@@ -1247,36 +1277,37 @@ static void update_ui(void)
     gtk_style_context_remove_class(meter_style,"capacity-warning");gtk_style_context_remove_class(meter_style,"capacity-temporary");
     if (*warning) gtk_style_context_add_class(meter_style,"capacity-warning");
     else if (!flag(run(),"save")) gtk_style_context_add_class(meter_style,"capacity-temporary");
-    const char *status=mutating ? "Working…" : connection_error ? "Storage service unavailable" : !strcmp(warning,"readonly") ? "Storage is read-only" : *warning ? "Storage needs attention" : snooze_until>g_get_monotonic_time() ? "Alerts snoozed · 15 min" : "";
-    if (changing("storage.repair")) status="Checking filesystem…";
+    const char *status=mutating ? _("Working…") : connection_error ? _("Storage service unavailable") : !strcmp(warning,"readonly") ? _("Storage is read-only") : *warning ? _("Storage needs attention") : snooze_until>g_get_monotonic_time() ? _("Alerts snoozed · 15 min") : "";
+    if (changing("storage.repair")) status=_("Checking filesystem…");
     const char *operation="";
-    if (mutating && !changing("point.delete")) operation=changing("storage.repair") ? "Checking filesystem…" : "Working…";
-    if (restart_request) operation=mutating ? "Preparing restart…" : "Restarting…";
+    if (mutating && !changing("point.delete")) operation=changing("storage.repair") ? _("Checking filesystem…") : _("Working…");
+    if (restart_request) operation=mutating ? _("Preparing restart…") : _("Restarting…");
     const char *feedback=connection_error;
     if (!feedback) feedback=*operation ? operation : history_error;
     set_label(popup_status,status);set_label(manager_status,feedback);
     gtk_stack_set_visible_child(GTK_STACK(manager_feedback),feedback ? manager_status : manager_space);
     /* Prepare hidden popups too, so mapping never exposes their previous size. */
     position_bubble(&popup);
-    char *tooltip=g_strdup_printf("Slax Status · %s · %s available",mode,size);
+    char *tooltip=g_strdup_printf(_("Slax Status · %s · %s available"),mode,size);
     if (tray) {gtk_widget_set_tooltip_text(tray,tooltip);gtk_widget_set_has_tooltip(tray,!gtk_widget_get_visible(popup.window));}
     g_free(tooltip);g_free(size);if (tray_icon) gtk_widget_queue_draw(tray_icon);
     if (!item && manager_dirty) {render_history();render_inspector();manager_dirty=FALSE;}
     gboolean anchored=tray && gtk_plug_get_embedded(GTK_PLUG(tray));
     if (anchored && *warning && g_strcmp0(warning,last_warning) && snooze_until<=g_get_monotonic_time() && !gtk_widget_get_visible(popup.window))
     {
-        char *free=size_text(available),*text=NULL;const char *title="Space is running low";
+        char *free=size_text(available),*text=NULL;const char *title=_("Space is running low");
         if (!strcmp(warning,"unclean"))
         {
             title=recovery_title;
             const char *label=str(recovery,"label");
-            text=g_strdup_printf("%s (%s%s%s). Changes are in RAM. %s",recovery_detail,str(recovery,"device"),*label ? " · " : "",label,*str(recovery,"error") ? str(recovery,"error") : "Check and repair the filesystem before restarting.");
+            g_autofree char *detail=service_error(str(recovery,"error"));
+            text=g_strdup_printf(_("%s (%s%s%s). Changes are in RAM. %s"),recovery_detail,str(recovery,"device"),*label ? " · " : "",label,*detail ? detail : _("Check and repair the filesystem before restarting."));
         }
-        else if (!strcmp(warning,"ram")) {title="Available memory is low";text=g_strdup_printf("About %s of RAM is available. Save important files to a drive and close unused applications.",free);}
-        else if (!strcmp(warning,"readonly")) {title="Changes cannot be saved";text=g_strdup("The changes drive became read-only. Save important files to another writable drive and check the storage device.");}
-        else if (!strcmp(warning,"service")) {title="Storage status is unavailable";text=g_strdup("The storage service could not be reached. Open Slax Status to review the error.");}
-        else if (!strcmp(warning,"error")) {title="Storage needs attention";text=g_strdup(str(run(),"error"));}
-        else text=g_strdup_printf("About %s is available for changes. Free drive space or remove unneeded saved states.",free);
+        else if (!strcmp(warning,"ram")) {title=_("Available memory is low");text=g_strdup_printf(_("About %s of RAM is available. Save important files to a drive and close unused applications."),free);}
+        else if (!strcmp(warning,"readonly")) {title=_("Changes cannot be saved");text=g_strdup(_("The changes drive became read-only. Save important files to another writable drive and check the storage device."));}
+        else if (!strcmp(warning,"service")) {title=_("Storage status is unavailable");text=g_strdup(_("The storage service could not be reached. Open Slax Status to review the error."));}
+        else if (!strcmp(warning,"error")) {title=_("Storage needs attention");text=service_error(str(run(),"error"));}
+        else text=g_strdup_printf(_("About %s is available for changes. Free drive space or remove unneeded saved states."),free);
         /* Pango limits lines per paragraph, so flatten separators in the preview, retaining the full tooltip. */
         GString *preview=g_string_new(NULL);
         for (const char *cursor=text;*cursor;cursor=g_utf8_next_char(cursor))
@@ -1303,7 +1334,7 @@ static gboolean confirm(const char *title, const char *question, const char *tex
     gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dialog),"%s",text);
     GtkWidget *area=gtk_widget_get_parent(gtk_message_dialog_get_message_area(GTK_MESSAGE_DIALOG(dialog)));
     gtk_widget_set_margin_start(area,0);gtk_widget_set_margin_end(area,0);
-    gtk_dialog_add_buttons(GTK_DIALOG(dialog),accept,GTK_RESPONSE_ACCEPT,"Cancel",GTK_RESPONSE_CANCEL,NULL);gtk_dialog_set_default_response(GTK_DIALOG(dialog),GTK_RESPONSE_CANCEL);
+    gtk_dialog_add_buttons(GTK_DIALOG(dialog),accept,GTK_RESPONSE_ACCEPT,_("Cancel"),GTK_RESPONSE_CANCEL,NULL);gtk_dialog_set_default_response(GTK_DIALOG(dialog),GTK_RESPONSE_CANCEL);
     gboolean accepted=gtk_dialog_run(GTK_DIALOG(dialog))==GTK_RESPONSE_ACCEPT;gtk_widget_destroy(dialog);return accepted;
 }
 
@@ -1312,19 +1343,19 @@ static void restore_save_changed(GtkSwitch *toggle, GParamSpec *property, gpoint
 {
     (void)property;gboolean save=gtk_switch_get_active(toggle);
     set_label(data,save
-        ? "Save this run’s changes as another saved state before restarting. You can restore them later."
-        : "Discard this run’s changes when restarting. Previously saved states will remain available.");
+        ? _("Save this run’s changes as another saved state before restarting. You can restore them later.")
+        : _("Discard this run’s changes when restarting. Previously saved states will remain available."));
 }
 
 /* Restore requires a restart; Cancel leaves both startup selection and save policy untouched. */
 static gboolean restore_dialog(const char *name, gboolean initial, gboolean *save)
 {
-    hide_popup();char *question=initial ? g_strdup("Start fresh?") : g_strdup_printf("Restore “%s”?",name);
+    hide_popup();char *question=initial ? g_strdup(_("Start fresh?")) : g_strdup_printf(_("Restore “%s”?"),name);
     GtkWidget *dialog=gtk_message_dialog_new(GTK_WINDOW(manager),GTK_DIALOG_MODAL|GTK_DIALOG_DESTROY_WITH_PARENT,GTK_MESSAGE_QUESTION,GTK_BUTTONS_NONE,"%s",question);g_free(question);
-    gtk_window_set_titlebar(GTK_WINDOW(dialog),NULL);gtk_window_set_title(GTK_WINDOW(dialog),initial ? "Start fresh" : "Restore saved state");
-    const char *effect=initial ? "Slax will restart with its original programs, settings and files. Existing saved states will stay available."
-        : "Slax will restart with the installed programs, settings and files from this saved state.";
-    gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dialog),"%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work.",effect);
+    gtk_window_set_titlebar(GTK_WINDOW(dialog),NULL);gtk_window_set_title(GTK_WINDOW(dialog),initial ? _("Start fresh") : _("Restore saved state"));
+    const char *effect=initial ? _("Slax will restart with its original programs, settings and files. Existing saved states will stay available.")
+        : _("Slax will restart with the installed programs, settings and files from this saved state.");
+    gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dialog),_("%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work."),effect);
     GtkWidget *area=gtk_message_dialog_get_message_area(GTK_MESSAGE_DIALOG(dialog)),*parent=gtk_widget_get_parent(area);
     gtk_widget_set_margin_start(parent,0);gtk_widget_set_margin_end(parent,0);gtk_box_set_spacing(GTK_BOX(area),12);
     pack(area,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
@@ -1334,7 +1365,7 @@ static gboolean restore_dialog(const char *name, gboolean initial, gboolean *sav
     gtk_style_context_remove_class(gtk_widget_get_style_context(help),"muted");
     gtk_switch_set_active(GTK_SWITCH(toggle),*save);
     g_signal_connect(toggle,"notify::active",G_CALLBACK(restore_save_changed),help);restore_save_changed(GTK_SWITCH(toggle),NULL,help);
-    gtk_dialog_add_buttons(GTK_DIALOG(dialog),initial ? "Start fresh and restart" : "Restore and restart",GTK_RESPONSE_ACCEPT,"Cancel",GTK_RESPONSE_CANCEL,NULL);
+    gtk_dialog_add_buttons(GTK_DIALOG(dialog),initial ? _("Start fresh and restart") : _("Restore and restart"),GTK_RESPONSE_ACCEPT,_("Cancel"),GTK_RESPONSE_CANCEL,NULL);
     gtk_dialog_set_default_response(GTK_DIALOG(dialog),GTK_RESPONSE_CANCEL);gtk_widget_show_all(area);
     gboolean accepted=gtk_dialog_run(GTK_DIALOG(dialog))==GTK_RESPONSE_ACCEPT;
     if (accepted) *save=gtk_switch_get_active(GTK_SWITCH(toggle));
@@ -1354,8 +1385,8 @@ static void restart_failed(const char *detail)
         gboolean repaired=!strcmp(str(restart_request,"op"),"storage.repair");
         g_clear_pointer(&restart_request,json_object_unref);update_ui();
         if (repaired) {repair_restart_choice(detail);return;}
-        char *text=g_strdup_printf("%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start.",detail);
-        message("Cannot restart Slax",text);g_free(text);
+        char *text=g_strdup_printf(_("%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start."),detail);
+        message(_("Cannot restart Slax"),text);g_free(text);
     }
 }
 
@@ -1367,7 +1398,7 @@ static void restart_done(GObject *source, GAsyncResult *result, gpointer data)
     gboolean successful=completed && g_subprocess_get_successful(G_SUBPROCESS(source));
     g_clear_object(&restart_process);update_ui();
     if (!completed) restart_failed(error->message);
-    else if (!successful) restart_failed(details && *details ? details : "Save your open documents and try Restart from the desktop menu.");
+    else if (!successful) restart_failed(details && *details ? details : _("Save your open documents and try Restart from the desktop menu."));
     g_clear_error(&error);g_free(details);
 }
 
@@ -1383,17 +1414,17 @@ static void start_restart(void)
 /* Reflect DynFileFS's UTF-8 name rules before making an expensive freeze/create request. */
 static const char *name_error(const char *name, const char *renamed)
 {
-    if (!*name) return "Enter a name for this saved state.";
-    if (strlen(name)>250) return "Use a shorter name (at most 250 UTF-8 bytes).";
-    if (g_str_has_prefix(name,"auto-") || g_str_has_prefix(name,"live-start-") || g_str_has_prefix(name,"live-end-")) return "This prefix is reserved for Slax’s automatically saved states.";
-    if (name[strlen(name)-1]==' ' || name[strlen(name)-1]=='.') return "Do not end the name with a dot or space.";
+    if (!*name) return _("Enter a name for this saved state.");
+    if (strlen(name)>250) return _("Use a shorter name (at most 250 UTF-8 bytes).");
+    if (g_str_has_prefix(name,"auto-") || g_str_has_prefix(name,"live-start-") || g_str_has_prefix(name,"live-end-")) return _("This prefix is reserved for Slax’s automatically saved states.");
+    if (name[strlen(name)-1]==' ' || name[strlen(name)-1]=='.') return _("Do not end the name with a dot or space.");
     for (const char *cursor=name;*cursor;cursor=g_utf8_next_char(cursor))
     {
         gunichar character=g_utf8_get_char(cursor);
-        if (g_unichar_iscntrl(character) || (character<128 && strchr("<>:\"/\\|?*",character))) return "Do not use control characters, path separators or < > : \" | ? *.";
+        if (g_unichar_iscntrl(character) || (character<128 && strchr("<>:\"/\\|?*",character))) return _("Do not use control characters, path separators or < > : \" | ? *.");
     }
     JsonArray *points=array(history,"snapshots");
-    for (guint i=0;i<count(points);i++) {JsonObject *item=json_array_get_object_element(points,i);if (!flag(item,"deleted") && g_strcmp0(str(item,"id"),renamed) && !strcmp(str(item,"name"),name)) return "A saved state with this name already exists.";}
+    for (guint i=0;i<count(points);i++) {JsonObject *item=json_array_get_object_element(points,i);if (!flag(item,"deleted") && g_strcmp0(str(item,"id"),renamed) && !strcmp(str(item,"name"),name)) return _("A saved state with this name already exists.");}
     return NULL;
 }
 
@@ -1402,17 +1433,17 @@ static void name_dialog(gboolean rename)
 {
     hide_popup();g_autofree char *target=g_strdup(selected);
     g_autofree char *id=rename ? g_strdup(selected_point) : NULL,*original=rename ? g_strdup(point_name(point())) : NULL;
-    const char *title=rename ? "Rename saved state" : "Save a named state";
+    const char *title=rename ? _("Rename saved state") : _("Save a named state");
     GtkWidget *dialog=gtk_dialog_new_with_buttons(title,GTK_WINDOW(manager),GTK_DIALOG_MODAL|GTK_DIALOG_DESTROY_WITH_PARENT,
-        title,GTK_RESPONSE_ACCEPT,"Cancel",GTK_RESPONSE_CANCEL,NULL);
+        title,GTK_RESPONSE_ACCEPT,_("Cancel"),GTK_RESPONSE_CANCEL,NULL);
     gtk_window_set_default_size(GTK_WINDOW(dialog),480,-1);gtk_dialog_set_default_response(GTK_DIALOG(dialog),GTK_RESPONSE_ACCEPT);
     GtkWidget *content=gtk_dialog_get_content_area(GTK_DIALOG(dialog));gtk_container_set_border_width(GTK_CONTAINER(content),18);gtk_box_set_spacing(GTK_BOX(content),12);
-    const char *note="Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included.";
-    if (flag(store(),"active") && !flag(run(),"save")) note="Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off.";
-    if (rename) note="Give this saved state a name you will recognize.";
-    if (rename && flag(point(),"automatic")) note="Give this automatically saved state a name to keep it until you choose to delete it.";
-    pack(content,paragraph(note),FALSE);pack(content,label("Name",NULL),FALSE);
-    GtkWidget *entry=gtk_entry_new();gtk_entry_set_activates_default(GTK_ENTRY(entry),TRUE);gtk_entry_set_placeholder_text(GTK_ENTRY(entry),"e.g. Before upgrade");pack(content,entry,FALSE);
+    const char *note=_("Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included.");
+    if (flag(store(),"active") && !flag(run(),"save")) note=_("Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off.");
+    if (rename) note=_("Give this saved state a name you will recognize.");
+    if (rename && flag(point(),"automatic")) note=_("Give this automatically saved state a name to keep it until you choose to delete it.");
+    pack(content,paragraph(note),FALSE);pack(content,label(_("Name"),NULL),FALSE);
+    GtkWidget *entry=gtk_entry_new();gtk_entry_set_activates_default(GTK_ENTRY(entry),TRUE);gtk_entry_set_placeholder_text(GTK_ENTRY(entry),_("e.g. Before upgrade"));pack(content,entry,FALSE);
     if (rename) {gtk_entry_set_text(GTK_ENTRY(entry),original);gtk_editable_select_region(GTK_EDITABLE(entry),0,-1);}
     GtkWidget *error=label("","error");pack(content,error,FALSE);gtk_widget_show_all(content);gtk_widget_grab_focus(entry);
     while (gtk_dialog_run(GTK_DIALOG(dialog))==GTK_RESPONSE_ACCEPT)
@@ -1445,7 +1476,8 @@ static int browse_files(const char *store_id, const char *point_id)
     g_task_run_in_thread_sync(task,request_worker);GError *error=NULL;JsonObject *reply=g_task_propagate_pointer(task,&error);g_object_unref(task);json_object_unref(value);
     if (!reply || !flag(reply,"ok"))
     {
-        g_printerr("%s\n",error ? error->message : str(object(reply,"error"),"message"));g_clear_error(&error);
+        g_autofree char *detail=service_error(error ? error->message : str(object(reply,"error"),"message"));
+        g_printerr("%s\n",detail);g_clear_error(&error);
         if (reply) json_object_unref(reply);
         return 1;
     }
@@ -1455,7 +1487,7 @@ static int browse_files(const char *store_id, const char *point_id)
     if (output<0 || dup2(output,STDERR_FILENO)<0) {g_printerr("%s\n",g_strerror(errno));g_free(path);if (output>=0) close(output);return 1;}
     close(output);
     execlp("pcmanfm","pcmanfm","--standalone","--new-win",path,NULL);
-    g_printerr("Cannot start the file manager: %s\n",g_strerror(errno));g_free(path);return 1;
+    g_printerr(_("Cannot start the file manager: %s\n"),g_strerror(errno));g_free(path);return 1;
 }
 
 /* Closing the browser is ordinary success; launch failures remain visible in its parent UI. */
@@ -1466,9 +1498,9 @@ static void files_finished(GObject *source, GAsyncResult *result, gpointer data)
     gboolean closed=ok && g_subprocess_get_if_signaled(G_SUBPROCESS(source)) && g_subprocess_get_term_sig(G_SUBPROCESS(source))==SIGTERM;
     if (!restart_request && !closed && (!ok || !g_subprocess_get_successful(G_SUBPROCESS(source))))
     {
-        const char *detail=error ? error->message : "The file manager stopped unexpectedly.";
+        const char *detail=error ? error->message : _("The file manager stopped unexpectedly.");
         if (!error && err && *err) detail=err;
-        message("Cannot open saved state files",detail);
+        message(_("Cannot open saved state files"),detail);
     }
     g_clear_error(&error);g_free(err);refresh();
 }
@@ -1519,9 +1551,9 @@ static void action(GtkButton *button_widget, gpointer data)
     }
     if (!strcmp(op,"delete-point"))
     {
-        char *question=g_strdup_printf("Delete “%s”?",point_name(saved));
-        const char *text="You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept.";
-        gboolean accepted=confirm("Delete saved state",question,text,"Delete saved state");g_free(question);
+        char *question=g_strdup_printf(_("Delete “%s”?"),point_name(saved));
+        const char *text=_("You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept.");
+        gboolean accepted=confirm(_("Delete saved state"),question,text,_("Delete saved state"));g_free(question);
         if (accepted) {JsonObject *request=command("point.delete",TRUE);json_object_set_string_member(request,"storeId",target);json_object_set_string_member(request,"pointId",saved_id);send_request(request,TRUE);}return;
     }
     if (!strcmp(op,"open-files"))
@@ -1535,7 +1567,7 @@ static void action(GtkButton *button_widget, gpointer data)
             char *id=g_strdup(saved_id);g_hash_table_insert(file_browsers,id,process);
             g_subprocess_communicate_utf8_async(process,NULL,NULL,files_finished,id);render_inspector();
         }
-        else {message("Cannot open saved state files",error->message);g_clear_error(&error);}
+        else {message(_("Cannot open saved state files"),error->message);g_clear_error(&error);}
     }
 }
 
@@ -1576,7 +1608,7 @@ static void dock_tray(void)
     Window owner=XGetSelectionOwner(display,tray_selection);if (!owner) return;
     if (!tray)
     {
-        tray=gtk_plug_new(0);gtk_window_set_title(GTK_WINDOW(tray),"Slax Status");gtk_window_set_wmclass(GTK_WINDOW(tray),"slax-status","slax-status");
+        tray=gtk_plug_new(0);gtk_window_set_title(GTK_WINDOW(tray),_("Slax Status"));gtk_window_set_wmclass(GTK_WINDOW(tray),"slax-status","slax-status");
         gtk_widget_set_name(tray,"slax-status-tray");gtk_widget_set_app_paintable(tray,TRUE);gtk_widget_set_size_request(tray,24,24);
         GdkScreen *screen=gtk_widget_get_screen(tray);GdkVisual *visual=gdk_screen_get_rgba_visual(screen);
         Atom type;int format;unsigned long count,remaining;unsigned char *property=NULL;
@@ -1659,10 +1691,11 @@ static void load_style(void)
 /* One tray per X display, screen and login UID; root and guest use the same unprivileged frontend. */
 int main(int argc, char **argv)
 {
+    slax_ui_translations("slax-status");
     if (argc==4 && !strcmp(argv[1],"--open-files")) return browse_files(argv[2],argv[3]);
     gboolean manage=argc==2 && !strcmp(argv[1],"--manage");
     char *check=argc==3 && !strcmp(argv[1],"--check") ? g_strdup(argv[2]) : NULL;
-    if (argc>1 && !manage && !check) {g_printerr("Usage: slax-status [--manage | --check PLACE_ID]\n");return 1;}
+    if (argc>1 && !manage && !check) {g_printerr(_("Usage: slax-status [--manage | --check PLACE_ID]\n"));return 1;}
     gtk_init(&argc,&argv);display=XOpenDisplay(NULL);if (!display) return 1;
     previous_command_error=XSetErrorHandler(command_error);
     char *name=g_strdup_printf("_SLAX_STATUS_%lu_S%d",(unsigned long)getuid(),DefaultScreen(display));Atom selection=XInternAtom(display,name,False);g_free(name);

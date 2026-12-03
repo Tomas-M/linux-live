@@ -1,0 +1,990 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-status\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-status.c:140
+msgid "Initial state"
+msgstr "초기 상태"
+
+#: slax-status.c:141
+msgid "Saved on restart"
+msgstr "재시작 시 저장됨"
+
+#: slax-status.c:294 slax-status.c:328
+msgid "The storage service returned an invalid reply."
+msgstr "저장소 서비스에서 잘못된 응답을 받았습니다."
+
+#: slax-status.c:322
+msgid "The storage service closed the connection."
+msgstr "저장소 서비스가 연결을 종료했습니다."
+
+#: slax-status.c:376
+msgid "The restart request could not be cancelled. Do not restart until the storage problem is resolved."
+msgstr "재시작 요청을 취소할 수 없습니다. 저장소 문제를 해결하기 전에는 재시작하지 마세요."
+
+#: slax-status.c:376
+msgid "Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged."
+msgstr "Slax를 재시작하지 않았습니다. 복원 요청은 취소되었으며 ‘재시작 후 변경 사항 유지’ 설정은 그대로입니다."
+
+#: slax-status.c:378 slax-status.c:1389
+msgid "Cannot restart Slax"
+msgstr "Slax를 재시작할 수 없음"
+
+#: slax-status.c:384
+msgid "Cannot check filesystem"
+msgstr "파일 시스템을 검사할 수 없음"
+
+#: slax-status.c:385
+msgid "The action could not be completed"
+msgstr "작업을 완료하지 못했습니다"
+
+#: slax-status.c:543 slax-status.c:724 slax-status.c:1259
+msgid "Loading…"
+msgstr "불러오는 중…"
+
+#: slax-status.c:571 slax-status.c:574
+msgid "Keep changes after restart"
+msgstr "재시작 후 변경 사항 유지"
+
+#: slax-status.c:592
+msgid "Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup."
+msgstr "다음에 Slax를 시작하면 이번 세션의 변경 사항이 유지됩니다."
+
+#: slax-status.c:593
+msgid "Next time Slax starts, it will return to the state it started from at the beginning of this session."
+msgstr "다음에 Slax를 시작하면 이번 세션이 시작될 때의 상태로 돌아갑니다."
+
+#: slax-status.c:594
+msgid "Changes stay in RAM until shutdown."
+msgstr "종료할 때까지 변경 사항은 RAM에 남습니다."
+
+#: slax-status.c:595 slax-statusd.c:933
+msgid "This run cannot change its save setting."
+msgstr "이 세션에서는 저장 설정을 바꿀 수 없습니다."
+
+#: slax-status.c:688 slax-status.c:713 slax-status.c:1240 slax-status.c:1244
+#: slax-status.c:1611
+msgid "Slax Status"
+msgstr "Slax 상태"
+
+#: slax-status.c:714
+msgid "Close popup"
+msgstr "팝업 닫기"
+
+#: slax-status.c:716 slax-status.c:1167
+msgid "Running from"
+msgstr "시스템 위치"
+
+#: slax-status.c:717 slax-status.c:1167 slax-status.c:1242
+msgid "Changes on"
+msgstr "변경 사항 위치"
+
+#: slax-status.c:720 slax-status.c:745 slax-status.c:1254
+msgid "Check and repair…"
+msgstr "검사 및 복구…"
+
+#: slax-status.c:726
+msgid "Space used"
+msgstr "사용 공간"
+
+#: slax-status.c:734 slax-status.c:1155 slax-status.c:1175
+#: slax-status-ram.h:120
+msgid "Saved states"
+msgstr "저장된 상태"
+
+#: slax-status.c:740 slax-status.c:1298
+msgid "Space is running low"
+msgstr "저장 공간 부족"
+
+#: slax-status.c:740
+msgid "Dismiss notification"
+msgstr "알림 닫기"
+
+#: slax-status.c:746
+msgid "Review storage"
+msgstr "저장소 확인"
+
+#: slax-status.c:747
+msgid "Remind in 15 min"
+msgstr "15분 후 알림"
+
+#: slax-status.c:932 slax-status.c:1185
+msgid "Go to now ↑"
+msgstr "현재 상태로 ↑"
+
+#: slax-status.c:934
+msgid "Saved states are available when changes are saved on a drive."
+msgstr "변경 사항을 드라이브에 저장하면 저장된 상태를 사용할 수 있습니다."
+
+#: slax-status.c:934 slax-status-ram.h:106 slax-status-ram.h:116
+msgid "Loading storage…"
+msgstr "저장소를 불러오는 중…"
+
+#: slax-status.c:935
+msgid "Loading saved states…"
+msgstr "저장된 상태를 불러오는 중…"
+
+#: slax-status.c:968 slax-status.c:1021
+msgid "Current session"
+msgstr "현재 세션"
+
+#: slax-status.c:969 slax-status.c:1039
+msgid "Removed"
+msgstr "제거됨"
+
+#: slax-status.c:969
+msgid "Latest saved state"
+msgstr "최근 저장 상태"
+
+#: slax-status.c:970 slax-status.c:1038
+msgid "You are here"
+msgstr "현재 위치"
+
+#: slax-status.c:1004
+msgid "This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from."
+msgstr "이 상태로 Slax를 시작하거나 저장된 파일을 열 수 없습니다. 이후 상태가 어디에서 만들어졌는지 보여 주기 위해 기록에 남습니다."
+
+#: slax-status.c:1006
+msgid "Restore"
+msgstr "복원"
+
+#: slax-status.c:1007 slax-status.c:1060
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+#: slax-status.c:1008 slax-status.c:1059
+msgid "Delete"
+msgstr "삭제"
+
+#: slax-status.c:1009
+msgid "Open files"
+msgstr "파일 열기"
+
+#: slax-status.c:1012
+msgid "Save a named state…"
+msgstr "상태에 이름을 붙여 저장…"
+
+#: slax-status.c:1013
+msgid "Return to this state later, even after making more changes."
+msgstr "변경 사항이 더 생겨도 나중에 이 상태로 돌아올 수 있습니다."
+
+#: slax-status.c:1016
+msgid "Started from a removed saved state."
+msgstr "제거된 상태에서 시작했습니다."
+
+#: slax-status.c:1039
+msgid "Saved state"
+msgstr "저장된 상태"
+
+#: slax-status.c:1042
+msgid "Current changes"
+msgstr "현재 변경 사항"
+
+#: slax-status.c:1046
+msgid "Kept until you delete it"
+msgstr "삭제할 때까지 유지"
+
+#: slax-status.c:1047
+msgid "Start with Slax’s original apps, settings and files. Other saved states stay available."
+msgstr "Slax의 초기 앱, 설정 및 파일로 시작합니다. 다른 저장 상태는 계속 사용할 수 있습니다."
+
+#: slax-status.c:1048
+msgid "Saved automatically"
+msgstr "자동 저장됨"
+
+#: slax-status.c:1059
+msgid "Deleting…"
+msgstr "삭제 중…"
+
+#: slax-status.c:1060
+msgid "Renaming…"
+msgstr "이름 변경 중…"
+
+#: slax-status.c:1182
+msgid "Show removed states"
+msgstr "제거된 상태 표시"
+
+#: slax-status.c:1240
+msgid "Temporary run"
+msgstr "임시 세션"
+
+#: slax-status.c:1241
+msgid "Saving changes"
+msgstr "변경 사항 저장"
+
+#: slax-status.c:1241
+msgid "Changes will be discarded"
+msgstr "변경 사항을 버림"
+
+#: slax-status.c:1242
+msgid "Changes in"
+msgstr "변경 사항 저장 위치"
+
+#: slax-status.c:1247
+msgid "The previous run ended unexpectedly"
+msgstr "이전 세션이 예기치 않게 종료됨"
+
+#: slax-status.c:1247
+msgid "Saved changes were not closed properly"
+msgstr "저장된 변경 사항이 올바르게 닫히지 않음"
+
+#: slax-status.c:1248
+msgid "A drive could not be mounted"
+msgstr "드라이브를 마운트하지 못함"
+
+#: slax-status.c:1248
+msgid "Slax could not mount the filesystem"
+msgstr "Slax가 파일 시스템을 마운트하지 못함"
+
+#: slax-status.c:1249
+msgid "A filesystem needs checking"
+msgstr "파일 시스템 검사 필요"
+
+#: slax-status.c:1249
+msgid "The filesystem reports pending recovery or errors"
+msgstr "파일 시스템에 복구 대기 상태 또는 오류가 있음"
+
+#: slax-status.c:1252 slax-status-repair-ui.h:160 slax-status-repair-ui.h:218
+msgid "Check and repair"
+msgstr "검사 및 복구"
+
+#: slax-status.c:1252
+msgid "How to check"
+msgstr "검사 방법"
+
+#: slax-status.c:1254
+msgid "How to check…"
+msgstr "검사 방법…"
+
+#: slax-status.c:1272
+#, c-format
+msgid "%s available"
+msgstr "%s 사용 가능"
+
+#: slax-status.c:1280 slax-status.c:1283
+msgid "Working…"
+msgstr "처리 중…"
+
+#: slax-status.c:1280
+msgid "Storage service unavailable"
+msgstr "저장소 서비스를 사용할 수 없음"
+
+#: slax-status.c:1280
+msgid "Storage is read-only"
+msgstr "저장소가 읽기 전용"
+
+#: slax-status.c:1280 slax-status.c:1309
+msgid "Storage needs attention"
+msgstr "저장소를 확인해야 함"
+
+#: slax-status.c:1280
+msgid "Alerts snoozed · 15 min"
+msgstr "알림 보류 · 15분"
+
+#: slax-status.c:1281 slax-status.c:1283
+msgid "Checking filesystem…"
+msgstr "파일 시스템 검사 중…"
+
+#: slax-status.c:1284
+msgid "Preparing restart…"
+msgstr "재시작 준비 중…"
+
+#: slax-status.c:1284 slax-status-ram.h:104
+msgid "Restarting…"
+msgstr "재시작 중…"
+
+#: slax-status.c:1291
+#, c-format
+msgid "Slax Status · %s · %s available"
+msgstr "Slax 상태 · %s · %s 사용 가능"
+
+#: slax-status.c:1304
+#, c-format
+msgid "%s (%s%s%s). Changes are in RAM. %s"
+msgstr "%s (%s%s%s). 변경 사항은 RAM에 있습니다. %s"
+
+#: slax-status.c:1304
+msgid "Check and repair the filesystem before restarting."
+msgstr "재시작하기 전에 파일 시스템을 검사하고 복구하세요."
+
+#: slax-status.c:1306
+msgid "Available memory is low"
+msgstr "사용 가능한 메모리 부족"
+
+#: slax-status.c:1306
+#, c-format
+msgid "About %s of RAM is available. Save important files to a drive and close unused applications."
+msgstr "사용 가능한 RAM이 약 %s 남았습니다. 중요한 파일은 드라이브에 저장하고 사용하지 않는 앱을 닫으세요."
+
+#: slax-status.c:1307
+msgid "Changes cannot be saved"
+msgstr "변경 사항을 저장할 수 없음"
+
+#: slax-status.c:1307
+msgid "The changes drive became read-only. Save important files to another writable drive and check the storage device."
+msgstr "변경 사항을 저장하는 드라이브가 읽기 전용으로 바뀌었습니다. 중요한 파일을 쓰기 가능한 다른 드라이브에 저장하고 장치를 확인하세요."
+
+#: slax-status.c:1308
+msgid "Storage status is unavailable"
+msgstr "저장소 상태를 볼 수 없음"
+
+#: slax-status.c:1308
+msgid "The storage service could not be reached. Open Slax Status to review the error."
+msgstr "저장소 서비스에 연결할 수 없습니다. Slax 상태를 열어 오류를 확인하세요."
+
+#: slax-status.c:1310
+#, c-format
+msgid "About %s is available for changes. Free drive space or remove unneeded saved states."
+msgstr "변경 사항 저장 공간이 약 %s 남았습니다. 디스크 공간을 확보하거나 불필요한 저장 상태를 삭제하세요."
+
+#: slax-status.c:1337 slax-status.c:1368 slax-status.c:1438
+#: slax-status-ram.h:157 slax-status-repair-ui.h:108
+#: slax-status-repair-ui.h:161 slax-status-repair-ui.h:218
+msgid "Cancel"
+msgstr "취소"
+
+#: slax-status.c:1346
+msgid "Save this run’s changes as another saved state before restarting. You can restore them later."
+msgstr "재시작 전에 이번 세션의 변경 사항을 다른 상태로 저장합니다. 나중에 복원할 수 있습니다."
+
+#: slax-status.c:1347
+msgid "Discard this run’s changes when restarting. Previously saved states will remain available."
+msgstr "재시작할 때 이번 세션의 변경 사항을 버립니다. 이전에 저장한 상태는 계속 사용할 수 있습니다."
+
+#: slax-status.c:1353
+msgid "Start fresh?"
+msgstr "초기 상태로 시작할까요?"
+
+#: slax-status.c:1353
+#, c-format
+msgid "Restore “%s”?"
+msgstr "‘%s’을(를) 복원할까요?"
+
+#: slax-status.c:1355
+msgid "Start fresh"
+msgstr "초기 상태로 시작"
+
+#: slax-status.c:1355
+msgid "Restore saved state"
+msgstr "저장된 상태 복원"
+
+#: slax-status.c:1356
+msgid "Slax will restart with its original programs, settings and files. Existing saved states will stay available."
+msgstr "Slax가 초기 프로그램, 설정 및 파일로 다시 시작됩니다. 기존 저장 상태는 계속 사용할 수 있습니다."
+
+#: slax-status.c:1357
+msgid "Slax will restart with the installed programs, settings and files from this saved state."
+msgstr "Slax가 이 상태의 프로그램, 설정 및 파일로 다시 시작됩니다."
+
+#: slax-status.c:1358
+#, c-format
+msgid "%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work."
+msgstr "%s\n\n먼저 문서를 저장하세요. 저장된 상태에는 열린 창과 저장하지 않은 작업이 포함되지 않습니다."
+
+#: slax-status.c:1368
+msgid "Start fresh and restart"
+msgstr "초기 상태로 재시작"
+
+#: slax-status.c:1368
+msgid "Restore and restart"
+msgstr "복원 후 재시작"
+
+#: slax-status.c:1388
+#, c-format
+msgid "%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start."
+msgstr "%s\n\n현재 세션은 아직 RAM에 있으며 전송되지 않습니다. 완료된 드라이브 설정은 다음 시작 시 적용됩니다."
+
+#: slax-status.c:1401
+msgid "Save your open documents and try Restart from the desktop menu."
+msgstr "열어 둔 문서를 저장한 뒤 바탕 화면 메뉴에서 재시작을 시도하세요."
+
+#: slax-status.c:1417
+msgid "Enter a name for this saved state."
+msgstr "저장할 상태의 이름을 입력하세요."
+
+#: slax-status.c:1418
+msgid "Use a shorter name (at most 250 UTF-8 bytes)."
+msgstr "더 짧은 이름을 입력하세요(UTF-8 기준 250바이트 이하)."
+
+#: slax-status.c:1419
+msgid "This prefix is reserved for Slax’s automatically saved states."
+msgstr "이 접두사는 Slax가 자동으로 저장하는 상태에만 사용됩니다."
+
+#: slax-status.c:1420
+msgid "Do not end the name with a dot or space."
+msgstr "이름 끝에 마침표나 공백을 넣을 수 없습니다."
+
+#: slax-status.c:1424
+msgid "Do not use control characters, path separators or < > : \" | ? *."
+msgstr "제어 문자, 경로 구분 기호 또는 < > : \" | ? * 문자를 사용하지 마세요."
+
+#: slax-status.c:1427
+msgid "A saved state with this name already exists."
+msgstr "이 이름으로 저장된 상태가 이미 있습니다."
+
+#: slax-status.c:1436
+msgid "Rename saved state"
+msgstr "저장된 상태 이름 바꾸기"
+
+#: slax-status.c:1436
+msgid "Save a named state"
+msgstr "상태에 이름을 붙여 저장"
+
+#: slax-status.c:1441
+msgid "Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included."
+msgstr "설치된 프로그램과 설정, 저장한 파일을 나중에 복원할 수 있도록 저장합니다. 열린 창과 저장하지 않은 작업은 포함되지 않습니다."
+
+#: slax-status.c:1442
+msgid "Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off."
+msgstr "설치된 프로그램과 설정, 저장한 파일을 저장합니다. 열린 창과 저장하지 않은 작업은 포함되지 않습니다. ‘재시작 후 변경 사항 유지’를 꺼도 이 상태는 유지됩니다."
+
+#: slax-status.c:1443
+msgid "Give this saved state a name you will recognize."
+msgstr "나중에 알아보기 쉬운 이름을 붙이세요."
+
+#: slax-status.c:1444
+msgid "Give this automatically saved state a name to keep it until you choose to delete it."
+msgstr "자동 저장된 이 상태에 이름을 붙이면 직접 삭제할 때까지 유지됩니다."
+
+#: slax-status.c:1445
+msgid "Name"
+msgstr "이름"
+
+#: slax-status.c:1446
+msgid "e.g. Before upgrade"
+msgstr "예: 업그레이드 전"
+
+#: slax-status.c:1490
+#, c-format
+msgid "Cannot start the file manager: %s\n"
+msgstr "파일 관리자를 시작하지 못했습니다: %s\n"
+
+#: slax-status.c:1501
+msgid "The file manager stopped unexpectedly."
+msgstr "파일 관리자가 예기치 않게 종료되었습니다."
+
+#: slax-status.c:1503 slax-status.c:1570
+msgid "Cannot open saved state files"
+msgstr "저장된 상태의 파일을 열 수 없음"
+
+#: slax-status.c:1554
+#, c-format
+msgid "Delete “%s”?"
+msgstr "‘%s’을(를) 삭제할까요?"
+
+#: slax-status.c:1555
+msgid "You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept."
+msgstr "이 상태로 Slax를 시작하거나 저장된 파일을 열 수 없게 됩니다. 설치된 프로그램과 설정, 저장한 파일 및 다른 저장 상태는 유지됩니다."
+
+#: slax-status.c:1556
+msgid "Delete saved state"
+msgstr "저장된 상태 삭제"
+
+#: slax-status.c:1698
+msgid "Usage: slax-status [--manage | --check PLACE_ID]\n"
+msgstr "사용법: slax-status [--manage | --check PLACE_ID]\n"
+
+#: slax-statusd.c:67 slax-statusd.c:1165
+msgid "The storage operation failed."
+msgstr "저장소 작업에 실패했습니다."
+
+#: slax-statusd.c:88
+msgid "Expected a JSON object."
+msgstr "JSON 객체가 필요합니다."
+
+#: slax-statusd.c:90
+msgid "The storage report is too large."
+msgstr "저장소 보고서가 너무 큽니다."
+
+#: slax-statusd.c:121
+msgid "Invalid storage metadata."
+msgstr "저장소 메타데이터가 잘못되었습니다."
+
+#: slax-statusd.c:131
+msgid "Could not read storage metadata."
+msgstr "저장소 메타데이터를 읽을 수 없습니다."
+
+#: slax-statusd.c:196
+msgid "Use a name of at most 250 UTF-8 bytes."
+msgstr "이름은 UTF-8 기준 250바이트 이하여야 합니다."
+
+#: slax-statusd.c:198
+msgid "Names cannot contain control characters."
+msgstr "이름에 제어 문자를 넣을 수 없습니다."
+
+#: slax-statusd.c:201
+msgid "Choose a saved state name without reserved prefixes, path punctuation or a final dot or space."
+msgstr "예약 접두사나 경로 기호 없이 이름을 지정하세요. 이름 끝에 마침표나 공백을 넣을 수 없습니다."
+
+#: slax-statusd.c:304
+msgid "The running changes storage is unavailable."
+msgstr "현재 변경 사항의 저장소를 쓸 수 없습니다."
+
+#: slax-statusd.c:310
+msgid "The store drive changed or was disconnected."
+msgstr "저장소 드라이브가 변경되었거나 연결이 끊겼습니다."
+
+#: slax-statusd.c:317
+msgid "The store drive was replaced."
+msgstr "저장소 드라이브가 교체되었습니다."
+
+#: slax-statusd.c:320
+msgid "The store drive is read-only."
+msgstr "저장소 드라이브가 읽기 전용입니다."
+
+#: slax-statusd.c:474
+msgid "The storage metadata is not a regular file."
+msgstr "저장소 메타데이터가 일반 파일이 아닙니다."
+
+#: slax-statusd.c:524
+msgid "The running changes filesystem is no longer mounted."
+msgstr "현재 변경 사항이 있는 파일 시스템이 마운트되어 있지 않습니다."
+
+#: slax-statusd.c:583
+msgid "Live system"
+msgstr "라이브 시스템"
+
+#: slax-statusd.c:615
+msgid "Check this filesystem before enabling saved changes"
+msgstr "변경 사항 저장을 켜기 전에 이 파일 시스템을 검사하세요"
+
+#: slax-statusd.c:617
+msgid "This filesystem has no stable UUID"
+msgstr "이 파일 시스템에 고정 UUID가 없습니다"
+
+#: slax-statusd.c:621
+msgid "This filesystem is not supported for saved changes"
+msgstr "이 파일 시스템은 변경 사항 저장을 지원하지 않습니다"
+
+#: slax-statusd.c:622
+msgid "No space available"
+msgstr "남은 공간 없음"
+
+#: slax-statusd.c:640
+msgid "Mount the filesystem root to use this drive"
+msgstr "이 드라이브를 사용하려면 파일 시스템의 루트를 마운트하세요"
+
+#: slax-statusd.c:685 slax-statusd.c:954 slax-statusd.c:1018
+msgid "The current run save policy could not be read."
+msgstr "현재 세션의 저장 설정을 읽지 못했습니다."
+
+#: slax-statusd.c:697
+msgid "The changes storage cannot control automatically saved states."
+msgstr "변경 사항 저장소에서 자동 저장 상태를 관리할 수 없습니다."
+
+#: slax-statusd.c:787
+msgid "The Slax system modules for this saved-state view are unavailable."
+msgstr "저장된 상태를 보는 데 필요한 Slax 시스템 모듈이 없습니다."
+
+#: slax-statusd.c:806
+msgid "Invalid saved state identity."
+msgstr "저장 상태 식별자가 잘못되었습니다."
+
+#: slax-statusd.c:808
+msgid "The file browser is no longer running."
+msgstr "파일 관리자가 더 이상 실행되고 있지 않습니다."
+
+#: slax-statusd.c:810 slax-statusd.c:969 slax-statusd.c:1014
+msgid "The saved state is no longer available."
+msgstr "저장된 상태를 더 이상 사용할 수 없습니다."
+
+#: slax-statusd.c:811
+msgid "Files from this saved state are already open."
+msgstr "이 상태의 파일이 이미 열려 있습니다."
+
+#: slax-statusd.c:880
+msgid "Close applications using saved-state files and try again. Slax has not restarted."
+msgstr "저장된 상태의 파일을 사용하는 앱을 닫고 다시 시도하세요. Slax를 재시작하지 않았습니다."
+
+#: slax-statusd.c:985 slax-statusd.c:1030
+msgid "The restore request could not be cancelled."
+msgstr "복원 요청을 취소할 수 없습니다."
+
+#: slax-statusd.c:1009 slax-statusd.c:1061
+msgid "Invalid restore request."
+msgstr "잘못된 복원 요청입니다."
+
+#: slax-statusd.c:1010
+msgid "Choose whether to save this run."
+msgstr "현재 세션을 저장할지 선택하세요."
+
+#: slax-statusd.c:1037
+msgid "The previous save setting could not be restored."
+msgstr "이전 저장 설정을 복원하지 못했습니다."
+
+#: slax-statusd.c:1049
+msgid "Missing operation."
+msgstr "작업이 지정되지 않았습니다."
+
+#: slax-statusd.c:1052
+msgid "Invalid filesystem identity."
+msgstr "잘못된 파일 시스템 식별자입니다."
+
+#: slax-statusd.c:1065
+msgid "Slax is preparing to restart."
+msgstr "Slax가 재시작을 준비하고 있습니다."
+
+#: slax-statusd.c:1077
+msgid "Missing save setting."
+msgstr "저장 설정이 없습니다."
+
+#: slax-statusd.c:1090
+msgid "This saved state cannot be renamed."
+msgstr "이 저장 상태의 이름을 바꿀 수 없습니다."
+
+#: slax-statusd.c:1107
+msgid "This saved state is unavailable, protected or still in use."
+msgstr "이 상태를 사용할 수 없거나, 보호되어 있거나, 아직 사용 중입니다."
+
+#: slax-statusd.c:1121
+msgid "Unknown operation."
+msgstr "알 수 없는 작업입니다."
+
+#: slax-statusd.c:1149
+msgid "The request is too large."
+msgstr "요청이 너무 큽니다."
+
+#: slax-status-check.h:31
+msgid "Slax Status is not running.\n"
+msgstr "Slax 상태가 실행되고 있지 않습니다.\n"
+
+#: slax-status-check.h:46
+msgid "Slax Status closed before the filesystem check completed.\n"
+msgstr "파일 시스템 검사가 끝나기 전에 Slax 상태가 닫혔습니다.\n"
+
+#: slax-status-check.h:50
+#, c-format
+msgid "Cannot mount the checked filesystem: %s\n"
+msgstr "검사한 파일 시스템을 마운트할 수 없습니다: %s\n"
+
+#: slax-status-history.h:85
+msgid "The saved-state history is incomplete or inconsistent."
+msgstr "저장 상태 기록이 불완전하거나 일치하지 않습니다."
+
+#: slax-status-ram.h:92
+#, c-format
+msgid "%s · %s · %s free"
+msgstr "%s · %s · %s 여유"
+
+#: slax-status-ram.h:99 slax-status-ram.h:146
+msgid "Loading mounted drives…"
+msgstr "마운트된 드라이브를 불러오는 중…"
+
+#: slax-status-ram.h:99
+msgid "No mounted drives found. Mount a writable drive, then click Refresh."
+msgstr "마운트된 드라이브가 없습니다. 쓰기 가능한 드라이브를 마운트하고 ‘새로 고침’을 누르세요."
+
+#: slax-status-ram.h:103 slax-status-ram.h:148
+msgid "Enable and restart…"
+msgstr "활성화 후 재시작…"
+
+#: slax-status-ram.h:104
+msgid "Preparing…"
+msgstr "준비 중…"
+
+#: slax-status-ram.h:106
+msgid "This run keeps changes in RAM"
+msgstr "이 세션의 변경 사항은 RAM에 있습니다"
+
+#: slax-status-ram.h:120
+msgid "Saving starts with your next run"
+msgstr "다음 세션부터 저장됩니다"
+
+#: slax-status-ram.h:120
+msgid "Enable saving on a drive, then restart Slax. Your next run can keep apps, settings and files between restarts."
+msgstr "드라이브에 저장하는 기능을 켠 후 Slax를 재시작하세요. 다음 세션부터 프로그램, 설정 및 파일을 재시작 후에도 유지할 수 있습니다."
+
+#: slax-status-ram.h:120
+msgid "In those future runs, you can also save a working state and return to it later."
+msgstr "다음 세션부터 작업 상태를 저장하고 나중에 돌아갈 수도 있습니다."
+
+#: slax-status-ram.h:120
+msgid "Open windows and unsaved work are not included."
+msgstr "열린 창과 저장하지 않은 작업은 포함되지 않습니다."
+
+#: slax-status-ram.h:132
+msgid "This RAM run cannot be saved."
+msgstr "RAM에서 실행 중인 이 세션은 저장할 수 없습니다."
+
+#: slax-status-ram.h:133
+msgid "Its changes will not be transferred to the selected drive. Copy important files to a drive before restarting."
+msgstr "변경 사항은 선택한 드라이브로 옮겨지지 않습니다. 재시작 전에 중요한 파일을 드라이브로 복사하세요."
+
+#: slax-status-ram.h:138
+msgid "Choose a drive"
+msgstr "드라이브 선택"
+
+#: slax-status-ram.h:139
+msgid "The selected drive will store changes from future Slax runs."
+msgstr "선택한 드라이브에 이후 Slax 세션의 변경 사항을 저장합니다."
+
+#: slax-status-ram.h:140
+msgid "Mounted drives"
+msgstr "마운트된 드라이브"
+
+#: slax-status-ram.h:141
+msgid "Refresh"
+msgstr "새로 고침"
+
+#: slax-status-ram.h:157
+msgid "Enable saving"
+msgstr "저장 활성화"
+
+#: slax-status-ram.h:157
+msgid "Enable and restart"
+msgstr "활성화 후 재시작"
+
+#: slax-status-ram.h:161
+msgid "Enable saving for future runs?"
+msgstr "다음 세션부터 저장할까요?"
+
+#: slax-status-ram.h:163
+#, c-format
+msgid "After restarting, Slax will save changes on <b>%s</b>."
+msgstr "재시작하면 Slax는 변경 사항을 <b>%s</b>에 저장합니다."
+
+#: slax-status-ram.h:166
+msgid "This RAM run will be discarded."
+msgstr "RAM의 현재 세션은 삭제됩니다."
+
+#: slax-status-ram.h:167
+msgid "It will not be saved or transferred. Copy important files to a drive before restarting."
+msgstr "현재 세션은 저장되거나 전송되지 않습니다. 재시작 전에 중요한 파일을 드라이브로 복사하세요."
+
+#: slax-status-repair-ui.h:76
+msgid "Btrfs check found a problem"
+msgstr "Btrfs 검사에서 문제 발견"
+
+#: slax-status-repair-ui.h:77
+msgid "The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair."
+msgstr "읽기 전용 검사를 마치지 못했습니다. 파일 시스템은 계속 차단됩니다. 복구를 시도하기 전에 세부 정보를 확인하세요."
+
+#: slax-status-repair-ui.h:78
+msgid "Attempt Btrfs repair…"
+msgstr "Btrfs 복구 시도…"
+
+#: slax-status-repair-ui.h:78 slax-status-repair-ui.h:251
+#: slax-status-repair-ui.h:270
+msgid "Close"
+msgstr "닫기"
+
+#: slax-status-repair-ui.h:84
+msgid "Could not restart Slax"
+msgstr "Slax를 재시작하지 못했습니다"
+
+#: slax-status-repair-ui.h:85
+#, c-format
+msgid "%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first."
+msgstr "%s%s변경 사항이 저장된 드라이브(%s)를 다시 사용할 수 있습니다. 드라이브에 저장된 변경 사항을 이어서 사용하려면 Slax를 재시작하세요.\n\n드라이브 검사가 필요해 이번 세션은 RAM에서 시작되었습니다. 이 임시 세션의 변경 사항은 재시작하거나 종료하면 사라집니다. 보관할 파일을 먼저 드라이브에 복사하세요."
+
+#: slax-status-repair-ui.h:88
+msgid "Restart Slax"
+msgstr "Slax 재시작"
+
+#: slax-status-repair-ui.h:88
+msgid "Continue in RAM"
+msgstr "RAM에서 계속"
+
+#: slax-status-repair-ui.h:106
+msgid "Attempt Btrfs repair?"
+msgstr "Btrfs 복구를 시도할까요?"
+
+#: slax-status-repair-ui.h:107
+msgid "A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed."
+msgstr "도구나 입출력 오류가 반드시 파일 시스템 손상을 뜻하지는 않습니다. Btrfs 복구로 손상이 커지거나 데이터를 복구할 수 없게 될 수 있습니다. 계속하기 전에 중요한 데이터를 백업하세요. 전문가의 도움을 권장합니다. 복구와 최종 읽기 전용 검사가 모두 성공할 때까지 파일 시스템은 차단됩니다."
+
+#: slax-status-repair-ui.h:108
+msgid "Attempt repair"
+msgstr "복구 시도"
+
+#: slax-status-repair-ui.h:113
+msgid "Restarting Slax…"
+msgstr "Slax 재시작 중…"
+
+#: slax-status-repair-ui.h:129
+msgid "Hide details"
+msgstr "세부 정보 숨기기"
+
+#: slax-status-repair-ui.h:129 slax-status-repair-ui.h:148
+msgid "Show details"
+msgstr "세부 정보 보기"
+
+#: slax-status-repair-ui.h:137
+msgid "Filesystem check and repair"
+msgstr "파일 시스템 검사 및 복구"
+
+#: slax-status-repair-ui.h:159
+msgid "Full report: /run/slax-status/fsck.log"
+msgstr "전체 보고서: /run/slax-status/fsck.log"
+
+#: slax-status-repair-ui.h:171
+msgid "Repairing"
+msgstr "복구 중"
+
+#: slax-status-repair-ui.h:171
+msgid "Checking"
+msgstr "검사 중"
+
+#: slax-status-repair-ui.h:173
+msgid "Keep the drive connected until the check finishes."
+msgstr "검사가 끝날 때까지 드라이브를 연결해 두세요."
+
+#: slax-status-repair-ui.h:201
+msgid "Filesystem check"
+msgstr "파일 시스템 검사"
+
+#: slax-status-repair-ui.h:206
+#, c-format
+msgid "Check and repair %s?"
+msgstr "%s을(를) 검사하고 복구할까요?"
+
+#: slax-status-repair-ui.h:210
+msgid "Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair."
+msgstr "Slax가 Btrfs를 읽기 전용으로 검사합니다. 오류가 보고되면 기록을 확인한 뒤 복구 여부를 결정하세요."
+
+#: slax-status-repair-ui.h:211
+msgid "Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files."
+msgstr "Slax가 파일 시스템을 검사하고 안전하게 고칠 수 있는 오류를 복구합니다. 손상된 파일이 복원되거나 일부 잘릴 수 있습니다."
+
+#: slax-status-repair-ui.h:213
+msgid "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
+msgstr "Slax가 마운트를 해제할 수 있도록 이 드라이브를 사용하는 파일과 터미널을 닫으세요. 현재 세션은 RAM에 유지됩니다."
+
+#: slax-status-repair-ui.h:214
+msgid "The drive must remain unmounted during the check."
+msgstr "검사 중에는 드라이브를 마운트하지 마세요."
+
+#: slax-status-repair-ui.h:249
+msgid "Filesystem check failed"
+msgstr "파일 시스템 검사 실패"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check succeeded"
+msgstr "디스크 검사 완료"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check and repair succeeded"
+msgstr "디스크 검사 및 복구 완료"
+
+#: slax-status-repair-ui.h:269
+msgid "The drive is ready to use again. You can open it in File Manager."
+msgstr "드라이브를 다시 사용할 수 있습니다. 파일 관리자에서 열 수 있습니다."
+
+#: slax-status-repair.h:18
+msgid "Slax could not identify the filesystem safely. Check the drive from another system."
+msgstr "Slax가 파일 시스템을 안전하게 식별하지 못했습니다. 다른 시스템에서 드라이브를 검사하세요."
+
+#: slax-status-repair.h:19
+msgid "Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it."
+msgstr "이 드라이브를 Windows에 연결하고 Windows 드라이브 오류 검사 또는 chkdsk를 실행한 뒤 마운트하세요."
+
+#: slax-status-repair.h:20
+msgid "Automatic repair is not available for this filesystem."
+msgstr "이 파일 시스템은 자동 복구를 지원하지 않습니다."
+
+#: slax-status-repair.h:79
+msgid "This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again."
+msgstr "파일 시스템이 변경되었거나 마운트되어 있거나 더 이상 검사가 필요하지 않습니다. 최신 항목을 선택하고 다시 시도하세요."
+
+#: slax-status-repair.h:97
+msgid "The filesystem checker was interrupted. The drive remains blocked."
+msgstr "파일 시스템 검사가 중단되었습니다. 드라이브는 계속 차단됩니다."
+
+#: slax-status-repair.h:112
+msgid "The saved-changes directory is missing or linked. The drive remains blocked."
+msgstr "변경 사항 저장 디렉터리가 없거나 링크로 되어 있습니다. 드라이브는 계속 차단됩니다."
+
+#: slax-status-repair.h:122 slax-status-setup.h:12
+msgid "The selected drive changed or was disconnected."
+msgstr "선택한 드라이브가 변경되었거나 연결이 끊겼습니다."
+
+#: slax-status-repair.h:133
+msgid "The selected filesystem was replaced or cannot be identified."
+msgstr "선택한 파일 시스템이 교체되었거나 식별할 수 없습니다."
+
+#: slax-status-repair.h:151
+msgid "Another disk operation is using this drive. Try again after it finishes."
+msgstr "다른 디스크 작업이 이 드라이브를 사용 중입니다. 해당 작업이 끝나면 다시 시도하세요."
+
+#: slax-status-repair.h:201
+msgid "The filesystem reported a writeback error. The drive remains blocked."
+msgstr "파일 시스템에서 쓰기 반영 오류를 보고했습니다. 드라이브는 계속 차단됩니다."
+
+#: slax-status-repair.h:215
+msgid "There is no recorded drive to check."
+msgstr "검사할 드라이브가 기록되어 있지 않습니다."
+
+#: slax-status-repair.h:233
+msgid "Filesystem repair is available only while changes are in RAM."
+msgstr "변경 사항이 RAM에 있을 때만 파일 시스템을 복구할 수 있습니다."
+
+#: slax-status-repair.h:246
+msgid "A filesystem device is unavailable."
+msgstr "파일 시스템을 구성하는 장치를 사용할 수 없습니다."
+
+#: slax-status-repair.h:252
+msgid "The selected drive is missing from its filesystem."
+msgstr "선택한 드라이브가 해당 파일 시스템에 속하지 않습니다."
+
+#: slax-status-repair.h:268
+msgid "Btrfs members are missing or ambiguous. Connect every member before checking this filesystem."
+msgstr "Btrfs 구성 장치가 없거나 명확하지 않습니다. 모든 구성 장치를 연결한 뒤 파일 시스템을 검사하세요."
+
+#: slax-status-repair.h:274
+msgid "The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."
+msgstr "파일 시스템이 마운트되었거나 사용 중입니다. 마운트를 해제한 뒤 검사하세요. Slax가 이 드라이브에서 실행되거나 변경 사항이 이곳에 저장되어 있다면 다른 드라이브에서 Slax를 시작하세요."
+
+#: slax-status-repair.h:275
+msgid "The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."
+msgstr "드라이브가 아직 사용 중입니다. 해당 파일과 터미널을 닫은 후 다시 시도하세요. Slax가 이 드라이브에서 실행 중이면 먼저 RAM이나 다른 미디어에서 시작하세요."
+
+#: slax-status-repair.h:318
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report."
+msgstr "파일 시스템을 검사하는 중 문제가 발생했습니다. 파일 시스템은 계속 차단됩니다. 검사 보고서는 /run/slax-status/fsck.log에서 확인할 수 있습니다."
+
+#: slax-status-repair.h:320
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report."
+msgstr "파일 시스템을 검사하는 중 문제가 발생했습니다. 파일 시스템은 계속 차단됩니다. 세부 정보에서 검사 보고서를 확인하세요."
+
+#: slax-status-repair.h:328
+msgid "The checked filesystem could not be mounted. The drive remains blocked."
+msgstr "검사한 파일 시스템을 마운트할 수 없습니다. 드라이브는 계속 차단됩니다."
+
+#: slax-status-repair.h:350
+msgid "The repaired filesystem could not be closed. Restart only after resolving the storage error."
+msgstr "복구한 파일 시스템을 닫을 수 없습니다. 저장소 오류를 해결한 뒤에만 재시작하세요."
+
+#: slax-status-repair.h:370
+msgid "Final check passed. You can mount the drive in File Manager."
+msgstr "최종 검사를 통과했습니다. 파일 관리자에서 드라이브를 마운트할 수 있습니다."
+
+#: slax-status-repair.h:372
+msgid "The check failed. The filesystem remains blocked."
+msgstr "검사에 실패했습니다. 파일 시스템은 계속 차단됩니다."
+
+#: slax-status-setup.h:6
+msgid "The selected drive is no longer available. Refresh the drive list."
+msgstr "선택한 드라이브를 더 이상 사용할 수 없습니다. 드라이브 목록을 새로 고치세요."
+
+#: slax-status-setup.h:19
+msgid "The selected filesystem was replaced."
+msgstr "선택한 파일 시스템이 교체되었습니다."
+
+#: slax-status-setup.h:35
+msgid "The slax/changes path is unavailable, linked or on another filesystem."
+msgstr "slax/changes 경로를 사용할 수 없거나 링크로 되어 있거나 다른 파일 시스템에 있습니다."
+
+#: slax-status-setup.h:54
+msgid "A saved-changes selection has an invalid timestamp."
+msgstr "선택한 저장 변경 사항에 잘못된 시간 정보가 있습니다."
+
+#: slax-status-setup.h:89
+msgid "Drive setup is available only while changes are in RAM."
+msgstr "변경 사항이 RAM에 있을 때만 드라이브를 설정할 수 있습니다."

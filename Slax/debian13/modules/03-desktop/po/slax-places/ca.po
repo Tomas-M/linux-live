@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: ca\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax l’està fent servir. No es pot desmuntar."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Cal comprovar el sistema de fitxers"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "L’operació del sistema de fitxers ha fallat."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "El punt de muntatge configurat conté un camí no vàlid."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "El punt de muntatge ha de ser un directori del sistema sense enllaços simbòlics."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "El sistema de fitxers ja no està disponible."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "El sistema de fitxers ha canviat o s’ha desconnectat. Torneu-ho a provar."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. No es pot modificar aquest sistema de fitxers aquí."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "El sistema de fitxers ha canviat. Espereu que se n’actualitzi l’entrada i torneu-ho a provar."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "No es pot recordar el desmuntatge manual: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "No es pot blocar el sistema de fitxers: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "No es pot muntar la carpeta compartida: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Sol·licitud de sistema de fitxers no vàlida.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Sistema de fitxers (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Cal una comprovació"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Muntat"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Sense muntar"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "S’està comprovant…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "S’està muntant…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "S’està desmuntant…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Llocs"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Dispositius"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Emmagatzematge al núvol"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Adreces d’interès"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Altres ubicacions"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Carpetes compartides"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Imatges de disc"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "No s’ha pogut desmuntar el sistema de fitxers"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "No s’ha pogut muntar el sistema de fitxers"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "No es pot accedir al sistema de fitxers"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Desmunta"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Munta"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Enrere"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Endavant"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Historial"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Ves a la carpeta superior"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Ves a aquesta ubicació"

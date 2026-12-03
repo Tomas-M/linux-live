@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: sl\n"
+"Language: sl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "V uporabi v Slaxu. Odklop ni mogoč."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Datotečni sistem je treba preveriti"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Opravilo datotečnega sistema ni uspelo."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Nastavljena priklopna točka vsebuje neveljavno pot."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Priklopna točka mora biti mapa v lasti sistema brez simbolnih povezav."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Datotečni sistem ni več na voljo."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Datotečni sistem je spremenjen ali odklopljen. Poskusite znova."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Datotečnega sistema tu ni mogoče spremeniti."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Datotečni sistem je spremenjen. Počakajte na posodobitev vnosa in poskusite znova."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Ročnega odklopa ni bilo mogoče shraniti: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Datotečnega sistema ni bilo mogoče zakleniti: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Mape v skupni rabi ni bilo mogoče priklopiti: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Neveljavna zahteva datotečnemu sistemu.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Datotečni sistem (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Potreben je pregled"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Priklopljeno"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Ni priklopljeno"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Preverjanje…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Priklapljanje…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Odklapljanje…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Mesta"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Naprave"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Oblačna shramba"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Zaznamki"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Druga mesta"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Mape v skupni rabi"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Slike diskov"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Datotečnega sistema ni mogoče odklopiti"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Datotečnega sistema ni mogoče priklopiti"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Dostop do datotečnega sistema ni mogoč"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Odklopi"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Priklopi"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Nazaj"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Naprej"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Zgodovina"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Pojdi v nadrejeno mapo"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Pojdi na to mesto"

@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax が使用中のため、アンマウントできません"
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "ファイルシステムの検査が必要です"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "ファイルシステムの操作に失敗しました。"
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "指定されたマウント先に無効なパスが含まれています。"
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "マウント先には、システムが所有し、シンボリックリンクを含まないディレクトリを指定してください。"
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "このファイルシステムは利用できなくなりました。"
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "ファイルシステムが変更されたか、接続が切れました。もう一度お試しください。"
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s。このファイルシステムはここでは変更できません。"
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "ファイルシステムが変更されました。一覧が更新されてからもう一度お試しください。"
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "手動アンマウントを記録できません: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "ファイルシステムをロックできません: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "共有フォルダーをマウントできません: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "無効なファイルシステム操作です。\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "ファイルシステム (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "検査が必要"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "マウント済み"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "未マウント"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "検査中…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "マウント中…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "アンマウント中…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "場所"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "デバイス"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "クラウドストレージ"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "他の場所"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "共有フォルダー"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "ディスクイメージ"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "ファイルシステムをアンマウントできません"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "ファイルシステムをマウントできません"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "ファイルシステムにアクセスできません"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "アンマウント"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "マウント"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "戻る"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "進む"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "履歴"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "親フォルダーに移動"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "この場所に移動"

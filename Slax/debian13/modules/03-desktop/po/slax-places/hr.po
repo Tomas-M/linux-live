@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: hr\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax upotrebljava datotečni sustav. Nije ga moguće odmontirati."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Treba provjeriti datotečni sustav"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Postupak na datotečnom sustavu nije uspio."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Postavljena točka montiranja sadrži nevaljanu putanju."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Točka montiranja mora biti mapa u vlasništvu sustava bez simboličkih poveznica."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Ovaj datotečni sustav više nije dostupan."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Datotečni sustav se promijenio ili je odspojen. Pokušajte ponovo."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Ovaj datotečni sustav ovdje nije moguće promijeniti."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Datotečni sustav se promijenio. Pričekajte da se stavka osvježi pa pokušajte ponovo."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Nije moguće zapamtiti ručno odmontiranje: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Nije moguće zaključati datotečni sustav: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Nije moguće montirati dijeljenu mapu: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Nevaljan zahtjev datotečnom sustavu.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Datotečni sustav (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Potrebna provjera"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Montirano"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Nije montirano"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Provjeravanje…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Montiranje…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Odmontiranje…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Lokacije"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Uređaji"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Pohrana u oblaku"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Knjižne oznake"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Ostale lokacije"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Dijeljene mape"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Slike diskova"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Nije moguće odmontirati datotečni sustav"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Nije moguće montirati datotečni sustav"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Nije moguće pristupiti datotečnom sustavu"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Odmontiraj"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Montiraj"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Natrag"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Naprijed"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Povijest"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Idi u nadređenu mapu"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Idi na ovu lokaciju"

@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: fi\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax käyttää tiedostojärjestelmää. Liitosta ei voi irrottaa."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Tiedostojärjestelmä on tarkistettava"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Tiedostojärjestelmätoiminto epäonnistui."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Määritetyssä liitoskohdassa on virheellinen polku."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Liitoskohdan on oltava järjestelmän omistama hakemisto, jossa ei ole symbolisia linkkejä."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Tiedostojärjestelmä ei ole enää käytettävissä."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Tiedostojärjestelmä muuttui tai irrotettiin. Yritä uudelleen."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Tiedostojärjestelmää ei voi muuttaa tässä."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Tiedostojärjestelmä muuttui. Odota, että kohde päivittyy, ja yritä uudelleen."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Manuaalista irrotusta ei voitu tallentaa: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Tiedostojärjestelmää ei voitu lukita: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Jaettua kansiota ei voitu liittää: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Virheellinen tiedostojärjestelmäpyyntö.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Tiedostojärjestelmä (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Tarkistus tarvitaan"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Liitetty"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Ei liitetty"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Tarkistetaan…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Liitetään…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Irrotetaan…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Sijainnit"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Laitteet"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Pilvitallennus"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Kirjanmerkit"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Muut sijainnit"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Jaetut kansiot"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Levykuvat"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Tiedostojärjestelmää ei voitu irrottaa"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Tiedostojärjestelmää ei voitu liittää"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Tiedostojärjestelmään ei saada yhteyttä"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Irrota"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Liitä"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Takaisin"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Eteenpäin"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Historia"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Siirry yläkansioon"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Siirry tähän sijaintiin"

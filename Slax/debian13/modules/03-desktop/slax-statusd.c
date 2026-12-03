@@ -64,7 +64,7 @@ static char *command_at(const char *const *argv, int directory, GError **error)
    char *out=NULL,*err=NULL;
    gboolean ok=g_subprocess_communicate_utf8(process,NULL,NULL,&out,&err,error);
    if (ok && !g_subprocess_get_successful(process))
-      ok=fail(error,EIO,err && *err ? g_strstrip(err) : "The storage operation failed.");
+      ok=fail(error,EIO,err && *err ? g_strstrip(err) : N_("The storage operation failed."));
    g_free(err); g_object_unref(process);
    if (!ok) { g_free(out); return NULL; }
    return out;
@@ -85,9 +85,9 @@ static JsonObject *parse(const char *text, GError **error)
    {
       JsonNode *root=json_parser_get_root(parser);
       if (JSON_NODE_HOLDS_OBJECT(root)) object=json_object_ref(json_node_get_object(root));
-      else fail(error,EINVAL,"Expected a JSON object.");
+      else fail(error,EINVAL,N_("Expected a JSON object."));
    }
-   else if (!text || strlen(text)>LIMIT) fail(error,EFBIG,"The storage report is too large.");
+   else if (!text || strlen(text)>LIMIT) fail(error,EFBIG,N_("The storage report is too large."));
    g_object_unref(parser);
    return object;
 }
@@ -118,7 +118,7 @@ static char *read_fd(int fd, GError **error)
    if (fd<0) { fail(error,errno,g_strerror(errno)); return NULL; }
    struct stat st;
    if (fstat(fd,&st) || !S_ISREG(st.st_mode) || st.st_size>LIMIT)
-   { close(fd); fail(error,EINVAL,"Invalid storage metadata."); return NULL; }
+   { close(fd); fail(error,EINVAL,N_("Invalid storage metadata.")); return NULL; }
    GString *text=g_string_new(NULL);
    char buffer[8192]; ssize_t count;
    while ((count=read(fd,buffer,sizeof(buffer)))>0)
@@ -128,7 +128,7 @@ static char *read_fd(int fd, GError **error)
    }
    close(fd);
    if (count || memchr(text->str,0,text->len) || !g_utf8_validate(text->str,text->len,NULL))
-   { g_string_free(text,TRUE); fail(error,EIO,"Could not read storage metadata."); return NULL; }
+   { g_string_free(text,TRUE); fail(error,EIO,N_("Could not read storage metadata.")); return NULL; }
    return g_string_free(text,FALSE);
 }
 
@@ -193,12 +193,12 @@ static gboolean remove_file(const char *directory, const char *name, GError **er
 /* UTF-8 labels remain international; controls and line delimiters cannot enter metadata. */
 static gboolean valid_name(const char *name, GError **error)
 {
-   if (!name || strlen(name)>250 || !g_utf8_validate(name,-1,NULL)) return fail(error,EINVAL,"Use a name of at most 250 UTF-8 bytes.");
+   if (!name || strlen(name)>250 || !g_utf8_validate(name,-1,NULL)) return fail(error,EINVAL,N_("Use a name of at most 250 UTF-8 bytes."));
    for (const char *p=name;*p;p=g_utf8_next_char(p))
-      if (g_unichar_iscntrl(g_utf8_get_char(p))) return fail(error,EINVAL,"Names cannot contain control characters.");
+      if (g_unichar_iscntrl(g_utf8_get_char(p))) return fail(error,EINVAL,N_("Names cannot contain control characters."));
    gboolean reserved=g_str_has_prefix(name,"auto-") || g_str_has_prefix(name,"live-start-");
    if (!*name || reserved || strpbrk(name,"<>:\"/\\|?*") || name[strlen(name)-1]=='.' || name[strlen(name)-1]==' ')
-      return fail(error,EINVAL,"Choose a saved state name without reserved prefixes, path punctuation or a final dot or space.");
+      return fail(error,EINVAL,N_("Choose a saved state name without reserved prefixes, path punctuation or a final dot or space."));
    return TRUE;
 }
 
@@ -301,23 +301,23 @@ static gboolean write_store(Store *store, const char *name, const char *text, GE
 /* Revalidate every mutation against the registered directory instead of trusting a stale GUI row. */
 static gboolean validate(Store *store, gboolean write, GError **error)
 {
-   if (!store || !store->active) return fail(error,ENOENT,"The running changes storage is unavailable.");
+   if (!store || !store->active) return fail(error,ENOENT,N_("The running changes storage is unavailable."));
    struct stat st,device,backing;
    int fd=store_fd(store); gboolean valid=fd>=0 && !fstat(fd,&st) && st.st_ino==store->inode;
    if (valid) valid=!fstatat(fd,"changes.dat",&backing,AT_SYMLINK_NOFOLLOW) && S_ISREG(backing.st_mode);
    if (fd>=0) close(fd);
    if (!valid || stat(store->drive->device,&device) || !S_ISBLK(device.st_mode) || device.st_rdev!=store->drive->number || st.st_dev!=store->drive->filesystem)
-      return fail(error,ESTALE,"The store drive changed or was disconnected.");
+      return fail(error,ESTALE,N_("The store drive changed or was disconnected."));
    if (write && store->drive->uuid && *store->drive->uuid)
    {
       const char *argv[]={"/sbin/blkid","-p","-s","UUID","-o","value",store->drive->device,NULL};
       char *uuid=command(argv,error);
       if (!uuid) return FALSE;
       gboolean same=!strcmp(g_strchomp(uuid),store->drive->uuid); g_free(uuid);
-      if (!same) return fail(error,ESTALE,"The store drive was replaced.");
+      if (!same) return fail(error,ESTALE,N_("The store drive was replaced."));
    }
    capacity(store->drive);
-   if (write && !store->drive->writable) return fail(error,EROFS,"The store drive is read-only.");
+   if (write && !store->drive->writable) return fail(error,EROFS,N_("The store drive is read-only."));
    return TRUE;
 }
 
@@ -471,7 +471,7 @@ static JsonObject *report(Store *store, gboolean history, GError **error)
    {
       int fd=store_fd(store); struct stat file;
       if (fd<0 || fstatat(fd,"changes.dat",&file,AT_SYMLINK_NOFOLLOW) || !S_ISREG(file.st_mode))
-      { if (fd>=0) close(fd); fail(error,EINVAL,"The storage metadata is not a regular file."); return NULL; }
+      { if (fd>=0) close(fd); fail(error,EINVAL,N_("The storage metadata is not a regular file.")); return NULL; }
       const char *argv[]={DYN,"-f","/proc/self/fd/198/changes.dat",history ? "--snapshots" : "--info","--json",NULL};
       output=command_at(argv,fd,error); close(fd);
    }
@@ -521,7 +521,7 @@ static gboolean active_mount(Store *store, gboolean write, GError **error)
 {
    if (!validate(store,write,error)) return FALSE;
    if (!store->mount || !store->inner || !mountpoint(store->mount) || !mountpoint(store->inner))
-      return fail(error,ENOENT,"The running changes filesystem is no longer mounted.");
+      return fail(error,ENOENT,N_("The running changes filesystem is no longer mounted."));
    return TRUE;
 }
 
@@ -580,7 +580,7 @@ static char *source(const char **icon)
 {
    *icon="";
    char *path=read_file(BOOT "/source",NULL);
-   if (!path) return g_strdup("Live system");
+   if (!path) return g_strdup(N_("Live system"));
    g_strchomp(path);
    if (strstr(path,"/memory/toram")) { *icon="memory"; g_free(path); return g_strdup("RAM"); }
    FILE *table=setmntent("/proc/self/mounts","r"); struct mntent *entry; char *device=NULL; size_t best=0; gboolean image=FALSE;
@@ -612,14 +612,14 @@ static const char *setup_reason(Drive *drive)
    JsonObject *repair=repair_state();
    gboolean interrupted=repair && !g_strcmp0(string(repair,"device"),drive->device);
    if (repair) json_object_unref(repair);
-   if (interrupted) return "Check this filesystem before enabling saved changes";
+   if (interrupted) return N_("Check this filesystem before enabling saved changes");
    if (!drive->writable) return "Read-only drive";
-   if (!drive->uuid || !*drive->uuid) return "This filesystem has no stable UUID";
+   if (!drive->uuid || !*drive->uuid) return N_("This filesystem has no stable UUID");
    const char *supported[]={"vfat","exfat","ntfs","ntfs3","ext2","ext3","ext4","xfs","btrfs"};
    gboolean readable=FALSE;
    for (guint i=0;i<G_N_ELEMENTS(supported);i++) if (!strcmp(drive->fstype,supported[i])) readable=TRUE;
-   if (!readable) return "This filesystem is not supported for saved changes";
-   if (!drive->free) return "No space available";
+   if (!readable) return N_("This filesystem is not supported for saved changes");
+   if (!drive->free) return N_("No space available");
    char *text=NULL; gboolean root=FALSE;
    if (g_file_get_contents("/proc/self/mountinfo",&text,NULL,NULL))
    {
@@ -637,7 +637,7 @@ static const char *setup_reason(Drive *drive)
       }
       g_strfreev(lines); g_free(text);
    }
-   return root ? "" : "Mount the filesystem root to use this drive";
+   return root ? "" : N_("Mount the filesystem root to use this drive");
 }
 
 /* A pending restore preserves its clean recovered state at activation, without intermediate points. */
@@ -682,7 +682,7 @@ static JsonObject *state(GError **error)
          char *policy=store_file(store,"run.txt"),*keep=g_strdup_printf("%s\nsave",run_start ? run_start : ""),*discard=g_strdup_printf("%s\ndiscard",run_start ? run_start : "");
          save=!g_strcmp0(policy,keep); gboolean valid=save || !g_strcmp0(policy,discard);
          g_free(policy); g_free(keep); g_free(discard);
-         if (!valid) fail(&local,EIO,"The current run save policy could not be read.");
+         if (!valid) fail(&local,EIO,N_("The current run save policy could not be read."));
       }
       if (store->mount || !store->stats_at || g_get_monotonic_time()-store->stats_at>30*G_USEC_PER_SEC)
       {
@@ -694,7 +694,7 @@ static JsonObject *state(GError **error)
             {
                JsonNode *mode=json_object_get_member(stats,"automaticSnapshots");
                gboolean supported=mode && JSON_NODE_HOLDS_VALUE(mode) && json_node_get_value_type(mode)==G_TYPE_BOOLEAN;
-               if (!supported) fail(&local,ENOTSUP,"The changes storage cannot control automatically saved states.");
+               if (!supported) fail(&local,ENOTSUP,N_("The changes storage cannot control automatically saved states."));
                else
                {
                   automatic=json_node_get_boolean(mode);
@@ -784,7 +784,7 @@ static gboolean mount_view(View *view, GError **error)
    if (!modules->len)
    {
       g_ptr_array_unref(modules);
-      return fail(error,ENOENT,"The Slax system modules for this saved-state view are unavailable.");
+      return fail(error,ENOENT,N_("The Slax system modules for this saved-state view are unavailable."));
    }
    /* Higher-numbered modules override earlier ones. */
    for (guint i=0;i<modules->len;i++) for (guint j=i+1;j<modules->len;j++)
@@ -803,12 +803,12 @@ static gboolean mount_view(View *view, GError **error)
 /* Mount immutable snapshots without replay, then overlay their upper layer over the current base modules. */
 static JsonObject *open_files(Store *store, const char *id, uid_t uid, pid_t pid, GError **error)
 {
-   if (!identity(id)) { fail(error,EINVAL,"Invalid saved state identity."); return NULL; }
+   if (!identity(id)) { fail(error,EINVAL,N_("Invalid saved state identity.")); return NULL; }
    guint64 started=process_start(pid);
-   if (!started) { fail(error,ESRCH,"The file browser is no longer running."); return NULL; }
+   if (!started) { fail(error,ESRCH,N_("The file browser is no longer running.")); return NULL; }
    JsonObject *catalog=history(store,error),*saved=point(catalog,id);
-   if (!saved) { if (catalog) json_object_unref(catalog); if (!error || !*error) fail(error,ENOENT,"The saved state is no longer available."); return NULL; }
-   if (boolean(saved,"filesOpen")) { json_object_unref(catalog); fail(error,EBUSY,"Files from this saved state are already open."); return NULL; }
+   if (!saved) { if (catalog) json_object_unref(catalog); if (!error || !*error) fail(error,ENOENT,N_("The saved state is no longer available.")); return NULL; }
+   if (boolean(saved,"filesOpen")) { json_object_unref(catalog); fail(error,EBUSY,N_("Files from this saved state are already open.")); return NULL; }
    if (!active_mount(store,FALSE,error)) { json_object_unref(catalog); return NULL; }
    View *view=g_new0(View,1); view->id=g_uuid_string_random(); view->uid=uid; view->pid=pid; view->started=started; view->store=g_strdup(store->id); view->point=g_strdup(id);
    char *base=g_build_filename(RUNTIME,"views",view->id,NULL); view->image=g_build_filename(base,"image",NULL); view->path=g_build_filename(base,"files",NULL);
@@ -877,7 +877,7 @@ static gboolean close_views(GError **error)
          if (process_start(view->pid)!=view->started) close_view(view,NULL);
       }
       if (!views->len) return TRUE;
-      if (g_get_monotonic_time()>=deadline) return fail(error,EBUSY,"Close applications using saved-state files and try again. Slax has not restarted.");
+      if (g_get_monotonic_time()>=deadline) return fail(error,EBUSY,N_("Close applications using saved-state files and try again. Slax has not restarted."));
       g_usleep(100000);
    }
    return TRUE;
@@ -930,7 +930,7 @@ static void recover_mounts(void)
 static gboolean save_run(Store *store, gboolean save, GError **error)
 {
    if (!active_mount(store,TRUE,error)) return FALSE;
-   if (!store->active || !identity(run_start)) return fail(error,ENOTSUP,"This run cannot change its save setting.");
+   if (!store->active || !identity(run_start)) return fail(error,ENOTSUP,N_("This run cannot change its save setting."));
    store->stats_at=0;
    gboolean automatic=automatic_for(store,save);
    if (!automatic && !snapshot_command(store,"autosnapshot","off",error)) return FALSE;
@@ -951,7 +951,7 @@ static gboolean cancel_restore(GError **error)
    char *policy=store_file(store,"run.txt"),*keep=g_strdup_printf("%s\nsave",run_start ? run_start : ""),*discard=g_strdup_printf("%s\ndiscard",run_start ? run_start : "");
    gboolean save=!g_strcmp0(policy,keep),valid=save || !g_strcmp0(policy,discard);
    g_free(policy); g_free(keep); g_free(discard);
-   if (!valid) return fail(error,EIO,"The current run save policy could not be read.");
+   if (!valid) return fail(error,EIO,N_("The current run save policy could not be read."));
    const char *id=string(restart_request,"pointId");
    char *target=store_file(store,"restore.txt"); gboolean own=!g_strcmp0(target,id); g_free(target);
    if (own && !write_store(store,"restore.txt",NULL,error)) return FALSE;
@@ -966,7 +966,7 @@ static gboolean prepare_restore(Store *store, const char *id, const char *reques
 {
    JsonObject *catalog=history(store,error),*saved=point(catalog,id);
    if (!saved || boolean(saved,"hidden"))
-   { if (catalog) json_object_unref(catalog); if (!error || !*error) fail(error,ENOENT,"The saved state is no longer available."); return FALSE; }
+   { if (catalog) json_object_unref(catalog); if (!error || !*error) fail(error,ENOENT,N_("The saved state is no longer available.")); return FALSE; }
    JsonObject *pending=json_object_new();
    json_object_set_string_member(pending,"storeId",store->id); json_object_set_string_member(pending,"pointId",id);
    json_object_set_string_member(pending,"requestId",request_id); json_object_set_boolean_member(pending,"wasProtected",boolean(saved,"protected"));
@@ -982,7 +982,7 @@ static gboolean prepare_restore(Store *store, const char *id, const char *reques
    {
       GError *cleanup=NULL;
       if (!cancel_restore(&cleanup))
-      { g_prefix_error(error,"The restore request could not be cancelled: %s. ",cleanup->message); g_clear_error(&cleanup); }
+      { g_prefix_error(error,"%s\n%s\n",N_("The restore request could not be cancelled."),cleanup->message); g_clear_error(&cleanup); }
    }
    return ok;
 }
@@ -1006,16 +1006,16 @@ static gboolean prepare_restart(Store *store, JsonObject *request, GError **erro
    gboolean previous_save=FALSE;
    const char *id=string(request,"pointId"),*request_id=string(request,"requestId");
    JsonNode *save=json_object_get_member(request,"save");
-   if (!identity(id) || !request_id || !g_uuid_string_is_valid(request_id)) return fail(error,EINVAL,"Invalid restore request.");
-   if (!save || json_node_get_value_type(save)!=G_TYPE_BOOLEAN) return fail(error,EINVAL,"Choose whether to save this run.");
+   if (!identity(id) || !request_id || !g_uuid_string_is_valid(request_id)) return fail(error,EINVAL,N_("Invalid restore request."));
+   if (!save || json_node_get_value_type(save)!=G_TYPE_BOOLEAN) return fail(error,EINVAL,N_("Choose whether to save this run."));
    if (!active_mount(store,TRUE,error)) return FALSE;
    JsonObject *catalog=history(store,error); gboolean available=point(catalog,id)!=NULL;
    if (catalog) json_object_unref(catalog);
-   if (!available) { if (!error || !*error) fail(error,ENOENT,"The saved state is no longer available."); return FALSE; }
+   if (!available) { if (!error || !*error) fail(error,ENOENT,N_("The saved state is no longer available.")); return FALSE; }
    char *policy=store_file(store,"run.txt"),*keep=g_strdup_printf("%s\nsave",run_start ? run_start : ""),*discard=g_strdup_printf("%s\ndiscard",run_start ? run_start : "");
    previous_save=!g_strcmp0(policy,keep); gboolean valid=previous_save || !g_strcmp0(policy,discard);
    g_free(policy); g_free(keep); g_free(discard);
-   if (!valid) return fail(error,EIO,"The current run save policy could not be read.");
+   if (!valid) return fail(error,EIO,N_("The current run save policy could not be read."));
    if (!close_views(error)) return FALSE;
    if (!active_mount(store,FALSE,error) || !sync_store(store,error)) return FALSE;
    gboolean ok=save_run(store,boolean(request,"save"),error);
@@ -1027,14 +1027,14 @@ static gboolean prepare_restart(Store *store, JsonObject *request, GError **erro
       {
          GError *cleanup=NULL;
          if (!cancel_restore(&cleanup))
-         { g_prefix_error(error,"The restore request could not be cancelled: %s. ",cleanup->message); g_clear_error(&cleanup); }
+         { g_prefix_error(error,"%s\n%s\n",N_("The restore request could not be cancelled."),cleanup->message); g_clear_error(&cleanup); }
       }
    }
    if (!ok)
    {
       GError *rollback=NULL;
       if (!save_run(store,previous_save,&rollback))
-      { g_prefix_error(error,"The previous Save this run setting could not be restored: %s. ",rollback->message); g_clear_error(&rollback); }
+      { g_prefix_error(error,"%s\n%s\n",N_("The previous save setting could not be restored."),rollback->message); g_clear_error(&rollback); }
    }
    return ok;
 }
@@ -1046,10 +1046,10 @@ static gboolean prepare_restart(Store *store, JsonObject *request, GError **erro
 static JsonObject *dispatch(JsonObject *request, uid_t uid, pid_t pid, GError **error)
 {
    const char *op=string(request,"op");
-   if (!op) { fail(error,EINVAL,"Missing operation."); return NULL; }
+   if (!op) { fail(error,EINVAL,N_("Missing operation.")); return NULL; }
    gboolean filesystem_check=!strcmp(op,"storage.check") || !strcmp(op,"storage.repair");
    const char *place_id=string(request,"placeId");
-   if (filesystem_check && json_object_has_member(request,"placeId") && !place_id) { fail(error,EINVAL,"Invalid filesystem identity."); return NULL; }
+   if (filesystem_check && json_object_has_member(request,"placeId") && !place_id) { fail(error,EINVAL,N_("Invalid filesystem identity.")); return NULL; }
    gboolean check_place=filesystem_check && place_id;
    if (!discover(boolean(request,"refresh") || check_place,error)) return NULL;
    if (!strcmp(op,"state")) return state(error);
@@ -1058,11 +1058,11 @@ static JsonObject *dispatch(JsonObject *request, uid_t uid, pid_t pid, GError **
    if (!strcmp(op,"restart.cancel"))
    {
       const char *id=string(request,"requestId");
-      if (!id || !g_uuid_string_is_valid(id)) { fail(error,EINVAL,"Invalid restore request."); return NULL; }
+      if (!id || !g_uuid_string_is_valid(id)) { fail(error,EINVAL,N_("Invalid restore request.")); return NULL; }
       if (restart_request && !g_strcmp0(id,string(restart_request,"requestId")) && !cancel_restore(error)) return NULL;
       return json_object_new();
    }
-   if (restart_request) { fail(error,EBUSY,"Slax is preparing to restart."); return NULL; }
+   if (restart_request) { fail(error,EBUSY,N_("Slax is preparing to restart.")); return NULL; }
    if (!strcmp(op,"storage.check")) return repair_place(string(request,"placeId"),error);
    if (!strcmp(op,"storage.repair")) return repair_filesystem(string(request,"placeId"),boolean(request,"repair"),error);
    if (!strcmp(op,"storage.prepare")) return prepare_setup(request,error) ? json_object_new() : NULL;
@@ -1074,7 +1074,7 @@ static JsonObject *dispatch(JsonObject *request, uid_t uid, pid_t pid, GError **
    {
       for (guint i=0;i<stores->len;i++) { Store *p=g_ptr_array_index(stores,i); if (p->active) { store=p; break; } }
       JsonNode *save=json_object_get_member(request,"save");
-      if (!save || json_node_get_value_type(save)!=G_TYPE_BOOLEAN) { fail(error,EINVAL,"Missing save setting."); return NULL; }
+      if (!save || json_node_get_value_type(save)!=G_TYPE_BOOLEAN) { fail(error,EINVAL,N_("Missing save setting.")); return NULL; }
       return save_run(store,boolean(request,"save"),error) ? json_object_new() : NULL;
    }
    if (!validate(store,FALSE,error)) return NULL;
@@ -1087,7 +1087,7 @@ static JsonObject *dispatch(JsonObject *request, uid_t uid, pid_t pid, GError **
       if (!catalog) return NULL;
       JsonObject *saved=point(catalog,id);
       gboolean editable=saved && !boolean(saved,"initial") && !boolean(saved,"hidden");
-      if (!editable) { json_object_unref(catalog); fail(error,EPERM,"This saved state cannot be renamed."); return NULL; }
+      if (!editable) { json_object_unref(catalog); fail(error,EPERM,N_("This saved state cannot be renamed.")); return NULL; }
       char *argument=g_strdup_printf("%s %s",id,name);
       gboolean ok=snapshot_command(store,"rename",argument,error); g_free(argument); json_object_unref(catalog);
       return ok ? json_object_new() : NULL;
@@ -1104,7 +1104,7 @@ static JsonObject *dispatch(JsonObject *request, uid_t uid, pid_t pid, GError **
       {
          JsonObject *saved=point(catalog,id);
          gboolean unavailable=!saved || boolean(saved,"protected") || boolean(saved,"filesOpen");
-         if (unavailable) { json_object_unref(catalog); fail(error,EBUSY,"This saved state is unavailable, protected or still in use."); return NULL; }
+         if (unavailable) { json_object_unref(catalog); fail(error,EBUSY,N_("This saved state is unavailable, protected or still in use.")); return NULL; }
          name=string(saved,"name");
       }
       gboolean ok=snapshot_command(store,create ? "create" : "delete",name,error); json_object_unref(catalog);
@@ -1118,7 +1118,7 @@ static JsonObject *dispatch(JsonObject *request, uid_t uid, pid_t pid, GError **
       }
       return result;
    }
-   fail(error,EINVAL,"Unknown operation."); return NULL;
+   fail(error,EINVAL,N_("Unknown operation.")); return NULL;
 }
 
 /* Error codes are stable UI categories; the message includes the concrete recovery context. */
@@ -1146,7 +1146,7 @@ static gboolean request_connection(GThreadedSocketService *service, GSocketConne
    while (line->len<65536 && (count=g_input_stream_read(input,&byte,1,NULL,&error))==1 && byte!='\n') g_string_append_c(line,byte);
    JsonObject *request=NULL,*result=NULL,*response=json_object_new();
    if (!error && line->len<65536) request=parse(line->str,&error);
-   else if (!error) fail(&error,EFBIG,"The request is too large.");
+   else if (!error) fail(&error,EFBIG,N_("The request is too large."));
    g_string_free(line,TRUE);
    if (request)
    {
@@ -1162,7 +1162,7 @@ static gboolean request_connection(GThreadedSocketService *service, GSocketConne
    if (result) json_object_set_object_member(response,"result",result);
    else
    {
-      JsonObject *failure=json_object_new(); json_object_set_string_member(failure,"code",error_code(error)); json_object_set_string_member(failure,"message",error ? error->message : "The storage operation failed."); json_object_set_object_member(response,"error",failure);
+      JsonObject *failure=json_object_new(); json_object_set_string_member(failure,"code",error_code(error)); json_object_set_string_member(failure,"message",error ? error->message : N_("The storage operation failed.")); json_object_set_object_member(response,"error",failure);
    }
    JsonNode *root=json_node_new(JSON_NODE_OBJECT); json_node_take_object(root,response); char *serialized=json_to_string(root,FALSE),*reply=g_strconcat(serialized,"\n",NULL);
    g_output_stream_write_all(g_io_stream_get_output_stream(G_IO_STREAM(connection)),reply,strlen(reply),NULL,NULL,NULL);

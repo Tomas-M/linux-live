@@ -83,7 +83,8 @@ static void native_label(GtkTreeViewColumn *column,GtkCellRenderer *renderer,Gtk
     FmPlacesItem *item=NULL;
     char *label=NULL;
     gtk_tree_model_get(model,iter,FM_PLACES_MODEL_COL_INFO,&item,FM_PLACES_MODEL_COL_LABEL,&label,-1);
-    char *markup=g_markup_escape_text(label?label:"",-1);
+    gboolean header=item && fm_places_item_get_type(item)==FM_PLACES_ITEM_NONE;
+    char *markup=g_markup_escape_text(label?(header?slax_places_text(label):label):"",-1);
     GVariant *location=item?fm_places_item_get_native(item):NULL;
     if (location)
     {
@@ -93,7 +94,6 @@ static void native_label(GtkTreeViewColumn *column,GtkCellRenderer *renderer,Gtk
         g_free(markup); markup=text;
         g_free(detail);
     }
-    gboolean header=item && fm_places_item_get_type(item)==FM_PLACES_ITEM_NONE;
     int height=36;
     if (location) height=48;
     if (header) height=!g_strcmp0(label,"Places")?34:38;
@@ -137,7 +137,7 @@ static gboolean native_mount_finished(gpointer data)
     if (view)
     {
         if (!success || !g_subprocess_get_successful(job->process))
-            fm_show_error(GTK_WINDOW(gtk_widget_get_toplevel(GTK_WIDGET(view))),NULL,error?error->message:message);
+            fm_show_error(GTK_WINDOW(gtk_widget_get_toplevel(GTK_WIDGET(view))),NULL,error?error->message:slax_places_text(message));
         else if (job->button && output && *output)
         {
             GVariant *path=g_variant_parse(G_VARIANT_TYPE_STRING,output,NULL,NULL,&error);
@@ -233,7 +233,7 @@ static GtkWidget *native_menu(FmPlacesView *view,FmPlacesItem *item)
     const char *path,*reason;
     g_variant_get_child(location,6,"&s",&path);
     g_variant_get_child(location,8,"&s",&reason);
-    GtkWidget *action=gtk_menu_item_new_with_label(*reason?reason:(*path?"Unmount":"Mount"));
+    GtkWidget *action=gtk_menu_item_new_with_label(*reason?slax_places_text(reason):(*path?slax_places_text("Unmount"):slax_places_text("Mount")));
     gtk_widget_set_sensitive(action,!*reason && !fm_places_item_get_operation(item));
     g_object_set_data_full(G_OBJECT(action),"location",g_variant_ref(location),(GDestroyNotify)g_variant_unref);
     g_signal_connect_object(action,"activate",G_CALLBACK(native_menu_action),view,0);

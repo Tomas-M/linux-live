@@ -364,13 +364,13 @@ static void board(Arcade *a, cairo_t *cr)
    cairo_restore(cr);
 
    box(cr, HOLD_X, HOLD_Y, HOLD_W, HOLD_H, 13, 0x192a34);
-   text(cr, 40, 130, 15, INK, TRUE, 0, "Held piece");
+   fitted_text(cr, 40, 130, 15, INK, TRUE, 0, _("Held piece"), HOLD_W-32, 19);
    if (c->reserve>=0) piece(cr, c->reserve, 0, 81, 182, 18, c->used_reserve);
    else ring(cr, 80, 183, 20, 20, 5, 0x41586a);
-   text(cr, 40, 218, 13, MUTED, FALSE, 0, c->used_reserve ? "Used this turn" : "Click or press C");
+   fitted_text(cr, 40, 214, 13, MUTED, FALSE, 0, c->used_reserve ? _("Used this turn") : _("Click or press C"), HOLD_W-32, 34);
 
    box(cr, 475, 74, 133, 303, 13, 0x192a34);
-   text(cr, 492, 89, 15, INK, TRUE, 0, "Next pieces");
+   fitted_text(cr, 492, 89, 15, INK, TRUE, 0, _("Next pieces"), 100, 19);
    for (guint i=0; i<G_N_ELEMENTS(c->next); i++)
    {
       double y=118+i*80;
@@ -383,15 +383,15 @@ static void board(Arcade *a, cairo_t *cr)
 static void stats(Arcade *a, cairo_t *cr)
 {
    Circuit *c=a->state;
-   text(cr, 16, 15, 14, MUTED, TRUE, 0, "Rows cleared");
+   fitted_text(cr, 16, 15, 14, MUTED, TRUE, 0, _("Rows cleared"), SIDE_W-88, 18);
    number(cr, SIDE_W-16, 12, 19, INK, 1, c->lines);
    int occupied;
    gboolean ready=overload_row(c, &occupied)>=0;
    if (ready) box(cr, OVERLOAD_X, OVERLOAD_Y, OVERLOAD_W, OVERLOAD_H, 7, 0x294239);
-   text(cr, 16, 47, 14, MUTED, TRUE, 0, "Overload");
-   text(cr, SIDE_W-16, 47, 14, a->game->accent, TRUE, 1, ready ? "Click / X" : "X");
+   fitted_text(cr, 16, 47, 14, MUTED, TRUE, 0, _("Overload"), 116, 18);
+   fitted_text(cr, SIDE_W-16, 47, 14, a->game->accent, TRUE, 1, ready ? _("Click / X") : "X", 76, 18);
    meter(cr, 16, 73, SIDE_W-32, c->charge/100.0, a->game->accent);
-   text(cr, 16, 100, 14, INK, FALSE, 0, "Clear streak");
+   fitted_text(cr, 16, 100, 14, INK, FALSE, 0, _("Clear streak"), SIDE_W-88, 18);
    number(cr, SIDE_W-16, 97, 17, INK, 1, c->streak);
 }
 
@@ -440,8 +440,8 @@ static void pointer(Arcade *a, PointerEvent event, double x, double y)
 }
 
 const Game stack_circuit={
-   "stack-circuit", "Stack Circuit", "Level",
-   "Fit falling pieces together and overload crowded rows.",
-   "Mouse / ← →   Move\nRight click / ↑ / Z   Rotate\nLeft click / Space   Drop\nWheel down / ↓   Lower\nHeld piece / C   Hold\nOverload / X   Clear row",
+   "stack-circuit", N_("Stack Circuit"), N_("Level"),
+   N_("Fit falling pieces together and overload crowded rows."),
+   N_("Mouse / ← →   Move\nRight click / ↑ / Z   Rotate\nLeft click / Space   Drop\nWheel down / ↓   Lower\nHeld piece / C   Hold\nOverload / X   Clear row"),
    0xa4ebad, TRACK_CIRCUIT, sizeof(Circuit), setup, step, board, stats, key, pointer
 };

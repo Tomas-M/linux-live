@@ -239,7 +239,7 @@ static void slax_chooser_navigation_init(GtkFileChooserWidget *impl)
   gtk_widget_set_valign(controls,GTK_ALIGN_CENTER);
   gtk_style_context_add_class(gtk_widget_get_style_context(controls),"slax-chooser-navigation");
   const char *icons[]={"slax-go-previous-symbolic","slax-go-next-symbolic","pan-down-symbolic","slax-go-up-symbolic"};
-  const char *hints[]={"Back","Forward","History","Go to the parent folder"};
+  const char *hints[]={N_("Back"),N_("Forward"),N_("History"),N_("Go to the parent folder")};
   const char *names[]={"slax_chooser_back","slax_chooser_forward","slax_chooser_history","slax_chooser_up"};
   GtkWidget **buttons[]={&navigation->back,&navigation->forward,&navigation->history_button,&navigation->up};
   for (int i=0;i<4;i++)
@@ -247,7 +247,7 @@ static void slax_chooser_navigation_init(GtkFileChooserWidget *impl)
       GtkWidget *button=i==2?gtk_menu_button_new():gtk_button_new();*buttons[i]=button;
       gtk_widget_set_name(button,names[i]);
       gtk_button_set_image(GTK_BUTTON(button),gtk_image_new_from_icon_name(icons[i],GTK_ICON_SIZE_MENU));
-      gtk_button_set_relief(GTK_BUTTON(button),GTK_RELIEF_NONE);gtk_widget_set_tooltip_text(button,hints[i]);
+      gtk_button_set_relief(GTK_BUTTON(button),GTK_RELIEF_NONE);gtk_widget_set_tooltip_text(button,g_dgettext("slax-places",hints[i]));
       gtk_widget_set_focus_on_click(button,FALSE);gtk_box_pack_start(GTK_BOX(controls),button,FALSE,FALSE,0);
     }
   gtk_box_pack_start(GTK_BOX(box),controls,FALSE,FALSE,0);gtk_box_reorder_child(GTK_BOX(box),controls,0);
@@ -262,7 +262,7 @@ static void slax_chooser_navigation_init(GtkFileChooserWidget *impl)
   _gtk_file_chooser_entry_set_action(GTK_FILE_CHOOSER_ENTRY(navigation->entry),GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER);
   g_signal_connect(gtk_entry_get_completion(GTK_ENTRY(navigation->entry)),"insert-prefix",G_CALLBACK(slax_chooser_path_prefix),NULL);
   gtk_entry_set_icon_from_stock(GTK_ENTRY(navigation->entry),GTK_ENTRY_ICON_SECONDARY,GTK_STOCK_JUMP_TO);
-  gtk_entry_set_icon_tooltip_text(GTK_ENTRY(navigation->entry),GTK_ENTRY_ICON_SECONDARY,_("Go to this location"));
+  gtk_entry_set_icon_tooltip_text(GTK_ENTRY(navigation->entry),GTK_ENTRY_ICON_SECONDARY,g_dgettext("slax-places",N_("Go to this location")));
   gtk_box_pack_start(GTK_BOX(box),navigation->entry,TRUE,TRUE,0);gtk_box_reorder_child(GTK_BOX(box),navigation->entry,0);
   g_signal_connect(navigation->entry,"activate",G_CALLBACK(slax_chooser_path_activate),impl);
   g_signal_connect(navigation->entry,"key-press-event",G_CALLBACK(slax_chooser_path_key),NULL);

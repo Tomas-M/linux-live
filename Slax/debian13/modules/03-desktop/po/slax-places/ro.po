@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: ro\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Folosit de Slax. Nu poate fi demontat."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Sistemul de fișiere trebuie verificat"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Operația asupra sistemului de fișiere a eșuat."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Punctul de montare configurat conține o cale nevalidă."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Punctul de montare trebuie să fie un director al sistemului fără legături simbolice."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Acest sistem de fișiere nu mai este disponibil."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Sistemul de fișiere s-a schimbat sau a fost deconectat. Încercați din nou."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Acest sistem de fișiere nu poate fi modificat aici."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Sistemul de fișiere s-a schimbat. Așteptați actualizarea intrării și încercați din nou."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Demontarea manuală nu a putut fi memorată: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Sistemul de fișiere nu a putut fi blocat: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Directorul partajat nu a putut fi montat: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Cerere nevalidă pentru sistemul de fișiere.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Sistem de fișiere (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Necesită verificare"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Montat"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Nemontat"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Se verifică…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Se montează…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Se demontează…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Locuri"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Dispozitive"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Stocare în cloud"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Semne de carte"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Alte locații"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Directoare partajate"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Imagini de disc"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Sistemul de fișiere nu a putut fi demontat"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Sistemul de fișiere nu a putut fi montat"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Sistemul de fișiere nu poate fi accesat"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Demontează"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Montează"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Înapoi"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Înainte"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Istoric"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Mergi la directorul părinte"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Mergi la această locație"

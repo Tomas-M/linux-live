@@ -19,17 +19,18 @@
  
    GtkBookmarksManager     *bookmarks_manager;
  
-@@ -289,6 +294,9 @@
+@@ -289,6 +294,10 @@
  static GParamSpec *properties[NUM_PROPERTIES] = { NULL, };
  
  static gboolean eject_or_unmount_bookmark  (GtkSidebarRow *row);
 +static gboolean slax_places_duplicate (GtkPlacesSidebar *sidebar, GFile *file);
++static const char *slax_places_heading (GtkPlacesSidebarSectionType section);
 +static void update_places (GtkPlacesSidebar *sidebar);
 +static gchar *get_home_directory_uri (void);
  static gboolean eject_or_unmount_selection (GtkPlacesSidebar *sidebar);
  static void  check_unmount_and_eject       (GMount   *mount,
                                              GVolume  *volume,
-@@ -444,6 +452,25 @@
+@@ -444,6 +453,24 @@
    GtkPlacesSidebarSectionType before_section_type;
    GtkWidget *separator;
  
@@ -42,8 +43,7 @@
 +      gtk_list_box_row_set_header(row,NULL);
 +      if (row_section_type!=before_section_type)
 +        {
-+          const char *names[N_SECTIONS]={NULL,"Places","Devices","Cloud storage","Bookmarks","Other locations","Shared folders","Disk images"};
-+          GtkWidget *label=gtk_label_new(names[row_section_type]);
++          GtkWidget *label=gtk_label_new(slax_places_heading(row_section_type));
 +          gtk_widget_set_halign(label,GTK_ALIGN_FILL);gtk_label_set_xalign(GTK_LABEL(label),0);
 +          gtk_style_context_add_class(gtk_widget_get_style_context(label),"slax-places-heading");
 +          if (row_section_type==SECTION_COMPUTER) gtk_style_context_add_class(gtk_widget_get_style_context(label),"first");
@@ -216,7 +216,7 @@
 +  if (sidebar->slax_process)
 +    {
 +      start_icon=g_themed_icon_new("slax-places-system");
-+      add_place(sidebar,PLACES_BUILT_IN,SECTION_COMPUTER,_("File System (/)"),start_icon,NULL,"file:///",NULL,NULL,NULL,NULL,1,NULL);
++      add_place(sidebar,PLACES_BUILT_IN,SECTION_COMPUTER,slax_places_root(),start_icon,NULL,"file:///",NULL,NULL,NULL,NULL,1,NULL);
 +      g_object_unref(start_icon);
 +    }
  

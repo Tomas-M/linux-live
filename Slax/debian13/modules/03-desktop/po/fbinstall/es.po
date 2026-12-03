@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "Cerrar al terminar la operación"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "La ventana se cerrará cuando termine la operación de paquetes en curso."
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "Error de instalación"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%s: %.0f %%"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "Instalando"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "Descargando"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "No se pudieron actualizar las listas de paquetes."
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "Error al instalar los paquetes."
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "No se pudo iniciar %s: %s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "Actualizando las listas de paquetes…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "Preparando la instalación…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "Un momento…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "Uso: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "Se necesitan permisos de administrador para instalar paquetes."
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "Instalación de software"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "Descargando e instalando %s…"

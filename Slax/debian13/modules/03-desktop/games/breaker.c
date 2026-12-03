@@ -337,13 +337,13 @@ static void board(Arcade *a, cairo_t *cr)
 static void stats(Arcade *a, cairo_t *cr)
 {
    Breaker *b=a->state;
-   text(cr, 16, 15, 14, MUTED, TRUE, 0, "Lives");
+   fitted_text(cr, 16, 15, 14, MUTED, TRUE, 0, _("Lives"), SIDE_W-90, 18);
    for (guint i=0; i<3; i++) dot(cr, SIDE_W-22-20*i, 25, 5, i<b->lives ? a->game->accent : 0x43526b, 1);
-   text(cr, 16, 47, 14, MUTED, TRUE, 0, "Column pulse");
-   text(cr, SIDE_W-16, 47, 14, a->game->accent, TRUE, 1, b->charge>=100 ? "Ready" : "X");
+   fitted_text(cr, 16, 47, 14, MUTED, TRUE, 0, _("Column pulse"), 116, 18);
+   fitted_text(cr, SIDE_W-16, 47, 14, a->game->accent, TRUE, 1, b->charge>=100 ? _("Ready") : "X", 76, 18);
    meter(cr, 16, 73, SIDE_W-32, b->charge/100.0, a->game->accent);
-   const char *effect=b->shield ? "Floor shield active" : b->wide>0 ? "Wide paddle active" : "Chain";
-   text(cr, 16, 100, 14, INK, FALSE, 0, effect);
+   const char *effect=b->shield ? _("Floor shield active") : b->wide>0 ? _("Wide paddle active") : _("Chain");
+   fitted_text(cr, 16, 100, 14, INK, FALSE, 0, effect, b->shield || b->wide>0 ? SIDE_W-32 : SIDE_W-88, 18);
    if (!b->shield && b->wide<=0) number(cr, SIDE_W-16, 98, 16, INK, 1, b->chain);
 }
 
@@ -365,8 +365,8 @@ static void pointer(Arcade *a, PointerEvent event, double x, double y)
 }
 
 const Game pulse_breaker={
-   "pulse-breaker", "Pulse Breaker", "Wave",
-   "Break blocks, catch boosts and fire a charged pulse.",
-   "Mouse / ← →   Move paddle\nSpace / click   Serve\nX   Fire charged pulse\n+  Wide    2  Split    S  Shield",
+   "pulse-breaker", N_("Pulse Breaker"), N_("Wave"),
+   N_("Break blocks, catch boosts and fire a charged pulse."),
+   N_("Mouse / ← →   Move paddle\nSpace / click   Serve\nX   Fire charged pulse\n+  Wide    2  Split    S  Shield"),
    0xff8ca4, TRACK_BREAKER, sizeof(Breaker), setup, step, board, stats, key, pointer
 };

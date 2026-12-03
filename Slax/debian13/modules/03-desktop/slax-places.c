@@ -18,6 +18,7 @@
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
 #include <unistd.h>
+#include "ui-translations.h"
 
 typedef struct
 {
@@ -308,7 +309,7 @@ static void attach_mounts(GPtrArray *places,struct libmnt_table *mounts)
             if (system_mount(path))
             {
                 g_free(matched->reason);
-                matched->reason=g_strdup("In use by Slax; cannot unmount");
+                matched->reason=g_strdup(N_("In use by Slax; cannot unmount"));
             }
             if (!matched->mount || g_str_has_prefix(path,"/media/"))
             {
@@ -407,7 +408,7 @@ static GPtrArray *list_places(void)
         Place *place=g_ptr_array_index(places,i);
         if (!place->mount && place->needs_check)
         {
-            g_free(place->reason); place->reason=g_strdup("Needs filesystem check");
+            g_free(place->reason); place->reason=g_strdup(N_("Needs filesystem check"));
         }
         if (!place->target && !place->mount)
         {
@@ -446,7 +447,7 @@ static gboolean run_command(char **argv,GError **error)
     if (started && !g_spawn_check_wait_status(status,error))
     {
         g_clear_error(error);
-        g_set_error(error,G_IO_ERROR,G_IO_ERROR_FAILED,"%s",message && *message?message:"The filesystem operation failed.");
+        g_set_error(error,G_IO_ERROR,G_IO_ERROR_FAILED,"%s",message && *message?message:_("The filesystem operation failed."));
         started=FALSE;
     }
     g_free(message);
@@ -459,7 +460,7 @@ static gboolean prepare_target(const char *target,GError **error)
     char *canonical=g_canonicalize_filename(target,NULL);
     gboolean valid=g_path_is_absolute(target) && !strcmp(canonical,target);
     g_free(canonical);
-    if (!valid) { g_set_error(error,G_IO_ERROR,G_IO_ERROR_INVALID_ARGUMENT,"The configured mount location contains an invalid path."); return FALSE; }
+    if (!valid) { g_set_error(error,G_IO_ERROR,G_IO_ERROR_INVALID_ARGUMENT,_("The configured mount location contains an invalid path.")); return FALSE; }
     char *path=g_strdup(target);
     for (char *p=path+1;;p++)
         if (*p=='/' || !*p)
@@ -472,7 +473,7 @@ static gboolean prepare_target(const char *target,GError **error)
             if (!separator) { g_free(path); return TRUE; }
             *p=separator;
         }
-    g_set_error(error,G_IO_ERROR,G_IO_ERROR_PERMISSION_DENIED,"The mount location must be a system-owned directory without symbolic links.");
+    g_set_error(error,G_IO_ERROR,G_IO_ERROR_PERMISSION_DENIED,_("The mount location must be a system-owned directory without symbolic links."));
     g_free(path);
     return FALSE;
 }
@@ -490,7 +491,7 @@ static gboolean change_mount(const char *id,gboolean unmount,char **result,GErro
     Place *place=NULL;
     for (guint i=0;i<places->len;i++)
         if (!strcmp(((Place*)g_ptr_array_index(places,i))->id,id)) { place=g_ptr_array_index(places,i); break; }
-    if (!place) { g_set_error(error,G_IO_ERROR,G_IO_ERROR_NOT_FOUND,"This filesystem is no longer available."); g_ptr_array_unref(places); return FALSE; }
+    if (!place) { g_set_error(error,G_IO_ERROR,G_IO_ERROR_NOT_FOUND,_("This filesystem is no longer available.")); g_ptr_array_unref(places); return FALSE; }
     int device_fd=-1;
     gboolean block=g_str_has_prefix(id,"block:");
     char *basename=block?g_path_get_basename(place->source):g_strdup(strchr(id,':')+1);
@@ -510,9 +511,9 @@ static gboolean change_mount(const char *id,gboolean unmount,char **result,GErro
     gboolean success=FALSE;
     gboolean new_mount=place && !unmount && !place->mount;
     char *suppressed=suppression_path(id);
-    if (!place) g_set_error(error,G_IO_ERROR,G_IO_ERROR_NOT_FOUND,"This filesystem changed or was disconnected. Try again.");
-    else if (*place->reason) g_set_error(error,G_IO_ERROR,G_IO_ERROR_BUSY,"%s. This filesystem cannot be changed here.",place->reason);
-    else if (block && new_mount && !block_matches(place)) g_set_error(error,G_IO_ERROR,G_IO_ERROR_NOT_FOUND,"The filesystem changed. Wait for its current entry and try again.");
+    if (!place) g_set_error(error,G_IO_ERROR,G_IO_ERROR_NOT_FOUND,_("This filesystem changed or was disconnected. Try again."));
+    else if (*place->reason) g_set_error(error,G_IO_ERROR,G_IO_ERROR_BUSY,_("%s. This filesystem cannot be changed here."),_(place->reason));
+    else if (block && new_mount && !block_matches(place)) g_set_error(error,G_IO_ERROR,G_IO_ERROR_NOT_FOUND,_("The filesystem changed. Wait for its current entry and try again."));
     else if (automount_shares && g_file_test(suppressed,G_FILE_TEST_EXISTS)) success=TRUE;
     else if (unmount && !place->mount) success=TRUE;
     else if (!unmount && place->mount) { *result=g_strdup(place->mount); success=TRUE; }
@@ -522,7 +523,7 @@ static gboolean change_mount(const char *id,gboolean unmount,char **result,GErro
         gboolean remembered=g_file_test(suppressed,G_FILE_TEST_EXISTS);
         if (!block && (g_mkdir_with_parents("/run/slax-places/unmounted",0755)<0 || !g_file_set_contents(suppressed,"",0,error)))
         {
-            if (!*error) g_set_error(error,G_IO_ERROR,g_io_error_from_errno(errno),"Cannot remember the manual unmount: %s",g_strerror(errno));
+            if (!*error) g_set_error(error,G_IO_ERROR,g_io_error_from_errno(errno),_("Cannot remember the manual unmount: %s"),g_strerror(errno));
             goto finished;
         }
         char *argv[]={"/bin/umount","--",place->mount,NULL};
@@ -571,7 +572,7 @@ finished:
     close(lock_fd);
     return success;
 lock_error:
-    g_set_error(error,G_IO_ERROR,g_io_error_from_errno(errno),"Cannot lock this filesystem: %s",g_strerror(errno));
+    g_set_error(error,G_IO_ERROR,g_io_error_from_errno(errno),_("Cannot lock this filesystem: %s"),g_strerror(errno));
     if (device_fd>=0) close(device_fd);
     if (lock_fd>=0) close(lock_fd);
     g_ptr_array_unref(places);
@@ -595,7 +596,7 @@ static gboolean refresh_places(gpointer unused)
             if (skip) continue;
             char *path=NULL;
             GError *error=NULL;
-            if (!change_mount(place->id,FALSE,&path,&error)) { g_warning("Cannot mount shared folder: %s",error->message); g_clear_error(&error); }
+            if (!change_mount(place->id,FALSE,&path,&error)) { g_warning(_("Cannot mount shared folder: %s"),error->message); g_clear_error(&error); }
             g_free(path);
         }
     g_ptr_array_unref(places);
@@ -654,6 +655,7 @@ static int watch_places(void)
 /* Only the fixed mount/unmount commands require polkit; discovery stays unprivileged. */
 int main(int argc,char **argv)
 {
+    slax_ui_translations("slax-places");
     /* Discovery uses stdout as a protocol stream, including when GLib debugging is enabled. */
     g_log_writer_default_set_use_stderr(TRUE);
     if (argc==2 && !strcmp(argv[1],"--watch"))
@@ -674,7 +676,7 @@ int main(int argc,char **argv)
         automount_shares=TRUE;
         return watch_places();
     }
-    if (argc!=3 || (strcmp(argv[1],"mount") && strcmp(argv[1],"unmount")) || geteuid()!=0) { fputs("Invalid filesystem request.\n",stderr); return 1; }
+    if (argc!=3 || (strcmp(argv[1],"mount") && strcmp(argv[1],"unmount")) || geteuid()!=0) { fputs(_("Invalid filesystem request.\n"),stderr); return 1; }
     char *path=NULL;
     GError *error=NULL;
     if (!change_mount(argv[2],!strcmp(argv[1],"unmount"),&path,&error))

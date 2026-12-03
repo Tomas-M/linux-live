@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "현재 작업이 끝나면 닫기"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "현재 패키지 작업이 끝나면 이 창이 닫힙니다."
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "설치 오류"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%s: %.0f%%"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "설치 중"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "다운로드 중"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "패키지 목록을 갱신하지 못했습니다."
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "패키지 설치에 실패했습니다."
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "%s을(를) 시작하지 못했습니다: %s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "패키지 목록 갱신 중…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "설치 준비 중…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "잠시 기다려 주세요…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "사용법: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "패키지를 설치하려면 관리자 권한이 필요합니다."
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "프로그램 설치"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "%s 다운로드 및 설치 중…"

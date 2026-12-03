@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: zh_TW\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax 正在使用，無法卸載"
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "需要檢查檔案系統"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "檔案系統操作失敗。"
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "設定的掛載點包含無效路徑。"
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "掛載點必須是系統所有的目錄，且不得包含符號連結。"
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "此檔案系統已不可用。"
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "檔案系統已變更或斷開連線。請重試。"
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s。無法在此處變更檔案系統。"
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "檔案系統已變更。請等待項目更新後重試。"
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "無法記錄手動卸載：%s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "無法鎖定此檔案系統：%s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "無法掛載共用資料夾：%s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "無效的檔案系統請求。\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "檔案系統 (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "需要檢查"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "已掛載"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "未掛載"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "正在檢查…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "正在掛載…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "正在卸載…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "位置"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "裝置"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "雲端儲存"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "書籤"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "其他位置"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "共用資料夾"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "磁碟映像"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "無法卸載檔案系統"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "無法掛載檔案系統"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "無法存取檔案系統"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "卸載"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "掛載"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "後退"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "前進"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "歷史記錄"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "轉到上一層資料夾"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "轉到此位置"

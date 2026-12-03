@@ -1,0 +1,990 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-status\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: nl\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-status.c:140
+msgid "Initial state"
+msgstr "Begintoestand"
+
+#: slax-status.c:141
+msgid "Saved on restart"
+msgstr "Bij herstart opgeslagen"
+
+#: slax-status.c:294 slax-status.c:328
+msgid "The storage service returned an invalid reply."
+msgstr "De opslagdienst gaf een ongeldig antwoord."
+
+#: slax-status.c:322
+msgid "The storage service closed the connection."
+msgstr "De opslagdienst heeft de verbinding gesloten."
+
+#: slax-status.c:376
+msgid "The restart request could not be cancelled. Do not restart until the storage problem is resolved."
+msgstr "Het verzoek om opnieuw op te starten kon niet worden geannuleerd. Start pas opnieuw op als het opslagprobleem is opgelost."
+
+#: slax-status.c:376
+msgid "Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged."
+msgstr "Slax is niet opnieuw opgestart. Het herstel is geannuleerd. De instelling ‘Wijzigingen bewaren na herstart’ is ongewijzigd."
+
+#: slax-status.c:378 slax-status.c:1389
+msgid "Cannot restart Slax"
+msgstr "Slax kan niet opnieuw opstarten"
+
+#: slax-status.c:384
+msgid "Cannot check filesystem"
+msgstr "Het bestandssysteem kan niet worden gecontroleerd"
+
+#: slax-status.c:385
+msgid "The action could not be completed"
+msgstr "De actie kon niet worden voltooid"
+
+#: slax-status.c:543 slax-status.c:724 slax-status.c:1259
+msgid "Loading…"
+msgstr "Laden…"
+
+#: slax-status.c:571 slax-status.c:574
+msgid "Keep changes after restart"
+msgstr "Wijzigingen bewaren na herstart"
+
+#: slax-status.c:592
+msgid "Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup."
+msgstr "Bij de volgende start gaat Slax verder met de wijzigingen uit deze sessie."
+
+#: slax-status.c:593
+msgid "Next time Slax starts, it will return to the state it started from at the beginning of this session."
+msgstr "Bij de volgende start keert Slax terug naar de toestand bij het begin van deze sessie."
+
+#: slax-status.c:594
+msgid "Changes stay in RAM until shutdown."
+msgstr "Wijzigingen blijven in het werkgeheugen tot het systeem wordt uitgeschakeld."
+
+#: slax-status.c:595 slax-statusd.c:933
+msgid "This run cannot change its save setting."
+msgstr "De opslaginstelling kan in deze sessie niet worden gewijzigd."
+
+#: slax-status.c:688 slax-status.c:713 slax-status.c:1240 slax-status.c:1244
+#: slax-status.c:1611
+msgid "Slax Status"
+msgstr "Slax-status"
+
+#: slax-status.c:714
+msgid "Close popup"
+msgstr "Venster sluiten"
+
+#: slax-status.c:716 slax-status.c:1167
+msgid "Running from"
+msgstr "Systeem op"
+
+#: slax-status.c:717 slax-status.c:1167 slax-status.c:1242
+msgid "Changes on"
+msgstr "Wijzigingen op"
+
+#: slax-status.c:720 slax-status.c:745 slax-status.c:1254
+msgid "Check and repair…"
+msgstr "Controleren en herstellen…"
+
+#: slax-status.c:726
+msgid "Space used"
+msgstr "Gebruikte ruimte"
+
+#: slax-status.c:734 slax-status.c:1155 slax-status.c:1175
+#: slax-status-ram.h:120
+msgid "Saved states"
+msgstr "Opgeslagen toestanden"
+
+#: slax-status.c:740 slax-status.c:1298
+msgid "Space is running low"
+msgstr "Weinig vrije ruimte"
+
+#: slax-status.c:740
+msgid "Dismiss notification"
+msgstr "Melding sluiten"
+
+#: slax-status.c:746
+msgid "Review storage"
+msgstr "Opslag bekijken"
+
+#: slax-status.c:747
+msgid "Remind in 15 min"
+msgstr "Herinner over 15 min"
+
+#: slax-status.c:932 slax-status.c:1185
+msgid "Go to now ↑"
+msgstr "Naar huidige toestand ↑"
+
+#: slax-status.c:934
+msgid "Saved states are available when changes are saved on a drive."
+msgstr "Opgeslagen toestanden zijn beschikbaar als wijzigingen op een schijf worden bewaard."
+
+#: slax-status.c:934 slax-status-ram.h:106 slax-status-ram.h:116
+msgid "Loading storage…"
+msgstr "Opslag laden…"
+
+#: slax-status.c:935
+msgid "Loading saved states…"
+msgstr "Opgeslagen toestanden laden…"
+
+#: slax-status.c:968 slax-status.c:1021
+msgid "Current session"
+msgstr "Huidige sessie"
+
+#: slax-status.c:969 slax-status.c:1039
+msgid "Removed"
+msgstr "Verwijderd"
+
+#: slax-status.c:969
+msgid "Latest saved state"
+msgstr "Laatst opgeslagen toestand"
+
+#: slax-status.c:970 slax-status.c:1038
+msgid "You are here"
+msgstr "U bent hier"
+
+#: slax-status.c:1004
+msgid "This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from."
+msgstr "Vanuit deze toestand kunt u Slax niet meer starten en geen bestanden meer bekijken. Hij blijft in de boom staan om te tonen waar latere toestanden vandaan komen."
+
+#: slax-status.c:1006
+msgid "Restore"
+msgstr "Herstellen"
+
+#: slax-status.c:1007 slax-status.c:1060
+msgid "Rename"
+msgstr "Hernoemen"
+
+#: slax-status.c:1008 slax-status.c:1059
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: slax-status.c:1009
+msgid "Open files"
+msgstr "Bestanden openen"
+
+#: slax-status.c:1012
+msgid "Save a named state…"
+msgstr "Toestand met naam opslaan…"
+
+#: slax-status.c:1013
+msgid "Return to this state later, even after making more changes."
+msgstr "U kunt ook na verdere wijzigingen terugkeren naar deze toestand."
+
+#: slax-status.c:1016
+msgid "Started from a removed saved state."
+msgstr "Gestart vanuit een verwijderde toestand."
+
+#: slax-status.c:1039
+msgid "Saved state"
+msgstr "Opgeslagen toestand"
+
+#: slax-status.c:1042
+msgid "Current changes"
+msgstr "Huidige wijzigingen"
+
+#: slax-status.c:1046
+msgid "Kept until you delete it"
+msgstr "Bewaard tot u hem verwijdert"
+
+#: slax-status.c:1047
+msgid "Start with Slax’s original apps, settings and files. Other saved states stay available."
+msgstr "Start Slax met de oorspronkelijke toepassingen, instellingen en bestanden. Andere opgeslagen toestanden blijven beschikbaar."
+
+#: slax-status.c:1048
+msgid "Saved automatically"
+msgstr "Automatisch opgeslagen"
+
+#: slax-status.c:1059
+msgid "Deleting…"
+msgstr "Verwijderen…"
+
+#: slax-status.c:1060
+msgid "Renaming…"
+msgstr "Hernoemen…"
+
+#: slax-status.c:1182
+msgid "Show removed states"
+msgstr "Verwijderde toestanden tonen"
+
+#: slax-status.c:1240
+msgid "Temporary run"
+msgstr "Tijdelijke sessie"
+
+#: slax-status.c:1241
+msgid "Saving changes"
+msgstr "Wijzigingen opslaan"
+
+#: slax-status.c:1241
+msgid "Changes will be discarded"
+msgstr "Wijzigingen worden gewist"
+
+#: slax-status.c:1242
+msgid "Changes in"
+msgstr "Wijzigingen in"
+
+#: slax-status.c:1247
+msgid "The previous run ended unexpectedly"
+msgstr "De vorige sessie is onverwacht gestopt"
+
+#: slax-status.c:1247
+msgid "Saved changes were not closed properly"
+msgstr "Opgeslagen wijzigingen zijn niet goed afgesloten"
+
+#: slax-status.c:1248
+msgid "A drive could not be mounted"
+msgstr "Een schijf kon niet worden aangekoppeld"
+
+#: slax-status.c:1248
+msgid "Slax could not mount the filesystem"
+msgstr "Slax kon het bestandssysteem niet aankoppelen"
+
+#: slax-status.c:1249
+msgid "A filesystem needs checking"
+msgstr "Een bestandssysteem moet worden gecontroleerd"
+
+#: slax-status.c:1249
+msgid "The filesystem reports pending recovery or errors"
+msgstr "Het bestandssysteem meldt openstaand herstel of fouten"
+
+#: slax-status.c:1252 slax-status-repair-ui.h:160 slax-status-repair-ui.h:218
+msgid "Check and repair"
+msgstr "Controleren en herstellen"
+
+#: slax-status.c:1252
+msgid "How to check"
+msgstr "Hoe te controleren"
+
+#: slax-status.c:1254
+msgid "How to check…"
+msgstr "Hoe te controleren…"
+
+#: slax-status.c:1272
+#, c-format
+msgid "%s available"
+msgstr "%s beschikbaar"
+
+#: slax-status.c:1280 slax-status.c:1283
+msgid "Working…"
+msgstr "Bezig…"
+
+#: slax-status.c:1280
+msgid "Storage service unavailable"
+msgstr "Opslagdienst niet beschikbaar"
+
+#: slax-status.c:1280
+msgid "Storage is read-only"
+msgstr "Opslag is alleen-lezen"
+
+#: slax-status.c:1280 slax-status.c:1309
+msgid "Storage needs attention"
+msgstr "Opslag vereist aandacht"
+
+#: slax-status.c:1280
+msgid "Alerts snoozed · 15 min"
+msgstr "Meldingen 15 min uitgesteld"
+
+#: slax-status.c:1281 slax-status.c:1283
+msgid "Checking filesystem…"
+msgstr "Bestandssysteem controleren…"
+
+#: slax-status.c:1284
+msgid "Preparing restart…"
+msgstr "Herstart voorbereiden…"
+
+#: slax-status.c:1284 slax-status-ram.h:104
+msgid "Restarting…"
+msgstr "Opnieuw opstarten…"
+
+#: slax-status.c:1291
+#, c-format
+msgid "Slax Status · %s · %s available"
+msgstr "Slax-status · %s · %s beschikbaar"
+
+#: slax-status.c:1304
+#, c-format
+msgid "%s (%s%s%s). Changes are in RAM. %s"
+msgstr "%s (%s%s%s). Wijzigingen staan in het werkgeheugen. %s"
+
+#: slax-status.c:1304
+msgid "Check and repair the filesystem before restarting."
+msgstr "Controleer en herstel het bestandssysteem voordat u opnieuw opstart."
+
+#: slax-status.c:1306
+msgid "Available memory is low"
+msgstr "Weinig werkgeheugen vrij"
+
+#: slax-status.c:1306
+#, c-format
+msgid "About %s of RAM is available. Save important files to a drive and close unused applications."
+msgstr "Er is ongeveer %s werkgeheugen vrij. Sla belangrijke bestanden op een schijf op en sluit ongebruikte toepassingen."
+
+#: slax-status.c:1307
+msgid "Changes cannot be saved"
+msgstr "Wijzigingen kunnen niet worden opgeslagen"
+
+#: slax-status.c:1307
+msgid "The changes drive became read-only. Save important files to another writable drive and check the storage device."
+msgstr "De schijf voor wijzigingen is alleen-lezen geworden. Sla belangrijke bestanden op een andere beschrijfbare schijf op en controleer het opslagapparaat."
+
+#: slax-status.c:1308
+msgid "Storage status is unavailable"
+msgstr "Opslagstatus niet beschikbaar"
+
+#: slax-status.c:1308
+msgid "The storage service could not be reached. Open Slax Status to review the error."
+msgstr "De opslagdienst is onbereikbaar. Open Slax-status om de fout te bekijken."
+
+#: slax-status.c:1310
+#, c-format
+msgid "About %s is available for changes. Free drive space or remove unneeded saved states."
+msgstr "Er is ongeveer %s vrij voor wijzigingen. Maak schijfruimte vrij of verwijder overbodige opgeslagen toestanden."
+
+#: slax-status.c:1337 slax-status.c:1368 slax-status.c:1438
+#: slax-status-ram.h:157 slax-status-repair-ui.h:108
+#: slax-status-repair-ui.h:161 slax-status-repair-ui.h:218
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: slax-status.c:1346
+msgid "Save this run’s changes as another saved state before restarting. You can restore them later."
+msgstr "Bewaar wijzigingen uit deze sessie vóór de herstart in een aparte toestand. U kunt ze later herstellen."
+
+#: slax-status.c:1347
+msgid "Discard this run’s changes when restarting. Previously saved states will remain available."
+msgstr "Verwijder wijzigingen uit deze sessie bij de herstart. Eerder opgeslagen toestanden blijven beschikbaar."
+
+#: slax-status.c:1353
+msgid "Start fresh?"
+msgstr "Starten in de begintoestand?"
+
+#: slax-status.c:1353
+#, c-format
+msgid "Restore “%s”?"
+msgstr "‘%s’ herstellen?"
+
+#: slax-status.c:1355
+msgid "Start fresh"
+msgstr "In begintoestand starten"
+
+#: slax-status.c:1355
+msgid "Restore saved state"
+msgstr "Opgeslagen toestand herstellen"
+
+#: slax-status.c:1356
+msgid "Slax will restart with its original programs, settings and files. Existing saved states will stay available."
+msgstr "Slax start opnieuw met de oorspronkelijke programma’s, instellingen en bestanden. Opgeslagen toestanden blijven beschikbaar."
+
+#: slax-status.c:1357
+msgid "Slax will restart with the installed programs, settings and files from this saved state."
+msgstr "Slax start opnieuw met de geïnstalleerde programma’s, instellingen en bestanden uit deze toestand."
+
+#: slax-status.c:1358
+#, c-format
+msgid "%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work."
+msgstr "%s\n\nSla eerst uw documenten op. Open vensters en onopgeslagen werk worden niet in een toestand bewaard."
+
+#: slax-status.c:1368
+msgid "Start fresh and restart"
+msgstr "Opnieuw starten in begintoestand"
+
+#: slax-status.c:1368
+msgid "Restore and restart"
+msgstr "Herstellen en opnieuw starten"
+
+#: slax-status.c:1388
+#, c-format
+msgid "%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start."
+msgstr "%s\n\nDeze sessie staat nog in het werkgeheugen en wordt niet overgezet. Voltooide schijfinstellingen gelden vanaf de volgende start."
+
+#: slax-status.c:1401
+msgid "Save your open documents and try Restart from the desktop menu."
+msgstr "Sla open documenten op en probeer opnieuw te starten via het bureaubladmenu."
+
+#: slax-status.c:1417
+msgid "Enter a name for this saved state."
+msgstr "Voer een naam in voor deze toestand."
+
+#: slax-status.c:1418
+msgid "Use a shorter name (at most 250 UTF-8 bytes)."
+msgstr "Gebruik een kortere naam (maximaal 250 UTF-8-bytes)."
+
+#: slax-status.c:1419
+msgid "This prefix is reserved for Slax’s automatically saved states."
+msgstr "Dit voorvoegsel is gereserveerd voor automatisch opgeslagen Slax-toestanden."
+
+#: slax-status.c:1420
+msgid "Do not end the name with a dot or space."
+msgstr "Eindig de naam niet met een punt of spatie."
+
+#: slax-status.c:1424
+msgid "Do not use control characters, path separators or < > : \" | ? *."
+msgstr "Gebruik geen stuurtekens, padscheidingstekens of < > : \" | ? *."
+
+#: slax-status.c:1427
+msgid "A saved state with this name already exists."
+msgstr "Er is al een toestand met deze naam."
+
+#: slax-status.c:1436
+msgid "Rename saved state"
+msgstr "Opgeslagen toestand hernoemen"
+
+#: slax-status.c:1436
+msgid "Save a named state"
+msgstr "Toestand met naam opslaan"
+
+#: slax-status.c:1441
+msgid "Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included."
+msgstr "Bewaar geïnstalleerde programma’s, instellingen en opgeslagen bestanden om ze later te herstellen. Open vensters en onopgeslagen werk worden niet bewaard."
+
+#: slax-status.c:1442
+msgid "Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off."
+msgstr "Bewaar geïnstalleerde programma’s, instellingen en opgeslagen bestanden. Open vensters en onopgeslagen werk worden niet bewaard. Deze toestand blijft ook bewaard als ‘Wijzigingen bewaren na herstart’ uitstaat."
+
+#: slax-status.c:1443
+msgid "Give this saved state a name you will recognize."
+msgstr "Geef deze toestand een herkenbare naam."
+
+#: slax-status.c:1444
+msgid "Give this automatically saved state a name to keep it until you choose to delete it."
+msgstr "Geef deze automatisch opgeslagen toestand een naam om hem tot handmatige verwijdering te bewaren."
+
+#: slax-status.c:1445
+msgid "Name"
+msgstr "Naam"
+
+#: slax-status.c:1446
+msgid "e.g. Before upgrade"
+msgstr "Bijv. Vóór upgrade"
+
+#: slax-status.c:1490
+#, c-format
+msgid "Cannot start the file manager: %s\n"
+msgstr "Kan bestandsbeheer niet starten: %s\n"
+
+#: slax-status.c:1501
+msgid "The file manager stopped unexpectedly."
+msgstr "Bestandsbeheer is onverwacht gestopt."
+
+#: slax-status.c:1503 slax-status.c:1570
+msgid "Cannot open saved state files"
+msgstr "Kan bestanden van de toestand niet openen"
+
+#: slax-status.c:1554
+#, c-format
+msgid "Delete “%s”?"
+msgstr "‘%s’ verwijderen?"
+
+#: slax-status.c:1555
+msgid "You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept."
+msgstr "U kunt Slax niet meer vanuit deze toestand starten of bestanden ervan openen. Geïnstalleerde programma’s, instellingen, opgeslagen bestanden en alle andere opgeslagen toestanden blijven bewaard."
+
+#: slax-status.c:1556
+msgid "Delete saved state"
+msgstr "Opgeslagen toestand verwijderen"
+
+#: slax-status.c:1698
+msgid "Usage: slax-status [--manage | --check PLACE_ID]\n"
+msgstr "Gebruik: slax-status [--manage | --check PLACE_ID]\n"
+
+#: slax-statusd.c:67 slax-statusd.c:1165
+msgid "The storage operation failed."
+msgstr "De opslagbewerking is mislukt."
+
+#: slax-statusd.c:88
+msgid "Expected a JSON object."
+msgstr "Er werd een JSON-object verwacht."
+
+#: slax-statusd.c:90
+msgid "The storage report is too large."
+msgstr "Het opslagrapport is te groot."
+
+#: slax-statusd.c:121
+msgid "Invalid storage metadata."
+msgstr "Ongeldige opslagmetagegevens."
+
+#: slax-statusd.c:131
+msgid "Could not read storage metadata."
+msgstr "Kan de opslagmetagegevens niet lezen."
+
+#: slax-statusd.c:196
+msgid "Use a name of at most 250 UTF-8 bytes."
+msgstr "Gebruik een naam van maximaal 250 UTF-8-bytes."
+
+#: slax-statusd.c:198
+msgid "Names cannot contain control characters."
+msgstr "Een naam mag geen stuurtekens bevatten."
+
+#: slax-statusd.c:201
+msgid "Choose a saved state name without reserved prefixes, path punctuation or a final dot or space."
+msgstr "Kies een naam zonder gereserveerde voorvoegsels, padtekens of een punt of spatie aan het einde."
+
+#: slax-statusd.c:304
+msgid "The running changes storage is unavailable."
+msgstr "De opslag voor huidige wijzigingen is niet beschikbaar."
+
+#: slax-statusd.c:310
+msgid "The store drive changed or was disconnected."
+msgstr "De opslagschijf is gewijzigd of losgekoppeld."
+
+#: slax-statusd.c:317
+msgid "The store drive was replaced."
+msgstr "De opslagschijf is vervangen."
+
+#: slax-statusd.c:320
+msgid "The store drive is read-only."
+msgstr "De opslagschijf is alleen-lezen."
+
+#: slax-statusd.c:474
+msgid "The storage metadata is not a regular file."
+msgstr "De opslagmetagegevens zijn geen gewoon bestand."
+
+#: slax-statusd.c:524
+msgid "The running changes filesystem is no longer mounted."
+msgstr "Het bestandssysteem voor huidige wijzigingen is niet meer aangekoppeld."
+
+#: slax-statusd.c:583
+msgid "Live system"
+msgstr "Live-systeem"
+
+#: slax-statusd.c:615
+msgid "Check this filesystem before enabling saved changes"
+msgstr "Controleer dit bestandssysteem voordat u wijzigingen laat opslaan"
+
+#: slax-statusd.c:617
+msgid "This filesystem has no stable UUID"
+msgstr "Dit bestandssysteem heeft geen vaste UUID"
+
+#: slax-statusd.c:621
+msgid "This filesystem is not supported for saved changes"
+msgstr "Dit bestandssysteem ondersteunt het opslaan van wijzigingen niet"
+
+#: slax-statusd.c:622
+msgid "No space available"
+msgstr "Geen vrije ruimte"
+
+#: slax-statusd.c:640
+msgid "Mount the filesystem root to use this drive"
+msgstr "Koppel de hoofdmap van het bestandssysteem aan om deze schijf te gebruiken"
+
+#: slax-statusd.c:685 slax-statusd.c:954 slax-statusd.c:1018
+msgid "The current run save policy could not be read."
+msgstr "De opslaginstelling van de huidige sessie kon niet worden gelezen."
+
+#: slax-statusd.c:697
+msgid "The changes storage cannot control automatically saved states."
+msgstr "De opslag voor wijzigingen kan automatisch opgeslagen toestanden niet beheren."
+
+#: slax-statusd.c:787
+msgid "The Slax system modules for this saved-state view are unavailable."
+msgstr "De Slax-systeemmodules voor deze toestandsweergave zijn niet beschikbaar."
+
+#: slax-statusd.c:806
+msgid "Invalid saved state identity."
+msgstr "Ongeldige aanduiding voor de opgeslagen toestand."
+
+#: slax-statusd.c:808
+msgid "The file browser is no longer running."
+msgstr "Bestandsbeheer is gestopt."
+
+#: slax-statusd.c:810 slax-statusd.c:969 slax-statusd.c:1014
+msgid "The saved state is no longer available."
+msgstr "De opgeslagen toestand is niet meer beschikbaar."
+
+#: slax-statusd.c:811
+msgid "Files from this saved state are already open."
+msgstr "Bestanden van deze toestand zijn al geopend."
+
+#: slax-statusd.c:880
+msgid "Close applications using saved-state files and try again. Slax has not restarted."
+msgstr "Sluit toepassingen die bestanden uit opgeslagen toestanden gebruiken en probeer het opnieuw. Slax is niet opnieuw opgestart."
+
+#: slax-statusd.c:985 slax-statusd.c:1030
+msgid "The restore request could not be cancelled."
+msgstr "Het herstelverzoek kon niet worden geannuleerd."
+
+#: slax-statusd.c:1009 slax-statusd.c:1061
+msgid "Invalid restore request."
+msgstr "Ongeldig herstelverzoek."
+
+#: slax-statusd.c:1010
+msgid "Choose whether to save this run."
+msgstr "Kies of u deze sessie wilt opslaan."
+
+#: slax-statusd.c:1037
+msgid "The previous save setting could not be restored."
+msgstr "De vorige opslaginstelling kon niet worden hersteld."
+
+#: slax-statusd.c:1049
+msgid "Missing operation."
+msgstr "Bewerking ontbreekt."
+
+#: slax-statusd.c:1052
+msgid "Invalid filesystem identity."
+msgstr "Ongeldige aanduiding voor het bestandssysteem."
+
+#: slax-statusd.c:1065
+msgid "Slax is preparing to restart."
+msgstr "Slax bereidt de herstart voor."
+
+#: slax-statusd.c:1077
+msgid "Missing save setting."
+msgstr "Opslaginstelling ontbreekt."
+
+#: slax-statusd.c:1090
+msgid "This saved state cannot be renamed."
+msgstr "Deze opgeslagen toestand kan niet worden hernoemd."
+
+#: slax-statusd.c:1107
+msgid "This saved state is unavailable, protected or still in use."
+msgstr "Deze toestand is niet beschikbaar, is beveiligd of is nog in gebruik."
+
+#: slax-statusd.c:1121
+msgid "Unknown operation."
+msgstr "Onbekende bewerking."
+
+#: slax-statusd.c:1149
+msgid "The request is too large."
+msgstr "Het verzoek is te groot."
+
+#: slax-status-check.h:31
+msgid "Slax Status is not running.\n"
+msgstr "Slax-status is niet actief.\n"
+
+#: slax-status-check.h:46
+msgid "Slax Status closed before the filesystem check completed.\n"
+msgstr "Slax-status sloot voordat de bestandssysteemcontrole klaar was.\n"
+
+#: slax-status-check.h:50
+#, c-format
+msgid "Cannot mount the checked filesystem: %s\n"
+msgstr "Het gecontroleerde bestandssysteem kan niet worden aangekoppeld: %s\n"
+
+#: slax-status-history.h:85
+msgid "The saved-state history is incomplete or inconsistent."
+msgstr "De geschiedenis van opgeslagen toestanden is onvolledig of inconsistent."
+
+#: slax-status-ram.h:92
+#, c-format
+msgid "%s · %s · %s free"
+msgstr "%s · %s · %s vrij"
+
+#: slax-status-ram.h:99 slax-status-ram.h:146
+msgid "Loading mounted drives…"
+msgstr "Aangekoppelde schijven laden…"
+
+#: slax-status-ram.h:99
+msgid "No mounted drives found. Mount a writable drive, then click Refresh."
+msgstr "Geen aangekoppelde schijven. Koppel een beschrijfbare schijf aan en klik op Vernieuwen."
+
+#: slax-status-ram.h:103 slax-status-ram.h:148
+msgid "Enable and restart…"
+msgstr "Inschakelen en herstarten…"
+
+#: slax-status-ram.h:104
+msgid "Preparing…"
+msgstr "Voorbereiden…"
+
+#: slax-status-ram.h:106
+msgid "This run keeps changes in RAM"
+msgstr "Wijzigingen blijven in het werkgeheugen"
+
+#: slax-status-ram.h:120
+msgid "Saving starts with your next run"
+msgstr "Opslaan begint in de volgende sessie"
+
+#: slax-status-ram.h:120
+msgid "Enable saving on a drive, then restart Slax. Your next run can keep apps, settings and files between restarts."
+msgstr "Schakel opslaan op een schijf in en start Slax opnieuw. In de volgende sessie kunnen programma’s, instellingen en bestanden na herstart worden bewaard."
+
+#: slax-status-ram.h:120
+msgid "In those future runs, you can also save a working state and return to it later."
+msgstr "In volgende sessies kunt u ook een werktoestand opslaan en later terugzetten."
+
+#: slax-status-ram.h:120
+msgid "Open windows and unsaved work are not included."
+msgstr "Open vensters en onopgeslagen werk worden niet bewaard."
+
+#: slax-status-ram.h:132
+msgid "This RAM run cannot be saved."
+msgstr "Deze sessie in het werkgeheugen kan niet worden opgeslagen."
+
+#: slax-status-ram.h:133
+msgid "Its changes will not be transferred to the selected drive. Copy important files to a drive before restarting."
+msgstr "De wijzigingen worden niet overgezet naar de gekozen schijf. Kopieer belangrijke bestanden voor de herstart naar een schijf."
+
+#: slax-status-ram.h:138
+msgid "Choose a drive"
+msgstr "Kies een schijf"
+
+#: slax-status-ram.h:139
+msgid "The selected drive will store changes from future Slax runs."
+msgstr "Wijzigingen uit komende Slax-sessies worden op de gekozen schijf opgeslagen."
+
+#: slax-status-ram.h:140
+msgid "Mounted drives"
+msgstr "Aangekoppelde schijven"
+
+#: slax-status-ram.h:141
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+#: slax-status-ram.h:157
+msgid "Enable saving"
+msgstr "Opslaan inschakelen"
+
+#: slax-status-ram.h:157
+msgid "Enable and restart"
+msgstr "Inschakelen en herstarten"
+
+#: slax-status-ram.h:161
+msgid "Enable saving for future runs?"
+msgstr "Opslaan voor komende sessies inschakelen?"
+
+#: slax-status-ram.h:163
+#, c-format
+msgid "After restarting, Slax will save changes on <b>%s</b>."
+msgstr "Na de herstart slaat Slax wijzigingen op <b>%s</b> op."
+
+#: slax-status-ram.h:166
+msgid "This RAM run will be discarded."
+msgstr "Deze sessie in het werkgeheugen wordt gewist."
+
+#: slax-status-ram.h:167
+msgid "It will not be saved or transferred. Copy important files to a drive before restarting."
+msgstr "De sessie wordt niet opgeslagen of overgezet. Kopieer belangrijke bestanden voor de herstart naar een schijf."
+
+#: slax-status-repair-ui.h:76
+msgid "Btrfs check found a problem"
+msgstr "Btrfs-controle heeft een probleem gevonden"
+
+#: slax-status-repair-ui.h:77
+msgid "The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair."
+msgstr "De alleen-lezencontrole is niet goed voltooid. Het bestandssysteem blijft geblokkeerd. Bekijk de details voordat u herstel probeert."
+
+#: slax-status-repair-ui.h:78
+msgid "Attempt Btrfs repair…"
+msgstr "Btrfs proberen te herstellen…"
+
+#: slax-status-repair-ui.h:78 slax-status-repair-ui.h:251
+#: slax-status-repair-ui.h:270
+msgid "Close"
+msgstr "Sluiten"
+
+#: slax-status-repair-ui.h:84
+msgid "Could not restart Slax"
+msgstr "Slax kon niet opnieuw opstarten"
+
+#: slax-status-repair-ui.h:85
+#, c-format
+msgid "%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first."
+msgstr "%s%sDe schijf met uw opgeslagen wijzigingen (%s) is weer klaar voor gebruik. Start Slax opnieuw om verder te werken met de daar opgeslagen wijzigingen.\n\nSlax startte deze sessie in het werkgeheugen omdat de schijf moest worden gecontroleerd. Wijzigingen uit deze tijdelijke sessie gaan bij herstart of uitschakelen verloren. Kopieer bestanden die u wilt bewaren eerst naar een schijf."
+
+#: slax-status-repair-ui.h:88
+msgid "Restart Slax"
+msgstr "Slax opnieuw starten"
+
+#: slax-status-repair-ui.h:88
+msgid "Continue in RAM"
+msgstr "Doorgaan in werkgeheugen"
+
+#: slax-status-repair-ui.h:106
+msgid "Attempt Btrfs repair?"
+msgstr "Btrfs proberen te herstellen?"
+
+#: slax-status-repair-ui.h:107
+msgid "A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed."
+msgstr "Een fout in een hulpprogramma of bij invoer/uitvoer betekent niet per se dat het bestandssysteem beschadigd is. Btrfs-herstel kan meer schade en onherstelbaar gegevensverlies veroorzaken. Maak vóór u doorgaat een back-up van belangrijke gegevens. Deskundige hulp is aanbevolen. Het bestandssysteem blijft geblokkeerd totdat zowel het herstel als de laatste alleen-lezencontrole slaagt."
+
+#: slax-status-repair-ui.h:108
+msgid "Attempt repair"
+msgstr "Herstel proberen"
+
+#: slax-status-repair-ui.h:113
+msgid "Restarting Slax…"
+msgstr "Slax start opnieuw…"
+
+#: slax-status-repair-ui.h:129
+msgid "Hide details"
+msgstr "Details verbergen"
+
+#: slax-status-repair-ui.h:129 slax-status-repair-ui.h:148
+msgid "Show details"
+msgstr "Details tonen"
+
+#: slax-status-repair-ui.h:137
+msgid "Filesystem check and repair"
+msgstr "Bestandssysteem controleren en herstellen"
+
+#: slax-status-repair-ui.h:159
+msgid "Full report: /run/slax-status/fsck.log"
+msgstr "Volledig rapport: /run/slax-status/fsck.log"
+
+#: slax-status-repair-ui.h:171
+msgid "Repairing"
+msgstr "Herstellen"
+
+#: slax-status-repair-ui.h:171
+msgid "Checking"
+msgstr "Controleren"
+
+#: slax-status-repair-ui.h:173
+msgid "Keep the drive connected until the check finishes."
+msgstr "Laat de schijf aangesloten tot de controle klaar is."
+
+#: slax-status-repair-ui.h:201
+msgid "Filesystem check"
+msgstr "Bestandssysteemcontrole"
+
+#: slax-status-repair-ui.h:206
+#, c-format
+msgid "Check and repair %s?"
+msgstr "%s controleren en herstellen?"
+
+#: slax-status-repair-ui.h:210
+msgid "Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair."
+msgstr "Slax controleert Btrfs in alleen-lezenmodus. Bekijk het logboek als er fouten zijn voordat u besluit een herstel te proberen."
+
+#: slax-status-repair-ui.h:211
+msgid "Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files."
+msgstr "Slax controleert het bestandssysteem en herstelt fouten die veilig te verhelpen zijn. Herstel kan beschadigde bestanden terughalen of inkorten."
+
+#: slax-status-repair-ui.h:213
+msgid "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
+msgstr "Sluit bestanden en terminals die deze schijf gebruiken, zodat Slax de schijf kan ontkoppelen. Uw huidige sessie blijft in het werkgeheugen."
+
+#: slax-status-repair-ui.h:214
+msgid "The drive must remain unmounted during the check."
+msgstr "De schijf moet tijdens de controle ontkoppeld blijven."
+
+#: slax-status-repair-ui.h:249
+msgid "Filesystem check failed"
+msgstr "Bestandssysteemcontrole mislukt"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check succeeded"
+msgstr "Schijfcontrole geslaagd"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check and repair succeeded"
+msgstr "Schijfcontrole en herstel geslaagd"
+
+#: slax-status-repair-ui.h:269
+msgid "The drive is ready to use again. You can open it in File Manager."
+msgstr "De schijf is weer klaar voor gebruik. U kunt hem openen in bestandsbeheer."
+
+#: slax-status-repair.h:18
+msgid "Slax could not identify the filesystem safely. Check the drive from another system."
+msgstr "Slax kon het bestandssysteem niet met zekerheid identificeren. Controleer de schijf vanuit een ander systeem."
+
+#: slax-status-repair.h:19
+msgid "Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it."
+msgstr "Sluit deze schijf aan op Windows en controleer hem met Windows-schijfcontrole of chkdsk voordat u hem aankoppelt."
+
+#: slax-status-repair.h:20
+msgid "Automatic repair is not available for this filesystem."
+msgstr "Automatisch herstel is voor dit bestandssysteem niet beschikbaar."
+
+#: slax-status-repair.h:79
+msgid "This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again."
+msgstr "Het bestandssysteem is gewijzigd, aangekoppeld of heeft geen controle meer nodig. Selecteer de huidige vermelding en probeer het opnieuw."
+
+#: slax-status-repair.h:97
+msgid "The filesystem checker was interrupted. The drive remains blocked."
+msgstr "De bestandssysteemcontrole is afgebroken. De schijf blijft geblokkeerd."
+
+#: slax-status-repair.h:112
+msgid "The saved-changes directory is missing or linked. The drive remains blocked."
+msgstr "De map voor opgeslagen wijzigingen ontbreekt of is een koppeling. De schijf blijft geblokkeerd."
+
+#: slax-status-repair.h:122 slax-status-setup.h:12
+msgid "The selected drive changed or was disconnected."
+msgstr "De geselecteerde schijf is gewijzigd of losgekoppeld."
+
+#: slax-status-repair.h:133
+msgid "The selected filesystem was replaced or cannot be identified."
+msgstr "Het geselecteerde bestandssysteem is vervangen of niet herkenbaar."
+
+#: slax-status-repair.h:151
+msgid "Another disk operation is using this drive. Try again after it finishes."
+msgstr "Een andere bewerking gebruikt deze schijf. Probeer het opnieuw als die bewerking klaar is."
+
+#: slax-status-repair.h:201
+msgid "The filesystem reported a writeback error. The drive remains blocked."
+msgstr "Het bestandssysteem meldde een fout bij terugschrijven. De schijf blijft geblokkeerd."
+
+#: slax-status-repair.h:215
+msgid "There is no recorded drive to check."
+msgstr "Er is geen schijf voor controle geregistreerd."
+
+#: slax-status-repair.h:233
+msgid "Filesystem repair is available only while changes are in RAM."
+msgstr "Herstel is alleen mogelijk zolang de wijzigingen in het werkgeheugen staan."
+
+#: slax-status-repair.h:246
+msgid "A filesystem device is unavailable."
+msgstr "Een apparaat van het bestandssysteem is niet beschikbaar."
+
+#: slax-status-repair.h:252
+msgid "The selected drive is missing from its filesystem."
+msgstr "De geselecteerde schijf ontbreekt in het bestandssysteem."
+
+#: slax-status-repair.h:268
+msgid "Btrfs members are missing or ambiguous. Connect every member before checking this filesystem."
+msgstr "Btrfs-apparaten ontbreken of zijn niet eenduidig herkenbaar. Sluit alle apparaten aan voordat u het bestandssysteem controleert."
+
+#: slax-status-repair.h:274
+msgid "The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."
+msgstr "Het bestandssysteem is aangekoppeld of in gebruik. Koppel het los voor de controle. Start Slax vanaf een andere schijf als dit het actieve systeem of de opgeslagen wijzigingen bevat."
+
+#: slax-status-repair.h:275
+msgid "The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."
+msgstr "De schijf is nog in gebruik. Sluit bestanden en terminals die hem gebruiken en probeer het opnieuw. Als Slax vanaf deze schijf draait, start Slax eerst uit het werkgeheugen of vanaf een ander medium."
+
+#: slax-status-repair.h:318
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report."
+msgstr "De bestandssysteemcontrole is niet goed voltooid. Het bestandssysteem blijft geblokkeerd. Het rapport staat in /run/slax-status/fsck.log."
+
+#: slax-status-repair.h:320
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report."
+msgstr "De bestandssysteemcontrole is niet goed voltooid. Het bestandssysteem blijft geblokkeerd. Open de details om het rapport te bekijken."
+
+#: slax-status-repair.h:328
+msgid "The checked filesystem could not be mounted. The drive remains blocked."
+msgstr "Het gecontroleerde bestandssysteem kon niet worden aangekoppeld. De schijf blijft geblokkeerd."
+
+#: slax-status-repair.h:350
+msgid "The repaired filesystem could not be closed. Restart only after resolving the storage error."
+msgstr "Het herstelde bestandssysteem kon niet worden afgesloten. Start pas opnieuw op nadat de opslagfout is verholpen."
+
+#: slax-status-repair.h:370
+msgid "Final check passed. You can mount the drive in File Manager."
+msgstr "De laatste controle is geslaagd. U kunt de schijf aankoppelen in bestandsbeheer."
+
+#: slax-status-repair.h:372
+msgid "The check failed. The filesystem remains blocked."
+msgstr "De controle is mislukt. Het bestandssysteem blijft geblokkeerd."
+
+#: slax-status-setup.h:6
+msgid "The selected drive is no longer available. Refresh the drive list."
+msgstr "De geselecteerde schijf is niet meer beschikbaar. Vernieuw de schijvenlijst."
+
+#: slax-status-setup.h:19
+msgid "The selected filesystem was replaced."
+msgstr "Het geselecteerde bestandssysteem is vervangen."
+
+#: slax-status-setup.h:35
+msgid "The slax/changes path is unavailable, linked or on another filesystem."
+msgstr "Het pad slax/changes is niet beschikbaar, is een koppeling of ligt op een ander bestandssysteem."
+
+#: slax-status-setup.h:54
+msgid "A saved-changes selection has an invalid timestamp."
+msgstr "De gekozen opgeslagen wijzigingen hebben een ongeldige tijdstempel."
+
+#: slax-status-setup.h:89
+msgid "Drive setup is available only while changes are in RAM."
+msgstr "U kunt de schijf alleen instellen als de wijzigingen in het werkgeheugen staan."

@@ -3,6 +3,7 @@
 
 #include <gtk/gtk.h>
 #include <math.h>
+#include "../ui-translations.h"
 #include "sound.h"
 
 #define BOARD_W 632
@@ -53,6 +54,8 @@ void box(cairo_t *cr, double x, double y, double w, double h, double r, guint rg
 void ring(cairo_t *cr, double x, double y, double w, double h, double r, guint rgb);
 void dot(cairo_t *cr, double x, double y, double r, guint rgb, double alpha);
 void text(cairo_t *cr, double x, double y, int size, guint rgb, gboolean bold, double align, const char *label);
+void fitted_text(cairo_t *cr, double x, double y, int size, guint rgb, gboolean bold,
+                 double align, const char *label, int max_width, int max_height);
 void number(cairo_t *cr, double x, double y, int size, guint rgb, double align, guint value);
 void meter(cairo_t *cr, double x, double y, double w, double value, guint rgb);
 void grid(cairo_t *cr, double x, double y, double w, double h, double spacing, guint rgb);

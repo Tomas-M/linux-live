@@ -73,19 +73,19 @@ static void repair_controls(RepairAction action, const char *primary, const char
 /* Return to the read-only report when the user cancels the destructive Btrfs step. */
 static void repair_btrfs_choice(void)
 {
-    set_label(repair_heading,"Btrfs check found a problem");
-    set_label(repair_status,"The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair.");
-    repair_controls(REPAIR_REVIEW_BTRFS,"Attempt Btrfs repair…","Close");
+    set_label(repair_heading,_("Btrfs check found a problem"));
+    set_label(repair_status,_("The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair."));
+    repair_controls(REPAIR_REVIEW_BTRFS,_("Attempt Btrfs repair…"),_("Close"));
 }
 
 /* A recovered drive can be used after restarting, but this session still runs in RAM. */
 static void repair_restart_choice(const char *error)
 {
-    if (error) set_label(repair_heading,"Could not restart Slax");
-    char *text=g_strdup_printf("%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first.",
+    if (error) set_label(repair_heading,_("Could not restart Slax"));
+    char *text=g_strdup_printf(_("%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first."),
         error ? error : "",error ? "\n\n" : "",str(repair_device,"device"));
     set_label(repair_status,text);g_free(text);
-    repair_controls(REPAIR_RESTART,"Restart Slax","Continue in RAM");
+    repair_controls(REPAIR_RESTART,_("Restart Slax"),_("Continue in RAM"));
 }
 
 /* Advance the same dialog from confirmation through results, without nesting another window. */
@@ -103,14 +103,14 @@ static void repair_response(GtkDialog *dialog, gint response, gpointer data)
         repair_start(repair_action==REPAIR_WRITE_BTRFS);
     else if (repair_action==REPAIR_REVIEW_BTRFS)
     {
-        set_label(repair_heading,"Attempt Btrfs repair?");
-        set_label(repair_status,"A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed.");
-        repair_controls(REPAIR_WRITE_BTRFS,"Attempt repair","Cancel");
+        set_label(repair_heading,_("Attempt Btrfs repair?"));
+        set_label(repair_status,_("A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed."));
+        repair_controls(REPAIR_WRITE_BTRFS,_("Attempt repair"),_("Cancel"));
     }
     else if (repair_action==REPAIR_RESTART)
     {
         restart_request=command("storage.repair",FALSE);
-        set_label(repair_heading,"Restarting Slax…");repair_controls(REPAIR_NONE,NULL,NULL);
+        set_label(repair_heading,_("Restarting Slax…"));repair_controls(REPAIR_NONE,NULL,NULL);
         start_restart();
     }
 }
@@ -126,7 +126,7 @@ static void repair_details_changed(GtkExpander *details, GParamSpec *property, g
 {
     (void)property;(void)data;
     gboolean expanded=gtk_expander_get_expanded(details);
-    gtk_expander_set_label(details,expanded ? "Hide details" : "Show details");
+    gtk_expander_set_label(details,expanded ? _("Hide details") : _("Show details"));
     if (!expanded) repair_fit();
 }
 
@@ -134,7 +134,7 @@ static void repair_details_changed(GtkExpander *details, GParamSpec *property, g
 static void repair_viewer(void)
 {
     repair_window=gtk_dialog_new();gtk_window_set_titlebar(GTK_WINDOW(repair_window),NULL);
-    gtk_window_set_title(GTK_WINDOW(repair_window),"Filesystem check and repair");
+    gtk_window_set_title(GTK_WINDOW(repair_window),_("Filesystem check and repair"));
     gtk_window_set_default_size(GTK_WINDOW(repair_window),540,-1);gtk_window_set_position(GTK_WINDOW(repair_window),GTK_WIN_POS_CENTER);
     /* Measure wrapped text at a usable minimum width to keep the dialog compact. */
     gtk_widget_set_size_request(repair_window,480,-1);
@@ -145,7 +145,7 @@ static void repair_viewer(void)
     repair_heading=paragraph("");gtk_style_context_add_class(gtk_widget_get_style_context(repair_heading),"title");pack(body,repair_heading,FALSE);
     repair_status=paragraph("");gtk_label_set_max_width_chars(GTK_LABEL(repair_status),54);pack(body,repair_status,FALSE);
     repair_progress=gtk_progress_bar_new();pack(body,repair_progress,FALSE);
-    repair_details=gtk_expander_new("Show details");gtk_expander_set_resize_toplevel(GTK_EXPANDER(repair_details),TRUE);pack(body,repair_details,TRUE);
+    repair_details=gtk_expander_new(_("Show details"));gtk_expander_set_resize_toplevel(GTK_EXPANDER(repair_details),TRUE);pack(body,repair_details,TRUE);
     g_signal_connect(repair_details,"notify::expanded",G_CALLBACK(repair_details_changed),NULL);
     GtkWidget *log=box(GTK_ORIENTATION_VERTICAL,8);gtk_container_add(GTK_CONTAINER(repair_details),log);
     /* Let the scroll area use spare dialog height instead of leaving it above the buttons. */
@@ -156,9 +156,9 @@ static void repair_viewer(void)
     repair_text=gtk_text_view_new();gtk_text_view_set_editable(GTK_TEXT_VIEW(repair_text),FALSE);gtk_text_view_set_monospace(GTK_TEXT_VIEW(repair_text),TRUE);
     gtk_text_view_set_top_margin(GTK_TEXT_VIEW(repair_text),6);
     gtk_text_view_set_left_margin(GTK_TEXT_VIEW(repair_text),8);gtk_text_view_set_right_margin(GTK_TEXT_VIEW(repair_text),8);gtk_container_add(GTK_CONTAINER(scroll),repair_text);
-    pack(log,paragraph("Full report: /run/slax-status/fsck.log"),FALSE);
-    repair_primary=gtk_dialog_add_button(GTK_DIALOG(repair_window),"Check and repair",GTK_RESPONSE_ACCEPT);
-    repair_close=gtk_dialog_add_button(GTK_DIALOG(repair_window),"Cancel",GTK_RESPONSE_CANCEL);
+    pack(log,paragraph(_("Full report: /run/slax-status/fsck.log")),FALSE);
+    repair_primary=gtk_dialog_add_button(GTK_DIALOG(repair_window),_("Check and repair"),GTK_RESPONSE_ACCEPT);
+    repair_close=gtk_dialog_add_button(GTK_DIALOG(repair_window),_("Cancel"),GTK_RESPONSE_CANCEL);
     gtk_widget_show_all(body);repair_bytes=g_string_new(NULL);
 }
 
@@ -168,9 +168,9 @@ static void repair_start(gboolean attempt)
     g_string_truncate(repair_bytes,0);
     repair_previous=open("/run/slax-status/fsck.log",O_RDONLY|O_CLOEXEC|O_NOFOLLOW);
     gtk_text_buffer_set_text(gtk_text_view_get_buffer(GTK_TEXT_VIEW(repair_text)),"",0);
-    char *text=g_strdup_printf("%s %s…",attempt ? "Repairing" : "Checking",str(repair_device,"device"));
+    char *text=g_strdup_printf("%s %s…",attempt ? _("Repairing") : _("Checking"),str(repair_device,"device"));
     set_label(repair_heading,text);g_free(text);
-    set_label(repair_status,"Keep the drive connected until the check finishes.");
+    set_label(repair_status,_("Keep the drive connected until the check finishes."));
     gtk_expander_set_expanded(GTK_EXPANDER(repair_details),FALSE);
     gtk_widget_show(repair_details);gtk_widget_show(repair_progress);
     repair_controls(REPAIR_NONE,NULL,NULL);
@@ -195,23 +195,27 @@ static gboolean repair_in_use(void)
 static gboolean repair_offer(JsonObject *device)
 {
     if (!device || mutating || restart_request || repair_in_use()) return FALSE;
-    if (!flag(device,"canRepair")) {message("Filesystem check",str(device,"error"));return FALSE;}
+    if (!flag(device,"canRepair"))
+    {
+        g_autofree char *detail=service_error(str(device,"error"));
+        message(_("Filesystem check"),detail);return FALSE;
+    }
     if (!repair_window) repair_viewer();
     g_clear_pointer(&repair_device,json_object_unref);repair_device=json_object_ref(device);
     hide_popup();gtk_widget_hide(notice.window);
-    char *question=g_strdup_printf("Check and repair %s?",str(device,"device"));
+    char *question=g_strdup_printf(_("Check and repair %s?"),str(device,"device"));
     set_label(repair_heading,question);g_free(question);
     gboolean btrfs=!strcmp(str(device,"filesystem"),"btrfs"),interrupted=*str(device,"issue");
     const char *check=btrfs
-        ? "Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair."
-        : "Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files.";
+        ? _("Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair.")
+        : _("Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files.");
     char *text=g_strdup_printf("%s\n\n%s",check,interrupted
-        ? "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
-        : "The drive must remain unmounted during the check.");
+        ? _("Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM.")
+        : _("The drive must remain unmounted during the check."));
     set_label(repair_status,text);g_free(text);
     gtk_expander_set_expanded(GTK_EXPANDER(repair_details),FALSE);
     gtk_widget_hide(repair_details);gtk_widget_hide(repair_progress);
-    repair_controls(REPAIR_CHECK,"Check and repair","Cancel");
+    repair_controls(REPAIR_CHECK,_("Check and repair"),_("Cancel"));
     gtk_window_set_transient_for(GTK_WINDOW(repair_window),gtk_widget_get_visible(manager) ? GTK_WINDOW(manager) : NULL);
     gtk_window_present(GTK_WINDOW(repair_window));return TRUE;
 }
@@ -242,9 +246,9 @@ static void repair_finished(void)
 static void repair_failed(const char *detail)
 {
     repair_finished();repair_reply(FALSE);
-    set_label(repair_heading,"Filesystem check failed");set_label(repair_status,detail);
+    set_label(repair_heading,_("Filesystem check failed"));set_label(repair_status,detail);
     repair_append("\n");repair_append(detail);repair_append("\n");
-    repair_controls(REPAIR_NONE,NULL,"Close");
+    repair_controls(REPAIR_NONE,NULL,_("Close"));
 }
 
 /* The broker distinguishes a failed read-only Btrfs check from completed recovery. */
@@ -253,7 +257,7 @@ static void repair_completed(JsonObject *result)
     repair_finished();
     if (number(result,"checkExitCode")!=0) {repair_btrfs_choice();return;}
     gboolean read_only=!strcmp(str(result,"filesystem"),"btrfs") && !flag(result,"repaired");
-    set_label(repair_heading,read_only ? "Disk check succeeded" : "Disk check and repair succeeded");
+    set_label(repair_heading,read_only ? _("Disk check succeeded") : _("Disk check and repair succeeded"));
     gboolean interrupted=*str(result,"issue");
     if (interrupted)
     {
@@ -262,8 +266,8 @@ static void repair_completed(JsonObject *result)
     }
     else
     {
-        set_label(repair_status,"The drive is ready to use again. You can open it in File Manager.");
-        repair_controls(REPAIR_NONE,NULL,"Close");
+        set_label(repair_status,_("The drive is ready to use again. You can open it in File Manager."));
+        repair_controls(REPAIR_NONE,NULL,_("Close"));
     }
     repair_reply(!interrupted);
 }

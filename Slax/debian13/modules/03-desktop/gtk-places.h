@@ -1,5 +1,18 @@
 /* Native GTK sidebar rows consume the same unprivileged catalogue as PCManFM. */
 #include "slax-places-check.h"
+#include "slax-places-labels.h"
+
+/* Display section labels in the chooser's current locale. */
+static const char *slax_places_heading(GtkPlacesSidebarSectionType section)
+{
+  static const char *const headings[N_SECTIONS]={
+    [SECTION_COMPUTER]=N_("Places"),[SECTION_MOUNTS]=N_("Devices"),[SECTION_CLOUD]=N_("Cloud storage"),
+    [SECTION_BOOKMARKS]=N_("Bookmarks"),[SECTION_OTHER_LOCATIONS]=N_("Other locations"),
+    [SECTION_SLAX_SHARED]=N_("Shared folders"),[SECTION_SLAX_IMAGES]=N_("Disk images")
+  };
+  return headings[section] ? g_dgettext("slax-places",headings[section]) : NULL;
+}
+
 typedef struct
 {
   GWeakRef sidebar,row;
@@ -167,7 +180,7 @@ static gboolean slax_places_finished(gpointer data)
     }
   if (sidebar)
     {
-      if (!success && (selected || !job->open)) emit_show_error_message(sidebar,job->unmount?_("Unable to unmount the filesystem"):_("Unable to mount the filesystem"),error?error->message:message);
+      if (!success && (selected || !job->open)) emit_show_error_message(sidebar,job->unmount?slax_places_text("Unable to unmount the filesystem"):slax_places_text("Unable to mount the filesystem"),error?error->message:slax_places_text(message));
     }
   g_free(output);g_free(message);g_clear_error(&error);
   g_clear_object(&row);g_clear_object(&sidebar);
@@ -216,7 +229,7 @@ static void slax_places_activate(GtkSidebarRow *row,GtkPlacesOpenFlags flags,gbo
   GSubprocess *process=slax_places_command(location,operation,&error);
   if (!process)
     {
-      emit_show_error_message(sidebar,_("Unable to access the filesystem"),error->message);
+      emit_show_error_message(sidebar,slax_places_text("Unable to access the filesystem"),error->message);
       g_error_free(error);g_object_unref(sidebar);
       return;
     }

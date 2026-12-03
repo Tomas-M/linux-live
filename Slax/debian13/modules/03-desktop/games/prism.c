@@ -388,18 +388,18 @@ static void board(Arcade *a, cairo_t *cr)
 static void stats(Arcade *a, cairo_t *cr)
 {
    Prism *p=a->state;
-   text(cr, 16, 15, 14, MUTED, TRUE, 0, "Moves left");
+   fitted_text(cr, 16, 15, 14, MUTED, TRUE, 0, _("Moves left"), SIDE_W-88, 18);
    number(cr, SIDE_W-16, 10, 23, p->moves<=4 ? 0xffa698 : INK, 1, p->moves);
-   text(cr, 16, 47, 14, MUTED, TRUE, 0, "Targets");
+   fitted_text(cr, 16, 47, 14, MUTED, TRUE, 0, _("Targets"), SIDE_W-32, 18);
    for (guint i=0; i<2; i++)
    {
       double x=28+i*102;
       jewel(cr, (Gem){p->target[i],PLAIN}, x, 86, 11, 1);
       number(cr, x+21, 74, 18, p->goals[i] ? INK : a->game->accent, 0, p->goals[i]);
    }
-   char chain[30];
-   g_snprintf(chain, sizeof chain, "Cascade ×%u", p->chain);
-   text(cr, 16, 109, 13, a->game->accent, FALSE, 0, p->shuffled ? "Board reshuffled" : p->chain>1 ? chain : "H to show a hint");
+   g_autofree char *chain=p->chain>1 ? g_strdup_printf(_("Cascade ×%u"), p->chain) : NULL;
+   const char *hint=p->shuffled ? _("Board reshuffled") : chain ? chain : _("H to show a hint");
+   fitted_text(cr, 16, 109, 13, a->game->accent, FALSE, 0, hint, SIDE_W-32, 17);
 }
 
 /* Select with keyboard or mouse, then animate an adjacent swap. */
@@ -471,8 +471,8 @@ static void pointer(Arcade *a, PointerEvent event, double x, double y)
 }
 
 const Game prism_shift={
-   "prism-shift", "Prism Shift", "Stage",
-   "Swap colorful prisms, build cascades and meet both targets.",
-   "Click / drag   Swap prisms\nArrows   Move selection\nEnter   Select or swap\nH   Hint\n4 in a line   Beam\n5 in a line   Burst",
+   "prism-shift", N_("Prism Shift"), N_("Stage"),
+   N_("Swap colorful prisms, build cascades and meet both targets."),
+   N_("Click / drag   Swap prisms\nArrows   Move selection\nEnter   Select or swap\nH   Hint\n4 in a line   Beam\n5 in a line   Burst"),
    0xd5abff, TRACK_PRISM, sizeof(Prism), setup, step, board, stats, key, pointer
 };

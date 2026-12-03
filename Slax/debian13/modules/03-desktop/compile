@@ -14,7 +14,7 @@ apt-get build-dep --yes --no-install-recommends fluxbox picom libwnck3 xfce4-pan
 apt-get install --yes --no-install-recommends build-essential dpkg-dev gettext git quilt libimlib2-dev libgtk2.0-dev libpango1.0-dev libjson-glib-dev libudev-dev libmount-dev libblkid-dev libnotify-dev libstartup-notification0-dev libxcursor-dev libxfixes-dev libxi-dev libfontconfig-dev libxkbcommon-dev libasound2-dev
 apt-get install --yes --no-install-recommends liblightdm-gobject-dev librsvg2-dev
 apt-get install --yes --no-install-recommends libxcb-util-dev uthash-dev python3 libhangul-dev
-sh "$CWD/cnjp/build" "$OUTPUT/cnjp"
+sh "$CWD/cjk/build" "$OUTPUT/cjk"
 sh "$CWD/greeter/build-package" "$OUTPUT/slax-greeter.deb"
 mkdir -p /tmp/fluxbox-rebuild
 cd /tmp/fluxbox-rebuild
@@ -113,15 +113,16 @@ cp ../xfce4-docklike-plugin_*.deb "$OUTPUT/"
 # Collect the additional desktop programs into one binary package.
 PACKAGE=$OUTPUT/tools
 mkdir -p "$PACKAGE/usr/bin" "$PACKAGE/usr/libexec" "$PACKAGE/usr/share/icons/hicolor/48x48/apps" "$PACKAGE/DEBIAN"
-cc -Os -s -o "$PACKAGE/usr/bin/fbinstall" "$CWD/fbinstall.c" $(pkg-config --cflags --libs gtk+-2.0)
+cc -Os -s -o "$PACKAGE/usr/bin/fbinstall" "$CWD/fbinstall.c" $(pkg-config --cflags --libs gtk+-2.0 gio-unix-2.0)
 cc -Os -s -o "$PACKAGE/usr/bin/fbstartupnotify" "$CWD/fbstartupnotify.c" $(pkg-config --cflags --libs gtk+-2.0 gio-unix-2.0 libstartup-notification-1.0 xcursor x11 xfixes)
 cc -Os -s -o "$PACKAGE/usr/bin/fbvboxpointer" "$CWD/fbvboxpointer.c" -lX11
-cc -Os -s -o "$PACKAGE/usr/bin/fbkeyboard" "$CWD/fbkeyboard.c" "$CWD/cnjp/mode.c" $(pkg-config --cflags --libs gtk+-3.0 x11 xi xfixes fontconfig xkbcommon)
+cc -Os -s -o "$PACKAGE/usr/bin/fbkeyboard" "$CWD/fbkeyboard.c" "$CWD/cjk/mode.c" $(pkg-config --cflags --libs gtk+-3.0 x11 xi xfixes fontconfig xkbcommon)
 cc -Os -s -o "$PACKAGE/usr/bin/slax-status" "$CWD/slax-status.c" $(pkg-config --cflags --libs gtk+-3.0 gio-unix-2.0 json-glib-1.0 x11) -lm
 cc -Os -s -o "$PACKAGE/usr/bin/slax-statusd" "$CWD/slax-statusd.c" $(pkg-config --cflags --libs gio-unix-2.0 json-glib-1.0)
 cc -Os -s -o "$PACKAGE/usr/libexec/slax-places" "$CWD/slax-places.c" $(pkg-config --cflags --libs gio-unix-2.0 libudev mount blkid)
 cc -std=c11 -Os -s -Wall -Wextra -Wformat=2 -Wno-deprecated-declarations -o "$PACKAGE/usr/bin/slax-games" \
    "$CWD"/games/*.c $(pkg-config --cflags --libs gtk+-3.0 alsa) -lm
+sh "$CWD/build-ui-translations" "$PACKAGE"
 # Compile the current upstream Partition Manager in the disposable branch's tmpfs.
 PARTITION_MANAGER_BUILD=$(mktemp -d /tmp/partition-manager-build.XXXXXX)
 PARTITION_MANAGER_COMMIT=$(git ls-remote https://github.com/Tomas-M/partition-manager.git HEAD | cut -f1)

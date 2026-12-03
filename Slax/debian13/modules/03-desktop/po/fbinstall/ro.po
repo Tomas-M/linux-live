@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: ro\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "Închidere după terminare"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "Fereastra se va închide când se termină operația curentă asupra pachetelor."
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "Eroare de instalare"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%s: %.0f%%"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "Se instalează"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "Se descarcă"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "Listele de pachete nu au putut fi actualizate."
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "Instalarea pachetelor a eșuat."
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "Nu s-a putut porni %s: %s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "Se actualizează listele de pachete…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "Se pregătește instalarea…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "Așteptați…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "Utilizare: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "Instalarea pachetelor necesită drepturi de administrator."
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "Instalare de programe"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "Se descarcă și se instalează %s…"

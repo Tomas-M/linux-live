@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: lt\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Naudoja Slax. Atjungti negalima."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Reikia patikrinti failų sistemą"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Failų sistemos veiksmas nepavyko."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Nurodytas netinkamas prijungimo vietos kelias."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Prijungimo vieta turi būti sistemai priklausantis katalogas be simbolinių nuorodų."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Failų sistema nebeprieinama."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Failų sistema pasikeitė arba buvo atjungta. Bandykite dar kartą."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Čia šios failų sistemos pakeisti negalima."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Failų sistema pasikeitė. Palaukite, kol įrašas bus atnaujintas, ir bandykite dar kartą."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Nepavyko įsiminti rankinio atjungimo: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Nepavyko užrakinti failų sistemos: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Nepavyko prijungti bendrinamo aplanko: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Netinkama failų sistemos užklausa.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Failų sistema (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Reikia patikros"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Prijungta"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Neprijungta"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Tikrinama…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Prijungiama…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Atjungiama…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Vietos"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Įrenginiai"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Debesų saugyklos"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Žymelės"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Kitos vietos"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Bendrinami aplankai"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Diskų atvaizdai"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Nepavyko atjungti failų sistemos"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Nepavyko prijungti failų sistemos"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Nepavyko pasiekti failų sistemos"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Atjungti"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Prijungti"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Atgal"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Pirmyn"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Istorija"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Eiti į aukštesnį aplanką"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Eiti į šią vietą"

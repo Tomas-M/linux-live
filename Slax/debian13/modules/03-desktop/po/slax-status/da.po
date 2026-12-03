@@ -1,0 +1,990 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-status\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: da\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-status.c:140
+msgid "Initial state"
+msgstr "Starttilstand"
+
+#: slax-status.c:141
+msgid "Saved on restart"
+msgstr "Gemt ved genstart"
+
+#: slax-status.c:294 slax-status.c:328
+msgid "The storage service returned an invalid reply."
+msgstr "Lagertjenesten gav et ugyldigt svar."
+
+#: slax-status.c:322
+msgid "The storage service closed the connection."
+msgstr "Lagertjenesten lukkede forbindelsen."
+
+#: slax-status.c:376
+msgid "The restart request could not be cancelled. Do not restart until the storage problem is resolved."
+msgstr "Anmodningen om genstart kunne ikke annulleres. Genstart først, når lagerproblemet er løst."
+
+#: slax-status.c:376
+msgid "Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged."
+msgstr "Slax er ikke genstartet. Den ønskede gendannelse er annulleret. Indstillingen »Behold ændringer efter genstart« er uændret."
+
+#: slax-status.c:378 slax-status.c:1389
+msgid "Cannot restart Slax"
+msgstr "Slax kan ikke genstartes"
+
+#: slax-status.c:384
+msgid "Cannot check filesystem"
+msgstr "Filsystemet kan ikke kontrolleres"
+
+#: slax-status.c:385
+msgid "The action could not be completed"
+msgstr "Handlingen kunne ikke fuldføres"
+
+#: slax-status.c:543 slax-status.c:724 slax-status.c:1259
+msgid "Loading…"
+msgstr "Indlæser…"
+
+#: slax-status.c:571 slax-status.c:574
+msgid "Keep changes after restart"
+msgstr "Behold ændringer efter genstart"
+
+#: slax-status.c:592
+msgid "Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup."
+msgstr "Ved næste start fortsætter Slax med ændringerne fra denne session."
+
+#: slax-status.c:593
+msgid "Next time Slax starts, it will return to the state it started from at the beginning of this session."
+msgstr "Ved næste start vender Slax tilbage til tilstanden fra begyndelsen af denne session."
+
+#: slax-status.c:594
+msgid "Changes stay in RAM until shutdown."
+msgstr "Ændringerne bliver i RAM, indtil systemet lukkes."
+
+#: slax-status.c:595 slax-statusd.c:933
+msgid "This run cannot change its save setting."
+msgstr "Lagringsindstillingen kan ikke ændres i denne session."
+
+#: slax-status.c:688 slax-status.c:713 slax-status.c:1240 slax-status.c:1244
+#: slax-status.c:1611
+msgid "Slax Status"
+msgstr "Slax-status"
+
+#: slax-status.c:714
+msgid "Close popup"
+msgstr "Luk pop op-vindue"
+
+#: slax-status.c:716 slax-status.c:1167
+msgid "Running from"
+msgstr "System på"
+
+#: slax-status.c:717 slax-status.c:1167 slax-status.c:1242
+msgid "Changes on"
+msgstr "Ændringer på"
+
+#: slax-status.c:720 slax-status.c:745 slax-status.c:1254
+msgid "Check and repair…"
+msgstr "Kontrollér og reparér…"
+
+#: slax-status.c:726
+msgid "Space used"
+msgstr "Brugt plads"
+
+#: slax-status.c:734 slax-status.c:1155 slax-status.c:1175
+#: slax-status-ram.h:120
+msgid "Saved states"
+msgstr "Gemte tilstande"
+
+#: slax-status.c:740 slax-status.c:1298
+msgid "Space is running low"
+msgstr "Der er snart ikke mere plads"
+
+#: slax-status.c:740
+msgid "Dismiss notification"
+msgstr "Luk meddelelse"
+
+#: slax-status.c:746
+msgid "Review storage"
+msgstr "Se lager"
+
+#: slax-status.c:747
+msgid "Remind in 15 min"
+msgstr "Påmind om 15 min."
+
+#: slax-status.c:932 slax-status.c:1185
+msgid "Go to now ↑"
+msgstr "Gå til nuværende ↑"
+
+#: slax-status.c:934
+msgid "Saved states are available when changes are saved on a drive."
+msgstr "Gemte tilstande er tilgængelige, når ændringerne gemmes på et drev."
+
+#: slax-status.c:934 slax-status-ram.h:106 slax-status-ram.h:116
+msgid "Loading storage…"
+msgstr "Indlæser lager…"
+
+#: slax-status.c:935
+msgid "Loading saved states…"
+msgstr "Indlæser gemte tilstande…"
+
+#: slax-status.c:968 slax-status.c:1021
+msgid "Current session"
+msgstr "Aktuel session"
+
+#: slax-status.c:969 slax-status.c:1039
+msgid "Removed"
+msgstr "Fjernet"
+
+#: slax-status.c:969
+msgid "Latest saved state"
+msgstr "Senest gemte tilstand"
+
+#: slax-status.c:970 slax-status.c:1038
+msgid "You are here"
+msgstr "Du er her"
+
+#: slax-status.c:1004
+msgid "This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from."
+msgstr "Slax kan ikke længere startes fra denne tilstand, og dens filer kan ikke åbnes. Den bliver i træet for at vise, hvor senere tilstande stammer fra."
+
+#: slax-status.c:1006
+msgid "Restore"
+msgstr "Gendan"
+
+#: slax-status.c:1007 slax-status.c:1060
+msgid "Rename"
+msgstr "Omdøb"
+
+#: slax-status.c:1008 slax-status.c:1059
+msgid "Delete"
+msgstr "Slet"
+
+#: slax-status.c:1009
+msgid "Open files"
+msgstr "Åbn filer"
+
+#: slax-status.c:1012
+msgid "Save a named state…"
+msgstr "Gem tilstand med navn…"
+
+#: slax-status.c:1013
+msgid "Return to this state later, even after making more changes."
+msgstr "Du kan vende tilbage til denne tilstand, også efter flere ændringer."
+
+#: slax-status.c:1016
+msgid "Started from a removed saved state."
+msgstr "Startet fra en fjernet tilstand."
+
+#: slax-status.c:1039
+msgid "Saved state"
+msgstr "Gemt tilstand"
+
+#: slax-status.c:1042
+msgid "Current changes"
+msgstr "Aktuelle ændringer"
+
+#: slax-status.c:1046
+msgid "Kept until you delete it"
+msgstr "Beholdes, indtil du sletter den"
+
+#: slax-status.c:1047
+msgid "Start with Slax’s original apps, settings and files. Other saved states stay available."
+msgstr "Start med Slax’ oprindelige programmer, indstillinger og filer. Andre gemte tilstande forbliver tilgængelige."
+
+#: slax-status.c:1048
+msgid "Saved automatically"
+msgstr "Gemt automatisk"
+
+#: slax-status.c:1059
+msgid "Deleting…"
+msgstr "Sletter…"
+
+#: slax-status.c:1060
+msgid "Renaming…"
+msgstr "Omdøber…"
+
+#: slax-status.c:1182
+msgid "Show removed states"
+msgstr "Vis fjernede tilstande"
+
+#: slax-status.c:1240
+msgid "Temporary run"
+msgstr "Midlertidig session"
+
+#: slax-status.c:1241
+msgid "Saving changes"
+msgstr "Gemmer ændringer"
+
+#: slax-status.c:1241
+msgid "Changes will be discarded"
+msgstr "Ændringerne kasseres"
+
+#: slax-status.c:1242
+msgid "Changes in"
+msgstr "Ændringer i"
+
+#: slax-status.c:1247
+msgid "The previous run ended unexpectedly"
+msgstr "Den forrige session sluttede uventet"
+
+#: slax-status.c:1247
+msgid "Saved changes were not closed properly"
+msgstr "Gemte ændringer blev ikke lukket korrekt"
+
+#: slax-status.c:1248
+msgid "A drive could not be mounted"
+msgstr "Et drev kunne ikke monteres"
+
+#: slax-status.c:1248
+msgid "Slax could not mount the filesystem"
+msgstr "Slax kunne ikke montere filsystemet"
+
+#: slax-status.c:1249
+msgid "A filesystem needs checking"
+msgstr "Et filsystem kræver kontrol"
+
+#: slax-status.c:1249
+msgid "The filesystem reports pending recovery or errors"
+msgstr "Filsystemet melder om fejl eller afventende gendannelse"
+
+#: slax-status.c:1252 slax-status-repair-ui.h:160 slax-status-repair-ui.h:218
+msgid "Check and repair"
+msgstr "Kontrollér og reparér"
+
+#: slax-status.c:1252
+msgid "How to check"
+msgstr "Sådan kontrolleres det"
+
+#: slax-status.c:1254
+msgid "How to check…"
+msgstr "Sådan kontrolleres det…"
+
+#: slax-status.c:1272
+#, c-format
+msgid "%s available"
+msgstr "%s ledig"
+
+#: slax-status.c:1280 slax-status.c:1283
+msgid "Working…"
+msgstr "Arbejder…"
+
+#: slax-status.c:1280
+msgid "Storage service unavailable"
+msgstr "Lagertjenesten er utilgængelig"
+
+#: slax-status.c:1280
+msgid "Storage is read-only"
+msgstr "Lageret er skrivebeskyttet"
+
+#: slax-status.c:1280 slax-status.c:1309
+msgid "Storage needs attention"
+msgstr "Lageret skal efterses"
+
+#: slax-status.c:1280
+msgid "Alerts snoozed · 15 min"
+msgstr "Meddelelser udsat i 15 min."
+
+#: slax-status.c:1281 slax-status.c:1283
+msgid "Checking filesystem…"
+msgstr "Kontrollerer filsystem…"
+
+#: slax-status.c:1284
+msgid "Preparing restart…"
+msgstr "Forbereder genstart…"
+
+#: slax-status.c:1284 slax-status-ram.h:104
+msgid "Restarting…"
+msgstr "Genstarter…"
+
+#: slax-status.c:1291
+#, c-format
+msgid "Slax Status · %s · %s available"
+msgstr "Slax-status · %s · %s ledig"
+
+#: slax-status.c:1304
+#, c-format
+msgid "%s (%s%s%s). Changes are in RAM. %s"
+msgstr "%s (%s%s%s). Ændringerne ligger i RAM. %s"
+
+#: slax-status.c:1304
+msgid "Check and repair the filesystem before restarting."
+msgstr "Kontrollér og reparér filsystemet før genstart."
+
+#: slax-status.c:1306
+msgid "Available memory is low"
+msgstr "Kun lidt hukommelse tilbage"
+
+#: slax-status.c:1306
+#, c-format
+msgid "About %s of RAM is available. Save important files to a drive and close unused applications."
+msgstr "Omkring %s RAM er ledig. Gem vigtige filer på et drev, og luk programmer, du ikke bruger."
+
+#: slax-status.c:1307
+msgid "Changes cannot be saved"
+msgstr "Ændringerne kan ikke gemmes"
+
+#: slax-status.c:1307
+msgid "The changes drive became read-only. Save important files to another writable drive and check the storage device."
+msgstr "Drevet til ændringer er blevet skrivebeskyttet. Gem vigtige filer på et andet skrivbart drev, og kontrollér lagerenheden."
+
+#: slax-status.c:1308
+msgid "Storage status is unavailable"
+msgstr "Lagerstatus er utilgængelig"
+
+#: slax-status.c:1308
+msgid "The storage service could not be reached. Open Slax Status to review the error."
+msgstr "Der kunne ikke oprettes forbindelse til lagertjenesten. Åbn Slax-status for at se fejlen."
+
+#: slax-status.c:1310
+#, c-format
+msgid "About %s is available for changes. Free drive space or remove unneeded saved states."
+msgstr "Der er omkring %s til ændringer. Frigør drevplads, eller slet overflødige gemte tilstande."
+
+#: slax-status.c:1337 slax-status.c:1368 slax-status.c:1438
+#: slax-status-ram.h:157 slax-status-repair-ui.h:108
+#: slax-status-repair-ui.h:161 slax-status-repair-ui.h:218
+msgid "Cancel"
+msgstr "Annuller"
+
+#: slax-status.c:1346
+msgid "Save this run’s changes as another saved state before restarting. You can restore them later."
+msgstr "Gem ændringer fra denne session som en ny tilstand før genstart. Du kan gendanne dem senere."
+
+#: slax-status.c:1347
+msgid "Discard this run’s changes when restarting. Previously saved states will remain available."
+msgstr "Kassér ændringer fra denne session ved genstart. Tidligere gemte tilstande forbliver tilgængelige."
+
+#: slax-status.c:1353
+msgid "Start fresh?"
+msgstr "Starte fra begyndelsen?"
+
+#: slax-status.c:1353
+#, c-format
+msgid "Restore “%s”?"
+msgstr "Gendanne »%s«?"
+
+#: slax-status.c:1355
+msgid "Start fresh"
+msgstr "Start fra begyndelsen"
+
+#: slax-status.c:1355
+msgid "Restore saved state"
+msgstr "Gendan gemt tilstand"
+
+#: slax-status.c:1356
+msgid "Slax will restart with its original programs, settings and files. Existing saved states will stay available."
+msgstr "Slax genstarter med de oprindelige programmer, indstillinger og filer. Eksisterende gemte tilstande forbliver tilgængelige."
+
+#: slax-status.c:1357
+msgid "Slax will restart with the installed programs, settings and files from this saved state."
+msgstr "Slax genstarter med de installerede programmer, indstillinger og filer fra denne tilstand."
+
+#: slax-status.c:1358
+#, c-format
+msgid "%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work."
+msgstr "%s\n\nGem dokumenterne først. Gemte tilstande indeholder ikke åbne vinduer eller ugemt arbejde."
+
+#: slax-status.c:1368
+msgid "Start fresh and restart"
+msgstr "Genstart i starttilstand"
+
+#: slax-status.c:1368
+msgid "Restore and restart"
+msgstr "Gendan og genstart"
+
+#: slax-status.c:1388
+#, c-format
+msgid "%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start."
+msgstr "%s\n\nDenne session ligger stadig i RAM og overføres ikke. En gennemført drevopsætning træder i kraft ved næste start."
+
+#: slax-status.c:1401
+msgid "Save your open documents and try Restart from the desktop menu."
+msgstr "Gem åbne dokumenter, og prøv at genstarte fra skrivebordsmenuen."
+
+#: slax-status.c:1417
+msgid "Enter a name for this saved state."
+msgstr "Angiv et navn til denne tilstand."
+
+#: slax-status.c:1418
+msgid "Use a shorter name (at most 250 UTF-8 bytes)."
+msgstr "Brug et kortere navn (højst 250 byte i UTF-8)."
+
+#: slax-status.c:1419
+msgid "This prefix is reserved for Slax’s automatically saved states."
+msgstr "Denne begyndelse er forbeholdt tilstande, som Slax gemmer automatisk."
+
+#: slax-status.c:1420
+msgid "Do not end the name with a dot or space."
+msgstr "Navnet må ikke slutte med punktum eller mellemrum."
+
+#: slax-status.c:1424
+msgid "Do not use control characters, path separators or < > : \" | ? *."
+msgstr "Brug ikke kontroltegn, sti-adskillere eller < > : \" | ? *."
+
+#: slax-status.c:1427
+msgid "A saved state with this name already exists."
+msgstr "Der findes allerede en gemt tilstand med dette navn."
+
+#: slax-status.c:1436
+msgid "Rename saved state"
+msgstr "Omdøb gemt tilstand"
+
+#: slax-status.c:1436
+msgid "Save a named state"
+msgstr "Gem tilstand med navn"
+
+#: slax-status.c:1441
+msgid "Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included."
+msgstr "Gem installerede programmer, indstillinger og gemte filer, så de kan gendannes senere. Åbne vinduer og ugemt arbejde medtages ikke."
+
+#: slax-status.c:1442
+msgid "Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off."
+msgstr "Gem installerede programmer, indstillinger og gemte filer. Åbne vinduer og ugemt arbejde medtages ikke. Tilstanden beholdes, også når »Behold ændringer efter genstart« er slået fra."
+
+#: slax-status.c:1443
+msgid "Give this saved state a name you will recognize."
+msgstr "Giv denne tilstand et navn, du kan genkende."
+
+#: slax-status.c:1444
+msgid "Give this automatically saved state a name to keep it until you choose to delete it."
+msgstr "Navngiv den automatisk gemte tilstand for at beholde den, indtil du selv sletter den."
+
+#: slax-status.c:1445
+msgid "Name"
+msgstr "Navn"
+
+#: slax-status.c:1446
+msgid "e.g. Before upgrade"
+msgstr "F.eks. Før opgradering"
+
+#: slax-status.c:1490
+#, c-format
+msgid "Cannot start the file manager: %s\n"
+msgstr "Kunne ikke starte filhåndteringen: %s\n"
+
+#: slax-status.c:1501
+msgid "The file manager stopped unexpectedly."
+msgstr "Filhåndteringen blev afsluttet uventet."
+
+#: slax-status.c:1503 slax-status.c:1570
+msgid "Cannot open saved state files"
+msgstr "Kan ikke åbne filer fra tilstanden"
+
+#: slax-status.c:1554
+#, c-format
+msgid "Delete “%s”?"
+msgstr "Slette »%s«?"
+
+#: slax-status.c:1555
+msgid "You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept."
+msgstr "Du vil ikke længere kunne starte Slax fra denne tilstand eller åbne dens gemte filer. Installerede programmer, indstillinger, gemte filer og alle andre tilstande beholdes."
+
+#: slax-status.c:1556
+msgid "Delete saved state"
+msgstr "Slet gemt tilstand"
+
+#: slax-status.c:1698
+msgid "Usage: slax-status [--manage | --check PLACE_ID]\n"
+msgstr "Brug: slax-status [--manage | --check PLACE_ID]\n"
+
+#: slax-statusd.c:67 slax-statusd.c:1165
+msgid "The storage operation failed."
+msgstr "Lagerhandlingen mislykkedes."
+
+#: slax-statusd.c:88
+msgid "Expected a JSON object."
+msgstr "Forventede et JSON-objekt."
+
+#: slax-statusd.c:90
+msgid "The storage report is too large."
+msgstr "Lagerrapporten er for stor."
+
+#: slax-statusd.c:121
+msgid "Invalid storage metadata."
+msgstr "Ugyldige lagermetadata."
+
+#: slax-statusd.c:131
+msgid "Could not read storage metadata."
+msgstr "Kunne ikke læse lagermetadata."
+
+#: slax-statusd.c:196
+msgid "Use a name of at most 250 UTF-8 bytes."
+msgstr "Brug et navn på højst 250 byte i UTF-8."
+
+#: slax-statusd.c:198
+msgid "Names cannot contain control characters."
+msgstr "Navne må ikke indeholde kontroltegn."
+
+#: slax-statusd.c:201
+msgid "Choose a saved state name without reserved prefixes, path punctuation or a final dot or space."
+msgstr "Vælg et navn uden reserverede forstavelser eller stitegn og uden punktum eller mellemrum til sidst."
+
+#: slax-statusd.c:304
+msgid "The running changes storage is unavailable."
+msgstr "Lageret til de aktuelle ændringer er ikke tilgængeligt."
+
+#: slax-statusd.c:310
+msgid "The store drive changed or was disconnected."
+msgstr "Lagerdrevet er ændret eller frakoblet."
+
+#: slax-statusd.c:317
+msgid "The store drive was replaced."
+msgstr "Lagerdrevet er blevet udskiftet."
+
+#: slax-statusd.c:320
+msgid "The store drive is read-only."
+msgstr "Lagerdrevet er skrivebeskyttet."
+
+#: slax-statusd.c:474
+msgid "The storage metadata is not a regular file."
+msgstr "Lagermetadataene er ikke en almindelig fil."
+
+#: slax-statusd.c:524
+msgid "The running changes filesystem is no longer mounted."
+msgstr "Filsystemet til de aktuelle ændringer er ikke længere monteret."
+
+#: slax-statusd.c:583
+msgid "Live system"
+msgstr "Live-system"
+
+#: slax-statusd.c:615
+msgid "Check this filesystem before enabling saved changes"
+msgstr "Kontrollér dette filsystem, før du aktiverer lagring af ændringer"
+
+#: slax-statusd.c:617
+msgid "This filesystem has no stable UUID"
+msgstr "Dette filsystem har ikke et fast UUID"
+
+#: slax-statusd.c:621
+msgid "This filesystem is not supported for saved changes"
+msgstr "Dette filsystem understøtter ikke lagring af ændringer"
+
+#: slax-statusd.c:622
+msgid "No space available"
+msgstr "Ingen ledig plads"
+
+#: slax-statusd.c:640
+msgid "Mount the filesystem root to use this drive"
+msgstr "Montér filsystemets rod for at bruge dette drev"
+
+#: slax-statusd.c:685 slax-statusd.c:954 slax-statusd.c:1018
+msgid "The current run save policy could not be read."
+msgstr "Den aktuelle sessions lagringsindstilling kunne ikke læses."
+
+#: slax-statusd.c:697
+msgid "The changes storage cannot control automatically saved states."
+msgstr "Ændringslageret kan ikke håndtere automatisk gemte tilstande."
+
+#: slax-statusd.c:787
+msgid "The Slax system modules for this saved-state view are unavailable."
+msgstr "De Slax-systemmoduler, der skal vise denne tilstand, er ikke tilgængelige."
+
+#: slax-statusd.c:806
+msgid "Invalid saved state identity."
+msgstr "Ugyldig identifikation af gemt tilstand."
+
+#: slax-statusd.c:808
+msgid "The file browser is no longer running."
+msgstr "Filhåndteringen kører ikke længere."
+
+#: slax-statusd.c:810 slax-statusd.c:969 slax-statusd.c:1014
+msgid "The saved state is no longer available."
+msgstr "Den gemte tilstand er ikke længere tilgængelig."
+
+#: slax-statusd.c:811
+msgid "Files from this saved state are already open."
+msgstr "Filer fra denne tilstand er allerede åbne."
+
+#: slax-statusd.c:880
+msgid "Close applications using saved-state files and try again. Slax has not restarted."
+msgstr "Luk programmer, der bruger filer fra gemte tilstande, og prøv igen. Slax er ikke genstartet."
+
+#: slax-statusd.c:985 slax-statusd.c:1030
+msgid "The restore request could not be cancelled."
+msgstr "Anmodningen om gendannelse kunne ikke annulleres."
+
+#: slax-statusd.c:1009 slax-statusd.c:1061
+msgid "Invalid restore request."
+msgstr "Ugyldig anmodning om gendannelse."
+
+#: slax-statusd.c:1010
+msgid "Choose whether to save this run."
+msgstr "Vælg, om denne session skal gemmes."
+
+#: slax-statusd.c:1037
+msgid "The previous save setting could not be restored."
+msgstr "Den tidligere lagringsindstilling kunne ikke gendannes."
+
+#: slax-statusd.c:1049
+msgid "Missing operation."
+msgstr "Handlingen mangler."
+
+#: slax-statusd.c:1052
+msgid "Invalid filesystem identity."
+msgstr "Ugyldig filsystemidentifikation."
+
+#: slax-statusd.c:1065
+msgid "Slax is preparing to restart."
+msgstr "Slax gør klar til at genstarte."
+
+#: slax-statusd.c:1077
+msgid "Missing save setting."
+msgstr "Lagringsindstillingen mangler."
+
+#: slax-statusd.c:1090
+msgid "This saved state cannot be renamed."
+msgstr "Denne tilstand kan ikke omdøbes."
+
+#: slax-statusd.c:1107
+msgid "This saved state is unavailable, protected or still in use."
+msgstr "Denne tilstand er utilgængelig, beskyttet eller stadig i brug."
+
+#: slax-statusd.c:1121
+msgid "Unknown operation."
+msgstr "Ukendt handling."
+
+#: slax-statusd.c:1149
+msgid "The request is too large."
+msgstr "Anmodningen er for stor."
+
+#: slax-status-check.h:31
+msgid "Slax Status is not running.\n"
+msgstr "Slax-status kører ikke.\n"
+
+#: slax-status-check.h:46
+msgid "Slax Status closed before the filesystem check completed.\n"
+msgstr "Slax-status lukkede, før filsystemkontrollen var færdig.\n"
+
+#: slax-status-check.h:50
+#, c-format
+msgid "Cannot mount the checked filesystem: %s\n"
+msgstr "Kunne ikke montere det kontrollerede filsystem: %s\n"
+
+#: slax-status-history.h:85
+msgid "The saved-state history is incomplete or inconsistent."
+msgstr "Historikken for gemte tilstande er ufuldstændig eller inkonsistent."
+
+#: slax-status-ram.h:92
+#, c-format
+msgid "%s · %s · %s free"
+msgstr "%s · %s · %s ledig"
+
+#: slax-status-ram.h:99 slax-status-ram.h:146
+msgid "Loading mounted drives…"
+msgstr "Indlæser monterede drev…"
+
+#: slax-status-ram.h:99
+msgid "No mounted drives found. Mount a writable drive, then click Refresh."
+msgstr "Ingen monterede drev. Montér et skrivbart drev, og klik på Opdatér."
+
+#: slax-status-ram.h:103 slax-status-ram.h:148
+msgid "Enable and restart…"
+msgstr "Aktivér og genstart…"
+
+#: slax-status-ram.h:104
+msgid "Preparing…"
+msgstr "Forbereder…"
+
+#: slax-status-ram.h:106
+msgid "This run keeps changes in RAM"
+msgstr "Ændringer i denne session bliver i RAM"
+
+#: slax-status-ram.h:120
+msgid "Saving starts with your next run"
+msgstr "Lagring begynder ved næste start"
+
+#: slax-status-ram.h:120
+msgid "Enable saving on a drive, then restart Slax. Your next run can keep apps, settings and files between restarts."
+msgstr "Aktivér lagring på et drev, og genstart Slax. Fra næste session kan programmer, indstillinger og filer bevares mellem genstarter."
+
+#: slax-status-ram.h:120
+msgid "In those future runs, you can also save a working state and return to it later."
+msgstr "I kommende sessioner kan du også gemme en arbejdstilstand og vende tilbage til den senere."
+
+#: slax-status-ram.h:120
+msgid "Open windows and unsaved work are not included."
+msgstr "Åbne vinduer og ugemt arbejde medtages ikke."
+
+#: slax-status-ram.h:132
+msgid "This RAM run cannot be saved."
+msgstr "Denne RAM-session kan ikke gemmes."
+
+#: slax-status-ram.h:133
+msgid "Its changes will not be transferred to the selected drive. Copy important files to a drive before restarting."
+msgstr "Ændringerne overføres ikke til det valgte drev. Kopiér vigtige filer til et drev før genstart."
+
+#: slax-status-ram.h:138
+msgid "Choose a drive"
+msgstr "Vælg et drev"
+
+#: slax-status-ram.h:139
+msgid "The selected drive will store changes from future Slax runs."
+msgstr "Det valgte drev gemmer ændringer fra kommende Slax-sessioner."
+
+#: slax-status-ram.h:140
+msgid "Mounted drives"
+msgstr "Monterede drev"
+
+#: slax-status-ram.h:141
+msgid "Refresh"
+msgstr "Opdatér"
+
+#: slax-status-ram.h:157
+msgid "Enable saving"
+msgstr "Aktivér lagring"
+
+#: slax-status-ram.h:157
+msgid "Enable and restart"
+msgstr "Aktivér og genstart"
+
+#: slax-status-ram.h:161
+msgid "Enable saving for future runs?"
+msgstr "Aktivere lagring for kommende sessioner?"
+
+#: slax-status-ram.h:163
+#, c-format
+msgid "After restarting, Slax will save changes on <b>%s</b>."
+msgstr "Efter genstart gemmer Slax ændringer på <b>%s</b>."
+
+#: slax-status-ram.h:166
+msgid "This RAM run will be discarded."
+msgstr "Denne RAM-session kasseres."
+
+#: slax-status-ram.h:167
+msgid "It will not be saved or transferred. Copy important files to a drive before restarting."
+msgstr "Den bliver ikke gemt eller overført. Kopiér vigtige filer til et drev før genstart."
+
+#: slax-status-repair-ui.h:76
+msgid "Btrfs check found a problem"
+msgstr "Btrfs-kontrollen fandt et problem"
+
+#: slax-status-repair-ui.h:77
+msgid "The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair."
+msgstr "Den skrivebeskyttede kontrol sluttede ikke korrekt. Filsystemet forbliver blokeret. Se detaljerne, før du forsøger at reparere."
+
+#: slax-status-repair-ui.h:78
+msgid "Attempt Btrfs repair…"
+msgstr "Forsøg at reparere Btrfs…"
+
+#: slax-status-repair-ui.h:78 slax-status-repair-ui.h:251
+#: slax-status-repair-ui.h:270
+msgid "Close"
+msgstr "Luk"
+
+#: slax-status-repair-ui.h:84
+msgid "Could not restart Slax"
+msgstr "Slax kunne ikke genstartes"
+
+#: slax-status-repair-ui.h:85
+#, c-format
+msgid "%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first."
+msgstr "%s%sDrevet med dine gemte ændringer (%s) er klar igen. Genstart Slax for at fortsætte med de ændringer, der allerede er gemt på drevet.\n\nSlax startede denne session i RAM, fordi drevet krævede kontrol. Ændringer fra denne midlertidige session mistes ved genstart eller nedlukning. Kopiér først de filer, du vil beholde, til et drev."
+
+#: slax-status-repair-ui.h:88
+msgid "Restart Slax"
+msgstr "Genstart Slax"
+
+#: slax-status-repair-ui.h:88
+msgid "Continue in RAM"
+msgstr "Fortsæt i RAM"
+
+#: slax-status-repair-ui.h:106
+msgid "Attempt Btrfs repair?"
+msgstr "Forsøge at reparere Btrfs?"
+
+#: slax-status-repair-ui.h:107
+msgid "A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed."
+msgstr "En fejl i et værktøj eller en I/O-fejl betyder ikke nødvendigvis, at filsystemet er beskadiget. Reparation af Btrfs kan føre til yderligere skade og uopretteligt datatab. Sikkerhedskopiér vigtige data, før du fortsætter. Faglig rådgivning anbefales. Filsystemet forbliver blokeret, indtil både reparationen og den afsluttende skrivebeskyttede kontrol er gennemført uden fejl."
+
+#: slax-status-repair-ui.h:108
+msgid "Attempt repair"
+msgstr "Forsøg reparation"
+
+#: slax-status-repair-ui.h:113
+msgid "Restarting Slax…"
+msgstr "Genstarter Slax…"
+
+#: slax-status-repair-ui.h:129
+msgid "Hide details"
+msgstr "Skjul detaljer"
+
+#: slax-status-repair-ui.h:129 slax-status-repair-ui.h:148
+msgid "Show details"
+msgstr "Vis detaljer"
+
+#: slax-status-repair-ui.h:137
+msgid "Filesystem check and repair"
+msgstr "Kontrol og reparation af filsystem"
+
+#: slax-status-repair-ui.h:159
+msgid "Full report: /run/slax-status/fsck.log"
+msgstr "Fuld rapport: /run/slax-status/fsck.log"
+
+#: slax-status-repair-ui.h:171
+msgid "Repairing"
+msgstr "Reparerer"
+
+#: slax-status-repair-ui.h:171
+msgid "Checking"
+msgstr "Kontrollerer"
+
+#: slax-status-repair-ui.h:173
+msgid "Keep the drive connected until the check finishes."
+msgstr "Lad drevet være tilsluttet, indtil kontrollen er færdig."
+
+#: slax-status-repair-ui.h:201
+msgid "Filesystem check"
+msgstr "Filsystemkontrol"
+
+#: slax-status-repair-ui.h:206
+#, c-format
+msgid "Check and repair %s?"
+msgstr "Kontrollere og reparere %s?"
+
+#: slax-status-repair-ui.h:210
+msgid "Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair."
+msgstr "Slax kontrollerer Btrfs uden at skrive til det. Hvis der meldes om fejl, så se loggen, før du beslutter, om du vil forsøge reparation."
+
+#: slax-status-repair-ui.h:211
+msgid "Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files."
+msgstr "Slax kontrollerer filsystemet og retter fejl, der kan repareres sikkert. Reparation kan gendanne eller afkorte beskadigede filer."
+
+#: slax-status-repair-ui.h:213
+msgid "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
+msgstr "Luk filer og terminaler, der bruger drevet, så Slax kan afmontere det. Din aktuelle session bliver i RAM."
+
+#: slax-status-repair-ui.h:214
+msgid "The drive must remain unmounted during the check."
+msgstr "Drevet skal forblive afmonteret under kontrollen."
+
+#: slax-status-repair-ui.h:249
+msgid "Filesystem check failed"
+msgstr "Filsystemkontrollen mislykkedes"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check succeeded"
+msgstr "Kontrol af drevet lykkedes"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check and repair succeeded"
+msgstr "Kontrol og reparation af drevet lykkedes"
+
+#: slax-status-repair-ui.h:269
+msgid "The drive is ready to use again. You can open it in File Manager."
+msgstr "Drevet er klar igen. Du kan åbne det i filhåndteringen."
+
+#: slax-status-repair.h:18
+msgid "Slax could not identify the filesystem safely. Check the drive from another system."
+msgstr "Slax kunne ikke identificere filsystemet sikkert. Kontrollér drevet fra et andet system."
+
+#: slax-status-repair.h:19
+msgid "Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it."
+msgstr "Tilslut drevet til Windows, og brug Windows’ fejlkontrol eller chkdsk, før du monterer det."
+
+#: slax-status-repair.h:20
+msgid "Automatic repair is not available for this filesystem."
+msgstr "Automatisk reparation er ikke tilgængelig for dette filsystem."
+
+#: slax-status-repair.h:79
+msgid "This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again."
+msgstr "Filsystemet er ændret, monteret eller kræver ikke længere kontrol. Vælg den aktuelle post, og prøv igen."
+
+#: slax-status-repair.h:97
+msgid "The filesystem checker was interrupted. The drive remains blocked."
+msgstr "Filsystemkontrollen blev afbrudt. Drevet forbliver blokeret."
+
+#: slax-status-repair.h:112
+msgid "The saved-changes directory is missing or linked. The drive remains blocked."
+msgstr "Mappen til gemte ændringer mangler eller er et link. Drevet forbliver blokeret."
+
+#: slax-status-repair.h:122 slax-status-setup.h:12
+msgid "The selected drive changed or was disconnected."
+msgstr "Det valgte drev er ændret eller frakoblet."
+
+#: slax-status-repair.h:133
+msgid "The selected filesystem was replaced or cannot be identified."
+msgstr "Det valgte filsystem er udskiftet eller kan ikke identificeres."
+
+#: slax-status-repair.h:151
+msgid "Another disk operation is using this drive. Try again after it finishes."
+msgstr "En anden diskhandling bruger drevet. Prøv igen, når den er færdig."
+
+#: slax-status-repair.h:201
+msgid "The filesystem reported a writeback error. The drive remains blocked."
+msgstr "Filsystemet meldte om en tilbageskrivningsfejl. Drevet forbliver blokeret."
+
+#: slax-status-repair.h:215
+msgid "There is no recorded drive to check."
+msgstr "Der er ikke registreret et drev til kontrol."
+
+#: slax-status-repair.h:233
+msgid "Filesystem repair is available only while changes are in RAM."
+msgstr "Filsystemet kan kun repareres, mens ændringerne ligger i RAM."
+
+#: slax-status-repair.h:246
+msgid "A filesystem device is unavailable."
+msgstr "En enhed i filsystemet er ikke tilgængelig."
+
+#: slax-status-repair.h:252
+msgid "The selected drive is missing from its filesystem."
+msgstr "Det valgte drev mangler i sit filsystem."
+
+#: slax-status-repair.h:268
+msgid "Btrfs members are missing or ambiguous. Connect every member before checking this filesystem."
+msgstr "Btrfs-enheder mangler eller kan ikke identificeres entydigt. Tilslut alle enheder før kontrol af filsystemet."
+
+#: slax-status-repair.h:274
+msgid "The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."
+msgstr "Filsystemet er monteret eller i brug. Afmontér det før kontrol. Start Slax fra et andet drev, hvis dette indeholder det kørende system eller gemte ændringer."
+
+#: slax-status-repair.h:275
+msgid "The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."
+msgstr "Drevet er stadig i brug. Luk filer og terminaler, der bruger det, og prøv igen. Hvis Slax kører fra drevet, så start først Slax fra RAM eller et andet medie."
+
+#: slax-status-repair.h:318
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report."
+msgstr "Filsystemkontrollen blev ikke afsluttet korrekt. Filsystemet forbliver blokeret. Rapporten findes i /run/slax-status/fsck.log."
+
+#: slax-status-repair.h:320
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report."
+msgstr "Filsystemkontrollen blev ikke afsluttet korrekt. Filsystemet forbliver blokeret. Åbn detaljerne for at se rapporten."
+
+#: slax-status-repair.h:328
+msgid "The checked filesystem could not be mounted. The drive remains blocked."
+msgstr "Det kontrollerede filsystem kunne ikke monteres. Drevet forbliver blokeret."
+
+#: slax-status-repair.h:350
+msgid "The repaired filesystem could not be closed. Restart only after resolving the storage error."
+msgstr "Det reparerede filsystem kunne ikke lukkes. Genstart først, når lagerfejlen er løst."
+
+#: slax-status-repair.h:370
+msgid "Final check passed. You can mount the drive in File Manager."
+msgstr "Den afsluttende kontrol lykkedes. Drevet kan monteres i filhåndteringen."
+
+#: slax-status-repair.h:372
+msgid "The check failed. The filesystem remains blocked."
+msgstr "Kontrollen mislykkedes. Filsystemet forbliver blokeret."
+
+#: slax-status-setup.h:6
+msgid "The selected drive is no longer available. Refresh the drive list."
+msgstr "Det valgte drev er ikke længere tilgængeligt. Opdatér listen over drev."
+
+#: slax-status-setup.h:19
+msgid "The selected filesystem was replaced."
+msgstr "Det valgte filsystem er blevet udskiftet."
+
+#: slax-status-setup.h:35
+msgid "The slax/changes path is unavailable, linked or on another filesystem."
+msgstr "Stien slax/changes er utilgængelig, er et link eller ligger på et andet filsystem."
+
+#: slax-status-setup.h:54
+msgid "A saved-changes selection has an invalid timestamp."
+msgstr "De valgte gemte ændringer har et ugyldigt tidsstempel."
+
+#: slax-status-setup.h:89
+msgid "Drive setup is available only while changes are in RAM."
+msgstr "Drevet kan kun konfigureres, mens ændringerne ligger i RAM."

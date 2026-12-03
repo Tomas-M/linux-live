@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: pl\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax używa systemu plików. Nie można go odmontować."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Wymagane sprawdzenie systemu plików"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Operacja na systemie plików nie powiodła się."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Ustawiony punkt montowania zawiera nieprawidłową ścieżkę."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Punkt montowania musi być katalogiem należącym do systemu, bez dowiązań symbolicznych."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Ten system plików nie jest już dostępny."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "System plików zmienił się lub został odłączony. Spróbuj ponownie."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Nie można tutaj zmienić tego systemu plików."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "System plików się zmienił. Poczekaj na aktualizację wpisu i spróbuj ponownie."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Nie można zapamiętać ręcznego odmontowania: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Nie można zablokować systemu plików: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Nie można zamontować udostępnionego folderu: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Nieprawidłowe żądanie dotyczące systemu plików.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "System plików (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Wymaga sprawdzenia"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Zamontowano"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Niezamontowany"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Sprawdzanie…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Montowanie…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Odmontowywanie…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Miejsca"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Urządzenia"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Pamięć w chmurze"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Zakładki"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Inne położenia"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Udostępnione foldery"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Obrazy dysków"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Nie można odmontować systemu plików"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Nie można zamontować systemu plików"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Brak dostępu do systemu plików"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Odmontuj"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Zamontuj"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Wstecz"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Dalej"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Historia"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Przejdź do katalogu nadrzędnego"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Przejdź do tego położenia"

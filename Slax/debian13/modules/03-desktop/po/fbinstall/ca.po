@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: ca\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "Tanca en acabar l’operació"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "La finestra es tancarà quan acabi l’operació en curs amb els paquets."
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "Error d’instal·lació"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%s: %.0f %%"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "S’està instal·lant"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "S’està baixant"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "No s’han pogut actualitzar les llistes de paquets."
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "La instal·lació dels paquets ha fallat."
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "No s’ha pogut iniciar %s: %s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "S’estan actualitzant les llistes de paquets…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "S’està preparant la instal·lació…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "Espereu un moment…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "Ús: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "Calen permisos d’administració per instal·lar paquets."
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "Instal·lació de programari"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "S’està baixant i instal·lant %s…"

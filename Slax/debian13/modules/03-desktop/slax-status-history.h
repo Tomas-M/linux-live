@@ -2,6 +2,7 @@
 #define SLAX_STATUS_HISTORY_H
 
 #include <gio/gio.h>
+#include <glib/gi18n.h>
 #include <json-glib/json-glib.h>
 #include <string.h>
 
@@ -81,7 +82,7 @@ static inline gboolean valid_history(JsonObject *catalog, GError **error)
     g_hash_table_unref(marks);g_hash_table_unref(index);
     if (valid) return TRUE;
 invalid:
-    g_set_error_literal(error,G_IO_ERROR,G_IO_ERROR_INVALID_DATA,"The saved-state history is incomplete or inconsistent.");
+    g_set_error_literal(error,G_IO_ERROR,G_IO_ERROR_INVALID_DATA,N_("The saved-state history is incomplete or inconsistent."));
     return FALSE;
 }
 

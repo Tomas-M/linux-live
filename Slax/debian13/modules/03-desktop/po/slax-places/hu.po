@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: hu\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "A Slax használja. A leválasztás nem lehetséges."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "A fájlrendszert ellenőrizni kell"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "A fájlrendszerművelet sikertelen."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "A megadott csatolási pont útvonala érvénytelen."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "A csatolási pont a rendszer tulajdonában levő, szimbolikus hivatkozást nem tartalmazó könyvtár legyen."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "A fájlrendszer már nem érhető el."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "A fájlrendszer megváltozott, vagy leválasztották. Próbálja újra."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. A fájlrendszer itt nem módosítható."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "A fájlrendszer megváltozott. Várja meg a bejegyzés frissítését, majd próbálja újra."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "A kézi leválasztás nem jegyezhető meg: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "A fájlrendszer nem zárolható: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "A megosztott mappa nem csatolható: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Érvénytelen fájlrendszerkérés.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Fájlrendszer (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Ellenőrzés szükséges"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Csatolva"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Nincs csatolva"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Ellenőrzés…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Csatolás…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Leválasztás…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Helyek"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Eszközök"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Felhőtárhely"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Könyvjelzők"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Egyéb helyek"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Megosztott mappák"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Lemezképek"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "A fájlrendszer nem választható le"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "A fájlrendszer nem csatolható"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "A fájlrendszer nem érhető el"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Leválasztás"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Csatolás"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Vissza"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Előre"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Előzmények"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Ugrás a szülőmappába"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Ugrás erre a helyre"

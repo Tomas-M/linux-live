@@ -28,7 +28,7 @@ static int check_request(const char *id,Atom selection)
 {
     XGrabServer(display);
     Window owner=XGetSelectionOwner(display,selection);
-    if (!owner) {XUngrabServer(display);g_printerr("Slax Status is not running.\n");return 1;}
+    if (!owner) {XUngrabServer(display);g_printerr(_("Slax Status is not running.\n"));return 1;}
     Window client=XCreateSimpleWindow(display,DefaultRootWindow(display),0,0,1,1,0,0,0);
     XSelectInput(display,owner,StructureNotifyMask);
     XEvent event={0};event.xclient.type=ClientMessage;event.xclient.window=owner;
@@ -43,9 +43,9 @@ static int check_request(const char *id,Atom selection)
         closed=event.type==DestroyNotify && event.xdestroywindow.window==owner;
     }
     XDestroyWindow(display,client);XCloseDisplay(display);
-    if (closed) {g_printerr("Slax Status closed before the filesystem check completed.\n");return 1;}
+    if (closed) {g_printerr(_("Slax Status closed before the filesystem check completed.\n"));return 1;}
     if (!ready) return 0;
     char *argv[]={"/usr/bin/pkexec","/usr/libexec/slax-places","mount",(char *)id,NULL};
     char **command=argv+(geteuid()==0);execv(command[0],command);
-    g_printerr("Cannot mount the checked filesystem: %s\n",g_strerror(errno));return 1;
+    g_printerr(_("Cannot mount the checked filesystem: %s\n"),g_strerror(errno));return 1;
 }

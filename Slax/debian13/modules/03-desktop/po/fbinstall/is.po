@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: is\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "Loka að aðgerð lokinni"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "Glugginn lokast þegar núverandi pakkaaðgerð lýkur."
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "Uppsetningarvilla"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%s: %.0f%%"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "Set upp"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "Sæki"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "Ekki tókst að uppfæra pakkalistana."
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "Uppsetning pakkanna mistókst."
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "Ekki tókst að ræsa %s: %s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "Uppfæri pakkalista…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "Undirbý uppsetningu…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "Bíddu augnablik…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "Notkun: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "Stjórnandaréttindi þarf til að setja upp pakka."
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "Uppsetning hugbúnaðar"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "Sæki og set upp %s…"

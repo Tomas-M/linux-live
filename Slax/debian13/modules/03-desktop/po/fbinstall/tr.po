@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: tr\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "İşlem bitince kapat"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "Geçerli paket işlemi tamamlandığında bu pencere kapanacak."
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "Kurulum hatası"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%1$s: %%%2$.0f"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "Kuruluyor"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "İndiriliyor"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "Paket listeleri güncellenemedi."
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "Paket kurulumu başarısız oldu."
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "%s başlatılamadı: %s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "Paket listeleri güncelleniyor…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "Kurulum hazırlanıyor…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "Lütfen bekleyin…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "Kullanım: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "Paket kurmak için yönetici yetkileri gerekir."
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "Yazılım kurulumu"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "%s indiriliyor ve kuruluyor…"

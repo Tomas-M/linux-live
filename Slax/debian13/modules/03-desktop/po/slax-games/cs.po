@@ -1,0 +1,260 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-games\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: games/arcade.c:6
+msgid "Games"
+msgstr "Hry"
+
+#: games/arcade.c:177
+msgid "Paused"
+msgstr "Pauza"
+
+#: games/arcade.c:177
+msgid "Resume with Space or Esc."
+msgstr "Pokračujte mezerníkem nebo Esc."
+
+#: games/arcade.c:177 games/arcade.c:254
+msgid "Resume"
+msgstr "Pokračovat"
+
+#: games/arcade.c:180
+msgid "Stage cleared"
+msgstr "Úroveň dokončena"
+
+#: games/arcade.c:181
+msgid "Your score carries forward to the next stage."
+msgstr "Skóre se přenese do další úrovně."
+
+#: games/arcade.c:182
+msgid "Continue"
+msgstr "Pokračovat"
+
+#: games/arcade.c:186
+msgid "Game over"
+msgstr "Konec hry"
+
+#: games/arcade.c:187
+msgid "Start a new run to beat your best score."
+msgstr "Zkuste v nové hře překonat svůj rekord."
+
+#: games/arcade.c:188
+msgid "Play again"
+msgstr "Hrát znovu"
+
+#: games/arcade.c:225
+msgid "Unmute (M)"
+msgstr "Zapnout zvuk (M)"
+
+#: games/arcade.c:225
+msgid "Mute (M)"
+msgstr "Ztlumit zvuk (M)"
+
+#: games/arcade.c:226
+msgid "Games (G)"
+msgstr "Hry (G)"
+
+#: games/arcade.c:239
+msgid "Score"
+msgstr "Skóre"
+
+#: games/arcade.c:241
+msgid "Best"
+msgstr "Rekord"
+
+#: games/arcade.c:251
+msgid "Controls"
+msgstr "Ovládání"
+
+#: games/arcade.c:253
+msgid "Esc: pause  ·  R: new game"
+msgstr "Esc: pauza  ·  R: nová hra"
+
+#: games/arcade.c:254
+msgid "Pause"
+msgstr "Pauza"
+
+#: games/arcade.c:256
+msgid "New game"
+msgstr "Nová hra"
+
+#: games/arcade.c:603
+msgid "Choose a game"
+msgstr "Vyberte hru"
+
+#: games/arcade.c:712
+msgid "Usage: slax-games [GAME]\n"
+msgstr "Použití: slax-games [GAME]\n"
+
+#: games/breaker.c:340 games/relay.c:521
+msgid "Lives"
+msgstr "Životy"
+
+#: games/breaker.c:342
+msgid "Column pulse"
+msgstr "Pulz na sloupec"
+
+#: games/breaker.c:343
+msgid "Ready"
+msgstr "Připraven"
+
+#: games/breaker.c:345
+msgid "Floor shield active"
+msgstr "Spodní štít je aktivní"
+
+#: games/breaker.c:345
+msgid "Wide paddle active"
+msgstr "Pálka je rozšířená"
+
+#: games/breaker.c:345
+msgid "Chain"
+msgstr "Série"
+
+#: games/breaker.c:368
+msgid "Pulse Breaker"
+msgstr "Pulse Breaker"
+
+#: games/breaker.c:368
+msgid "Wave"
+msgstr "Vlna"
+
+#: games/breaker.c:369
+msgid "Break blocks, catch boosts and fire a charged pulse."
+msgstr "Rozbíjejte bloky, chytejte bonusy a odpalte nabitý pulz."
+
+#: games/breaker.c:370
+msgid "Mouse / ← →   Move paddle\nSpace / click   Serve\nX   Fire charged pulse\n+  Wide    2  Split    S  Shield"
+msgstr "Myš / ← →   Pohyb pálky\nMezerník / klik   Odpálit míček\nX   Odpálit nabitý pulz\n+  Šířka   2  Dva míčky   S  Štít"
+
+#: games/circuit.c:367
+msgid "Held piece"
+msgstr "Odložený dílek"
+
+#: games/circuit.c:370
+msgid "Used this turn"
+msgstr "Použito v tomto tahu"
+
+#: games/circuit.c:370
+msgid "Click or press C"
+msgstr "Klik nebo C"
+
+#: games/circuit.c:373
+msgid "Next pieces"
+msgstr "Další dílky"
+
+#: games/circuit.c:386
+msgid "Rows cleared"
+msgstr "Vymazané řady"
+
+#: games/circuit.c:391
+msgid "Overload"
+msgstr "Přetížení"
+
+#: games/circuit.c:392
+msgid "Click / X"
+msgstr "Klik / X"
+
+#: games/circuit.c:394
+msgid "Clear streak"
+msgstr "Série vymazání"
+
+#: games/circuit.c:443
+msgid "Stack Circuit"
+msgstr "Stack Circuit"
+
+#: games/circuit.c:443
+msgid "Level"
+msgstr "Úroveň"
+
+#: games/circuit.c:444
+msgid "Fit falling pieces together and overload crowded rows."
+msgstr "Skládejte padající dílky a přetížením mažte zaplněné řady."
+
+#: games/circuit.c:445
+msgid "Mouse / ← →   Move\nRight click / ↑ / Z   Rotate\nLeft click / Space   Drop\nWheel down / ↓   Lower\nHeld piece / C   Hold\nOverload / X   Clear row"
+msgstr "Myš / ← →   Posun\nPravý klik / ↑ / Z   Otočit\nLevý klik / mezerník   Shodit\nKolečko dolů / ↓   Snížit\nOdložený dílek / C   Odložit\nPřetížení / X   Vymazat řadu"
+
+#: games/prism.c:391
+msgid "Moves left"
+msgstr "Zbývá tahů"
+
+#: games/prism.c:393
+msgid "Targets"
+msgstr "Cíle"
+
+#: games/prism.c:400
+#, c-format
+msgid "Cascade ×%u"
+msgstr "Kaskáda ×%u"
+
+#: games/prism.c:401
+msgid "Board reshuffled"
+msgstr "Hrací pole promícháno"
+
+#: games/prism.c:401
+msgid "H to show a hint"
+msgstr "H zobrazí nápovědu"
+
+#: games/prism.c:474
+msgid "Prism Shift"
+msgstr "Prism Shift"
+
+#: games/prism.c:474
+msgid "Stage"
+msgstr "Úroveň"
+
+#: games/prism.c:475
+msgid "Swap colorful prisms, build cascades and meet both targets."
+msgstr "Vyměňujte barevné hranoly, tvořte kaskády a splňte oba cíle."
+
+#: games/prism.c:476
+msgid "Click / drag   Swap prisms\nArrows   Move selection\nEnter   Select or swap\nH   Hint\n4 in a line   Beam\n5 in a line   Burst"
+msgstr "Klik / tažení   Vyměnit hranoly\nŠipky   Posun výběru\nEnter   Vybrat či vyměnit\nH   Nápověda\n4 v řadě   Paprsek\n5 v řadě   Výbuch"
+
+#: games/relay.c:514
+msgid "Relays found"
+msgstr "Nalezená relé"
+
+#: games/relay.c:514
+msgid "Exit unlocked"
+msgstr "Východ odemčen"
+
+#: games/relay.c:516
+msgid "Dash charge"
+msgstr "Nabití sprintu"
+
+#: games/relay.c:518
+#, c-format
+msgid "Surge %us"
+msgstr "Přepětí %u s"
+
+#: games/relay.c:519
+msgid "Surge"
+msgstr "Přepětí"
+
+#: games/relay.c:521
+msgid "Shield active"
+msgstr "Štít je aktivní"
+
+#: games/relay.c:593
+msgid "Maze Relay"
+msgstr "Maze Relay"
+
+#: games/relay.c:593
+msgid "Maze"
+msgstr "Bludiště"
+
+#: games/relay.c:594
+msgid "Find relays to unlock the exit. Use a surge to catch drones."
+msgstr "Najděte relé a odemkněte východ. Přepětí vám umožní chytat drony."
+
+#: games/relay.c:595
+msgid "Click   Move to target\nArrows / WASD   Steer\nSpace / right click   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones"
+msgstr "Klik   Jít na místo\nŠipky / WASD   Směr\nMezerník / pravý klik   Sprint\nZlatá   Relé\nModrá   Dobití\nZelená   Štít\nFialová   Pohlcování dronů"

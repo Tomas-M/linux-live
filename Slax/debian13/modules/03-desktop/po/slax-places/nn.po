@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: nn\n"
+"Language: nn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "I bruk av Slax. Kan ikkje avmonterast."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Filsystemet må kontrollerast"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Filsystemoperasjonen mislukkast."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Det oppgjevne monteringspunktet har ein ugyldig stig."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Monteringspunktet må vere ei mappe som systemet eig, utan symbolske lenkjer."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Filsystemet er ikkje lenger tilgjengeleg."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Filsystemet er endra eller kopla frå. Prøv om att."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Filsystemet kan ikkje endrast her."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Filsystemet er endra. Vent på den oppdaterte oppføringa og prøv om att."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Klarte ikkje å hugse den manuelle avmonteringa: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Klarte ikkje å låse filsystemet: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Klarte ikkje å montere den delte mappa: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Ugyldig førespurnad til filsystemet.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Filsystem (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Kontroll krevst"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Montert"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Ikkje montert"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Kontrollerer…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Monterer…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Avmonterer…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Stader"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Einingar"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Skylagring"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Bokmerke"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Andre stader"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Delte mapper"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Diskavtrykk"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Klarte ikkje å avmontere filsystemet"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Klarte ikkje å montere filsystemet"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Får ikkje tilgang til filsystemet"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Avmonter"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Monter"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Tilbake"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Fram"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Historikk"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Gå til overordna mappe"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Gå til denne staden"

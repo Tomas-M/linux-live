@@ -1,0 +1,990 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-status\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: fi\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-status.c:140
+msgid "Initial state"
+msgstr "Alkutila"
+
+#: slax-status.c:141
+msgid "Saved on restart"
+msgstr "Tallennettu uudelleenkäynnistyksessä"
+
+#: slax-status.c:294 slax-status.c:328
+msgid "The storage service returned an invalid reply."
+msgstr "Tallennuspalvelu antoi virheellisen vastauksen."
+
+#: slax-status.c:322
+msgid "The storage service closed the connection."
+msgstr "Tallennuspalvelu sulki yhteyden."
+
+#: slax-status.c:376
+msgid "The restart request could not be cancelled. Do not restart until the storage problem is resolved."
+msgstr "Uudelleenkäynnistyspyyntöä ei voitu perua. Käynnistä järjestelmä uudelleen vasta, kun tallennusongelma on ratkaistu."
+
+#: slax-status.c:376
+msgid "Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged."
+msgstr "Slaxia ei käynnistetty uudelleen. Pyydetty palautus peruttiin. Asetus ”Säilytä muutokset uudelleenkäynnistyksen jälkeen” on ennallaan."
+
+#: slax-status.c:378 slax-status.c:1389
+msgid "Cannot restart Slax"
+msgstr "Slaxia ei voi käynnistää uudelleen"
+
+#: slax-status.c:384
+msgid "Cannot check filesystem"
+msgstr "Tiedostojärjestelmää ei voi tarkistaa"
+
+#: slax-status.c:385
+msgid "The action could not be completed"
+msgstr "Toimintoa ei voitu suorittaa"
+
+#: slax-status.c:543 slax-status.c:724 slax-status.c:1259
+msgid "Loading…"
+msgstr "Ladataan…"
+
+#: slax-status.c:571 slax-status.c:574
+msgid "Keep changes after restart"
+msgstr "Säilytä muutokset uudelleenkäynnistyksen jälkeen"
+
+#: slax-status.c:592
+msgid "Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup."
+msgstr "Seuraavalla käynnistyskerralla Slax jatkaa siitä, mihin jäit, tämän istunnon muutoksilla."
+
+#: slax-status.c:593
+msgid "Next time Slax starts, it will return to the state it started from at the beginning of this session."
+msgstr "Seuraavalla käynnistyskerralla Slax palaa tilaan, jossa se oli tämän istunnon alussa."
+
+#: slax-status.c:594
+msgid "Changes stay in RAM until shutdown."
+msgstr "Muutokset pysyvät RAM-muistissa sammutukseen asti."
+
+#: slax-status.c:595 slax-statusd.c:933
+msgid "This run cannot change its save setting."
+msgstr "Tämän istunnon tallennusasetusta ei voi muuttaa."
+
+#: slax-status.c:688 slax-status.c:713 slax-status.c:1240 slax-status.c:1244
+#: slax-status.c:1611
+msgid "Slax Status"
+msgstr "Slaxin tila"
+
+#: slax-status.c:714
+msgid "Close popup"
+msgstr "Sulje ponnahdusikkuna"
+
+#: slax-status.c:716 slax-status.c:1167
+msgid "Running from"
+msgstr "Järjestelmä"
+
+#: slax-status.c:717 slax-status.c:1167 slax-status.c:1242
+msgid "Changes on"
+msgstr "Muutosten sijainti"
+
+#: slax-status.c:720 slax-status.c:745 slax-status.c:1254
+msgid "Check and repair…"
+msgstr "Tarkista ja korjaa…"
+
+#: slax-status.c:726
+msgid "Space used"
+msgstr "Käytetty tila"
+
+#: slax-status.c:734 slax-status.c:1155 slax-status.c:1175
+#: slax-status-ram.h:120
+msgid "Saved states"
+msgstr "Tallennetut tilat"
+
+#: slax-status.c:740 slax-status.c:1298
+msgid "Space is running low"
+msgstr "Tila on loppumassa"
+
+#: slax-status.c:740
+msgid "Dismiss notification"
+msgstr "Sulje ilmoitus"
+
+#: slax-status.c:746
+msgid "Review storage"
+msgstr "Tarkista tallennustila"
+
+#: slax-status.c:747
+msgid "Remind in 15 min"
+msgstr "Muistuta 15 min päästä"
+
+#: slax-status.c:932 slax-status.c:1185
+msgid "Go to now ↑"
+msgstr "Nykyiseen tilaan ↑"
+
+#: slax-status.c:934
+msgid "Saved states are available when changes are saved on a drive."
+msgstr "Tallennetut tilat ovat käytettävissä, kun muutokset tallennetaan levylle."
+
+#: slax-status.c:934 slax-status-ram.h:106 slax-status-ram.h:116
+msgid "Loading storage…"
+msgstr "Ladataan tallennustilan tietoja…"
+
+#: slax-status.c:935
+msgid "Loading saved states…"
+msgstr "Ladataan tallennettuja tiloja…"
+
+#: slax-status.c:968 slax-status.c:1021
+msgid "Current session"
+msgstr "Nykyinen istunto"
+
+#: slax-status.c:969 slax-status.c:1039
+msgid "Removed"
+msgstr "Poistettu"
+
+#: slax-status.c:969
+msgid "Latest saved state"
+msgstr "Viimeksi tallennettu tila"
+
+#: slax-status.c:970 slax-status.c:1038
+msgid "You are here"
+msgstr "Olet tässä"
+
+#: slax-status.c:1004
+msgid "This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from."
+msgstr "Tästä tilasta ei voi enää käynnistää Slaxia tai selata tallennettuja tiedostoja. Tila näkyy edelleen puussa, jotta myöhempien tilojen alkuperä selviää."
+
+#: slax-status.c:1006
+msgid "Restore"
+msgstr "Palauta"
+
+#: slax-status.c:1007 slax-status.c:1060
+msgid "Rename"
+msgstr "Nimeä uudelleen"
+
+#: slax-status.c:1008 slax-status.c:1059
+msgid "Delete"
+msgstr "Poista"
+
+#: slax-status.c:1009
+msgid "Open files"
+msgstr "Avaa tiedostot"
+
+#: slax-status.c:1012
+msgid "Save a named state…"
+msgstr "Tallenna tila nimellä…"
+
+#: slax-status.c:1013
+msgid "Return to this state later, even after making more changes."
+msgstr "Voit palata tähän tilaan myös myöhempien muutosten jälkeen."
+
+#: slax-status.c:1016
+msgid "Started from a removed saved state."
+msgstr "Käynnistetty poistetusta tilasta."
+
+#: slax-status.c:1039
+msgid "Saved state"
+msgstr "Tallennettu tila"
+
+#: slax-status.c:1042
+msgid "Current changes"
+msgstr "Nykyiset muutokset"
+
+#: slax-status.c:1046
+msgid "Kept until you delete it"
+msgstr "Säilyy, kunnes poistat sen"
+
+#: slax-status.c:1047
+msgid "Start with Slax’s original apps, settings and files. Other saved states stay available."
+msgstr "Käynnistä Slax alkuperäisillä sovelluksilla, asetuksilla ja tiedostoilla. Muut tallennetut tilat säilyvät käytettävissä."
+
+#: slax-status.c:1048
+msgid "Saved automatically"
+msgstr "Tallennettu automaattisesti"
+
+#: slax-status.c:1059
+msgid "Deleting…"
+msgstr "Poistetaan…"
+
+#: slax-status.c:1060
+msgid "Renaming…"
+msgstr "Nimetään uudelleen…"
+
+#: slax-status.c:1182
+msgid "Show removed states"
+msgstr "Näytä poistetut tilat"
+
+#: slax-status.c:1240
+msgid "Temporary run"
+msgstr "Tilapäinen istunto"
+
+#: slax-status.c:1241
+msgid "Saving changes"
+msgstr "Muutokset tallennetaan"
+
+#: slax-status.c:1241
+msgid "Changes will be discarded"
+msgstr "Muutokset hylätään"
+
+#: slax-status.c:1242
+msgid "Changes in"
+msgstr "Muutokset kohteessa"
+
+#: slax-status.c:1247
+msgid "The previous run ended unexpectedly"
+msgstr "Edellinen istunto päättyi odottamatta"
+
+#: slax-status.c:1247
+msgid "Saved changes were not closed properly"
+msgstr "Tallennettuja muutoksia ei suljettu oikein"
+
+#: slax-status.c:1248
+msgid "A drive could not be mounted"
+msgstr "Levyä ei voitu liittää"
+
+#: slax-status.c:1248
+msgid "Slax could not mount the filesystem"
+msgstr "Slax ei voinut liittää tiedostojärjestelmää"
+
+#: slax-status.c:1249
+msgid "A filesystem needs checking"
+msgstr "Tiedostojärjestelmä on tarkistettava"
+
+#: slax-status.c:1249
+msgid "The filesystem reports pending recovery or errors"
+msgstr "Tiedostojärjestelmä ilmoittaa virheistä tai odottavasta palautuksesta"
+
+#: slax-status.c:1252 slax-status-repair-ui.h:160 slax-status-repair-ui.h:218
+msgid "Check and repair"
+msgstr "Tarkista ja korjaa"
+
+#: slax-status.c:1252
+msgid "How to check"
+msgstr "Tarkistusohjeet"
+
+#: slax-status.c:1254
+msgid "How to check…"
+msgstr "Tarkistusohjeet…"
+
+#: slax-status.c:1272
+#, c-format
+msgid "%s available"
+msgstr "Vapaana %s"
+
+#: slax-status.c:1280 slax-status.c:1283
+msgid "Working…"
+msgstr "Käsitellään…"
+
+#: slax-status.c:1280
+msgid "Storage service unavailable"
+msgstr "Tallennuspalvelu ei ole käytettävissä"
+
+#: slax-status.c:1280
+msgid "Storage is read-only"
+msgstr "Tallennustila on vain luku -tilassa"
+
+#: slax-status.c:1280 slax-status.c:1309
+msgid "Storage needs attention"
+msgstr "Tallennustila on tarkistettava"
+
+#: slax-status.c:1280
+msgid "Alerts snoozed · 15 min"
+msgstr "Ilmoitukset siirretty 15 min"
+
+#: slax-status.c:1281 slax-status.c:1283
+msgid "Checking filesystem…"
+msgstr "Tiedostojärjestelmää tarkistetaan…"
+
+#: slax-status.c:1284
+msgid "Preparing restart…"
+msgstr "Valmistellaan uudelleenkäynnistystä…"
+
+#: slax-status.c:1284 slax-status-ram.h:104
+msgid "Restarting…"
+msgstr "Käynnistetään uudelleen…"
+
+#: slax-status.c:1291
+#, c-format
+msgid "Slax Status · %s · %s available"
+msgstr "Slaxin tila · %s · vapaana %s"
+
+#: slax-status.c:1304
+#, c-format
+msgid "%s (%s%s%s). Changes are in RAM. %s"
+msgstr "%s (%s%s%s). Muutokset ovat RAM-muistissa. %s"
+
+#: slax-status.c:1304
+msgid "Check and repair the filesystem before restarting."
+msgstr "Tarkista ja korjaa tiedostojärjestelmä ennen uudelleenkäynnistystä."
+
+#: slax-status.c:1306
+msgid "Available memory is low"
+msgstr "Vähän vapaata muistia"
+
+#: slax-status.c:1306
+#, c-format
+msgid "About %s of RAM is available. Save important files to a drive and close unused applications."
+msgstr "Vapaata RAM-muistia on noin %s. Tallenna tärkeät tiedostot levylle ja sulje käyttämättömät sovellukset."
+
+#: slax-status.c:1307
+msgid "Changes cannot be saved"
+msgstr "Muutoksia ei voi tallentaa"
+
+#: slax-status.c:1307
+msgid "The changes drive became read-only. Save important files to another writable drive and check the storage device."
+msgstr "Muutosten levy on muuttunut vain luku -tilaan. Tallenna tärkeät tiedostot toiselle levylle, jolle voi kirjoittaa, ja tarkista tallennuslaite."
+
+#: slax-status.c:1308
+msgid "Storage status is unavailable"
+msgstr "Tallennustilan tila ei ole käytettävissä"
+
+#: slax-status.c:1308
+msgid "The storage service could not be reached. Open Slax Status to review the error."
+msgstr "Tallennuspalveluun ei saatu yhteyttä. Avaa Slaxin tila nähdäksesi virheen."
+
+#: slax-status.c:1310
+#, c-format
+msgid "About %s is available for changes. Free drive space or remove unneeded saved states."
+msgstr "Muutoksille on vapaana noin %s. Vapauta levytilaa tai poista tarpeettomat tallennetut tilat."
+
+#: slax-status.c:1337 slax-status.c:1368 slax-status.c:1438
+#: slax-status-ram.h:157 slax-status-repair-ui.h:108
+#: slax-status-repair-ui.h:161 slax-status-repair-ui.h:218
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: slax-status.c:1346
+msgid "Save this run’s changes as another saved state before restarting. You can restore them later."
+msgstr "Tallenna tämän istunnon muutokset omaksi tilakseen ennen uudelleenkäynnistystä. Voit palauttaa ne myöhemmin."
+
+#: slax-status.c:1347
+msgid "Discard this run’s changes when restarting. Previously saved states will remain available."
+msgstr "Hylkää tämän istunnon muutokset uudelleenkäynnistyksessä. Aiemmin tallennetut tilat säilyvät."
+
+#: slax-status.c:1353
+msgid "Start fresh?"
+msgstr "Aloitetaanko alkutilasta?"
+
+#: slax-status.c:1353
+#, c-format
+msgid "Restore “%s”?"
+msgstr "Palautetaanko ”%s”?"
+
+#: slax-status.c:1355
+msgid "Start fresh"
+msgstr "Aloita alkutilasta"
+
+#: slax-status.c:1355
+msgid "Restore saved state"
+msgstr "Palauta tallennettu tila"
+
+#: slax-status.c:1356
+msgid "Slax will restart with its original programs, settings and files. Existing saved states will stay available."
+msgstr "Slax käynnistyy uudelleen alkuperäisillä ohjelmilla, asetuksilla ja tiedostoilla. Olemassa olevat tallennetut tilat säilyvät."
+
+#: slax-status.c:1357
+msgid "Slax will restart with the installed programs, settings and files from this saved state."
+msgstr "Slax käynnistyy uudelleen tämän tilan asennetuilla ohjelmilla, asetuksilla ja tiedostoilla."
+
+#: slax-status.c:1358
+#, c-format
+msgid "%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work."
+msgstr "%s\n\nTallenna asiakirjat ensin. Tallennettu tila ei sisällä avoimia ikkunoita eikä tallentamatonta työtä."
+
+#: slax-status.c:1368
+msgid "Start fresh and restart"
+msgstr "Käynnistä uudelleen alkutilaan"
+
+#: slax-status.c:1368
+msgid "Restore and restart"
+msgstr "Palauta ja käynnistä uudelleen"
+
+#: slax-status.c:1388
+#, c-format
+msgid "%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start."
+msgstr "%s\n\nTämä istunto on edelleen RAM-muistissa eikä sitä siirretä. Valmiit levyn asetukset tulevat voimaan seuraavalla käynnistyskerralla."
+
+#: slax-status.c:1401
+msgid "Save your open documents and try Restart from the desktop menu."
+msgstr "Tallenna avoimet asiakirjat ja yritä käynnistää uudelleen työpöydän valikosta."
+
+#: slax-status.c:1417
+msgid "Enter a name for this saved state."
+msgstr "Anna tallennettavalle tilalle nimi."
+
+#: slax-status.c:1418
+msgid "Use a shorter name (at most 250 UTF-8 bytes)."
+msgstr "Valitse lyhyempi nimi (enintään 250 UTF-8-tavua)."
+
+#: slax-status.c:1419
+msgid "This prefix is reserved for Slax’s automatically saved states."
+msgstr "Tämä etuliite on varattu Slaxin automaattisesti tallentamille tiloille."
+
+#: slax-status.c:1420
+msgid "Do not end the name with a dot or space."
+msgstr "Nimi ei saa päättyä pisteeseen tai välilyöntiin."
+
+#: slax-status.c:1424
+msgid "Do not use control characters, path separators or < > : \" | ? *."
+msgstr "Älä käytä ohjausmerkkejä, polun erottimia tai merkkejä < > : \" | ? *."
+
+#: slax-status.c:1427
+msgid "A saved state with this name already exists."
+msgstr "Samanniminen tallennettu tila on jo olemassa."
+
+#: slax-status.c:1436
+msgid "Rename saved state"
+msgstr "Nimeä tallennettu tila uudelleen"
+
+#: slax-status.c:1436
+msgid "Save a named state"
+msgstr "Tallenna tila nimellä"
+
+#: slax-status.c:1441
+msgid "Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included."
+msgstr "Tallenna asennetut ohjelmat, asetukset ja tallennetut tiedostot, jotta voit palauttaa ne myöhemmin. Avoimia ikkunoita ja tallentamatonta työtä ei tallenneta."
+
+#: slax-status.c:1442
+msgid "Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off."
+msgstr "Tallenna asennetut ohjelmat, asetukset ja tallennetut tiedostot. Avoimia ikkunoita ja tallentamatonta työtä ei tallenneta. Tila säilytetään, vaikka ”Säilytä muutokset uudelleenkäynnistyksen jälkeen” ei olisi käytössä."
+
+#: slax-status.c:1443
+msgid "Give this saved state a name you will recognize."
+msgstr "Anna tilalle nimi, jonka tunnistat myöhemmin."
+
+#: slax-status.c:1444
+msgid "Give this automatically saved state a name to keep it until you choose to delete it."
+msgstr "Nimeä automaattisesti tallennettu tila, niin se säilyy, kunnes poistat sen itse."
+
+#: slax-status.c:1445
+msgid "Name"
+msgstr "Nimi"
+
+#: slax-status.c:1446
+msgid "e.g. Before upgrade"
+msgstr "Esim. Ennen päivitystä"
+
+#: slax-status.c:1490
+#, c-format
+msgid "Cannot start the file manager: %s\n"
+msgstr "Tiedostonhallintaa ei voitu käynnistää: %s\n"
+
+#: slax-status.c:1501
+msgid "The file manager stopped unexpectedly."
+msgstr "Tiedostonhallinta sulkeutui odottamatta."
+
+#: slax-status.c:1503 slax-status.c:1570
+msgid "Cannot open saved state files"
+msgstr "Tallennetun tilan tiedostoja ei voi avata"
+
+#: slax-status.c:1554
+#, c-format
+msgid "Delete “%s”?"
+msgstr "Poistetaanko ”%s”?"
+
+#: slax-status.c:1555
+msgid "You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept."
+msgstr "Tästä tilasta ei voi enää käynnistää Slaxia eikä avata sen tiedostoja. Asennetut ohjelmat, asetukset, tallennetut tiedostot ja muut tallennetut tilat säilyvät."
+
+#: slax-status.c:1556
+msgid "Delete saved state"
+msgstr "Poista tallennettu tila"
+
+#: slax-status.c:1698
+msgid "Usage: slax-status [--manage | --check PLACE_ID]\n"
+msgstr "Käyttö: slax-status [--manage | --check PLACE_ID]\n"
+
+#: slax-statusd.c:67 slax-statusd.c:1165
+msgid "The storage operation failed."
+msgstr "Tallennustoiminto epäonnistui."
+
+#: slax-statusd.c:88
+msgid "Expected a JSON object."
+msgstr "Odotettiin JSON-objektia."
+
+#: slax-statusd.c:90
+msgid "The storage report is too large."
+msgstr "Tallennustilan raportti on liian suuri."
+
+#: slax-statusd.c:121
+msgid "Invalid storage metadata."
+msgstr "Tallennustilan metatiedot ovat virheelliset."
+
+#: slax-statusd.c:131
+msgid "Could not read storage metadata."
+msgstr "Tallennustilan metatietoja ei voitu lukea."
+
+#: slax-statusd.c:196
+msgid "Use a name of at most 250 UTF-8 bytes."
+msgstr "Nimi saa olla enintään 250 UTF-8-tavua."
+
+#: slax-statusd.c:198
+msgid "Names cannot contain control characters."
+msgstr "Nimissä ei saa olla ohjausmerkkejä."
+
+#: slax-statusd.c:201
+msgid "Choose a saved state name without reserved prefixes, path punctuation or a final dot or space."
+msgstr "Valitse nimi, jossa ei ole varattua etuliitettä tai polun merkkejä ja joka ei pääty pisteeseen tai välilyöntiin."
+
+#: slax-statusd.c:304
+msgid "The running changes storage is unavailable."
+msgstr "Nykyisten muutosten tallennustila ei ole käytettävissä."
+
+#: slax-statusd.c:310
+msgid "The store drive changed or was disconnected."
+msgstr "Tallennuslevy on vaihtunut tai irrotettu."
+
+#: slax-statusd.c:317
+msgid "The store drive was replaced."
+msgstr "Tallennuslevy on vaihdettu."
+
+#: slax-statusd.c:320
+msgid "The store drive is read-only."
+msgstr "Tallennuslevy on vain luku -tilassa."
+
+#: slax-statusd.c:474
+msgid "The storage metadata is not a regular file."
+msgstr "Tallennustilan metatiedot eivät ole tavallisessa tiedostossa."
+
+#: slax-statusd.c:524
+msgid "The running changes filesystem is no longer mounted."
+msgstr "Nykyisten muutosten tiedostojärjestelmä ei ole enää liitettynä."
+
+#: slax-statusd.c:583
+msgid "Live system"
+msgstr "Live-järjestelmä"
+
+#: slax-statusd.c:615
+msgid "Check this filesystem before enabling saved changes"
+msgstr "Tarkista tiedostojärjestelmä ennen muutosten tallennuksen käyttöönottoa"
+
+#: slax-statusd.c:617
+msgid "This filesystem has no stable UUID"
+msgstr "Tällä tiedostojärjestelmällä ei ole pysyvää UUID-tunnistetta"
+
+#: slax-statusd.c:621
+msgid "This filesystem is not supported for saved changes"
+msgstr "Tämä tiedostojärjestelmä ei tue muutosten tallennusta"
+
+#: slax-statusd.c:622
+msgid "No space available"
+msgstr "Ei vapaata tilaa"
+
+#: slax-statusd.c:640
+msgid "Mount the filesystem root to use this drive"
+msgstr "Liitä tiedostojärjestelmän juuri, jos haluat käyttää tätä levyä"
+
+#: slax-statusd.c:685 slax-statusd.c:954 slax-statusd.c:1018
+msgid "The current run save policy could not be read."
+msgstr "Nykyisen istunnon tallennusasetusta ei voitu lukea."
+
+#: slax-statusd.c:697
+msgid "The changes storage cannot control automatically saved states."
+msgstr "Muutosten tallennustila ei voi hallita automaattisesti tallennettuja tiloja."
+
+#: slax-statusd.c:787
+msgid "The Slax system modules for this saved-state view are unavailable."
+msgstr "Tilan näyttämiseen tarvittavat Slaxin järjestelmämoduulit eivät ole käytettävissä."
+
+#: slax-statusd.c:806
+msgid "Invalid saved state identity."
+msgstr "Virheellinen tallennetun tilan tunniste."
+
+#: slax-statusd.c:808
+msgid "The file browser is no longer running."
+msgstr "Tiedostonhallinta ei ole enää käynnissä."
+
+#: slax-statusd.c:810 slax-statusd.c:969 slax-statusd.c:1014
+msgid "The saved state is no longer available."
+msgstr "Tallennettu tila ei ole enää käytettävissä."
+
+#: slax-statusd.c:811
+msgid "Files from this saved state are already open."
+msgstr "Tämän tilan tiedostot ovat jo auki."
+
+#: slax-statusd.c:880
+msgid "Close applications using saved-state files and try again. Slax has not restarted."
+msgstr "Sulje tallennettujen tilojen tiedostoja käyttävät sovellukset ja yritä uudelleen. Slaxia ei ole käynnistetty uudelleen."
+
+#: slax-statusd.c:985 slax-statusd.c:1030
+msgid "The restore request could not be cancelled."
+msgstr "Palautuspyyntöä ei voitu perua."
+
+#: slax-statusd.c:1009 slax-statusd.c:1061
+msgid "Invalid restore request."
+msgstr "Virheellinen palautuspyyntö."
+
+#: slax-statusd.c:1010
+msgid "Choose whether to save this run."
+msgstr "Valitse, tallennetaanko nykyinen istunto."
+
+#: slax-statusd.c:1037
+msgid "The previous save setting could not be restored."
+msgstr "Edellistä tallennusasetusta ei voitu palauttaa."
+
+#: slax-statusd.c:1049
+msgid "Missing operation."
+msgstr "Toimintoa ei määritetty."
+
+#: slax-statusd.c:1052
+msgid "Invalid filesystem identity."
+msgstr "Virheellinen tiedostojärjestelmän tunniste."
+
+#: slax-statusd.c:1065
+msgid "Slax is preparing to restart."
+msgstr "Slax valmistautuu käynnistymään uudelleen."
+
+#: slax-statusd.c:1077
+msgid "Missing save setting."
+msgstr "Tallennusasetus puuttuu."
+
+#: slax-statusd.c:1090
+msgid "This saved state cannot be renamed."
+msgstr "Tätä tallennettua tilaa ei voi nimetä uudelleen."
+
+#: slax-statusd.c:1107
+msgid "This saved state is unavailable, protected or still in use."
+msgstr "Tila ei ole saatavilla, se on suojattu tai käytössä."
+
+#: slax-statusd.c:1121
+msgid "Unknown operation."
+msgstr "Tuntematon toiminto."
+
+#: slax-statusd.c:1149
+msgid "The request is too large."
+msgstr "Pyyntö on liian suuri."
+
+#: slax-status-check.h:31
+msgid "Slax Status is not running.\n"
+msgstr "Slaxin tila ei ole käynnissä.\n"
+
+#: slax-status-check.h:46
+msgid "Slax Status closed before the filesystem check completed.\n"
+msgstr "Slaxin tila sulkeutui ennen tiedostojärjestelmän tarkistuksen päättymistä.\n"
+
+#: slax-status-check.h:50
+#, c-format
+msgid "Cannot mount the checked filesystem: %s\n"
+msgstr "Tarkistettua tiedostojärjestelmää ei voitu liittää: %s\n"
+
+#: slax-status-history.h:85
+msgid "The saved-state history is incomplete or inconsistent."
+msgstr "Tallennettujen tilojen historia on puutteellinen tai ristiriitainen."
+
+#: slax-status-ram.h:92
+#, c-format
+msgid "%s · %s · %s free"
+msgstr "%s · %s · %s vapaana"
+
+#: slax-status-ram.h:99 slax-status-ram.h:146
+msgid "Loading mounted drives…"
+msgstr "Ladataan liitetyt levyt…"
+
+#: slax-status-ram.h:99
+msgid "No mounted drives found. Mount a writable drive, then click Refresh."
+msgstr "Liitettyjä levyjä ei löytynyt. Liitä levy, jolle voi kirjoittaa, ja napsauta Päivitä."
+
+#: slax-status-ram.h:103 slax-status-ram.h:148
+msgid "Enable and restart…"
+msgstr "Ota käyttöön ja käynnistä uudelleen…"
+
+#: slax-status-ram.h:104
+msgid "Preparing…"
+msgstr "Valmistellaan…"
+
+#: slax-status-ram.h:106
+msgid "This run keeps changes in RAM"
+msgstr "Istunnon muutokset pysyvät RAM-muistissa"
+
+#: slax-status-ram.h:120
+msgid "Saving starts with your next run"
+msgstr "Tallennus alkaa seuraavasta istunnosta"
+
+#: slax-status-ram.h:120
+msgid "Enable saving on a drive, then restart Slax. Your next run can keep apps, settings and files between restarts."
+msgstr "Ota levylle tallentaminen käyttöön ja käynnistä Slax uudelleen. Seuraavasta istunnosta alkaen sovellukset, asetukset ja tiedostot voidaan säilyttää uudelleenkäynnistysten yli."
+
+#: slax-status-ram.h:120
+msgid "In those future runs, you can also save a working state and return to it later."
+msgstr "Voit myös tallentaa työtilan tulevissa istunnoissa ja palata siihen myöhemmin."
+
+#: slax-status-ram.h:120
+msgid "Open windows and unsaved work are not included."
+msgstr "Avoimia ikkunoita ja tallentamatonta työtä ei tallenneta."
+
+#: slax-status-ram.h:132
+msgid "This RAM run cannot be saved."
+msgstr "Nykyistä RAM-istuntoa ei voi tallentaa."
+
+#: slax-status-ram.h:133
+msgid "Its changes will not be transferred to the selected drive. Copy important files to a drive before restarting."
+msgstr "Muutoksia ei siirretä valitulle levylle. Kopioi tärkeät tiedostot levylle ennen uudelleenkäynnistystä."
+
+#: slax-status-ram.h:138
+msgid "Choose a drive"
+msgstr "Valitse levy"
+
+#: slax-status-ram.h:139
+msgid "The selected drive will store changes from future Slax runs."
+msgstr "Valitulle levylle tallennetaan tulevien Slax-istuntojen muutokset."
+
+#: slax-status-ram.h:140
+msgid "Mounted drives"
+msgstr "Liitetyt levyt"
+
+#: slax-status-ram.h:141
+msgid "Refresh"
+msgstr "Päivitä"
+
+#: slax-status-ram.h:157
+msgid "Enable saving"
+msgstr "Ota tallennus käyttöön"
+
+#: slax-status-ram.h:157
+msgid "Enable and restart"
+msgstr "Ota käyttöön ja käynnistä uudelleen"
+
+#: slax-status-ram.h:161
+msgid "Enable saving for future runs?"
+msgstr "Otetaanko tallennus käyttöön tuleville istunnoille?"
+
+#: slax-status-ram.h:163
+#, c-format
+msgid "After restarting, Slax will save changes on <b>%s</b>."
+msgstr "Uudelleenkäynnistyksen jälkeen Slax tallentaa muutokset kohteeseen <b>%s</b>."
+
+#: slax-status-ram.h:166
+msgid "This RAM run will be discarded."
+msgstr "Tämä RAM-istunto hylätään."
+
+#: slax-status-ram.h:167
+msgid "It will not be saved or transferred. Copy important files to a drive before restarting."
+msgstr "Istuntoa ei tallenneta eikä siirretä. Kopioi tärkeät tiedostot levylle ennen uudelleenkäynnistystä."
+
+#: slax-status-repair-ui.h:76
+msgid "Btrfs check found a problem"
+msgstr "Btrfs-tarkistus löysi ongelman"
+
+#: slax-status-repair-ui.h:77
+msgid "The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair."
+msgstr "Pelkkään lukuun perustuva tarkistus ei valmistunut onnistuneesti. Tiedostojärjestelmä pysyy estettynä. Tutustu tietoihin ennen korjausyritystä."
+
+#: slax-status-repair-ui.h:78
+msgid "Attempt Btrfs repair…"
+msgstr "Yritä korjata Btrfs…"
+
+#: slax-status-repair-ui.h:78 slax-status-repair-ui.h:251
+#: slax-status-repair-ui.h:270
+msgid "Close"
+msgstr "Sulje"
+
+#: slax-status-repair-ui.h:84
+msgid "Could not restart Slax"
+msgstr "Slaxia ei voitu käynnistää uudelleen"
+
+#: slax-status-repair-ui.h:85
+#, c-format
+msgid "%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first."
+msgstr "%s%sTallennettujen muutosten levy (%s) on jälleen käytettävissä. Käynnistä Slax uudelleen, jotta voit jatkaa levylle tallennetuilla muutoksilla.\n\nSlax käynnisti tämän istunnon RAM-muistissa, koska levy piti tarkistaa. Tilapäisen istunnon muutokset katoavat, kun järjestelmä käynnistetään uudelleen tai sammutetaan. Kopioi säilytettävät tiedostot ensin levylle."
+
+#: slax-status-repair-ui.h:88
+msgid "Restart Slax"
+msgstr "Käynnistä Slax uudelleen"
+
+#: slax-status-repair-ui.h:88
+msgid "Continue in RAM"
+msgstr "Jatka RAM-muistissa"
+
+#: slax-status-repair-ui.h:106
+msgid "Attempt Btrfs repair?"
+msgstr "Yritetäänkö Btrfs:n korjausta?"
+
+#: slax-status-repair-ui.h:107
+msgid "A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed."
+msgstr "Työkaluvirhe tai siirräntävirhe ei välttämättä tarkoita tiedostojärjestelmän vaurioitumista. Btrfs:n korjaus voi aiheuttaa lisää vaurioita ja tietojen pysyvän menetyksen. Varmuuskopioi tärkeät tiedot ennen jatkamista. Asiantuntijan apu on suositeltavaa. Tiedostojärjestelmä pysyy estettynä, kunnes korjaus ja lopullinen tarkistus kirjoittamatta ovat molemmat onnistuneet."
+
+#: slax-status-repair-ui.h:108
+msgid "Attempt repair"
+msgstr "Yritä korjausta"
+
+#: slax-status-repair-ui.h:113
+msgid "Restarting Slax…"
+msgstr "Slax käynnistyy uudelleen…"
+
+#: slax-status-repair-ui.h:129
+msgid "Hide details"
+msgstr "Piilota tiedot"
+
+#: slax-status-repair-ui.h:129 slax-status-repair-ui.h:148
+msgid "Show details"
+msgstr "Näytä tiedot"
+
+#: slax-status-repair-ui.h:137
+msgid "Filesystem check and repair"
+msgstr "Tiedostojärjestelmän tarkistus ja korjaus"
+
+#: slax-status-repair-ui.h:159
+msgid "Full report: /run/slax-status/fsck.log"
+msgstr "Koko raportti: /run/slax-status/fsck.log"
+
+#: slax-status-repair-ui.h:171
+msgid "Repairing"
+msgstr "Korjataan"
+
+#: slax-status-repair-ui.h:171
+msgid "Checking"
+msgstr "Tarkistetaan"
+
+#: slax-status-repair-ui.h:173
+msgid "Keep the drive connected until the check finishes."
+msgstr "Pidä levy kytkettynä tarkistuksen loppuun asti."
+
+#: slax-status-repair-ui.h:201
+msgid "Filesystem check"
+msgstr "Tiedostojärjestelmän tarkistus"
+
+#: slax-status-repair-ui.h:206
+#, c-format
+msgid "Check and repair %s?"
+msgstr "Tarkistetaanko ja korjataanko %s?"
+
+#: slax-status-repair-ui.h:210
+msgid "Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair."
+msgstr "Slax tarkistaa Btrfs:n kirjoittamatta levylle. Jos virheitä ilmoitetaan, tarkista loki ennen päätöstä korjausyrityksestä."
+
+#: slax-status-repair-ui.h:211
+msgid "Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files."
+msgstr "Slax tarkistaa tiedostojärjestelmän ja korjaa virheet, jotka voi turvallisesti korjata. Korjaus voi palauttaa tai lyhentää vaurioituneita tiedostoja."
+
+#: slax-status-repair-ui.h:213
+msgid "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
+msgstr "Sulje levyä käyttävät tiedostot ja päätteet, jotta Slax voi irrottaa levyn. Nykyinen istunto pysyy RAM-muistissa."
+
+#: slax-status-repair-ui.h:214
+msgid "The drive must remain unmounted during the check."
+msgstr "Levy on pidettävä irrotettuna tarkistuksen ajan."
+
+#: slax-status-repair-ui.h:249
+msgid "Filesystem check failed"
+msgstr "Tiedostojärjestelmän tarkistus epäonnistui"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check succeeded"
+msgstr "Levyn tarkistus onnistui"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check and repair succeeded"
+msgstr "Levyn tarkistus ja korjaus onnistuivat"
+
+#: slax-status-repair-ui.h:269
+msgid "The drive is ready to use again. You can open it in File Manager."
+msgstr "Levy on taas käyttövalmis. Voit avata sen tiedostonhallinnassa."
+
+#: slax-status-repair.h:18
+msgid "Slax could not identify the filesystem safely. Check the drive from another system."
+msgstr "Slax ei voinut tunnistaa tiedostojärjestelmää varmasti. Tarkista levy toisessa järjestelmässä."
+
+#: slax-status-repair.h:19
+msgid "Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it."
+msgstr "Kytke levy Windowsiin ja tarkista se Windowsin virheentarkistuksella tai chkdsk:lla ennen liittämistä."
+
+#: slax-status-repair.h:20
+msgid "Automatic repair is not available for this filesystem."
+msgstr "Tätä tiedostojärjestelmää ei voi korjata automaattisesti."
+
+#: slax-status-repair.h:79
+msgid "This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again."
+msgstr "Tiedostojärjestelmä on muuttunut, liitetty tai ei enää tarvitse tarkistusta. Valitse sen nykyinen kohde ja yritä uudelleen."
+
+#: slax-status-repair.h:97
+msgid "The filesystem checker was interrupted. The drive remains blocked."
+msgstr "Tiedostojärjestelmän tarkistus keskeytyi. Levyn käyttö pysyy estettynä."
+
+#: slax-status-repair.h:112
+msgid "The saved-changes directory is missing or linked. The drive remains blocked."
+msgstr "Tallennettujen muutosten hakemisto puuttuu tai on linkki. Levyn käyttö pysyy estettynä."
+
+#: slax-status-repair.h:122 slax-status-setup.h:12
+msgid "The selected drive changed or was disconnected."
+msgstr "Valittu levy on vaihtunut tai irrotettu."
+
+#: slax-status-repair.h:133
+msgid "The selected filesystem was replaced or cannot be identified."
+msgstr "Valittu tiedostojärjestelmä on vaihdettu tai sitä ei voi tunnistaa."
+
+#: slax-status-repair.h:151
+msgid "Another disk operation is using this drive. Try again after it finishes."
+msgstr "Muu levytoiminto käyttää levyä. Yritä uudelleen, kun toiminto on päättynyt."
+
+#: slax-status-repair.h:201
+msgid "The filesystem reported a writeback error. The drive remains blocked."
+msgstr "Tiedostojärjestelmä ilmoitti viivästetyn kirjoituksen virheestä. Levyn käyttö pysyy estettynä."
+
+#: slax-status-repair.h:215
+msgid "There is no recorded drive to check."
+msgstr "Tarkistettavaa levyä ei ole kirjattu."
+
+#: slax-status-repair.h:233
+msgid "Filesystem repair is available only while changes are in RAM."
+msgstr "Tiedostojärjestelmän voi korjata vain, kun muutokset ovat RAM-muistissa."
+
+#: slax-status-repair.h:246
+msgid "A filesystem device is unavailable."
+msgstr "Tiedostojärjestelmän laite ei ole käytettävissä."
+
+#: slax-status-repair.h:252
+msgid "The selected drive is missing from its filesystem."
+msgstr "Valittu levy ei löydy tiedostojärjestelmästään."
+
+#: slax-status-repair.h:268
+msgid "Btrfs members are missing or ambiguous. Connect every member before checking this filesystem."
+msgstr "Btrfs-laitteita puuttuu tai niitä ei voi tunnistaa yksiselitteisesti. Kytke kaikki laitteet ennen tarkistusta."
+
+#: slax-status-repair.h:274
+msgid "The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."
+msgstr "Tiedostojärjestelmä on liitettynä tai käytössä. Irrota se ennen tarkistusta. Jos levyllä on käytössä oleva Slax tai sen tallennetut muutokset, käynnistä Slax toiselta levyltä."
+
+#: slax-status-repair.h:275
+msgid "The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."
+msgstr "Levy on yhä käytössä. Sulje levyä käyttävät tiedostot ja päätteet ja yritä uudelleen. Jos Slax toimii tältä levyltä, käynnistä se ensin RAM-muistista tai toiselta tallennusvälineeltä."
+
+#: slax-status-repair.h:318
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report."
+msgstr "Tiedostojärjestelmän tarkistus ei valmistunut onnistuneesti. Tiedostojärjestelmä pysyy estettynä. Tarkistusraportti on tiedostossa /run/slax-status/fsck.log."
+
+#: slax-status-repair.h:320
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report."
+msgstr "Tiedostojärjestelmän tarkistus ei valmistunut onnistuneesti. Tiedostojärjestelmä pysyy estettynä. Avaa tiedot nähdäksesi tarkistusraportin."
+
+#: slax-status-repair.h:328
+msgid "The checked filesystem could not be mounted. The drive remains blocked."
+msgstr "Tarkistettua tiedostojärjestelmää ei voitu liittää. Levyn käyttö pysyy estettynä."
+
+#: slax-status-repair.h:350
+msgid "The repaired filesystem could not be closed. Restart only after resolving the storage error."
+msgstr "Korjattua tiedostojärjestelmää ei voitu sulkea. Käynnistä uudelleen vasta, kun tallennusvirhe on ratkaistu."
+
+#: slax-status-repair.h:370
+msgid "Final check passed. You can mount the drive in File Manager."
+msgstr "Lopputarkistus onnistui. Voit liittää levyn tiedostonhallinnassa."
+
+#: slax-status-repair.h:372
+msgid "The check failed. The filesystem remains blocked."
+msgstr "Tarkistus epäonnistui. Tiedostojärjestelmä pysyy estettynä."
+
+#: slax-status-setup.h:6
+msgid "The selected drive is no longer available. Refresh the drive list."
+msgstr "Valittu levy ei ole enää käytettävissä. Päivitä levyjen luettelo."
+
+#: slax-status-setup.h:19
+msgid "The selected filesystem was replaced."
+msgstr "Valittu tiedostojärjestelmä on vaihdettu."
+
+#: slax-status-setup.h:35
+msgid "The slax/changes path is unavailable, linked or on another filesystem."
+msgstr "Polku slax/changes ei ole käytettävissä, on linkki tai sijaitsee toisessa tiedostojärjestelmässä."
+
+#: slax-status-setup.h:54
+msgid "A saved-changes selection has an invalid timestamp."
+msgstr "Valituissa tallennetuissa muutoksissa on virheellinen aikaleima."
+
+#: slax-status-setup.h:89
+msgid "Drive setup is available only while changes are in RAM."
+msgstr "Levyn voi määrittää vain, kun muutokset ovat RAM-muistissa."

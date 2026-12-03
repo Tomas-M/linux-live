@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: sl\n"
+"Language: sl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "Zapri po koncu opravila"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "Okno se bo zaprlo, ko bo trenutno opravilo s paketi končano."
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "Napaka pri namestitvi"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%s: %.0f %%"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "Nameščanje"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "Prejemanje"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "Seznamov paketov ni bilo mogoče posodobiti."
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "Namestitev paketov ni uspela."
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "Programa %s ni bilo mogoče zagnati: %s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "Posodabljanje seznamov paketov…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "Priprava namestitve…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "Počakajte…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "Uporaba: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "Za nameščanje paketov potrebujete skrbniške pravice."
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "Nameščanje programov"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "Prejemanje in nameščanje programa %s…"

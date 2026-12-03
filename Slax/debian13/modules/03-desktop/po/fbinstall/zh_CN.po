@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: zh_CN\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "操作完成后关闭"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "当前软件包操作完成后，本窗口将关闭。"
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "安装错误"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%s：%.0f%%"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "正在安装"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "正在下载"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "无法更新软件包列表。"
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "软件包安装失败。"
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "无法启动 %s：%s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "正在更新软件包列表…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "正在准备安装…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "请稍候…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "用法：fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "安装软件包需要管理员权限。"
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "软件安装"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "正在下载并安装 %s…"

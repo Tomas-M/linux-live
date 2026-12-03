@@ -1,0 +1,42 @@
+#!/bin/sh
+set -eu
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+TEMPLATES=
+if [ "${1:-}" = --templates ]; then
+   TEMPLATES=1
+   shift
+fi
+DEST=$(realpath -m "${1:?Usage: build-ui-translations [--templates] DIRECTORY}")
+WORK=$(mktemp -d)
+trap 'rm -rf -- "$WORK"' 0
+cd "$HERE"
+
+LOCALES=$(awk -F '\t' 'NF && !/^#/ && $2!="en" { if ($1 !~ /^zh_/) sub(/_.*/, "", $1); print $1 }' greeter/languages.tsv)
+
+# Extract marked strings and reject incomplete catalogs during the package build.
+catalog()
+{
+   DOMAIN=$1
+   shift
+   POT=$WORK/$DOMAIN.pot
+   xgettext --language=C --from-code=UTF-8 --keyword= --keyword=_ --keyword=N_ --keyword=slax_places_text \
+      --flag=g_strdup_printf:1:c-format --flag=g_markup_printf_escaped:1:c-format \
+      --flag=gtk_message_dialog_format_secondary_text:2:c-format \
+      --add-comments=TRANSLATORS: --no-wrap --package-name="$DOMAIN" -o "$POT" "$@"
+   if [ -n "$TEMPLATES" ]; then
+      install -D -m 644 "$POT" "$DEST/$DOMAIN.pot"
+      return
+   fi
+   for LOCALE in $LOCALES; do
+      PO="po/$DOMAIN/$LOCALE.po"
+      TARGET="$DEST/usr/share/locale/$LOCALE/LC_MESSAGES/$DOMAIN.mo"
+      msgcmp --no-fuzzy-matching "$PO" "$POT"
+      mkdir -p "$(dirname "$TARGET")"
+      msgfmt --check -o "$TARGET" "$PO"
+   done
+}
+
+catalog slax-games games/*.c
+catalog slax-status slax-status.c slax-statusd.c slax-status-*.h
+catalog fbinstall fbinstall.c
+catalog slax-places slax-places.c places-labels.h gtk-places.h gtk-places-row.h libfm-places-view.h gtk-chooser-navigation.h

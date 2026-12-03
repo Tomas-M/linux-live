@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: ru\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Используется Slax. Отмонтировать нельзя."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Требуется проверка файловой системы"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Операция с файловой системой завершилась ошибкой."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Путь в настройке точки монтирования недопустим."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Точка монтирования должна быть системным каталогом без символических ссылок."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Файловая система больше недоступна."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Файловая система изменилась или отключена. Повторите попытку."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Здесь нельзя изменить эту файловую систему."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Файловая система изменилась. Дождитесь обновления записи и повторите попытку."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Не удалось запомнить ручное отмонтирование: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Не удалось заблокировать файловую систему: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Не удалось подключить общую папку: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Недопустимый запрос к файловой системе.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Файловая система (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Требуется проверка"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Смонтировано"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Не смонтировано"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Проверка…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Монтирование…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Отмонтирование…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Места"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Устройства"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Облачные хранилища"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Другие места"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Общие папки"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Образы дисков"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Не удалось отмонтировать файловую систему"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Не удалось смонтировать файловую систему"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Нет доступа к файловой системе"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Отмонтировать"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Смонтировать"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Назад"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Вперёд"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "История"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Перейти в родительскую папку"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Перейти сюда"

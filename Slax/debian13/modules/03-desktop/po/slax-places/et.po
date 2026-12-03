@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: et\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax kasutab failisüsteemi. Seda ei saa lahutada."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Failisüsteemi tuleb kontrollida"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Failisüsteemi toiming nurjus."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Seadistatud haakepunkt sisaldab vigast teed."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Haakepunkt peab olema süsteemile kuuluv kataloog ilma sümbolviitadeta."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "See failisüsteem pole enam saadaval."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Failisüsteem muutus või lahutati. Proovi uuesti."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Seda failisüsteemi ei saa siin muuta."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Failisüsteem muutus. Oota, kuni kirje uueneb, ja proovi uuesti."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Käsitsi lahutamist ei õnnestunud meelde jätta: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Failisüsteemi ei õnnestunud lukustada: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Jagatud kausta ei õnnestunud haakida: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Vigane failisüsteemi päring.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Failisüsteem (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Vajab kontrolli"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Haagitud"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Haakimata"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Kontrollimine…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Haakimine…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Lahutamine…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Asukohad"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Seadmed"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Pilvesalvestus"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Järjehoidjad"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Muud asukohad"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Jagatud kaustad"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Kettatõmmised"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Failisüsteemi ei õnnestunud lahutada"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Failisüsteemi ei õnnestunud haakida"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Failisüsteemile ei pääse ligi"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Lahuta"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Haagi"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Tagasi"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Edasi"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Ajalugu"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Mine ülemkausta"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Mine sellesse asukohta"

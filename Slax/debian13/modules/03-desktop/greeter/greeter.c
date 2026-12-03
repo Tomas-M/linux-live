@@ -1,12 +1,12 @@
 #include "greeter.h"
 #include "../fbkeyboard.h"
-#include "../cnjp/mode.h"
+#include "../cjk/mode.h"
 #include <lightdm.h>
 #include <math.h>
 #include <string.h>
 
-#ifndef SLAX_CNJP_PROGRAM
-#define SLAX_CNJP_PROGRAM "/usr/libexec/slax-cnjp"
+#ifndef SLAX_CJK_PROGRAM
+#define SLAX_CJK_PROGRAM "/usr/libexec/slax-cjk"
 #endif
 
 enum Attempt { IDLE, SAVING_LANGUAGE, AWAITING_PASSWORD, PASSWORD_SENT, REJECTING, STARTING_SESSION };
@@ -663,7 +663,7 @@ int main(int argc, char **argv)
    const char *locale=language>=0 ? language_at(&scene,language)->locale : "C.UTF-8";
    g_autoptr(GError) input_error=NULL;
    g_autoptr(GSubprocess) ime=g_subprocess_new(G_SUBPROCESS_FLAGS_NONE,&input_error,
-                                              SLAX_CNJP_PROGRAM,"--greeter",locale,NULL);
+                                              SLAX_CJK_PROGRAM,"--greeter",locale,NULL);
    if (!ime) g_warning("Could not start sign-in input: %s",input_error->message);
 
    scene.window=gtk_window_new(GTK_WINDOW_TOPLEVEL);

@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: nl\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "In gebruik door Slax. Ontkoppelen kan niet."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Bestandssysteem moet worden gecontroleerd"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "De bestandssysteembewerking is mislukt."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Het ingestelde aankoppelpunt bevat een ongeldig pad."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Het aankoppelpunt moet een systeemmap zonder symbolische koppelingen zijn."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Dit bestandssysteem is niet meer beschikbaar."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Het bestandssysteem is gewijzigd of losgekoppeld. Probeer het opnieuw."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Dit bestandssysteem kan hier niet worden gewijzigd."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Het bestandssysteem is gewijzigd. Wacht tot de vermelding is bijgewerkt en probeer het opnieuw."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Kan handmatig ontkoppelen niet onthouden: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Kan het bestandssysteem niet vergrendelen: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Kan de gedeelde map niet aankoppelen: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Ongeldig verzoek voor het bestandssysteem.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Bestandssysteem (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Controle nodig"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Aangekoppeld"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Niet aangekoppeld"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Controleren…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Aankoppelen…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Ontkoppelen…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Locaties"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Apparaten"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Cloudopslag"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Bladwijzers"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Andere locaties"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Gedeelde mappen"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Schijfkopieën"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Kan het bestandssysteem niet ontkoppelen"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Kan het bestandssysteem niet aankoppelen"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Geen toegang tot het bestandssysteem"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Ontkoppelen"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Aankoppelen"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Terug"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Vooruit"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Geschiedenis"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Naar bovenliggende map"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Naar deze locatie"

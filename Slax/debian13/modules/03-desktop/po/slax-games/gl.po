@@ -1,0 +1,260 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-games\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: gl\n"
+"Language: gl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: games/arcade.c:6
+msgid "Games"
+msgstr "Xogos"
+
+#: games/arcade.c:177
+msgid "Paused"
+msgstr "En pausa"
+
+#: games/arcade.c:177
+msgid "Resume with Space or Esc."
+msgstr "Prema Espazo ou Esc para continuar."
+
+#: games/arcade.c:177 games/arcade.c:254
+msgid "Resume"
+msgstr "Retomar"
+
+#: games/arcade.c:180
+msgid "Stage cleared"
+msgstr "Fase superada"
+
+#: games/arcade.c:181
+msgid "Your score carries forward to the next stage."
+msgstr "A puntuación pasa á seguinte fase."
+
+#: games/arcade.c:182
+msgid "Continue"
+msgstr "Continuar"
+
+#: games/arcade.c:186
+msgid "Game over"
+msgstr "Fin da partida"
+
+#: games/arcade.c:187
+msgid "Start a new run to beat your best score."
+msgstr "Comece outra partida para bater a súa marca."
+
+#: games/arcade.c:188
+msgid "Play again"
+msgstr "Xogar de novo"
+
+#: games/arcade.c:225
+msgid "Unmute (M)"
+msgstr "Activar o son (M)"
+
+#: games/arcade.c:225
+msgid "Mute (M)"
+msgstr "Silenciar (M)"
+
+#: games/arcade.c:226
+msgid "Games (G)"
+msgstr "Xogos (G)"
+
+#: games/arcade.c:239
+msgid "Score"
+msgstr "Puntos"
+
+#: games/arcade.c:241
+msgid "Best"
+msgstr "Récord"
+
+#: games/arcade.c:251
+msgid "Controls"
+msgstr "Controis"
+
+#: games/arcade.c:253
+msgid "Esc: pause  ·  R: new game"
+msgstr "Esc: pausa  ·  R: nova partida"
+
+#: games/arcade.c:254
+msgid "Pause"
+msgstr "Pausa"
+
+#: games/arcade.c:256
+msgid "New game"
+msgstr "Nova partida"
+
+#: games/arcade.c:603
+msgid "Choose a game"
+msgstr "Escolla un xogo"
+
+#: games/arcade.c:712
+msgid "Usage: slax-games [GAME]\n"
+msgstr "Uso: slax-games [GAME]\n"
+
+#: games/breaker.c:340 games/relay.c:521
+msgid "Lives"
+msgstr "Vidas"
+
+#: games/breaker.c:342
+msgid "Column pulse"
+msgstr "Pulso de columna"
+
+#: games/breaker.c:343
+msgid "Ready"
+msgstr "Listo"
+
+#: games/breaker.c:345
+msgid "Floor shield active"
+msgstr "Escudo inferior activo"
+
+#: games/breaker.c:345
+msgid "Wide paddle active"
+msgstr "Pala alargada"
+
+#: games/breaker.c:345
+msgid "Chain"
+msgstr "Serie"
+
+#: games/breaker.c:368
+msgid "Pulse Breaker"
+msgstr "Pulse Breaker"
+
+#: games/breaker.c:368
+msgid "Wave"
+msgstr "Onda"
+
+#: games/breaker.c:369
+msgid "Break blocks, catch boosts and fire a charged pulse."
+msgstr "Rompa bloques, colla bonificacións e dispare o pulso cargado."
+
+#: games/breaker.c:370
+msgid "Mouse / ← →   Move paddle\nSpace / click   Serve\nX   Fire charged pulse\n+  Wide    2  Split    S  Shield"
+msgstr "Rato / ← →   Mover a pala\nEspazo / clic   Lanzar a bóla\nX   Disparar o pulso\n+  Alargar   2  Dividir   S  Escudo"
+
+#: games/circuit.c:367
+msgid "Held piece"
+msgstr "Peza reservada"
+
+#: games/circuit.c:370
+msgid "Used this turn"
+msgstr "Usada nesta quenda"
+
+#: games/circuit.c:370
+msgid "Click or press C"
+msgstr "Prema co rato ou coa tecla C"
+
+#: games/circuit.c:373
+msgid "Next pieces"
+msgstr "Próximas pezas"
+
+#: games/circuit.c:386
+msgid "Rows cleared"
+msgstr "Filas eliminadas"
+
+#: games/circuit.c:391
+msgid "Overload"
+msgstr "Sobrecarga"
+
+#: games/circuit.c:392
+msgid "Click / X"
+msgstr "Clic / X"
+
+#: games/circuit.c:394
+msgid "Clear streak"
+msgstr "Serie de filas"
+
+#: games/circuit.c:443
+msgid "Stack Circuit"
+msgstr "Stack Circuit"
+
+#: games/circuit.c:443
+msgid "Level"
+msgstr "Nivel"
+
+#: games/circuit.c:444
+msgid "Fit falling pieces together and overload crowded rows."
+msgstr "Encaixe as pezas que caen e elimine as filas ateigadas coa sobrecarga."
+
+#: games/circuit.c:445
+msgid "Mouse / ← →   Move\nRight click / ↑ / Z   Rotate\nLeft click / Space   Drop\nWheel down / ↓   Lower\nHeld piece / C   Hold\nOverload / X   Clear row"
+msgstr "Rato / ← →   Mover\nClic dereito / ↑ / Z   Xirar\nClic esquerdo / Espazo   Soltar\nRoda abaixo / ↓   Baixar\nPeza reservada / C   Reservar\nSobrecarga / X   Eliminar a fila"
+
+#: games/prism.c:391
+msgid "Moves left"
+msgstr "Movementos restantes"
+
+#: games/prism.c:393
+msgid "Targets"
+msgstr "Obxectivos"
+
+#: games/prism.c:400
+#, c-format
+msgid "Cascade ×%u"
+msgstr "Cascada ×%u"
+
+#: games/prism.c:401
+msgid "Board reshuffled"
+msgstr "Taboleiro mesturado de novo"
+
+#: games/prism.c:401
+msgid "H to show a hint"
+msgstr "H amosa unha pista"
+
+#: games/prism.c:474
+msgid "Prism Shift"
+msgstr "Prism Shift"
+
+#: games/prism.c:474
+msgid "Stage"
+msgstr "Fase"
+
+#: games/prism.c:475
+msgid "Swap colorful prisms, build cascades and meet both targets."
+msgstr "Intercambie prismas de cores, cree cascadas e acade os dous obxectivos."
+
+#: games/prism.c:476
+msgid "Click / drag   Swap prisms\nArrows   Move selection\nEnter   Select or swap\nH   Hint\n4 in a line   Beam\n5 in a line   Burst"
+msgstr "Clic / arrastrar   Cambiar prismas\nFrechas   Mover a selección\nIntro   Escoller ou intercambiar\nH   Pista\n4 en liña   Raio\n5 en liña   Explosión"
+
+#: games/relay.c:514
+msgid "Relays found"
+msgstr "Relés atopados"
+
+#: games/relay.c:514
+msgid "Exit unlocked"
+msgstr "Saída desbloqueada"
+
+#: games/relay.c:516
+msgid "Dash charge"
+msgstr "Carga de pulo"
+
+#: games/relay.c:518
+#, c-format
+msgid "Surge %us"
+msgstr "Potencia %u s"
+
+#: games/relay.c:519
+msgid "Surge"
+msgstr "Potencia"
+
+#: games/relay.c:521
+msgid "Shield active"
+msgstr "Escudo activo"
+
+#: games/relay.c:593
+msgid "Maze Relay"
+msgstr "Maze Relay"
+
+#: games/relay.c:593
+msgid "Maze"
+msgstr "Labirinto"
+
+#: games/relay.c:594
+msgid "Find relays to unlock the exit. Use a surge to catch drones."
+msgstr "Atope os relés para abrir a saída. Use a potencia para atrapar drons."
+
+#: games/relay.c:595
+msgid "Click   Move to target\nArrows / WASD   Steer\nSpace / right click   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones"
+msgstr "Clic   Ir ao destino\nFrechas / WASD   Dirixir\nEspazo / clic dereito   Pulo\nDourado   Relé\nAzul   Recarga\nVerde   Escudo\nVioleta   Atrapar drons"

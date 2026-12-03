@@ -1,11 +1,12 @@
 --- a/src/gtk/fm-places-model.c
 +++ b/src/gtk/fm-places-model.c
-@@ -41,6 +41,8 @@
+@@ -41,6 +41,9 @@
  #include "fm-file.h"
  
  #include <glib/gi18n-lib.h>
 +#include <gio/gunixmounts.h>
 +#include <unistd.h>
++#include "slax-places-labels.h"
  
  #include "fm-config.h"
  #include "fm-monitor.h"
@@ -264,7 +265,7 @@
      {
          new_path_item(model, &it, fm_path_get_root(), FM_PLACES_ID_ROOT,
 -                      _("Filesystem Root"), "drive-harddisk", NULL);
-+                      _("File System (/)"), "slax-places-system", NULL);
++                      slax_places_root(), "slax-places-system", NULL);
      }
      else
      {
@@ -305,7 +306,7 @@
      {
          new_path_item(model, &it, fm_path_get_root(), FM_PLACES_ID_ROOT,
 -                      _("Filesystem Root"), "drive-harddisk", job);
-+                      _("File System (/)"), "slax-places-system", job);
++                      slax_places_root(), "slax-places-system", job);
      }
  
      if(fm_config->places_computer)

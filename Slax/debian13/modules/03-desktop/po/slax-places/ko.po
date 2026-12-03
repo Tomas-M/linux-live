@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax에서 사용 중이므로 마운트를 해제할 수 없습니다"
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "파일 시스템 검사 필요"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "파일 시스템 작업에 실패했습니다."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "지정한 마운트 위치에 잘못된 경로가 있습니다."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "마운트 위치는 시스템 소유의 디렉터리여야 하며 심볼릭 링크를 포함할 수 없습니다."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "이 파일 시스템을 더 이상 사용할 수 없습니다."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "파일 시스템이 변경되었거나 연결이 끊겼습니다. 다시 시도하세요."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. 여기서는 이 파일 시스템을 변경할 수 없습니다."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "파일 시스템이 변경되었습니다. 목록이 갱신된 뒤 다시 시도하세요."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "수동 마운트 해제를 기록하지 못했습니다: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "파일 시스템을 잠그지 못했습니다: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "공유 폴더를 마운트하지 못했습니다: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "잘못된 파일 시스템 요청입니다.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "파일 시스템 (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "검사 필요"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "마운트됨"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "마운트 안 됨"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "검사 중…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "마운트 중…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "마운트 해제 중…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "위치"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "장치"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "클라우드 저장소"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "북마크"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "다른 위치"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "공유 폴더"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "디스크 이미지"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "파일 시스템의 마운트를 해제할 수 없습니다"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "파일 시스템을 마운트할 수 없습니다"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "파일 시스템에 접근할 수 없습니다"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "마운트 해제"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "마운트"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "뒤로"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "앞으로"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "방문 기록"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "상위 폴더로 이동"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "이 위치로 이동"

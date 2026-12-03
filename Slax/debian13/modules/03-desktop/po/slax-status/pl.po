@@ -1,0 +1,990 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-status\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: pl\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-status.c:140
+msgid "Initial state"
+msgstr "Stan początkowy"
+
+#: slax-status.c:141
+msgid "Saved on restart"
+msgstr "Zapisano przy ponownym uruchomieniu"
+
+#: slax-status.c:294 slax-status.c:328
+msgid "The storage service returned an invalid reply."
+msgstr "Usługa pamięci masowej zwróciła nieprawidłową odpowiedź."
+
+#: slax-status.c:322
+msgid "The storage service closed the connection."
+msgstr "Usługa pamięci masowej zamknęła połączenie."
+
+#: slax-status.c:376
+msgid "The restart request could not be cancelled. Do not restart until the storage problem is resolved."
+msgstr "Nie można było anulować żądania ponownego uruchomienia. Uruchom ponownie dopiero po rozwiązaniu problemu z pamięcią masową."
+
+#: slax-status.c:376
+msgid "Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged."
+msgstr "Slax nie został uruchomiony ponownie. Przywracanie anulowano. Ustawienie „Zachowuj zmiany po restarcie” pozostało bez zmian."
+
+#: slax-status.c:378 slax-status.c:1389
+msgid "Cannot restart Slax"
+msgstr "Nie można uruchomić Slaxa ponownie"
+
+#: slax-status.c:384
+msgid "Cannot check filesystem"
+msgstr "Nie można sprawdzić systemu plików"
+
+#: slax-status.c:385
+msgid "The action could not be completed"
+msgstr "Nie udało się wykonać działania"
+
+#: slax-status.c:543 slax-status.c:724 slax-status.c:1259
+msgid "Loading…"
+msgstr "Wczytywanie…"
+
+#: slax-status.c:571 slax-status.c:574
+msgid "Keep changes after restart"
+msgstr "Zachowuj zmiany po restarcie"
+
+#: slax-status.c:592
+msgid "Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup."
+msgstr "Przy następnym uruchomieniu Slax wznowi pracę z uwzględnieniem zmian z tej sesji."
+
+#: slax-status.c:593
+msgid "Next time Slax starts, it will return to the state it started from at the beginning of this session."
+msgstr "Przy następnym uruchomieniu Slax wróci do stanu z początku tej sesji."
+
+#: slax-status.c:594
+msgid "Changes stay in RAM until shutdown."
+msgstr "Zmiany pozostają w pamięci RAM do wyłączenia."
+
+#: slax-status.c:595 slax-statusd.c:933
+msgid "This run cannot change its save setting."
+msgstr "W tej sesji nie można zmienić ustawienia zapisu."
+
+#: slax-status.c:688 slax-status.c:713 slax-status.c:1240 slax-status.c:1244
+#: slax-status.c:1611
+msgid "Slax Status"
+msgstr "Stan Slaxa"
+
+#: slax-status.c:714
+msgid "Close popup"
+msgstr "Zamknij okno podręczne"
+
+#: slax-status.c:716 slax-status.c:1167
+msgid "Running from"
+msgstr "System na"
+
+#: slax-status.c:717 slax-status.c:1167 slax-status.c:1242
+msgid "Changes on"
+msgstr "Zmiany na"
+
+#: slax-status.c:720 slax-status.c:745 slax-status.c:1254
+msgid "Check and repair…"
+msgstr "Sprawdź i napraw…"
+
+#: slax-status.c:726
+msgid "Space used"
+msgstr "Zajęte miejsce"
+
+#: slax-status.c:734 slax-status.c:1155 slax-status.c:1175
+#: slax-status-ram.h:120
+msgid "Saved states"
+msgstr "Zapisane stany"
+
+#: slax-status.c:740 slax-status.c:1298
+msgid "Space is running low"
+msgstr "Kończy się wolne miejsce"
+
+#: slax-status.c:740
+msgid "Dismiss notification"
+msgstr "Zamknij powiadomienie"
+
+#: slax-status.c:746
+msgid "Review storage"
+msgstr "Sprawdź pamięć masową"
+
+#: slax-status.c:747
+msgid "Remind in 15 min"
+msgstr "Przypomnij za 15 min"
+
+#: slax-status.c:932 slax-status.c:1185
+msgid "Go to now ↑"
+msgstr "Przejdź do bieżącego ↑"
+
+#: slax-status.c:934
+msgid "Saved states are available when changes are saved on a drive."
+msgstr "Zapisane stany są dostępne, gdy zmiany są zapisywane na dysku."
+
+#: slax-status.c:934 slax-status-ram.h:106 slax-status-ram.h:116
+msgid "Loading storage…"
+msgstr "Wczytywanie pamięci masowej…"
+
+#: slax-status.c:935
+msgid "Loading saved states…"
+msgstr "Wczytywanie zapisanych stanów…"
+
+#: slax-status.c:968 slax-status.c:1021
+msgid "Current session"
+msgstr "Bieżąca sesja"
+
+#: slax-status.c:969 slax-status.c:1039
+msgid "Removed"
+msgstr "Usunięto"
+
+#: slax-status.c:969
+msgid "Latest saved state"
+msgstr "Ostatni zapisany stan"
+
+#: slax-status.c:970 slax-status.c:1038
+msgid "You are here"
+msgstr "Tu jesteś"
+
+#: slax-status.c:1004
+msgid "This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from."
+msgstr "Z tego stanu nie można już uruchomić Slaxa ani przeglądać zapisanych plików. Stan pozostaje w drzewie, aby pokazać pochodzenie kolejnych stanów."
+
+#: slax-status.c:1006
+msgid "Restore"
+msgstr "Przywróć"
+
+#: slax-status.c:1007 slax-status.c:1060
+msgid "Rename"
+msgstr "Zmień nazwę"
+
+#: slax-status.c:1008 slax-status.c:1059
+msgid "Delete"
+msgstr "Usuń"
+
+#: slax-status.c:1009
+msgid "Open files"
+msgstr "Otwórz pliki"
+
+#: slax-status.c:1012
+msgid "Save a named state…"
+msgstr "Zapisz stan z nazwą…"
+
+#: slax-status.c:1013
+msgid "Return to this state later, even after making more changes."
+msgstr "Można wrócić do tego stanu nawet po wprowadzeniu kolejnych zmian."
+
+#: slax-status.c:1016
+msgid "Started from a removed saved state."
+msgstr "Uruchomiono z usuniętego stanu."
+
+#: slax-status.c:1039
+msgid "Saved state"
+msgstr "Zapisany stan"
+
+#: slax-status.c:1042
+msgid "Current changes"
+msgstr "Bieżące zmiany"
+
+#: slax-status.c:1046
+msgid "Kept until you delete it"
+msgstr "Zachowany do czasu usunięcia"
+
+#: slax-status.c:1047
+msgid "Start with Slax’s original apps, settings and files. Other saved states stay available."
+msgstr "Uruchom Slaxa z pierwotnymi aplikacjami, ustawieniami i plikami. Inne zapisane stany pozostaną dostępne."
+
+#: slax-status.c:1048
+msgid "Saved automatically"
+msgstr "Zapisano automatycznie"
+
+#: slax-status.c:1059
+msgid "Deleting…"
+msgstr "Usuwanie…"
+
+#: slax-status.c:1060
+msgid "Renaming…"
+msgstr "Zmiana nazwy…"
+
+#: slax-status.c:1182
+msgid "Show removed states"
+msgstr "Pokaż usunięte stany"
+
+#: slax-status.c:1240
+msgid "Temporary run"
+msgstr "Sesja tymczasowa"
+
+#: slax-status.c:1241
+msgid "Saving changes"
+msgstr "Zapisywanie zmian"
+
+#: slax-status.c:1241
+msgid "Changes will be discarded"
+msgstr "Zmiany zostaną odrzucone"
+
+#: slax-status.c:1242
+msgid "Changes in"
+msgstr "Zmiany w"
+
+#: slax-status.c:1247
+msgid "The previous run ended unexpectedly"
+msgstr "Poprzednia sesja zakończyła się nieoczekiwanie"
+
+#: slax-status.c:1247
+msgid "Saved changes were not closed properly"
+msgstr "Zapis zmian nie został poprawnie zamknięty"
+
+#: slax-status.c:1248
+msgid "A drive could not be mounted"
+msgstr "Nie udało się zamontować dysku"
+
+#: slax-status.c:1248
+msgid "Slax could not mount the filesystem"
+msgstr "Slax nie zamontował systemu plików"
+
+#: slax-status.c:1249
+msgid "A filesystem needs checking"
+msgstr "Jeden z systemów plików wymaga sprawdzenia"
+
+#: slax-status.c:1249
+msgid "The filesystem reports pending recovery or errors"
+msgstr "System plików zgłasza błędy lub oczekujące odzyskiwanie"
+
+#: slax-status.c:1252 slax-status-repair-ui.h:160 slax-status-repair-ui.h:218
+msgid "Check and repair"
+msgstr "Sprawdź i napraw"
+
+#: slax-status.c:1252
+msgid "How to check"
+msgstr "Jak sprawdzić"
+
+#: slax-status.c:1254
+msgid "How to check…"
+msgstr "Jak sprawdzić…"
+
+#: slax-status.c:1272
+#, c-format
+msgid "%s available"
+msgstr "Dostępne: %s"
+
+#: slax-status.c:1280 slax-status.c:1283
+msgid "Working…"
+msgstr "Przetwarzanie…"
+
+#: slax-status.c:1280
+msgid "Storage service unavailable"
+msgstr "Usługa pamięci masowej jest niedostępna"
+
+#: slax-status.c:1280
+msgid "Storage is read-only"
+msgstr "Pamięć masowa tylko do odczytu"
+
+#: slax-status.c:1280 slax-status.c:1309
+msgid "Storage needs attention"
+msgstr "Pamięć masowa wymaga sprawdzenia"
+
+#: slax-status.c:1280
+msgid "Alerts snoozed · 15 min"
+msgstr "Powiadomienia odłożone o 15 min"
+
+#: slax-status.c:1281 slax-status.c:1283
+msgid "Checking filesystem…"
+msgstr "Sprawdzanie systemu plików…"
+
+#: slax-status.c:1284
+msgid "Preparing restart…"
+msgstr "Przygotowywanie ponownego uruchomienia…"
+
+#: slax-status.c:1284 slax-status-ram.h:104
+msgid "Restarting…"
+msgstr "Ponowne uruchamianie…"
+
+#: slax-status.c:1291
+#, c-format
+msgid "Slax Status · %s · %s available"
+msgstr "Stan Slaxa · %s · dostępne: %s"
+
+#: slax-status.c:1304
+#, c-format
+msgid "%s (%s%s%s). Changes are in RAM. %s"
+msgstr "%s (%s%s%s). Zmiany są w pamięci RAM. %s"
+
+#: slax-status.c:1304
+msgid "Check and repair the filesystem before restarting."
+msgstr "Przed ponownym uruchomieniem sprawdź i napraw system plików."
+
+#: slax-status.c:1306
+msgid "Available memory is low"
+msgstr "Mało dostępnej pamięci"
+
+#: slax-status.c:1306
+#, c-format
+msgid "About %s of RAM is available. Save important files to a drive and close unused applications."
+msgstr "Dostępne jest około %s pamięci RAM. Zapisz ważne pliki na dysku i zamknij nieużywane aplikacje."
+
+#: slax-status.c:1307
+msgid "Changes cannot be saved"
+msgstr "Nie można zapisać zmian"
+
+#: slax-status.c:1307
+msgid "The changes drive became read-only. Save important files to another writable drive and check the storage device."
+msgstr "Dysk zmian jest teraz tylko do odczytu. Zapisz ważne pliki na innym dysku z możliwością zapisu i sprawdź nośnik."
+
+#: slax-status.c:1308
+msgid "Storage status is unavailable"
+msgstr "Stan pamięci masowej jest niedostępny"
+
+#: slax-status.c:1308
+msgid "The storage service could not be reached. Open Slax Status to review the error."
+msgstr "Nie udało się połączyć z usługą pamięci masowej. Otwórz Stan Slaxa, aby sprawdzić błąd."
+
+#: slax-status.c:1310
+#, c-format
+msgid "About %s is available for changes. Free drive space or remove unneeded saved states."
+msgstr "Na zmiany pozostało około %s. Zwolnij miejsce na dysku lub usuń zbędne zapisane stany."
+
+#: slax-status.c:1337 slax-status.c:1368 slax-status.c:1438
+#: slax-status-ram.h:157 slax-status-repair-ui.h:108
+#: slax-status-repair-ui.h:161 slax-status-repair-ui.h:218
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: slax-status.c:1346
+msgid "Save this run’s changes as another saved state before restarting. You can restore them later."
+msgstr "Zapisz zmiany tej sesji jako kolejny stan przed ponownym uruchomieniem. Będzie można je przywrócić później."
+
+#: slax-status.c:1347
+msgid "Discard this run’s changes when restarting. Previously saved states will remain available."
+msgstr "Odrzuć zmiany tej sesji przy ponownym uruchomieniu. Wcześniej zapisane stany pozostaną dostępne."
+
+#: slax-status.c:1353
+msgid "Start fresh?"
+msgstr "Uruchomić w stanie początkowym?"
+
+#: slax-status.c:1353
+#, c-format
+msgid "Restore “%s”?"
+msgstr "Przywrócić „%s”?"
+
+#: slax-status.c:1355
+msgid "Start fresh"
+msgstr "Zacznij od stanu początkowego"
+
+#: slax-status.c:1355
+msgid "Restore saved state"
+msgstr "Przywróć zapisany stan"
+
+#: slax-status.c:1356
+msgid "Slax will restart with its original programs, settings and files. Existing saved states will stay available."
+msgstr "Slax uruchomi się ponownie z pierwotnymi programami, ustawieniami i plikami. Zapisane stany pozostaną dostępne."
+
+#: slax-status.c:1357
+msgid "Slax will restart with the installed programs, settings and files from this saved state."
+msgstr "Slax uruchomi się ponownie z programami, ustawieniami i plikami z tego stanu."
+
+#: slax-status.c:1358
+#, c-format
+msgid "%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work."
+msgstr "%s\n\nNajpierw zapisz dokumenty. Zapisane stany nie obejmują otwartych okien ani niezapisanej pracy."
+
+#: slax-status.c:1368
+msgid "Start fresh and restart"
+msgstr "Uruchom w stanie początkowym"
+
+#: slax-status.c:1368
+msgid "Restore and restart"
+msgstr "Przywróć i uruchom ponownie"
+
+#: slax-status.c:1388
+#, c-format
+msgid "%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start."
+msgstr "%s\n\nTa sesja pozostaje w pamięci RAM i nie zostanie przeniesiona. Ukończona konfiguracja dysku zacznie obowiązywać przy następnym uruchomieniu."
+
+#: slax-status.c:1401
+msgid "Save your open documents and try Restart from the desktop menu."
+msgstr "Zapisz otwarte dokumenty i spróbuj ponownie uruchomić system z menu pulpitu."
+
+#: slax-status.c:1417
+msgid "Enter a name for this saved state."
+msgstr "Podaj nazwę zapisywanego stanu."
+
+#: slax-status.c:1418
+msgid "Use a shorter name (at most 250 UTF-8 bytes)."
+msgstr "Użyj krótszej nazwy (do 250 bajtów w UTF-8)."
+
+#: slax-status.c:1419
+msgid "This prefix is reserved for Slax’s automatically saved states."
+msgstr "Ten przedrostek jest zarezerwowany dla stanów zapisywanych automatycznie przez Slaxa."
+
+#: slax-status.c:1420
+msgid "Do not end the name with a dot or space."
+msgstr "Na końcu nazwy nie może być kropki ani spacji."
+
+#: slax-status.c:1424
+msgid "Do not use control characters, path separators or < > : \" | ? *."
+msgstr "Nie używaj znaków sterujących, separatorów ścieżek ani < > : \" | ? *."
+
+#: slax-status.c:1427
+msgid "A saved state with this name already exists."
+msgstr "Stan o tej nazwie jest już zapisany."
+
+#: slax-status.c:1436
+msgid "Rename saved state"
+msgstr "Zmień nazwę zapisanego stanu"
+
+#: slax-status.c:1436
+msgid "Save a named state"
+msgstr "Zapisz stan z nazwą"
+
+#: slax-status.c:1441
+msgid "Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included."
+msgstr "Zapisz zainstalowane programy, ustawienia i zapisane pliki, aby móc je później przywrócić. Otwarte okna i niezapisana praca nie zostaną uwzględnione."
+
+#: slax-status.c:1442
+msgid "Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off."
+msgstr "Zapisz zainstalowane programy, ustawienia i zapisane pliki. Otwarte okna i niezapisana praca nie zostaną uwzględnione. Stan pozostanie zapisany także przy wyłączonej opcji „Zachowuj zmiany po restarcie”."
+
+#: slax-status.c:1443
+msgid "Give this saved state a name you will recognize."
+msgstr "Nadaj stanowi rozpoznawalną nazwę."
+
+#: slax-status.c:1444
+msgid "Give this automatically saved state a name to keep it until you choose to delete it."
+msgstr "Nadaj nazwę temu automatycznie zapisanemu stanowi, aby zachować go do ręcznego usunięcia."
+
+#: slax-status.c:1445
+msgid "Name"
+msgstr "Nazwa"
+
+#: slax-status.c:1446
+msgid "e.g. Before upgrade"
+msgstr "Np. Przed aktualizacją"
+
+#: slax-status.c:1490
+#, c-format
+msgid "Cannot start the file manager: %s\n"
+msgstr "Nie można uruchomić menedżera plików: %s\n"
+
+#: slax-status.c:1501
+msgid "The file manager stopped unexpectedly."
+msgstr "Menedżer plików zakończył działanie nieoczekiwanie."
+
+#: slax-status.c:1503 slax-status.c:1570
+msgid "Cannot open saved state files"
+msgstr "Nie można otworzyć plików zapisanego stanu"
+
+#: slax-status.c:1554
+#, c-format
+msgid "Delete “%s”?"
+msgstr "Usunąć „%s”?"
+
+#: slax-status.c:1555
+msgid "You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept."
+msgstr "Z tego stanu nie będzie można uruchomić Slaxa ani otworzyć zapisanych w nim plików. Zainstalowane programy, ustawienia, zapisane pliki i wszystkie inne stany zostaną zachowane."
+
+#: slax-status.c:1556
+msgid "Delete saved state"
+msgstr "Usuń zapisany stan"
+
+#: slax-status.c:1698
+msgid "Usage: slax-status [--manage | --check PLACE_ID]\n"
+msgstr "Użycie: slax-status [--manage | --check PLACE_ID]\n"
+
+#: slax-statusd.c:67 slax-statusd.c:1165
+msgid "The storage operation failed."
+msgstr "Operacja na pamięci masowej nie powiodła się."
+
+#: slax-statusd.c:88
+msgid "Expected a JSON object."
+msgstr "Oczekiwano obiektu JSON."
+
+#: slax-statusd.c:90
+msgid "The storage report is too large."
+msgstr "Raport o pamięci masowej jest za duży."
+
+#: slax-statusd.c:121
+msgid "Invalid storage metadata."
+msgstr "Nieprawidłowe metadane pamięci masowej."
+
+#: slax-statusd.c:131
+msgid "Could not read storage metadata."
+msgstr "Nie udało się odczytać metadanych pamięci masowej."
+
+#: slax-statusd.c:196
+msgid "Use a name of at most 250 UTF-8 bytes."
+msgstr "Nazwa może mieć najwyżej 250 bajtów w UTF-8."
+
+#: slax-statusd.c:198
+msgid "Names cannot contain control characters."
+msgstr "Nazwa nie może zawierać znaków sterujących."
+
+#: slax-statusd.c:201
+msgid "Choose a saved state name without reserved prefixes, path punctuation or a final dot or space."
+msgstr "Wybierz nazwę bez zarezerwowanych przedrostków i znaków ścieżki oraz bez kropki lub spacji na końcu."
+
+#: slax-statusd.c:304
+msgid "The running changes storage is unavailable."
+msgstr "Magazyn bieżących zmian jest niedostępny."
+
+#: slax-statusd.c:310
+msgid "The store drive changed or was disconnected."
+msgstr "Dysk magazynu zmienił się lub został odłączony."
+
+#: slax-statusd.c:317
+msgid "The store drive was replaced."
+msgstr "Dysk magazynu został wymieniony."
+
+#: slax-statusd.c:320
+msgid "The store drive is read-only."
+msgstr "Dysk magazynu jest tylko do odczytu."
+
+#: slax-statusd.c:474
+msgid "The storage metadata is not a regular file."
+msgstr "Metadane pamięci masowej nie są zwykłym plikiem."
+
+#: slax-statusd.c:524
+msgid "The running changes filesystem is no longer mounted."
+msgstr "System plików bieżących zmian nie jest już zamontowany."
+
+#: slax-statusd.c:583
+msgid "Live system"
+msgstr "System live"
+
+#: slax-statusd.c:615
+msgid "Check this filesystem before enabling saved changes"
+msgstr "Sprawdź ten system plików przed włączeniem zapisu zmian"
+
+#: slax-statusd.c:617
+msgid "This filesystem has no stable UUID"
+msgstr "Ten system plików nie ma stałego UUID"
+
+#: slax-statusd.c:621
+msgid "This filesystem is not supported for saved changes"
+msgstr "Ten system plików nie obsługuje zapisu zmian"
+
+#: slax-statusd.c:622
+msgid "No space available"
+msgstr "Brak wolnego miejsca"
+
+#: slax-statusd.c:640
+msgid "Mount the filesystem root to use this drive"
+msgstr "Zamontuj katalog główny systemu plików, aby użyć tego dysku"
+
+#: slax-statusd.c:685 slax-statusd.c:954 slax-statusd.c:1018
+msgid "The current run save policy could not be read."
+msgstr "Nie można było odczytać ustawienia zapisu bieżącej sesji."
+
+#: slax-statusd.c:697
+msgid "The changes storage cannot control automatically saved states."
+msgstr "Magazyn zmian nie może zarządzać automatycznie zapisanymi stanami."
+
+#: slax-statusd.c:787
+msgid "The Slax system modules for this saved-state view are unavailable."
+msgstr "Moduły Slaxa niezbędne do wyświetlenia tego stanu są niedostępne."
+
+#: slax-statusd.c:806
+msgid "Invalid saved state identity."
+msgstr "Nieprawidłowy identyfikator zapisanego stanu."
+
+#: slax-statusd.c:808
+msgid "The file browser is no longer running."
+msgstr "Menedżer plików już nie działa."
+
+#: slax-statusd.c:810 slax-statusd.c:969 slax-statusd.c:1014
+msgid "The saved state is no longer available."
+msgstr "Zapisany stan nie jest już dostępny."
+
+#: slax-statusd.c:811
+msgid "Files from this saved state are already open."
+msgstr "Pliki z tego stanu są już otwarte."
+
+#: slax-statusd.c:880
+msgid "Close applications using saved-state files and try again. Slax has not restarted."
+msgstr "Zamknij aplikacje korzystające z plików zapisanych stanów i spróbuj ponownie. Slax nie został uruchomiony ponownie."
+
+#: slax-statusd.c:985 slax-statusd.c:1030
+msgid "The restore request could not be cancelled."
+msgstr "Nie można było anulować żądania przywrócenia."
+
+#: slax-statusd.c:1009 slax-statusd.c:1061
+msgid "Invalid restore request."
+msgstr "Nieprawidłowe żądanie przywrócenia."
+
+#: slax-statusd.c:1010
+msgid "Choose whether to save this run."
+msgstr "Wybierz, czy zapisać tę sesję."
+
+#: slax-statusd.c:1037
+msgid "The previous save setting could not be restored."
+msgstr "Nie udało się przywrócić poprzedniego ustawienia zapisu."
+
+#: slax-statusd.c:1049
+msgid "Missing operation."
+msgstr "Nie podano operacji."
+
+#: slax-statusd.c:1052
+msgid "Invalid filesystem identity."
+msgstr "Nieprawidłowy identyfikator systemu plików."
+
+#: slax-statusd.c:1065
+msgid "Slax is preparing to restart."
+msgstr "Slax przygotowuje się do ponownego uruchomienia."
+
+#: slax-statusd.c:1077
+msgid "Missing save setting."
+msgstr "Nie podano ustawienia zapisu."
+
+#: slax-statusd.c:1090
+msgid "This saved state cannot be renamed."
+msgstr "Nie można zmienić nazwy tego stanu."
+
+#: slax-statusd.c:1107
+msgid "This saved state is unavailable, protected or still in use."
+msgstr "Zapisany stan jest niedostępny, chroniony lub nadal używany."
+
+#: slax-statusd.c:1121
+msgid "Unknown operation."
+msgstr "Nieznana operacja."
+
+#: slax-statusd.c:1149
+msgid "The request is too large."
+msgstr "Żądanie jest za duże."
+
+#: slax-status-check.h:31
+msgid "Slax Status is not running.\n"
+msgstr "Stan Slaxa nie działa.\n"
+
+#: slax-status-check.h:46
+msgid "Slax Status closed before the filesystem check completed.\n"
+msgstr "Stan Slaxa zamknął się przed zakończeniem sprawdzania systemu plików.\n"
+
+#: slax-status-check.h:50
+#, c-format
+msgid "Cannot mount the checked filesystem: %s\n"
+msgstr "Nie można zamontować sprawdzonego systemu plików: %s\n"
+
+#: slax-status-history.h:85
+msgid "The saved-state history is incomplete or inconsistent."
+msgstr "Historia zapisanych stanów jest niepełna lub niespójna."
+
+#: slax-status-ram.h:92
+#, c-format
+msgid "%s · %s · %s free"
+msgstr "%s · %s · wolne: %s"
+
+#: slax-status-ram.h:99 slax-status-ram.h:146
+msgid "Loading mounted drives…"
+msgstr "Wczytywanie zamontowanych dysków…"
+
+#: slax-status-ram.h:99
+msgid "No mounted drives found. Mount a writable drive, then click Refresh."
+msgstr "Brak zamontowanych dysków. Zamontuj dysk z możliwością zapisu i kliknij Odśwież."
+
+#: slax-status-ram.h:103 slax-status-ram.h:148
+msgid "Enable and restart…"
+msgstr "Włącz i uruchom ponownie…"
+
+#: slax-status-ram.h:104
+msgid "Preparing…"
+msgstr "Przygotowywanie…"
+
+#: slax-status-ram.h:106
+msgid "This run keeps changes in RAM"
+msgstr "Zmiany tej sesji pozostają w pamięci RAM"
+
+#: slax-status-ram.h:120
+msgid "Saving starts with your next run"
+msgstr "Zapisywanie zacznie się w następnej sesji"
+
+#: slax-status-ram.h:120
+msgid "Enable saving on a drive, then restart Slax. Your next run can keep apps, settings and files between restarts."
+msgstr "Włącz zapisywanie na dysku i uruchom Slaxa ponownie. Od następnej sesji możesz zachowywać aplikacje, ustawienia i pliki między uruchomieniami."
+
+#: slax-status-ram.h:120
+msgid "In those future runs, you can also save a working state and return to it later."
+msgstr "W przyszłych sesjach można też zapisać stan pracy i później do niego wrócić."
+
+#: slax-status-ram.h:120
+msgid "Open windows and unsaved work are not included."
+msgstr "Otwarte okna i niezapisana praca nie zostaną uwzględnione."
+
+#: slax-status-ram.h:132
+msgid "This RAM run cannot be saved."
+msgstr "Tej sesji w pamięci RAM nie można zapisać."
+
+#: slax-status-ram.h:133
+msgid "Its changes will not be transferred to the selected drive. Copy important files to a drive before restarting."
+msgstr "Zmiany nie zostaną przeniesione na wybrany dysk. Przed ponownym uruchomieniem skopiuj ważne pliki na dysk."
+
+#: slax-status-ram.h:138
+msgid "Choose a drive"
+msgstr "Wybierz dysk"
+
+#: slax-status-ram.h:139
+msgid "The selected drive will store changes from future Slax runs."
+msgstr "Wybrany dysk będzie zapisywać zmiany z przyszłych sesji Slaxa."
+
+#: slax-status-ram.h:140
+msgid "Mounted drives"
+msgstr "Zamontowane dyski"
+
+#: slax-status-ram.h:141
+msgid "Refresh"
+msgstr "Odśwież"
+
+#: slax-status-ram.h:157
+msgid "Enable saving"
+msgstr "Włącz zapisywanie"
+
+#: slax-status-ram.h:157
+msgid "Enable and restart"
+msgstr "Włącz i uruchom ponownie"
+
+#: slax-status-ram.h:161
+msgid "Enable saving for future runs?"
+msgstr "Włączyć zapisywanie w przyszłych sesjach?"
+
+#: slax-status-ram.h:163
+#, c-format
+msgid "After restarting, Slax will save changes on <b>%s</b>."
+msgstr "Po ponownym uruchomieniu Slax będzie zapisywać zmiany na <b>%s</b>."
+
+#: slax-status-ram.h:166
+msgid "This RAM run will be discarded."
+msgstr "Ta sesja w pamięci RAM zostanie odrzucona."
+
+#: slax-status-ram.h:167
+msgid "It will not be saved or transferred. Copy important files to a drive before restarting."
+msgstr "Nie zostanie zapisana ani przeniesiona. Przed ponownym uruchomieniem skopiuj ważne pliki na dysk."
+
+#: slax-status-repair-ui.h:76
+msgid "Btrfs check found a problem"
+msgstr "Sprawdzanie Btrfs wykryło problem"
+
+#: slax-status-repair-ui.h:77
+msgid "The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair."
+msgstr "Sprawdzanie w trybie tylko do odczytu nie zakończyło się pomyślnie. System plików jest nadal zablokowany. Zobacz szczegóły przed próbą naprawy."
+
+#: slax-status-repair-ui.h:78
+msgid "Attempt Btrfs repair…"
+msgstr "Spróbuj naprawić Btrfs…"
+
+#: slax-status-repair-ui.h:78 slax-status-repair-ui.h:251
+#: slax-status-repair-ui.h:270
+msgid "Close"
+msgstr "Zamknij"
+
+#: slax-status-repair-ui.h:84
+msgid "Could not restart Slax"
+msgstr "Nie udało się uruchomić Slaxa ponownie"
+
+#: slax-status-repair-ui.h:85
+#, c-format
+msgid "%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first."
+msgstr "%s%sDysk zapisanych zmian (%s) jest znów gotowy. Uruchom Slaxa ponownie, aby kontynuować pracę z zapisanymi na nim zmianami.\n\nSlax uruchomił tę sesję w pamięci RAM, ponieważ dysk wymagał sprawdzenia. Zmiany z tej sesji tymczasowej przepadną po ponownym uruchomieniu lub wyłączeniu. Najpierw skopiuj na dysk pliki, które chcesz zachować."
+
+#: slax-status-repair-ui.h:88
+msgid "Restart Slax"
+msgstr "Uruchom ponownie Slaxa"
+
+#: slax-status-repair-ui.h:88
+msgid "Continue in RAM"
+msgstr "Kontynuuj w pamięci RAM"
+
+#: slax-status-repair-ui.h:106
+msgid "Attempt Btrfs repair?"
+msgstr "Spróbować naprawić Btrfs?"
+
+#: slax-status-repair-ui.h:107
+msgid "A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed."
+msgstr "Błąd narzędzia lub operacji wejścia/wyjścia nie musi oznaczać uszkodzenia systemu plików. Naprawa Btrfs może spowodować dalsze uszkodzenia i nieodwracalną utratę danych. Przed kontynuowaniem wykonaj kopię zapasową ważnych danych. Zalecana jest pomoc specjalisty. System plików pozostanie zablokowany do pomyślnego zakończenia naprawy i końcowego sprawdzenia w trybie tylko do odczytu."
+
+#: slax-status-repair-ui.h:108
+msgid "Attempt repair"
+msgstr "Spróbuj naprawić"
+
+#: slax-status-repair-ui.h:113
+msgid "Restarting Slax…"
+msgstr "Ponowne uruchamianie Slaxa…"
+
+#: slax-status-repair-ui.h:129
+msgid "Hide details"
+msgstr "Ukryj szczegóły"
+
+#: slax-status-repair-ui.h:129 slax-status-repair-ui.h:148
+msgid "Show details"
+msgstr "Pokaż szczegóły"
+
+#: slax-status-repair-ui.h:137
+msgid "Filesystem check and repair"
+msgstr "Sprawdzanie i naprawa systemu plików"
+
+#: slax-status-repair-ui.h:159
+msgid "Full report: /run/slax-status/fsck.log"
+msgstr "Pełny raport: /run/slax-status/fsck.log"
+
+#: slax-status-repair-ui.h:171
+msgid "Repairing"
+msgstr "Naprawianie"
+
+#: slax-status-repair-ui.h:171
+msgid "Checking"
+msgstr "Sprawdzanie"
+
+#: slax-status-repair-ui.h:173
+msgid "Keep the drive connected until the check finishes."
+msgstr "Nie odłączaj dysku do końca sprawdzania."
+
+#: slax-status-repair-ui.h:201
+msgid "Filesystem check"
+msgstr "Sprawdzanie systemu plików"
+
+#: slax-status-repair-ui.h:206
+#, c-format
+msgid "Check and repair %s?"
+msgstr "Sprawdzić i naprawić %s?"
+
+#: slax-status-repair-ui.h:210
+msgid "Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair."
+msgstr "Slax sprawdzi Btrfs w trybie tylko do odczytu. Jeśli pojawią się błędy, przejrzyj dziennik przed podjęciem decyzji o naprawie."
+
+#: slax-status-repair-ui.h:211
+msgid "Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files."
+msgstr "Slax sprawdzi system plików i bezpiecznie naprawi błędy, które może usunąć. Naprawa może odzyskać lub skrócić uszkodzone pliki."
+
+#: slax-status-repair-ui.h:213
+msgid "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
+msgstr "Zamknij pliki i terminale korzystające z tego dysku, aby Slax mógł go odmontować. Bieżąca sesja pozostanie w pamięci RAM."
+
+#: slax-status-repair-ui.h:214
+msgid "The drive must remain unmounted during the check."
+msgstr "Dysk musi być odmontowany przez cały czas sprawdzania."
+
+#: slax-status-repair-ui.h:249
+msgid "Filesystem check failed"
+msgstr "Sprawdzenie systemu plików nie powiodło się"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check succeeded"
+msgstr "Sprawdzenie dysku zakończone pomyślnie"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check and repair succeeded"
+msgstr "Sprawdzenie i naprawa dysku zakończone pomyślnie"
+
+#: slax-status-repair-ui.h:269
+msgid "The drive is ready to use again. You can open it in File Manager."
+msgstr "Dysk jest znowu gotowy do użycia. Możesz go otworzyć w menedżerze plików."
+
+#: slax-status-repair.h:18
+msgid "Slax could not identify the filesystem safely. Check the drive from another system."
+msgstr "Slax nie mógł bezpiecznie rozpoznać systemu plików. Sprawdź dysk w innym systemie."
+
+#: slax-status-repair.h:19
+msgid "Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it."
+msgstr "Podłącz dysk do systemu Windows i przed zamontowaniem użyj narzędzia sprawdzania błędów dysku lub chkdsk."
+
+#: slax-status-repair.h:20
+msgid "Automatic repair is not available for this filesystem."
+msgstr "Automatyczna naprawa jest niedostępna dla tego systemu plików."
+
+#: slax-status-repair.h:79
+msgid "This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again."
+msgstr "System plików zmienił się, jest zamontowany lub nie wymaga już sprawdzenia. Wybierz jego bieżący wpis i spróbuj ponownie."
+
+#: slax-status-repair.h:97
+msgid "The filesystem checker was interrupted. The drive remains blocked."
+msgstr "Sprawdzanie systemu plików przerwano. Dysk pozostaje zablokowany."
+
+#: slax-status-repair.h:112
+msgid "The saved-changes directory is missing or linked. The drive remains blocked."
+msgstr "Brak katalogu zapisanych zmian lub jest on dowiązaniem. Dysk pozostaje zablokowany."
+
+#: slax-status-repair.h:122 slax-status-setup.h:12
+msgid "The selected drive changed or was disconnected."
+msgstr "Wybrany dysk zmienił się lub został odłączony."
+
+#: slax-status-repair.h:133
+msgid "The selected filesystem was replaced or cannot be identified."
+msgstr "Wybrany system plików wymieniono lub nie można go rozpoznać."
+
+#: slax-status-repair.h:151
+msgid "Another disk operation is using this drive. Try again after it finishes."
+msgstr "Inna operacja używa tego dysku. Spróbuj ponownie po jej zakończeniu."
+
+#: slax-status-repair.h:201
+msgid "The filesystem reported a writeback error. The drive remains blocked."
+msgstr "System plików zgłosił błąd zapisu z bufora. Dysk pozostaje zablokowany."
+
+#: slax-status-repair.h:215
+msgid "There is no recorded drive to check."
+msgstr "Brak zapisanego dysku do sprawdzenia."
+
+#: slax-status-repair.h:233
+msgid "Filesystem repair is available only while changes are in RAM."
+msgstr "Naprawa jest dostępna tylko wtedy, gdy zmiany są w pamięci RAM."
+
+#: slax-status-repair.h:246
+msgid "A filesystem device is unavailable."
+msgstr "Urządzenie systemu plików jest niedostępne."
+
+#: slax-status-repair.h:252
+msgid "The selected drive is missing from its filesystem."
+msgstr "Wybranego dysku brakuje w jego systemie plików."
+
+#: slax-status-repair.h:268
+msgid "Btrfs members are missing or ambiguous. Connect every member before checking this filesystem."
+msgstr "Brakuje urządzeń Btrfs lub nie można ich jednoznacznie rozpoznać. Przed sprawdzeniem podłącz wszystkie urządzenia tego systemu plików."
+
+#: slax-status-repair.h:274
+msgid "The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."
+msgstr "System plików jest zamontowany lub używany. Odmontuj go przed sprawdzeniem. Jeśli to dysk aktywnego systemu lub zapisanych zmian, uruchom Slaxa z innego dysku."
+
+#: slax-status-repair.h:275
+msgid "The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."
+msgstr "Dysk jest nadal w użyciu. Zamknij jego pliki i terminale i spróbuj ponownie. Jeżeli Slax działa z tego dysku, najpierw uruchom go z pamięci RAM lub innego nośnika."
+
+#: slax-status-repair.h:318
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report."
+msgstr "Sprawdzenie systemu plików nie zakończyło się pomyślnie. System plików pozostaje zablokowany. Raport jest w /run/slax-status/fsck.log."
+
+#: slax-status-repair.h:320
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report."
+msgstr "Sprawdzenie systemu plików nie zakończyło się pomyślnie. System plików pozostaje zablokowany. Otwórz szczegóły, aby zobaczyć raport."
+
+#: slax-status-repair.h:328
+msgid "The checked filesystem could not be mounted. The drive remains blocked."
+msgstr "Nie można było zamontować sprawdzonego systemu plików. Dysk pozostaje zablokowany."
+
+#: slax-status-repair.h:350
+msgid "The repaired filesystem could not be closed. Restart only after resolving the storage error."
+msgstr "Nie udało się zamknąć naprawionego systemu plików. Uruchom ponownie dopiero po naprawieniu błędu pamięci masowej."
+
+#: slax-status-repair.h:370
+msgid "Final check passed. You can mount the drive in File Manager."
+msgstr "Końcowe sprawdzenie powiodło się. Możesz zamontować dysk w menedżerze plików."
+
+#: slax-status-repair.h:372
+msgid "The check failed. The filesystem remains blocked."
+msgstr "Sprawdzenie nie powiodło się. System plików pozostaje zablokowany."
+
+#: slax-status-setup.h:6
+msgid "The selected drive is no longer available. Refresh the drive list."
+msgstr "Wybrany dysk nie jest już dostępny. Odśwież listę dysków."
+
+#: slax-status-setup.h:19
+msgid "The selected filesystem was replaced."
+msgstr "Wybrany system plików został wymieniony."
+
+#: slax-status-setup.h:35
+msgid "The slax/changes path is unavailable, linked or on another filesystem."
+msgstr "Ścieżka slax/changes jest niedostępna, jest dowiązaniem lub znajduje się w innym systemie plików."
+
+#: slax-status-setup.h:54
+msgid "A saved-changes selection has an invalid timestamp."
+msgstr "Wybrane zapisane zmiany mają nieprawidłowe oznaczenie czasu."
+
+#: slax-status-setup.h:89
+msgid "Drive setup is available only while changes are in RAM."
+msgstr "Konfiguracja dysku jest możliwa tylko wtedy, gdy zmiany są w pamięci RAM."

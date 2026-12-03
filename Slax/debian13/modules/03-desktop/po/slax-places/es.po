@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "En uso por Slax. No se puede desmontar."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "El sistema de archivos necesita una comprobación"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Falló la operación del sistema de archivos."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "El punto de montaje configurado contiene una ruta no válida."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "El punto de montaje debe ser un directorio propiedad del sistema y sin enlaces simbólicos."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Este sistema de archivos ya no está disponible."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "El sistema de archivos cambió o se desconectó. Inténtalo de nuevo."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Este sistema de archivos no se puede modificar aquí."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "El sistema de archivos cambió. Espera a que se actualice su entrada e inténtalo de nuevo."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "No se pudo registrar el desmontaje manual: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "No se pudo bloquear el sistema de archivos: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "No se pudo montar la carpeta compartida: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Solicitud de sistema de archivos no válida.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Sistema de archivos (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Requiere comprobación"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Montado"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Sin montar"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Comprobando…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Montando…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Desmontando…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Lugares"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Dispositivos"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Almacenamiento en la nube"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Marcadores"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Otras ubicaciones"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Carpetas compartidas"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Imágenes de disco"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "No se puede desmontar el sistema de archivos"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "No se puede montar el sistema de archivos"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "No se puede acceder al sistema de archivos"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Desmontar"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Montar"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Atrás"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Adelante"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Historial"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Ir a la carpeta superior"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Ir a esta ubicación"

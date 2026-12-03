@@ -81,7 +81,7 @@ void gtk_sidebar_row_set_slax(GtkSidebarRow *row,GVariant *location,const char *
   gtk_widget_set_focus_on_click(row->eject_button,FALSE);
   gtk_widget_set_margin_start(row->eject_button,3);
   gtk_widget_set_sensitive(row->eject_button,!*reason && !operation);
-  gtk_widget_set_tooltip_text(row->eject_button,*reason?reason:(*path?"Unmount":"Mount"));
+  gtk_widget_set_tooltip_text(row->eject_button,*reason?slax_places_text(reason):(*path?slax_places_text("Unmount"):slax_places_text("Mount")));
   g_object_set(row,"ejectable",operation==NULL,NULL);
   gtk_sidebar_row_set_busy(row,operation!=NULL);
   gtk_widget_queue_draw(row->eject_button);

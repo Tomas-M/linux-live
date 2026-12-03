@@ -3,7 +3,7 @@
 #include <string.h>
 
 #define APP_ID "org.slax.Arcade"
-#define APP_TITLE "Games"
+#define APP_TITLE N_("Games")
 #define APP_ICON "slax-arcade"
 
 enum { WIDTH=928, HEIGHT=638, HOME_W=624, HOME_H=412, BOARD_X=24, BOARD_Y=100, SIDE_X=BOARD_X+STATS_X, BUTTON_Y=562,
@@ -70,8 +70,8 @@ void dot(cairo_t *cr, double x, double y, double r, guint rgb, double alpha)
 }
 
 /* Fit text to a fixed game panel while preserving its proportions. */
-static void fitted_text(cairo_t *cr, double x, double y, int size, guint rgb, gboolean bold,
-                        double align, const char *label, int max_width, int max_height)
+void fitted_text(cairo_t *cr, double x, double y, int size, guint rgb, gboolean bold,
+                 double align, const char *label, int max_width, int max_height)
 {
    PangoLayout *layout=pango_cairo_create_layout(cr);
    PangoFontDescription *font=pango_font_description_new();
@@ -83,6 +83,12 @@ static void fitted_text(cairo_t *cr, double x, double y, int size, guint rgb, gb
    pango_layout_set_alignment(layout, align==0.5 ? PANGO_ALIGN_CENTER : PANGO_ALIGN_LEFT);
    int width, height;
    pango_layout_get_pixel_size(layout, &width, &height);
+   if (max_width && width>max_width && 2*height<=max_height)
+   {
+      pango_layout_set_width(layout, max_width*PANGO_SCALE);
+      pango_layout_set_wrap(layout, PANGO_WRAP_WORD_CHAR);
+      pango_layout_get_pixel_size(layout, &width, &height);
+   }
    double scale=1;
    if (max_width && width>max_width) scale=(double)max_width/width;
    if (max_height && height>max_height) scale=MIN(scale,(double)max_height/height);
@@ -168,18 +174,18 @@ static void button(Session *s, cairo_t *cr, double x, double y, double w, const 
 static void overlay(Session *s, cairo_t *cr)
 {
    Arcade *a=s->arcade;
-   const char *title="Paused", *message="Resume with Space or Esc.", *action="Resume";
+   const char *title=_("Paused"), *message=_("Resume with Space or Esc."), *action=_("Resume");
    if (a->phase==STAGE_DONE)
    {
-      title="Stage cleared";
-      message="Your score carries forward to the next stage.";
-      action="Continue";
+      title=_("Stage cleared");
+      message=_("Your score carries forward to the next stage.");
+      action=_("Continue");
    }
    else if (a->phase==GAME_OVER)
    {
-      title="Game over";
-      message="Start a new run to beat your best score.";
-      action="Play again";
+      title=_("Game over");
+      message=_("Start a new run to beat your best score.");
+      action=_("Play again");
    }
    ink(cr, 0x080c16, 0.72);
    cairo_paint(cr);
@@ -188,7 +194,7 @@ static void overlay(Session *s, cairo_t *cr)
    box(cr, x, y, 480, 202, 18, 0x1a2538);
    ring(cr, x+0.5, y+0.5, 479, 201, 18, 0x384c67);
    box(cr, mid-22, y+20, 44, 4, 2, a->game->accent);
-   text(cr, mid, y+36, 27, INK, TRUE, 0.5, title);
+   fitted_text(cr, mid, y+36, 27, INK, TRUE, 0.5, title, 438, 34);
    fitted_text(cr, mid, y+81, 15, MUTED, FALSE, 0.5, message, 438, 46);
    button(s, cr, mid-94, y+137, 188, action, TRUE, TRUE);
 }
@@ -213,11 +219,11 @@ static gboolean draw(GtkWidget *widget, cairo_t *cr, gpointer data)
    cairo_pattern_destroy(wash);
 
    box(cr, 24, 28, 6, 43, 3, a->game->accent);
-   text(cr, 46, 28, 32, INK, TRUE, 0, a->game->title);
-   text(cr, 769, 23, 14, MUTED, TRUE, 1, a->game->stage_label);
+   fitted_text(cr, 46, 28, 32, INK, TRUE, 0, _(a->game->title), SOUND_X-64, 42);
+   fitted_text(cr, 769, 23, 14, MUTED, TRUE, 1, _(a->game->stage_label), 97, 19);
    number(cr, 769, 42, 27, a->game->accent, 1, a->stage);
-   button(s, cr, SOUND_X, GAMES_Y, SOUND_W, s->muted ? "Unmute (M)" : "Mute (M)", FALSE, TRUE);
-   button(s, cr, GAMES_X, GAMES_Y, GAMES_W, "Games (G)", FALSE, TRUE);
+   button(s, cr, SOUND_X, GAMES_Y, SOUND_W, s->muted ? _("Unmute (M)") : _("Mute (M)"), FALSE, TRUE);
+   button(s, cr, GAMES_X, GAMES_Y, GAMES_W, _("Games (G)"), FALSE, TRUE);
    cairo_save(cr);
    rounded(cr, BOARD_X, BOARD_Y, BOARD_W, BOARD_H, 14);
    cairo_clip(cr);
@@ -230,9 +236,9 @@ static gboolean draw(GtkWidget *widget, cairo_t *cr, gpointer data)
    ring(cr, BOARD_X+0.5, BOARD_Y+0.5, BOARD_W-1, BOARD_H-1, 14, 0x32455e);
 
    box(cr, SIDE_X, 100, SIDE_W, 112, 14, 0x1b2639);
-   text(cr, SIDE_X+16, 117, 14, MUTED, TRUE, 0, "Score");
+   fitted_text(cr, SIDE_X+16, 117, 14, MUTED, TRUE, 0, _("Score"), SIDE_W-32, 18);
    number(cr, SIDE_X+16, 137, a->score>=10000000 ? 20 : 29, INK, 0, a->score);
-   text(cr, SIDE_X+16, 180, 13, MUTED, FALSE, 0, "Best");
+   fitted_text(cr, SIDE_X+16, 180, 13, MUTED, FALSE, 0, _("Best"), SIDE_W-148, 18);
    number(cr, SIDE_X+SIDE_W-16, 175, 20, a->game->accent, 1, a->best);
 
    box(cr, SIDE_X, BOARD_Y+STATS_Y, SIDE_W, 135, 14, 0x1b2639);
@@ -242,12 +248,12 @@ static gboolean draw(GtkWidget *widget, cairo_t *cr, gpointer data)
    cairo_restore(cr);
 
    box(cr, SIDE_X, 371, SIDE_W, 178, 14, 0x1b2639);
-   text(cr, SIDE_X+16, 387, 14, INK, TRUE, 0, "Controls");
-   fitted_text(cr, SIDE_X+16, 412, 14, MUTED, FALSE, 0, a->game->controls, SIDE_W-32, 104);
-   text(cr, SIDE_X+16, 521, 13, MUTED, FALSE, 0, "Esc: pause  ·  R: new game");
-   button(s, cr, SIDE_X, BUTTON_Y, 106, a->phase==PAUSED ? "Resume" : "Pause", FALSE,
+   fitted_text(cr, SIDE_X+16, 387, 14, INK, TRUE, 0, _("Controls"), SIDE_W-32, 18);
+   fitted_text(cr, SIDE_X+16, 412, 14, MUTED, FALSE, 0, _(a->game->controls), SIDE_W-32, 104);
+   fitted_text(cr, SIDE_X+16, 521, 13, MUTED, FALSE, 0, _("Esc: pause  ·  R: new game"), SIDE_W-32, 18);
+   button(s, cr, SIDE_X, BUTTON_Y, 106, a->phase==PAUSED ? _("Resume") : _("Pause"), FALSE,
           a->phase==PLAYING || a->phase==PAUSED);
-   button(s, cr, SIDE_X+116, BUTTON_Y, 116, "New game", FALSE, TRUE);
+   button(s, cr, SIDE_X+116, BUTTON_Y, 116, _("New game"), FALSE, TRUE);
    return FALSE;
 }
 
@@ -403,7 +409,7 @@ static void show_home(Session *s)
    gboolean from_game=s->arcade!=NULL;
    guint card=s->arcade ? s->arcade-s->runs : 0;
    leave_game(s);
-   gtk_window_set_title(GTK_WINDOW(s->window), APP_TITLE);
+   gtk_window_set_title(GTK_WINDOW(s->window), _(APP_TITLE));
    gtk_stack_set_visible_child(GTK_STACK(s->stack), s->home);
    if (from_game) resize_page(s, TRUE);
    gtk_widget_grab_focus(s->cards[card]);
@@ -427,7 +433,7 @@ static void play_game(Session *s, guint index)
    }
    else if (a->phase!=PLAYING) advance(a);
    s->pointer_x=s->pointer_y=-1;
-   gtk_window_set_title(GTK_WINDOW(s->window), a->game->title);
+   gtk_window_set_title(GTK_WINDOW(s->window), _(a->game->title));
    gtk_stack_set_visible_child(GTK_STACK(s->stack), s->canvas);
    if (from_home) resize_page(s, FALSE);
    gtk_widget_grab_focus(s->canvas);
@@ -594,7 +600,7 @@ static GtkWidget *chooser(Session *s)
 {
    GtkWidget *home=gtk_box_new(GTK_ORIENTATION_VERTICAL, 24);
    gtk_widget_set_name(home, "arcade-home");
-   GtkWidget *heading=gtk_label_new("Choose a game");
+   GtkWidget *heading=gtk_label_new(_("Choose a game"));
    gtk_label_set_xalign(GTK_LABEL(heading), 0);
    gtk_widget_set_name(heading, "arcade-heading");
    gtk_box_pack_start(GTK_BOX(home), heading, FALSE, FALSE, 0);
@@ -613,9 +619,10 @@ static GtkWidget *chooser(Session *s)
       gtk_box_pack_start(GTK_BOX(content), icon, FALSE, FALSE, 0);
       GtkWidget *labels=gtk_box_new(GTK_ORIENTATION_VERTICAL, 5);
       gtk_widget_set_valign(labels, GTK_ALIGN_CENTER);
-      GtkWidget *name=gtk_label_new(games[i]->title), *summary=gtk_label_new(games[i]->summary);
+      GtkWidget *name=gtk_label_new(_(games[i]->title)), *summary=gtk_label_new(_(games[i]->summary));
       gtk_widget_set_name(name, "arcade-game-name");
       gtk_label_set_xalign(GTK_LABEL(name), 0);
+      gtk_label_set_line_wrap(GTK_LABEL(name), TRUE);
       gtk_label_set_xalign(GTK_LABEL(summary), 0);
       gtk_label_set_line_wrap(GTK_LABEL(summary), TRUE);
       gtk_label_set_max_width_chars(GTK_LABEL(summary), 30);
@@ -623,7 +630,7 @@ static GtkWidget *chooser(Session *s)
       gtk_box_pack_start(GTK_BOX(labels), summary, FALSE, FALSE, 0);
       gtk_box_pack_start(GTK_BOX(content), labels, TRUE, TRUE, 0);
       gtk_container_add(GTK_CONTAINER(card), content);
-      atk_object_set_name(gtk_widget_get_accessible(card), games[i]->title);
+      atk_object_set_name(gtk_widget_get_accessible(card), _(games[i]->title));
       g_object_set_data(G_OBJECT(card), "game-index", GUINT_TO_POINTER(i));
       g_signal_connect(card, "clicked", G_CALLBACK(game_clicked), s);
       gtk_grid_attach(GTK_GRID(grid), card, i%2, i/2, 1, 1);
@@ -653,7 +660,7 @@ static void activate(GtkApplication *app, gpointer data)
       return;
    }
    s->window=gtk_application_window_new(app);
-   gtk_window_set_title(GTK_WINDOW(s->window), APP_TITLE);
+   gtk_window_set_title(GTK_WINDOW(s->window), _(APP_TITLE));
    gtk_window_set_icon_name(GTK_WINDOW(s->window), APP_ICON);
    gtk_window_set_wmclass(GTK_WINDOW(s->window), APP_ID, APP_ID);
    gtk_window_set_default_size(GTK_WINDOW(s->window), HOME_W, HOME_H);
@@ -702,7 +709,7 @@ static gint command_line(GApplication *app, GApplicationCommandLine *command, gp
             play_game(s, i);
             return 0;
          }
-   g_application_command_line_printerr(command, "Usage: slax-games [GAME]\n");
+   g_application_command_line_printerr(command, "%s", _("Usage: slax-games [GAME]\n"));
    for (guint i=0; i<G_N_ELEMENTS(games); i++) g_application_command_line_printerr(command, "  %s\n", games[i]->id);
    return 2;
 }
@@ -710,8 +717,9 @@ static gint command_line(GApplication *app, GApplicationCommandLine *command, gp
 /* Keep each game's best and release its in-memory board on exit. */
 int main(int argc, char **argv)
 {
+   slax_ui_translations("slax-games");
    g_set_prgname(APP_ID);
-   g_set_application_name(APP_TITLE);
+   g_set_application_name(_(APP_TITLE));
    Session s={.pointer_x=-1,.pointer_y=-1};
    GtkApplication *app=gtk_application_new(APP_ID, G_APPLICATION_HANDLES_COMMAND_LINE);
    g_signal_connect(app, "activate", G_CALLBACK(activate), &s);

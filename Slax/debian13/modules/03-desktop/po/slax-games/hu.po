@@ -1,0 +1,260 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-games\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: hu\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: games/arcade.c:6
+msgid "Games"
+msgstr "Játékok"
+
+#: games/arcade.c:177
+msgid "Paused"
+msgstr "Szünetel"
+
+#: games/arcade.c:177
+msgid "Resume with Space or Esc."
+msgstr "Folytatás a Szóköz vagy az Esc billentyűvel."
+
+#: games/arcade.c:177 games/arcade.c:254
+msgid "Resume"
+msgstr "Folytatás"
+
+#: games/arcade.c:180
+msgid "Stage cleared"
+msgstr "Pálya teljesítve"
+
+#: games/arcade.c:181
+msgid "Your score carries forward to the next stage."
+msgstr "A pontszám átkerül a következő pályára."
+
+#: games/arcade.c:182
+msgid "Continue"
+msgstr "Tovább"
+
+#: games/arcade.c:186
+msgid "Game over"
+msgstr "Vége a játéknak"
+
+#: games/arcade.c:187
+msgid "Start a new run to beat your best score."
+msgstr "Indítson új játékot a rekord megdöntéséhez."
+
+#: games/arcade.c:188
+msgid "Play again"
+msgstr "Újra"
+
+#: games/arcade.c:225
+msgid "Unmute (M)"
+msgstr "Hang be (M)"
+
+#: games/arcade.c:225
+msgid "Mute (M)"
+msgstr "Némítás (M)"
+
+#: games/arcade.c:226
+msgid "Games (G)"
+msgstr "Játékok (G)"
+
+#: games/arcade.c:239
+msgid "Score"
+msgstr "Pontszám"
+
+#: games/arcade.c:241
+msgid "Best"
+msgstr "Rekord"
+
+#: games/arcade.c:251
+msgid "Controls"
+msgstr "Irányítás"
+
+#: games/arcade.c:253
+msgid "Esc: pause  ·  R: new game"
+msgstr "Esc: szünet  ·  R: új játék"
+
+#: games/arcade.c:254
+msgid "Pause"
+msgstr "Szünet"
+
+#: games/arcade.c:256
+msgid "New game"
+msgstr "Új játék"
+
+#: games/arcade.c:603
+msgid "Choose a game"
+msgstr "Válasszon játékot"
+
+#: games/arcade.c:712
+msgid "Usage: slax-games [GAME]\n"
+msgstr "Használat: slax-games [GAME]\n"
+
+#: games/breaker.c:340 games/relay.c:521
+msgid "Lives"
+msgstr "Életek"
+
+#: games/breaker.c:342
+msgid "Column pulse"
+msgstr "Oszlopimpulzus"
+
+#: games/breaker.c:343
+msgid "Ready"
+msgstr "Kész"
+
+#: games/breaker.c:345
+msgid "Floor shield active"
+msgstr "Alsó pajzs aktív"
+
+#: games/breaker.c:345
+msgid "Wide paddle active"
+msgstr "Széles ütő aktív"
+
+#: games/breaker.c:345
+msgid "Chain"
+msgstr "Sorozat"
+
+#: games/breaker.c:368
+msgid "Pulse Breaker"
+msgstr "Pulse Breaker"
+
+#: games/breaker.c:368
+msgid "Wave"
+msgstr "Hullám"
+
+#: games/breaker.c:369
+msgid "Break blocks, catch boosts and fire a charged pulse."
+msgstr "Törje szét a blokkokat, kapja el a bónuszokat, és lője ki a feltöltött impulzust."
+
+#: games/breaker.c:370
+msgid "Mouse / ← →   Move paddle\nSpace / click   Serve\nX   Fire charged pulse\n+  Wide    2  Split    S  Shield"
+msgstr "Egér / ← →   Ütő mozgatása\nSzóköz / kattintás   Labda indítása\nX   Impulzus kilövése\n+  Szélesítés   2  Osztás   S  Pajzs"
+
+#: games/circuit.c:367
+msgid "Held piece"
+msgstr "Félretett elem"
+
+#: games/circuit.c:370
+msgid "Used this turn"
+msgstr "Felhasználva ebben a körben"
+
+#: games/circuit.c:370
+msgid "Click or press C"
+msgstr "Kattintás vagy C"
+
+#: games/circuit.c:373
+msgid "Next pieces"
+msgstr "Következő elemek"
+
+#: games/circuit.c:386
+msgid "Rows cleared"
+msgstr "Törölt sorok"
+
+#: games/circuit.c:391
+msgid "Overload"
+msgstr "Túlterhelés"
+
+#: games/circuit.c:392
+msgid "Click / X"
+msgstr "Kattintás / X"
+
+#: games/circuit.c:394
+msgid "Clear streak"
+msgstr "Sortörlési sorozat"
+
+#: games/circuit.c:443
+msgid "Stack Circuit"
+msgstr "Stack Circuit"
+
+#: games/circuit.c:443
+msgid "Level"
+msgstr "Szint"
+
+#: games/circuit.c:444
+msgid "Fit falling pieces together and overload crowded rows."
+msgstr "Illessze össze a leeső elemeket, és túlterheléssel törölje a zsúfolt sorokat."
+
+#: games/circuit.c:445
+msgid "Mouse / ← →   Move\nRight click / ↑ / Z   Rotate\nLeft click / Space   Drop\nWheel down / ↓   Lower\nHeld piece / C   Hold\nOverload / X   Clear row"
+msgstr "Egér / ← →   Mozgatás\nJobb kattintás / ↑ / Z   Forgatás\nBal kattintás / Szóköz   Leejtés\nGörgő le / ↓   Leengedés\nFélretett elem / C   Félretétel\nTúlterhelés / X   Sor törlése"
+
+#: games/prism.c:391
+msgid "Moves left"
+msgstr "Hátralévő lépések"
+
+#: games/prism.c:393
+msgid "Targets"
+msgstr "Célok"
+
+#: games/prism.c:400
+#, c-format
+msgid "Cascade ×%u"
+msgstr "Láncreakció ×%u"
+
+#: games/prism.c:401
+msgid "Board reshuffled"
+msgstr "A tábla újrakeverve"
+
+#: games/prism.c:401
+msgid "H to show a hint"
+msgstr "Tipp a H billentyűvel"
+
+#: games/prism.c:474
+msgid "Prism Shift"
+msgstr "Prism Shift"
+
+#: games/prism.c:474
+msgid "Stage"
+msgstr "Pálya"
+
+#: games/prism.c:475
+msgid "Swap colorful prisms, build cascades and meet both targets."
+msgstr "Cserélje fel a színes prizmákat, hozzon létre láncreakciókat, és érje el mindkét célt."
+
+#: games/prism.c:476
+msgid "Click / drag   Swap prisms\nArrows   Move selection\nEnter   Select or swap\nH   Hint\n4 in a line   Beam\n5 in a line   Burst"
+msgstr "Kattintás / húzás   Prizmák cseréje\nNyilak   Kijelölés mozgatása\nEnter   Kijelölés vagy csere\nH   Tipp\n4 egy sorban   Sugár\n5 egy sorban   Robbanás"
+
+#: games/relay.c:514
+msgid "Relays found"
+msgstr "Talált jeladók"
+
+#: games/relay.c:514
+msgid "Exit unlocked"
+msgstr "Kijárat nyitva"
+
+#: games/relay.c:516
+msgid "Dash charge"
+msgstr "Rohanás töltése"
+
+#: games/relay.c:518
+#, c-format
+msgid "Surge %us"
+msgstr "Erősítés %u mp"
+
+#: games/relay.c:519
+msgid "Surge"
+msgstr "Erősítés"
+
+#: games/relay.c:521
+msgid "Shield active"
+msgstr "Pajzs aktív"
+
+#: games/relay.c:593
+msgid "Maze Relay"
+msgstr "Maze Relay"
+
+#: games/relay.c:593
+msgid "Maze"
+msgstr "Labirintus"
+
+#: games/relay.c:594
+msgid "Find relays to unlock the exit. Use a surge to catch drones."
+msgstr "Keresse meg a jeladókat a kijárat megnyitásához. Erősítés közben elkaphatja a drónokat."
+
+#: games/relay.c:595
+msgid "Click   Move to target\nArrows / WASD   Steer\nSpace / right click   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones"
+msgstr "Kattintás   Mozgás a célhoz\nNyilak / WASD   Irányítás\nSzóköz / jobb kattintás   Rohanás\nArany   Jeladó\nKék   Feltöltés\nZöld   Pajzs\nLila   Drónok elkapása"

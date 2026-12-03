@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: tr\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax kullanıyor. Bağlantısı kaldırılamaz."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Dosya sistemi denetlenmeli"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Dosya sistemi işlemi başarısız oldu."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Ayarlanan bağlama noktası geçersiz bir yol içeriyor."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Bağlama noktası sisteme ait, simgesel bağlantı içermeyen bir dizin olmalıdır."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Bu dosya sistemi artık kullanılamıyor."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Dosya sistemi değişti veya bağlantısı kesildi. Yeniden deneyin."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Bu dosya sistemi burada değiştirilemez."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Dosya sistemi değişti. Listedeki kaydın güncellenmesini bekleyip yeniden deneyin."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Elle ayırma işlemi kaydedilemedi: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Dosya sistemi kilitlenemedi: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Paylaşılan klasör bağlanamadı: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Geçersiz dosya sistemi isteği.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Dosya sistemi (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Denetim gerekli"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Bağlı"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Bağlı değil"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Bağlanıyor…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Ayrılıyor…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Yerler"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Aygıtlar"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Bulut depolama"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Yer imleri"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Diğer konumlar"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Paylaşılan klasörler"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Disk kalıpları"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Dosya sistemi ayrılamadı"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Dosya sistemi bağlanamadı"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Dosya sistemine erişilemedi"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Ayır"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Bağla"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Geri"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "İleri"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Geçmiş"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Üst klasöre git"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Bu konuma git"

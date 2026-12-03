@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: el\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Χρησιμοποιείται από το Slax. Δεν μπορεί να αποπροσαρτηθεί."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Το σύστημα αρχείων χρειάζεται έλεγχο"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Η λειτουργία του συστήματος αρχείων απέτυχε."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Το καθορισμένο σημείο προσάρτησης έχει μη έγκυρη διαδρομή."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Το σημείο προσάρτησης πρέπει να είναι κατάλογος του συστήματος χωρίς συμβολικούς συνδέσμους."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Αυτό το σύστημα αρχείων δεν είναι πλέον διαθέσιμο."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Το σύστημα αρχείων άλλαξε ή αποσυνδέθηκε. Δοκιμάστε ξανά."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Δεν είναι δυνατή η αλλαγή του συστήματος αρχείων εδώ."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Το σύστημα αρχείων άλλαξε. Περιμένετε να ενημερωθεί η καταχώριση και δοκιμάστε ξανά."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Δεν ήταν δυνατή η καταγραφή της χειροκίνητης αποπροσάρτησης: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Δεν ήταν δυνατό το κλείδωμα του συστήματος αρχείων: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Δεν ήταν δυνατή η προσάρτηση του κοινόχρηστου φακέλου: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Μη έγκυρο αίτημα συστήματος αρχείων.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Σύστημα αρχείων (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Απαιτείται έλεγχος"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Προσαρτημένο"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Μη προσαρτημένο"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Έλεγχος…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Προσάρτηση…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Αποπροσάρτηση…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Τοποθεσίες"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Συσκευές"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Αποθήκευση στο νέφος"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Σελιδοδείκτες"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Άλλες τοποθεσίες"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Κοινόχρηστοι φάκελοι"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Εικόνες δίσκων"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Δεν ήταν δυνατή η αποπροσάρτηση του συστήματος αρχείων"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Δεν ήταν δυνατή η προσάρτηση του συστήματος αρχείων"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Δεν είναι δυνατή η πρόσβαση στο σύστημα αρχείων"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Αποπροσάρτηση"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Προσάρτηση"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Πίσω"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Μπροστά"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Ιστορικό"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Μετάβαση στον γονικό φάκελο"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Μετάβαση σε αυτή την τοποθεσία"

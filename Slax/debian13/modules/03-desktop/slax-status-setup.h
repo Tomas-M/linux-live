@@ -3,20 +3,20 @@
 /* Reopen a mounted filesystem root and reject replacement media before privileged writes. */
 static int setup_drive_fd(Drive *drive, GError **error)
 {
-   if (!drive) { fail(error,ENOENT,"The selected drive is no longer available. Refresh the drive list."); return -1; }
+   if (!drive) { fail(error,ENOENT,N_("The selected drive is no longer available. Refresh the drive list.")); return -1; }
    char *path=mounted(drive->number); struct stat root,node;
    gboolean same=!g_strcmp0(path,drive->path); g_free(path);
    int fd=same ? open(drive->path,O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW) : -1;
    same=fd>=0 && !fstat(fd,&root) && root.st_dev==drive->filesystem && root.st_ino==drive->inode;
    if (same) same=!stat(drive->device,&node) && S_ISBLK(node.st_mode) && node.st_rdev==drive->number;
-   if (!same) { if (fd>=0) close(fd); fail(error,ESTALE,"The selected drive changed or was disconnected."); return -1; }
+   if (!same) { if (fd>=0) close(fd); fail(error,ESTALE,N_("The selected drive changed or was disconnected.")); return -1; }
    capacity(drive);
    const char *reason=setup_reason(drive);
    if (*reason) { close(fd); fail(error,ENOTSUP,reason); return -1; }
    const char *argv[]={"/sbin/blkid","-p","-s","UUID","-o","value",drive->device,NULL};
    char *uuid=command(argv,error);
    same=uuid && drive->uuid && !strcmp(g_strchomp(uuid),drive->uuid); g_free(uuid);
-   if (!same) { close(fd); if (!error || !*error) fail(error,ESTALE,"The selected filesystem was replaced."); return -1; }
+   if (!same) { close(fd); if (!error || !*error) fail(error,ESTALE,N_("The selected filesystem was replaced.")); return -1; }
    return fd;
 }
 
@@ -32,7 +32,7 @@ static int setup_directory(int root, gboolean create, GError **error)
       int child=openat(fd,names[i],O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW); struct stat st;
       gboolean same=child>=0 && !fstat(child,&st) && st.st_dev==volume.st_dev;
       if (!same || (create && fsync(fd)))
-      { fail(error,errno ? errno : EXDEV,"The slax/changes path is unavailable, linked or on another filesystem."); if (child>=0) close(child); close(fd); return -1; }
+      { fail(error,errno ? errno : EXDEV,N_("The slax/changes path is unavailable, linked or on another filesystem.")); if (child>=0) close(child); close(fd); return -1; }
       close(fd); fd=child;
    }
    return fd;
@@ -51,7 +51,7 @@ static gboolean resume_time(int folder, gint64 *now, GError **error)
 {
    struct stat marker;
    if (fstatat(folder,"resume.txt",&marker,AT_SYMLINK_NOFOLLOW) || !S_ISREG(marker.st_mode)) return TRUE;
-   if (marker.st_mtim.tv_sec>G_MAXINT64-4) return fail(error,EINVAL,"A saved-changes selection has an invalid timestamp.");
+   if (marker.st_mtim.tv_sec>G_MAXINT64-4) return fail(error,EINVAL,N_("A saved-changes selection has an invalid timestamp."));
    *now=MAX(*now,marker.st_mtim.tv_sec+2); return TRUE;
 }
 
@@ -86,7 +86,7 @@ static gboolean prepare_setup(JsonObject *request, GError **error)
    char *kind=read_file(BOOT "/kind",error);
    if (!kind) return FALSE;
    gboolean ram=!strcmp(g_strchomp(kind),"ram"); g_free(kind);
-   if (!ram || (active_path && *active_path)) return fail(error,EPERM,"Drive setup is available only while changes are in RAM.");
+   if (!ram || (active_path && *active_path)) return fail(error,EPERM,N_("Drive setup is available only while changes are in RAM."));
    Drive *drive=setup_drive(string(request,"driveId"));
    int root=setup_drive_fd(drive,error); if (root<0) return FALSE;
    int folder=setup_directory(root,TRUE,error);

@@ -511,15 +511,14 @@ static void stats(Arcade *a, cairo_t *cr)
    Relay *r=a->state;
    char count[24];
    g_snprintf(count, sizeof count, "%u / %u", r->total-r->remaining, r->total);
-   text(cr, 16, 15, 14, MUTED, TRUE, 0, r->remaining ? "Relays found" : "Exit unlocked");
+   fitted_text(cr, 16, 15, 14, MUTED, TRUE, 0, r->remaining ? _("Relays found") : _("Exit unlocked"), SIDE_W-96, 18);
    text(cr, SIDE_W-16, 12, 19, r->remaining ? INK : a->game->accent, TRUE, 1, count);
-   text(cr, 16, 45, 14, MUTED, TRUE, 0, "Dash charge");
+   fitted_text(cr, 16, 45, 14, MUTED, TRUE, 0, _("Dash charge"), 100, 18);
    meter(cr, 124, 52, SIDE_W-140, r->charge/100, a->game->accent);
-   char surge[24];
-   g_snprintf(surge, sizeof surge, "Surge %us", (guint)ceil(r->surge));
-   text(cr, 16, 72, 14, surge_color, TRUE, 0, r->surge>0 ? surge : "Surge");
+   g_autofree char *surge=r->surge>0 ? g_strdup_printf(_("Surge %us"), (guint)ceil(r->surge)) : NULL;
+   fitted_text(cr, 16, 72, 14, surge_color, TRUE, 0, surge ? surge : _("Surge"), 100, 18);
    meter(cr, 124, 79, SIDE_W-140, r->surge/SURGE_SECONDS, surge_color);
-   text(cr, 16, 100, 14, INK, FALSE, 0, r->shield ? "Shield active" : "Lives");
+   fitted_text(cr, 16, 100, 14, INK, FALSE, 0, r->shield ? _("Shield active") : _("Lives"), SIDE_W-90, 18);
    for (guint i=0; i<3; i++) dot(cr, SIDE_W-22-20*i, 109, 4.5, i<r->lives ? a->game->accent : 0x43526b, 1);
 }
 
@@ -591,8 +590,8 @@ static void pointer(Arcade *a, PointerEvent event, double x, double y)
 }
 
 const Game maze_relay={
-   "maze-relay", "Maze Relay", "Maze",
-   "Find relays to unlock the exit. Use a surge to catch drones.",
-   "Click   Move to target\nArrows / WASD   Steer\nSpace / right click   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones",
+   "maze-relay", N_("Maze Relay"), N_("Maze"),
+   N_("Find relays to unlock the exit. Use a surge to catch drones."),
+   N_("Click   Move to target\nArrows / WASD   Steer\nSpace / right click   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones"),
    0x84e8eb, TRACK_RELAY, sizeof(Relay), setup, step, board, stats, key, pointer
 };
