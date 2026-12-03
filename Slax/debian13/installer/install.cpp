@@ -238,7 +238,7 @@ InstallPlan prepareInstall(Device device,const Image &source,bool erase)
       replaceBios=dataOnly(device,overwrite);
       plan.bootLayout=std::make_shared<BootLayout>(planBootLayout(*plan.disk,plan.biosImage.get(),plan.bootBytes,!plan.efi.bytes && device.number,replaceBios));
       plan.bios=plan.biosImage && plan.bootLayout->bios.bytes;
-      if (plan.biosImage && !plan.bios) plan.bootWarning="The BIOS loader needs "+std::to_string((coreBytes+1023)/1024)+" KiB of safe empty space outside the filesystems. None of the available areas is large enough.";
+      if (plan.biosImage && !plan.bios) plan.bootWarning=tr("The BIOS loader needs {1} KiB of safe empty space outside the filesystems. None of the available areas is large enough.",{std::to_string((coreBytes+1023)/1024)});
       if (!plan.efi.bytes && plan.bootLayout->efi.bytes) plan.efi=plan.bootLayout->efi;
       if (!plan.efi.bytes && fat(device))
       {
@@ -278,7 +278,7 @@ InstallPlan prepareInstall(Device device,const Image &source,bool erase)
          {
             bool windowsCopy=!plan.windowsLoader.empty() && esp.exists("EFI/BOOT/BOOTX64.EFI");
             if (!plan.efiFallback.empty() || (windowsCopy && bootDigest(esp,"EFI/BOOT/BOOTX64.EFI")==bootDigest(esp,"EFI/Microsoft/Boot/bootmgfw.efi"))) plan.fallbackDigest=bootDigest(esp,"EFI/BOOT/BOOTX64.EFI");
-            else { plan.fallback=false; plan.bootWarning="The existing EFI fallback loader will be kept. Select Slax Linux in the firmware boot menu."; }
+            else { plan.fallback=false; plan.bootWarning=tr("The existing EFI fallback loader will be kept. Select Slax Linux in the firmware boot menu."); }
          }
       }
       bool wantEntry=plan.efi.number && (!device.usb || device.system || !plan.fallback);
@@ -316,8 +316,13 @@ InstallPlan prepareInstall(Device device,const Image &source,bool erase)
          throw std::runtime_error("Slax cannot be made bootable on this target. "+plan.bootWarning+"\n"+efiFailure+" UEFI needs a writable FAT EFI partition or free space for one. Choose another target, free unallocated disk space, or erase the whole disk after backing it up.");
       if (!plan.bios && !plan.fallback && !plan.registerBoot && plan.efiBootEntry.empty() && plan.bootConfig.empty())
          throw std::runtime_error("Slax files can be copied, but this session cannot add a usable boot entry while keeping the existing loader. Start the installer in 64-bit UEFI mode, or prepare a separate disk. Existing boot files will not be replaced.");
-      if (wantEntry && !plan.registerBoot && plan.efiBootEntry.empty() && plan.bios && plan.bootConfig.empty()) plan.bootWarning="This session runs without writable UEFI firmware. BIOS boot will be set up; existing UEFI boot settings will stay unchanged.";
-      if (!plan.bios) plan.bootWarning+=" BIOS boot is unavailable because this disk has no safe empty embedding area"+std::string(device.sector==4096?" and uses native 4096-byte sectors.":".");
+      if (wantEntry && !plan.registerBoot && plan.efiBootEntry.empty() && plan.bios && plan.bootConfig.empty()) plan.bootWarning=tr("This session runs without writable UEFI firmware. BIOS boot will be set up; existing UEFI boot settings will stay unchanged.");
+      if (!plan.bios)
+      {
+         if (!plan.bootWarning.empty()) plan.bootWarning+=' ';
+         plan.bootWarning+=device.sector==4096?tr("BIOS boot is unavailable because this disk has no safe empty embedding area and uses native 4096-byte sectors."):
+            tr("BIOS boot is unavailable because this disk has no safe empty embedding area.");
+      }
    }
    if (!erase) for (const auto &other:scanDevices(image.path))
    {
@@ -329,37 +334,52 @@ InstallPlan prepareInstall(Device device,const Image &source,bool erase)
       };
       if (duplicate(other) || std::any_of(other.partitions.begin(),other.partitions.end(),duplicate)) throw std::runtime_error("Another connected filesystem has the same UUID as the target or EFI partition. Disconnect the duplicate or assign it a unique filesystem UUID before installing; boot would otherwise be ambiguous.");
    }
-   plan.confirmation="Install Slax to "+device.label+" — "+device.name+" ("+sizeText(erase?device.diskBytes:device.bytes)+")\n\n";
+   plan.confirmation=tr("Install Slax to {1} — {2} ({3})",{device.label,device.name,sizeText(erase?device.diskBytes:device.bytes)})+"\n\n";
+   auto add=[&](const char *sentence) { plan.confirmation+=sentence; plan.confirmation+=' '; };
    if (erase)
    {
-      plan.confirmation+="Everything on this physical disk will be permanently deleted, including these partitions:\n";
-      if (device.partitions.empty()) plan.confirmation+="  "+device.path+" — entire disk\n";
-      for (const auto &part:device.partitions) plan.confirmation+="  "+part.label+" — "+sizeText(part.bytes)+" · "+(part.filesystem.empty()?"unformatted/unknown":part.filesystem)+"\n";
-      plan.confirmation+="\nCreate a large FAT32 partition for the slax folder and a small, separate EFI partition for starting the computer. ";
-      if (mbrRequired(device)) plan.confirmation+="Use MBR with the data partition first so this Windows version can still open and use it. ";
-      else plan.confirmation+="Use GPT, with reserved BIOS boot space for older computers. ";
+      plan.confirmation+=std::string(tr("Everything on this physical disk will be permanently deleted, including these partitions:"))+"\n";
+      if (device.partitions.empty()) plan.confirmation+="  "+device.path+" — "+tr("Entire disk")+"\n";
+      for (const auto &part:device.partitions) plan.confirmation+="  "+part.label+" — "+sizeText(part.bytes)+" · "+(part.filesystem.empty()?tr("Unformatted or unknown"):part.filesystem)+"\n";
+      plan.confirmation+='\n';
+      add(tr("Create a large FAT32 partition for the slax folder and a small, separate EFI partition for starting the computer."));
+      if (mbrRequired(device)) add(tr("Use MBR with the data partition first so this Windows version can still open and use it."));
+      else add(tr("Use GPT, with reserved BIOS boot space for older computers."));
    }
    else
    {
-      plan.confirmation+="Keep your files and existing partitions. ";
-      plan.confirmation+=overwrite?"Replace matching files in the existing slax folder. Keep saved states and files not present in the source.\n\n":"Copy Slax into a new slax folder on "+device.label+".\n\n";
-      if (!plan.bootConfig.empty()) plan.confirmation+="Add Slax Linux to the existing "+std::string(plan.bootConfig=="boot.ini"?"Windows XP":plan.bootConfig=="Boot/BCD"?"Windows":"GRUB")+" boot menu. Keep the original operating system as the default and preserve its boot code. ";
-      else if (plan.bios) plan.confirmation+="Set up BIOS boot (for older computers). "+std::string(plan.previousBios.empty()?"":"Show a text system-selection menu first, with the original system as the default. ");
-      if (plan.bios && replaceBios) plan.confirmation+="Any existing BIOS boot loader on this disk will be replaced. ";
+      add(tr("Keep your files and existing partitions."));
+      plan.confirmation+=overwrite?tr("Replace matching files in the existing slax folder. Keep saved states and files not present in the source."):
+         tr("Copy Slax into a new slax folder on {1}.",{device.label});
+      plan.confirmation+="\n\n";
+      if (!plan.bootConfig.empty())
+      {
+         auto menu=plan.bootConfig=="boot.ini"?"Windows XP":plan.bootConfig=="Boot/BCD"?"Windows":"GRUB";
+         plan.confirmation+=tr("Add Slax Linux to the existing {1} boot menu. Keep the original operating system as the default and preserve its boot code.",{menu})+" ";
+      }
+      else if (plan.bios)
+      {
+         add(tr("Set up BIOS boot (for older computers)."));
+         if (!plan.previousBios.empty()) add(tr("Show a text system-selection menu first, with the original system as the default."));
+      }
+      if (plan.bios && replaceBios) add(tr("Any existing BIOS boot loader on this disk will be replaced."));
       bool newBios=plan.bootLayout->bios.number && std::none_of(device.partitions.begin(),device.partitions.end(),[&](const Partition &part) { return part.start==plan.bootLayout->bios.start; });
-      if (newBios) plan.confirmation+="Create a small BIOS boot partition in unused space, keeping the sizes of your existing partitions. ";
-      if (plan.bootLayout->efi.bytes) plan.confirmation+="Create a small EFI partition in currently unused space; no existing partition will be resized. ";
-      else if (plan.efi.bytes) plan.confirmation+=efiPartition(plan.efi)?"Put signed UEFI boot files in the existing EFI partition, separate from your data. ":"Put signed UEFI boot files on the same FAT filesystem; no separate EFI partition can be created safely. ";
-      if (!plan.windowsLoader.empty() && plan.bootConfig.empty()) plan.confirmation+="Keep Windows Boot Manager and show it first in a text system-selection menu. ";
-      if (!plan.efiLoaders.empty() && plan.bootConfig.empty()) plan.confirmation+="Retain the other system loaders as choices in this outer menu. ";
-      if (plan.registerBoot) plan.confirmation+=plan.efiFirst.empty()?"Add Slax Linux as another UEFI choice, keeping the current firmware default. ":"Start this selector through UEFI, retaining all previous firmware choices. ";
-      if (!plan.fallbackDigest.empty()) plan.confirmation+="Keep a backup of the existing EFI fallback boot files. ";
+      if (newBios) add(tr("Create a small BIOS boot partition in unused space, keeping the sizes of your existing partitions."));
+      if (plan.bootLayout->efi.bytes) add(tr("Create a small EFI partition in currently unused space; no existing partition will be resized."));
+      else if (plan.efi.bytes) add(efiPartition(plan.efi)?tr("Put signed UEFI boot files in the existing EFI partition, separate from your data."):
+         tr("Put signed UEFI boot files on the same FAT filesystem; no separate EFI partition can be created safely."));
+      if (!plan.windowsLoader.empty() && plan.bootConfig.empty()) add(tr("Keep Windows Boot Manager and show it first in a text system-selection menu."));
+      if (!plan.efiLoaders.empty() && plan.bootConfig.empty()) add(tr("Retain the other system loaders as choices in this outer menu."));
+      if (plan.registerBoot) add(plan.efiFirst.empty()?tr("Add Slax Linux as another UEFI choice, keeping the current firmware default."):
+         tr("Start this selector through UEFI, retaining all previous firmware choices."));
+      if (!plan.fallbackDigest.empty()) add(tr("Keep a backup of the existing EFI fallback boot files."));
    }
    bool uefi=erase || plan.efi.bytes;
-   plan.confirmation+="\n\nSelecting Slax Linux starts its normal logo and countdown; Escape opens the Slax options. ";
-   if (uefi) plan.confirmation+="Signed UEFI files support Secure Boot on compatible 64-bit computers. ";
-   if (!plan.bios) plan.confirmation+="This installation uses UEFI boot only. ";
-   else if (!uefi) plan.confirmation+="This installation uses BIOS boot only; it cannot start with Secure Boot. ";
+   plan.confirmation+="\n\n";
+   add(tr("Selecting Slax Linux starts its normal logo and countdown; Escape opens the Slax options."));
+   if (uefi) add(tr("Signed UEFI files support Secure Boot on compatible 64-bit computers."));
+   if (!plan.bios) add(tr("This installation uses UEFI boot only."));
+   else if (!uefi) add(tr("This installation uses BIOS boot only; it cannot start with Secure Boot."));
    if (!plan.bootWarning.empty()) plan.confirmation+="\n\n"+plan.bootWarning;
    return plan;
 }
@@ -487,7 +507,7 @@ static void copyTree(FileTree &tree,const std::vector<Content> &files,FILE *sour
                else input.read(buffer,count);
                expected.add(buffer,count);
                if (fwrite(buffer,1,count,output)!=count) throw std::runtime_error("The destination is full or stopped accepting file writes.");
-               copied+=count; progress("Copying "+entry.path,total?int((completed+copied)*75/total):75);
+               copied+=count; progress(tr("Copying {1}",{entry.path}),total?int((completed+copied)*75/total):75);
             }
             flushFile(output); seekImage(output,0);
             if (digest(output,entry.bytes)!=expected.finish()) throw std::runtime_error("Read-back verification failed for "+entry.path+". The medium may be damaged.");
@@ -523,7 +543,7 @@ FileMerge::FileMerge(FileTree &target,std::vector<Content> files,FILE *source,co
       for (const auto &entry:entries) if (entry.directory) tree.mkdir(entry.backup);
       for (auto &entry:entries)
       {
-         progress("Updating "+entry.path,75);
+         progress(tr("Updating {1}",{entry.path}),75);
          bool exists=tree.exists(entry.path);
          if (exists && tree.isDirectory(entry.path)!=entry.directory) throw std::runtime_error("The destination changed while preparing the installation: "+entry.path);
          if (entry.directory)
@@ -604,7 +624,7 @@ void install(const InstallPlan &approved,const Progress &progress)
    if (!source && !std::filesystem::is_directory(std::filesystem::u8path(plan.image.path))) throw std::runtime_error("The selected Slax source cannot be opened. No changes were made.");
    if (partitionSnapshot(*plan.disk,!plan.erase)!=plan.snapshot) throw std::runtime_error("The approved partition table changed. No changes were made.");
    auto reason=basicEligibility(plan.device,plan.image,plan.erase); if (!reason.empty()) throw std::runtime_error(reason);
-   progress("Preparing verified boot files…",1);
+   progress(tr("Preparing verified boot files…"),1);
    std::string vendor=plan.efiVendors.empty()?"EFI/Slax/"+randomId():plan.efiVendors.front();
    Layout layout;
    if (plan.erase) layout=newLayout(plan.device,mbrRequired(plan.device));
@@ -659,7 +679,7 @@ void install(const InstallPlan &approved,const Progress &progress)
          changed=true;
          writeFat(*plan.disk,layout.data,ordered(std::move(payload)),source.get(),[&](const auto &text,int percent) { progress(text,5+percent); });
          writeFat(*plan.disk,layout.efi,boot,source.get(),[&](const auto &text,int percent) { progress(text,80+percent/6); });
-         progress("Writing BIOS and UEFI boot records…",94);
+         progress(tr("Writing BIOS and UEFI boot records…"),94);
          if (plan.bios) writeBios(*plan.disk,layout.bios.start,layout.bios.bytes,bios,layout.mbr);
          writeLayout(*plan.disk,layout);
       }
@@ -699,10 +719,10 @@ void install(const InstallPlan &approved,const Progress &progress)
             if (esp.available()<plan.bootBytes) throw std::runtime_error("The EFI filesystem no longer has enough free space. The copied Slax files remain, and the original boot loader has not been replaced.");
             if (!plan.efiVendors.empty())
             {
-               efiMerge=std::make_unique<FileMerge>(esp,boot,source.get(),[&](const auto &,int percent) { plan.disk->verify(); progress("Copying UEFI boot files…",80+percent/6); });
+               efiMerge=std::make_unique<FileMerge>(esp,boot,source.get(),[&](const auto &,int percent) { plan.disk->verify(); progress(tr("Copying UEFI boot files…"),80+percent/6); });
                activated=true;
             }
-            else copyTree(esp,boot,source.get(),[&](const auto &,int percent) { plan.disk->verify(); progress("Copying UEFI boot files…",80+percent/6); });
+            else copyTree(esp,boot,source.get(),[&](const auto &,int percent) { plan.disk->verify(); progress(tr("Copying UEFI boot files…"),80+percent/6); });
             esp.sync();
             if (replaceFallback)
             {
@@ -714,13 +734,13 @@ void install(const InstallPlan &approved,const Progress &progress)
          }
          if (plan.bios || !plan.bootLayout->patches.empty())
          {
-            progress("Preparing BIOS and EFI boot records…",94);
+            progress(tr("Preparing BIOS and EFI boot records…"),94);
             plan.disk->claimBoot(plan.bootLayout->ranges);
             if (partitionSnapshot(*plan.disk)!=plan.snapshot) throw std::runtime_error("The partition table changed before boot setup. The original boot code was not replaced.");
             verifyBootLayout(*plan.disk,*plan.bootLayout);
             if (plan.bootLayout->efi.bytes)
             {
-               writeFat(*plan.disk,plan.efi,boot,source.get(),[&](const auto &,int percent) { progress("Preparing the new EFI partition…",85+percent/10); });
+               writeFat(*plan.disk,plan.efi,boot,source.get(),[&](const auto &,int percent) { progress(tr("Preparing the new EFI partition…"),85+percent/10); });
             }
             commitBootLayout(*plan.disk,*plan.bootLayout,plan.bios && !grubBootMenu(plan)?&bios:nullptr,!plan.bootConfig.empty());
             activated=true;
@@ -729,13 +749,13 @@ void install(const InstallPlan &approved,const Progress &progress)
       plan.disk->verify(); plan.disk->flush();
       if (!plan.bootConfig.empty())
       {
-         progress("Adding Slax to the original boot menu…",97);
+         progress(tr("Adding Slax to the original boot menu…"),97);
          activated=true;
          publishBootMenu(plan,vendor);
       }
       if (plan.registerBoot)
       {
-         progress("Adding Slax multiboot while preserving existing entries…",97);
+         progress(tr("Adding Slax multiboot while preserving existing entries…"),97);
          auto active=plan; active.snapshot=partitionSnapshot(*plan.disk);
          activated=true;
          registerFirmware(active,"\\"+vendor+"\\BOOTX64.EFI",plan.recovery+"/boot-order-backup.txt");
@@ -743,7 +763,7 @@ void install(const InstallPlan &approved,const Progress &progress)
       if (efiMerge) efiMerge->commit();
       if (dataMerge) dataMerge->commit();
       efiMerge.reset(); dataMerge.reset(); mergedEfi.reset(); mergedTarget.reset();
-      plan.disk->release(); refreshDisk(plan.device); progress("Installation verified and complete.",100);
+      plan.disk->release(); refreshDisk(plan.device); progress(tr("Installation verified and complete."),100);
    }
    catch (const std::exception &error)
    {
@@ -755,6 +775,9 @@ void install(const InstallPlan &approved,const Progress &progress)
       }
       efiMerge.reset(); dataMerge.reset(); mergedEfi.reset(); mergedTarget.reset();
       plan.disk->release();
-      throw std::runtime_error(std::string(error.what())+recovery+(changed?(plan.erase?"\n\nThe approved disk may already have been repartitioned or partially overwritten. Installation did not finish.":"\n\nSome Slax files or boot settings may already have been written. Installation did not finish."):"\n\nNo installation data was written."));
+      const char *result=tr("No installation data was written.");
+      if (changed) result=plan.erase?tr("The approved disk may already have been repartitioned or partially overwritten. Installation did not finish."):
+         tr("Some Slax files or boot settings may already have been written. Installation did not finish.");
+      throw std::runtime_error(std::string(error.what())+recovery+"\n\n"+result);
    }
 }

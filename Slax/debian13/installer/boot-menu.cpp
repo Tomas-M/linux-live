@@ -177,7 +177,7 @@ static void retainBiosMenu(InstallPlan &plan)
    if (!signature || original.compare(0,440,plan.bootLayout->originalMbr,0,440)==0) throw std::runtime_error("The original BIOS loader saved by Slax is missing or invalid. Restore its recovery backup before updating this installation.");
    plan.biosMenu=text;
    if (!plan.bootWarning.empty()) plan.bootWarning+=' ';
-   plan.bootWarning+="Keep the existing BIOS system-selection menu and its original operating-system choices.";
+   plan.bootWarning+=tr("Keep the existing BIOS system-selection menu and its original operating-system choices.");
 }
 
 // Prefer an unambiguous original menu; unsupported loaders stay behind the text selector.

@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Validate the installer catalogs and embed them as one compressed UTF-8 table."""
+
+from collections import Counter
+import json
+import lzma
+from pathlib import Path
+import re
+import sys
+
+root = Path(__file__).resolve().parent
+languages = root.parent/'modules/03-desktop/greeter/languages.tsv'
+literal = re.compile(r'\btr\s*\(\s*("(?:[^"\\]|\\.)*")')
+slot = re.compile(r'\{[1-9]\}')
+
+
+def key(text):
+    """Match the FNV-1a lookup in the native frontend."""
+    value = 2166136261
+    for byte in text.encode('utf-8'):
+        value = ((value ^ byte) * 16777619) & 0xffffffff
+    return value
+
+
+messages = {json.loads(match) for pattern in ('*.cpp', '*.h') for file in root.glob(pattern)
+            for match in literal.findall(file.read_text(encoding='utf-8'))}
+messages = sorted(messages, key=key)
+keys = [key(message) for message in messages]
+if len(set(keys)) != len(keys):
+    sys.exit('Duplicate installer message lookup key')
+
+data = bytearray()
+rows = []
+for line in languages.read_text(encoding='utf-8').splitlines():
+    if not line or line.startswith('#'):
+        continue
+    tag = line.split('\t')[1]
+    if tag == 'en':
+        continue
+    path = root/'translations'/f'{tag}.json'
+    catalog = json.loads(path.read_text(encoding='utf-8'))
+    missing, extra = set(messages)-catalog.keys(), catalog.keys()-set(messages)
+    if missing or extra:
+        sys.exit(f'{path.name}: missing {sorted(missing)}, unused {sorted(extra)}')
+    start = len(data)
+    for message in messages:
+        text = catalog[message]
+        if not isinstance(text, str) or not text.strip() or '\0' in text or Counter(slot.findall(text)) != Counter(slot.findall(message)):
+            sys.exit(f'{path.name}: invalid translation or placeholders for {message!r}')
+        if text != message:
+            data.extend(text.encode('utf-8'))
+        data.append(0)
+    rows.append(f'{{"{tag.lower()}",{start},{len(data)-start}}},\n')
+
+compressed = lzma.compress(data, preset=6 | lzma.PRESET_EXTREME, check=lzma.CHECK_CRC32)
+with Path(sys.argv[1]).open('w', encoding='ascii', newline='\n') as header:
+    header.write('#pragma once\n#include <cstdint>\n')
+    header.write(f'static constexpr unsigned translationBytes={len(data)};\n')
+    header.write('static constexpr uint32_t translationKeys[]={'+','.join(map(str, keys))+'};\n')
+    header.write('static constexpr struct {const char *tag; unsigned start,length;} translationLanguages[]={\n'+''.join(rows)+'};\n')
+    header.write('static constexpr unsigned char translationData[]={\n')
+    for offset in range(0, len(compressed), 32):
+        header.write(','.join(map(str, compressed[offset:offset+32]))+',\n')
+    header.write('};\n')
+print(f'Installer translations: {len(rows)+1} languages, {len(messages)} messages, {len(compressed)} bytes compressed')

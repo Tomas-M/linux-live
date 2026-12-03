@@ -4,8 +4,8 @@
 Windows executable for Windows XP and later. Both perform real installations.
 The ISO places both executables in `/slax/installer` and compresses only its
 Linux copy with UPX while preparing the medium.
-The desktop module installs the unpacked `slax-install-linux` ELF in `/usr/bin`
-and provides a Slax Installer entry in the xlunch application menu.
+The desktop module installs a launcher at `/usr/bin/slax-install-linux` and
+provides a Slax Installer entry in the xlunch application menu.
 Its icon combines the original Slax clover, a hard drive, a down arrow and a USB
 drive. Bundled icon sizes stop at 64 pixels.
 The GTK 3 and Win32 wizard uses native windows, controls and dialogs, with Slax
@@ -14,6 +14,14 @@ pixels, fitting four normal drive cards with a small reserve; minimum is
 720 × 400. The list expands when the window grows.
 
 ## Wizard
+
+The wizard uses the session's message locale on Linux and the user's Windows
+display language on Windows. The installer supports every Slax sign-in language,
+including both Norwegian and both Chinese variants, and defaults to English.
+The sidebar uses five fixed-height rows with concise single-line labels. The
+footer stays on one line and buttons size to their captions. Page text wraps in
+the main pane. Technical diagnostics and external tool output use their original
+text.
 
 The wizard always starts with Welcome, explaining source selection, USB or local
 disk installation, preservation or whole-disk erasure and confirmation before
@@ -238,9 +246,14 @@ function/data sections and linker garbage collection to minimize size.
 The installer build strips both executables and keeps them unpacked, checking
 the Linux ELF dependencies and symbol versions. The Slax ISO build installs
 `upx-ucl`, packs only the media copy with `upx --best --lzma` and verifies it with
-`upx -t`. The desktop module uses the unpacked ELF, compressed by SquashFS.
+`upx -t`. The desktop launcher runs that copy from the active Slax data.
 Windows remains unpacked, with native product/version metadata and an explicit
 administrator manifest, to reduce unnecessary antivirus false positives.
+`build-translations` validates the UTF-8 JSON files in `translations/` against
+the Slax sign-in language list and the English text in `tr()` calls. Both
+executables embed the same LZMA-compressed catalog and use the existing liblzma
+decoder. Numbered placeholders such as `{1}` preserve dynamic values like paths,
+capacities and step numbers.
 `build-grub` compiles unmodified GNU GRUB 2.12 `grub-mkimage` and `grub-fstest`
 for both platforms from pinned, SHA-256-verified GNU sources. Linux helpers use
 shared system libc and liblzma5 from the same glibc 2.27 baseline. Windows helpers

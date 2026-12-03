@@ -24,6 +24,7 @@ with Path(sys.argv[2]).open('w') as header:
         header.write('{'+name+'_png,sizeof('+name+'_png)},\n')
     header.write('};\n')
 PY
+python3 "$THIS/build-translations" "$TEMP/translations-data.h"
 
 # Build matching native BIOS tools as one trusted, compressed media payload.
 sh "$THIS/build-grub" "$TEMP/grub" "$TEMP/grub-bios.tar.xz" "$TEMP/grub-assets-digest.h" "$LINUX_ROOT"
@@ -35,7 +36,7 @@ bwrap --bind "$LINUX_ROOT" / --bind "$TEMP" /build --ro-bind "$THIS" /installer 
       -static-libstdc++ -static-libgcc -ffunction-sections -fdata-sections -Wl,--gc-sections \
       -I/build $(pkg-config --cflags gtk+-3.0 libudev blkid liblzma | sed "s/-I/-isystem /g") \
       /installer/main.cpp /installer/image.cpp /installer/install.cpp /installer/boot-menu.cpp /installer/disk-format.cpp /installer/firmware.cpp \
-      /installer/linux-storage.cpp /installer/linux.cpp /installer/grub-assets.cpp -Wl,-Bstatic -lstdc++fs -Wl,-Bdynamic \
+      /installer/linux-storage.cpp /installer/linux.cpp /installer/grub-assets.cpp /installer/translations.cpp -Wl,-Bstatic -lstdc++fs -Wl,-Bdynamic \
       $(pkg-config --libs gtk+-3.0 libudev blkid liblzma) -o /build/slax-install-linux
 '
 strip "$TEMP/slax-install-linux"
@@ -102,7 +103,7 @@ i686-w64-mingw32-g++-posix -std=c++17 -Os -Wall -Wextra -Werror -Wno-cast-functi
    -municode -mwindows -static -D_WIN32_WINNT=0x0501 -I"$TEMP" -I"$TEMP/grub/windows/sysroot/include" \
    -Wl,--nxcompat,--dynamicbase,--no-insert-timestamp,--major-subsystem-version,5,--minor-subsystem-version,1 \
    "$THIS/main.cpp" "$THIS/image.cpp" "$THIS/install.cpp" "$THIS/boot-menu.cpp" "$THIS/disk-format.cpp" "$THIS/firmware.cpp" \
-   "$THIS/windows-storage.cpp" "$THIS/windows.cpp" "$THIS/grub-assets.cpp" "$TEMP/resource.o" "$TEMP/grub/windows/sysroot/lib/liblzma.a" \
+   "$THIS/windows-storage.cpp" "$THIS/windows.cpp" "$THIS/grub-assets.cpp" "$THIS/translations.cpp" "$TEMP/resource.o" "$TEMP/grub/windows/sysroot/lib/liblzma.a" \
    -lgdiplus -lsetupapi -lcomdlg32 -lcomctl32 -lshell32 -lole32 -ladvapi32 -lgdi32 -luuid -o "$TEMP/slax-install.exe"
 i686-w64-mingw32-strip "$TEMP/slax-install.exe"
 install -m 755 "$TEMP/slax-install-linux" "$TEMP/slax-install.exe" "$OUT/"

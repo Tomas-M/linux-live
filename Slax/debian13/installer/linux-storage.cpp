@@ -300,7 +300,7 @@ std::vector<Device> scanDevices(const std::string &source)
          filesystem(whole);
          for (const auto &mount:mounts) if (mount.root && mount.source==udev_device_get_devnum(disk)) { whole.mount=mount.path; whole.readonly=whole.readonly || mount.readonly; }
       }
-      whole.detail="Disk · "+std::to_string(whole.partitions.size())+" partitions";
+      whole.detail=tr("Disk")+std::string(" · ")+tr("Partitions: {1}",{std::to_string(whole.partitions.size())});
       if (whole.bytes) result.push_back(whole);
       for (const auto &part:whole.partitions)
       {
@@ -308,7 +308,7 @@ std::vector<Device> scanDevices(const std::string &source)
          Device target=whole; static_cast<Partition &>(target)=part;
          target.id=whole.diskId+":"+std::to_string(part.start)+":"+std::to_string(part.bytes)+":"+part.uuid;
          target.name=whole.name+" · "+(part.volumeLabel.empty()?part.label:part.volumeLabel);
-         target.detail=(part.filesystem.empty()?"Unformatted":part.filesystem)+(part.free==UINT64_MAX?" · not mounted":" · "+sizeText(part.free)+" free");
+         target.detail=(part.filesystem.empty()?tr("Unformatted"):part.filesystem)+" · "+(part.free==UINT64_MAX?tr("Not mounted"):tr("{1} free",{sizeText(part.free)}));
          result.push_back(target);
       }
       udev_device_unref(disk);

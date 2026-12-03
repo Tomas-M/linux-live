@@ -114,7 +114,7 @@ void Installer::startScan()
             try
             {
                auto found=std::find_if(result.begin(),result.end(),[&](const Device &d) { return d.id==requested; });
-               if (found==result.end()) throw std::runtime_error("The selected target is no longer connected.");
+               if (found==result.end()) throw std::runtime_error(tr("The selected target is no longer connected."));
                prepared=std::make_shared<InstallPlan>(prepareInstall(*found,image,eraseRequested));
             }
             catch (const std::exception &error) { failure=error.what(); }
@@ -193,7 +193,7 @@ void Installer::tick()
          if (page==WelcomePage || action==CheckSource) error.clear();
          if (!error.empty())
          {
-            confirming=true; invalidate(); showInstallError(error+"\n\nCheck the source path or choose a source ISO image or Slax directory."); confirming=false; error.clear();
+            confirming=true; invalidate(); showInstallError(error+"\n\n"+tr("Check the source path or choose a source ISO image or Slax directory.")); confirming=false; error.clear();
          }
          if (page==SourcePage && iso.error.empty() && action==Next) page=TargetPage;
          else refresh(None);
@@ -201,8 +201,8 @@ void Installer::tick()
       else if (page==TargetPage)
       {
          error=failure;
-         if (found==devices.end()) error="The selected target changed or is no longer available. Select the target again.";
-         if (error.empty() && !prepared) error="The target could not be prepared. Select the image and target again.";
+         if (found==devices.end()) error=tr("The selected target changed or is no longer available. Select the target again.");
+         if (error.empty() && !prepared) error=tr("The target could not be prepared. Select the image and target again.");
          if (!error.empty())
          {
             confirming=true; invalidate(); showInstallError(error); confirming=false; error.clear(); plan.reset();
@@ -226,12 +226,12 @@ void Installer::tick()
             bool sameSummary=plan && prepared->confirmation==plan->confirmation;
             bool sameMenu=plan && prepared->bootConfig==plan->bootConfig && prepared->bootBefore==plan->bootBefore && prepared->bootPartition.uuid==plan->bootPartition.uuid && prepared->bootFile==plan->bootFile && prepared->bootFileBefore==plan->bootFileBefore;
             bool same=sameDevice && sameEfi && sameBios && sameFirmware && sameSummary && sameMenu;
-            if (!same) { confirming=true; invalidate(); showInstallError("The installation plan changed after confirmation. Review and confirm the target again."); confirming=false; plan.reset(); }
+            if (!same) { confirming=true; invalidate(); showInstallError(tr("The installation plan changed after confirmation. Review and confirm the target again.")); confirming=false; plan.reset(); }
             else
             {
                running=false;
                page=InstallationPage; percent=0;
-               { std::lock_guard<std::mutex> lock(mutex); writeDone=false; writeError.clear(); writtenPercent=0; status="Preparing installation…"; }
+               { std::lock_guard<std::mutex> lock(mutex); writeDone=false; writeError.clear(); writtenPercent=0; status=tr("Preparing installation…"); }
                // Use the latest parsed ISO inventory when reopening the source for copying.
                plan=prepared; auto approved=plan;
                writer=std::thread([this,approved]
@@ -319,15 +319,23 @@ bool Installer::busy() const { return (page!=WelcomePage && pending!=None) || pa
 // Shared page headings keep both native frontends in the same workflow.
 std::string Installer::heading() const
 {
-   const char *titles[]={"Welcome to Slax Installer","Choose a Slax source","Choose a target drive","Installing Slax","Installation complete"};
-   if (page==FinishPage && !error.empty()) return "Installation failed";
+   const char *titles[]={tr("Welcome to Slax Installer"),tr("Choose a Slax source"),tr("Choose a target drive"),tr("Installing Slax"),tr("Installation complete")};
+   if (page==FinishPage && !error.empty()) return tr("Installation failed");
    return titles[page];
+}
+
+// Let each language put the current and total step numbers in its own order.
+std::string Installer::stepText() const
+{
+   return tr("Step {1} of {2}",{std::to_string(page+1),std::to_string(PageCount)});
 }
 
 // Describe actual writes and keep the result tied to verified completion.
 std::string Installer::introduction() const
 {
-   const char *text[]={"Install Slax on a USB drive or a local disk.","Select a source ISO image or source folder containing Slax files.","Select a disk or partition that will hold Slax.","Keep the source and target connected. Do not turn off the computer.","Slax was copied and verified, and its boot files are ready. Restart and select Slax or the target disk in the boot menu."};
+   const char *text[]={tr("Install Slax on a USB drive or a local disk."),tr("Select a source ISO image or source folder containing Slax files."),
+      tr("Select a disk or partition that will hold Slax."),tr("Keep the source and target connected. Do not turn off the computer."),
+      tr("Slax was copied and verified, and its boot files are ready. Restart and select Slax or the target disk in the boot menu.")};
    if (page==FinishPage && !error.empty()) return error;
    return text[page];
 }
@@ -335,17 +343,24 @@ std::string Installer::introduction() const
 // Progress is supplied by real completed I/O, never by an elapsed-time simulation.
 std::string Installer::progressText() const
 {
-   if (page==SourcePage && pending!=None) return "Checking source…";
-   if (page==TargetPage && pending==Next) return "Preparing installation plan…";
-   if (page==TargetPage && pending==Confirm) return "Rechecking plan…";
+   if (page==SourcePage && pending!=None) return tr("Checking source…");
+   if (page==TargetPage && pending==Next) return tr("Preparing installation plan…");
+   if (page==TargetPage && pending==Confirm) return tr("Rechecking plan…");
    std::lock_guard<std::mutex> lock(mutex); return status;
 }
 
 // Only source metadata belongs in the page; checks use the footer and errors use dialogs.
 std::string Installer::message() const
 {
-   if (page==SourcePage && pending==None && !iso.entries.empty() && iso.error.empty()) return iso.name+" · "+sizeText(iso.payload,true)+" to copy";
+   if (page==SourcePage && pending==None && !iso.entries.empty() && iso.error.empty()) return iso.name+" · "+tr("{1} to copy",{sizeText(iso.payload,true)});
    return "";
+}
+
+// Give the last page an action appropriate to the installation result.
+const char *Installer::nextLabel() const
+{
+   if (page==FinishPage) return error.empty()?tr("Finish"):tr("Try again");
+   return tr("Next");
 }
 
 // Derive native button availability from the latest target facts and writer lifetime.

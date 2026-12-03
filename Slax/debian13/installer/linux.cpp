@@ -42,6 +42,13 @@ static void wrap(GtkWidget *widget)
    gtk_label_set_line_wrap_mode(GTK_LABEL(widget),PANGO_WRAP_WORD_CHAR);
 }
 
+// Compact labels keep a single row even when the system font is wider.
+static void singleLine(GtkWidget *widget,PangoEllipsizeMode ellipsize=PANGO_ELLIPSIZE_END)
+{
+   gtk_label_set_single_line_mode(GTK_LABEL(widget),true);
+   gtk_label_set_ellipsize(GTK_LABEL(widget),ellipsize);
+}
+
 // Tint Partition Manager's icon mask with the current GTK foreground, including dark themes.
 static gboolean drawIcon(GtkWidget *widget,cairo_t *cr,gpointer)
 {
@@ -74,7 +81,7 @@ static void updateWindow()
    ui.updating=true;
    int page=app.page;
    gtk_window_set_deletable(GTK_WINDOW(window),app.page!=InstallationPage);
-   gtk_label_set_text(GTK_LABEL(ui.step),("Step "+std::to_string(page+1)+" of "+std::to_string(PageCount)).c_str());
+   gtk_label_set_text(GTK_LABEL(ui.step),app.stepText().c_str());
    gtk_label_set_text(GTK_LABEL(ui.heading),app.heading().c_str());
    gtk_label_set_text(GTK_LABEL(ui.intro),app.introduction().c_str());
    for (int i=0; i<PageCount; i++)
@@ -177,7 +184,8 @@ static void updateWindow()
    gtk_widget_set_sensitive(ui.browse,app.pending==None || app.pending==CheckSource);
    gtk_widget_set_sensitive(ui.path,app.pending==None || app.pending==CheckSource);
    gtk_widget_set_sensitive(ui.next,app.canContinue());
-   gtk_button_set_label(GTK_BUTTON(ui.next),app.page==FinishPage?(app.error.empty()?"Finish":"Try again"):"Next");
+   auto next=app.nextLabel();
+   if (strcmp(gtk_button_get_label(GTK_BUTTON(ui.next)),next)) gtk_button_set_label(GTK_BUTTON(ui.next),next);
    gdk_window_set_cursor(gtk_widget_get_window(window),app.busy()?ui.progressCursor:nullptr);
    ui.updating=false;
 }
@@ -197,11 +205,12 @@ void windowAction(Action action)
 // Keep Browse native, modal and independent of shell quoting.
 std::string chooseImage(bool directory)
 {
-   auto dialog=gtk_file_chooser_native_new(directory?"Choose a Slax source directory":"Choose a source Slax ISO image",GTK_WINDOW(window),directory?GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER:GTK_FILE_CHOOSER_ACTION_OPEN,directory?"Select":"Open","Cancel");
+   auto title=directory?tr("Choose a Slax source directory"):tr("Choose a source Slax ISO image");
+   auto dialog=gtk_file_chooser_native_new(title,GTK_WINDOW(window),directory?GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER:GTK_FILE_CHOOSER_ACTION_OPEN,directory?tr("Select"):tr("Open"),tr("Cancel"));
    gtk_native_dialog_set_modal(GTK_NATIVE_DIALOG(dialog),true);
    if (!directory)
    {
-      auto filter=gtk_file_filter_new(); gtk_file_filter_set_name(filter,"ISO images (*.iso)");
+      auto filter=gtk_file_filter_new(); gtk_file_filter_set_name(filter,tr("ISO images (*.iso)"));
       // Native chooser backends support glob filters; enumerate the ASCII extension's case variants.
       for (char i:{'i','I'}) for (char s:{'s','S'}) for (char o:{'o','O'})
          gtk_file_filter_add_pattern(filter,("*."+std::string({i,s,o})).c_str());
@@ -220,7 +229,9 @@ std::string chooseImage(bool directory)
 // Confirm with a normal GTK dialog and default to Cancel.
 bool confirmInstall(const std::string &target,bool erase)
 {
-   auto dialog=gtk_dialog_new_with_buttons(erase?"Erase disk and install Slax?":"Install Slax?",GTK_WINDOW(window),GTK_DIALOG_MODAL,"Cancel",GTK_RESPONSE_CANCEL,"Install",GTK_RESPONSE_ACCEPT,nullptr);
+   auto title=erase?tr("Erase disk and install Slax?"):tr("Install Slax?");
+   auto dialog=gtk_dialog_new_with_buttons(title,GTK_WINDOW(window),GTK_DIALOG_MODAL,tr("Install"),GTK_RESPONSE_ACCEPT,tr("Cancel"),GTK_RESPONSE_CANCEL,nullptr);
+   gtk_dialog_set_alternative_button_order(GTK_DIALOG(dialog),GTK_RESPONSE_ACCEPT,GTK_RESPONSE_CANCEL,-1);
    gtk_window_set_default_size(GTK_WINDOW(dialog),640,430);
    auto content=gtk_dialog_get_content_area(GTK_DIALOG(dialog)); gtk_container_set_border_width(GTK_CONTAINER(content),14);
    gtk_box_set_spacing(GTK_BOX(content),12);
@@ -234,6 +245,7 @@ bool confirmInstall(const std::string &target,bool erase)
    gtk_container_add(GTK_CONTAINER(scroll),text); gtk_box_pack_start(GTK_BOX(content),scroll,true,true,0);
    gtk_widget_show_all(dialog);
    gtk_dialog_set_default_response(GTK_DIALOG(dialog),GTK_RESPONSE_CANCEL);
+   gtk_widget_grab_focus(gtk_dialog_get_widget_for_response(GTK_DIALOG(dialog),GTK_RESPONSE_CANCEL));
    bool accepted=gtk_dialog_run(GTK_DIALOG(dialog))==GTK_RESPONSE_ACCEPT;
    gtk_widget_destroy(dialog);
    return accepted;
@@ -246,7 +258,7 @@ void showInstallError(const std::string &message)
    auto icon=gtk_drawing_area_new(); gtk_widget_set_size_request(icon,42,42); setStatusIcon(icon,true);
    g_signal_connect(icon,"draw",G_CALLBACK(drawIcon),nullptr);
    gtk_message_dialog_set_image(GTK_MESSAGE_DIALOG(dialog),icon); gtk_widget_show(icon);
-   gtk_window_set_title(GTK_WINDOW(dialog),app.page==SourcePage?"Cannot use this Slax source":"Slax cannot be installed here");
+   gtk_window_set_title(GTK_WINDOW(dialog),app.page==SourcePage?tr("Cannot use this Slax source"):tr("Cannot install Slax"));
    auto actions=gtk_dialog_get_action_area(GTK_DIALOG(dialog));
    gtk_button_box_set_layout(GTK_BUTTON_BOX(actions),GTK_BUTTONBOX_END);
    gtk_container_set_border_width(GTK_CONTAINER(gtk_dialog_get_content_area(GTK_DIALOG(dialog))),14);
@@ -257,6 +269,7 @@ void showInstallError(const std::string &message)
 int runWindow()
 {
    if (!gtk_init_check(nullptr,nullptr)) { fprintf(stderr,"Open the installer in a Slax graphical session.\n"); return 1; }
+   for (auto locale=g_get_language_names(); *locale; ++locale) if (useInstallerLocale(*locale)) break;
    ui.progressCursor=gdk_cursor_new_from_name(gdk_display_get_default(),"progress");
    for (int i=0; i<7; i++)
    {
@@ -274,7 +287,7 @@ int runWindow()
    auto provider=gtk_css_provider_new(); gtk_css_provider_load_from_data(provider,css.c_str(),-1,nullptr);
    gtk_style_context_add_provider_for_screen(gdk_screen_get_default(),GTK_STYLE_PROVIDER(provider),GTK_STYLE_PROVIDER_PRIORITY_APPLICATION); g_object_unref(provider);
    window=gtk_window_new(GTK_WINDOW_TOPLEVEL);
-   gtk_window_set_title(GTK_WINDOW(window),"Slax Installer"); gtk_window_set_icon(GTK_WINDOW(window),images[0]);
+   gtk_window_set_title(GTK_WINDOW(window),tr("Slax Installer")); gtk_window_set_icon(GTK_WINDOW(window),images[0]);
    gtk_style_context_add_class(gtk_widget_get_style_context(window),"slax-installer");
    gtk_window_set_wmclass(GTK_WINDOW(window),"slax-usb-installer","SlaxUsbInstaller");
    auto monitor=gdk_display_get_primary_monitor(gdk_display_get_default());
@@ -298,12 +311,14 @@ int runWindow()
    }
    gtk_box_pack_start(GTK_BOX(ui.rail),brand,false,false,0);
 
+   auto steps=wizardSteps();
    for (int i=0; i<PageCount; i++)
    {
       auto row=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,10); gtk_widget_set_size_request(row,-1,31); gtk_widget_set_margin_bottom(row,9); gtk_widget_set_margin_start(row,22); gtk_widget_set_margin_end(row,10);
       ui.numbers[i]=label(std::to_string(i+1).c_str(),13); gtk_label_set_xalign(GTK_LABEL(ui.numbers[i]),0.5);
       gtk_widget_set_size_request(ui.numbers[i],24,24); gtk_widget_set_valign(ui.numbers[i],GTK_ALIGN_CENTER); gtk_style_context_add_class(gtk_widget_get_style_context(ui.numbers[i]),"step-number");
-      ui.steps[i]=label(wizardSteps[i]); gtk_box_pack_start(GTK_BOX(row),ui.numbers[i],false,false,0); gtk_box_pack_start(GTK_BOX(row),ui.steps[i],true,true,0);
+      ui.steps[i]=label(steps[i]); singleLine(ui.steps[i]);
+      gtk_box_pack_start(GTK_BOX(row),ui.numbers[i],false,false,0); gtk_box_pack_start(GTK_BOX(row),ui.steps[i],true,true,0);
       gtk_box_pack_start(GTK_BOX(ui.rail),row,false,false,0);
    }
    auto scroller=gtk_scrolled_window_new(nullptr,nullptr); gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroller),GTK_POLICY_NEVER,GTK_POLICY_AUTOMATIC);
@@ -311,7 +326,8 @@ int runWindow()
    auto main=gtk_box_new(GTK_ORIENTATION_VERTICAL,0); ui.content=main; gtk_widget_set_name(main,"installer-content");
    gtk_widget_set_margin_top(main,29); gtk_widget_set_margin_bottom(main,29); gtk_widget_set_margin_start(main,30); gtk_widget_set_margin_end(main,30);
    gtk_container_add(GTK_CONTAINER(scroller),main);
-   ui.step=label("",13); ui.heading=label("",28); ui.intro=label("",14); wrap(ui.heading); wrap(ui.intro);
+   ui.step=label("",13); singleLine(ui.step);
+   ui.heading=label("",28); ui.intro=label("",14); wrap(ui.heading); wrap(ui.intro);
    gtk_box_pack_start(GTK_BOX(main),ui.step,false,false,0); gtk_widget_set_margin_bottom(ui.step,12);
    gtk_box_pack_start(GTK_BOX(main),ui.heading,false,false,0); gtk_widget_set_margin_bottom(ui.heading,9);
    gtk_box_pack_start(GTK_BOX(main),ui.intro,false,false,0); gtk_widget_set_margin_bottom(ui.intro,22);
@@ -319,13 +335,14 @@ int runWindow()
    gtk_box_pack_start(GTK_BOX(main),ui.stack,false,false,0);
    // Native wrapping preserves the welcome layout at the minimum window size.
    auto welcome=gtk_box_new(GTK_ORIENTATION_VERTICAL,18);
-   for (const auto &paragraph:welcomeText)
+   for (const auto paragraph:welcomeText())
    {
       auto text=label(paragraph,13); wrap(text); gtk_box_pack_start(GTK_BOX(welcome),text,false,false,0);
    }
    gtk_stack_add_named(GTK_STACK(ui.stack),welcome,"0");
    auto iso=gtk_box_new(GTK_ORIENTATION_VERTICAL,0),isoRow=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,8);
-   auto pathLabel=label("Source ISO image or Slax directory",13); gtk_box_pack_start(GTK_BOX(iso),pathLabel,false,false,0); gtk_widget_set_margin_bottom(pathLabel,6);
+   auto pathLabel=label(tr("Source ISO image or Slax directory"),13); wrap(pathLabel);
+   gtk_box_pack_start(GTK_BOX(iso),pathLabel,false,false,0); gtk_widget_set_margin_bottom(pathLabel,6);
    ui.path=gtk_entry_new(); gtk_entry_set_width_chars(GTK_ENTRY(ui.path),8);
    gtk_entry_set_activates_default(GTK_ENTRY(ui.path),true);
    g_signal_connect(ui.path,"changed",G_CALLBACK(+[](GtkEntry *entry,gpointer) { if (!ui.updating) app.setImagePath(gtk_entry_get_text(entry)); }),nullptr);
@@ -333,10 +350,10 @@ int runWindow()
    ui.browse=gtk_menu_button_new();
    auto browseLabel=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,4),browseMenu=gtk_menu_new();
    gtk_widget_set_halign(browseMenu,GTK_ALIGN_END);
-   gtk_box_pack_start(GTK_BOX(browseLabel),label("Browse…",13),false,false,0);
+   gtk_box_pack_start(GTK_BOX(browseLabel),label(tr("Browse…"),13),false,false,0);
    gtk_box_pack_start(GTK_BOX(browseLabel),gtk_image_new_from_icon_name("pan-down-symbolic",GTK_ICON_SIZE_MENU),false,false,0);
    gtk_container_add(GTK_CONTAINER(ui.browse),browseLabel);
-   auto isoItem=gtk_menu_item_new_with_label("Source ISO image…"),directoryItem=gtk_menu_item_new_with_label("Source Slax directory…");
+   auto isoItem=gtk_menu_item_new_with_label(tr("Source ISO image…")),directoryItem=gtk_menu_item_new_with_label(tr("Source Slax directory…"));
    gtk_menu_shell_append(GTK_MENU_SHELL(browseMenu),isoItem); gtk_menu_shell_append(GTK_MENU_SHELL(browseMenu),directoryItem);
    g_signal_connect(isoItem,"activate",G_CALLBACK(+[](GtkMenuItem *,gpointer) { app.activate(Browse); }),nullptr);
    g_signal_connect(directoryItem,"activate",G_CALLBACK(+[](GtkMenuItem *,gpointer) { app.activate(BrowseDirectory); }),nullptr);
@@ -346,7 +363,7 @@ int runWindow()
    gtk_box_pack_start(GTK_BOX(iso),isoRow,false,false,0);
    gtk_stack_add_named(GTK_STACK(ui.stack),iso,"1");
    auto usb=gtk_box_new(GTK_ORIENTATION_VERTICAL,10);
-   ui.empty=label("No suitable disks found. Connect a disk to continue.",13); wrap(ui.empty);
+   ui.empty=label(tr("No suitable disks found. Connect a disk to continue."),13); wrap(ui.empty);
    gtk_box_pack_start(GTK_BOX(usb),ui.empty,false,false,0);
    ui.deviceScroll=gtk_scrolled_window_new(nullptr,nullptr); gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(ui.deviceScroll),GTK_POLICY_NEVER,GTK_POLICY_AUTOMATIC);
    gtk_scrolled_window_set_min_content_height(GTK_SCROLLED_WINDOW(ui.deviceScroll),62);
@@ -354,7 +371,7 @@ int runWindow()
    ui.devices=gtk_list_box_new(); gtk_widget_set_name(ui.devices,"installer-devices"); gtk_list_box_set_selection_mode(GTK_LIST_BOX(ui.devices),GTK_SELECTION_NONE); gtk_list_box_set_activate_on_single_click(GTK_LIST_BOX(ui.devices),true);
    gtk_container_add(GTK_CONTAINER(ui.deviceScroll),ui.devices); gtk_box_pack_start(GTK_BOX(usb),ui.deviceScroll,true,true,0);
    g_signal_connect(ui.devices,"row-activated",G_CALLBACK(+[](GtkListBox *,GtkListBoxRow *row,gpointer) { app.activate(Select,static_cast<const char *>(g_object_get_data(G_OBJECT(g_object_get_data(G_OBJECT(row),"radio")),"device-id"))); }),nullptr);
-   ui.erase=gtk_check_button_new_with_label("Erase entire selected disk (including all other partitions on it)");
+   ui.erase=gtk_check_button_new_with_label(tr("Erase entire selected disk (including all other partitions on it)"));
    wrap(gtk_bin_get_child(GTK_BIN(ui.erase))); gtk_widget_set_size_request(ui.erase,-1,34); gtk_box_pack_start(GTK_BOX(usb),ui.erase,false,false,0);
    gtk_stack_add_named(GTK_STACK(ui.stack),usb,"2");
    auto writing=gtk_box_new(GTK_ORIENTATION_VERTICAL,6),result=gtk_box_new(GTK_ORIENTATION_VERTICAL,13);
@@ -364,7 +381,7 @@ int runWindow()
    gtk_box_pack_start(GTK_BOX(result),ui.result,false,false,0); gtk_box_reorder_child(GTK_BOX(result),ui.result,0);
    auto status=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,8); gtk_widget_set_margin_top(status,15); gtk_widget_set_size_request(status,-1,21);
    ui.status=label("",13),ui.percent=label("",13); gtk_widget_set_valign(ui.percent,GTK_ALIGN_START);
-   gtk_label_set_single_line_mode(GTK_LABEL(ui.status),true); gtk_label_set_ellipsize(GTK_LABEL(ui.status),PANGO_ELLIPSIZE_START);
+   singleLine(ui.status,PANGO_ELLIPSIZE_START);
    gtk_box_pack_start(GTK_BOX(status),ui.status,true,true,0); gtk_box_pack_end(GTK_BOX(status),ui.percent,false,false,0);
    gtk_box_pack_start(GTK_BOX(writing),status,false,false,0); ui.progress=gtk_progress_bar_new(); gtk_box_pack_start(GTK_BOX(writing),ui.progress,false,false,0);
    gtk_stack_add_named(GTK_STACK(ui.stack),writing,"3"); gtk_stack_add_named(GTK_STACK(ui.stack),result,"4");
@@ -386,13 +403,13 @@ int runWindow()
    auto columns=gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
    gtk_size_group_add_widget(columns,ui.rail); gtk_size_group_add_widget(columns,brandFooter); g_object_unref(columns);
    gtk_widget_set_margin_start(actions,30); gtk_widget_set_margin_end(actions,15); gtk_widget_set_margin_top(actions,11); gtk_widget_set_margin_bottom(actions,11);
-   ui.footerLabel=label("Slax Installer",13); gtk_widget_set_margin_start(ui.footerLabel,15); gtk_widget_set_margin_end(ui.footerLabel,15);
+   ui.footerLabel=label(tr("Slax Installer"),13); gtk_widget_set_margin_start(ui.footerLabel,15); gtk_widget_set_margin_end(ui.footerLabel,15);
    gtk_box_pack_start(GTK_BOX(brandFooter),ui.footerLabel,true,true,0);
-   gtk_label_set_ellipsize(GTK_LABEL(ui.footerLabel),PANGO_ELLIPSIZE_END);
-   ui.footerStatus=label("",13); gtk_label_set_ellipsize(GTK_LABEL(ui.footerStatus),PANGO_ELLIPSIZE_END);
+   singleLine(ui.footerLabel);
+   ui.footerStatus=label("",13); singleLine(ui.footerStatus);
    gtk_style_context_add_class(gtk_widget_get_style_context(ui.footerStatus),"installer-message");
    gtk_box_pack_start(GTK_BOX(actions),ui.footerStatus,true,true,0);
-   ui.back=gtk_button_new_with_label("Back"),ui.next=gtk_button_new_with_label("Next");
+   ui.back=gtk_button_new_with_label(tr("Back")),ui.next=gtk_button_new_with_label(tr("Next"));
    gtk_widget_set_name(ui.next,"installer-next"); gtk_style_context_add_class(gtk_widget_get_style_context(ui.next),"suggested-action");
    gtk_widget_set_size_request(ui.next,92,35); gtk_widget_set_can_default(ui.next,true); gtk_window_set_default(GTK_WINDOW(window),ui.next);
    gtk_box_pack_end(GTK_BOX(actions),ui.next,false,false,0); gtk_box_pack_end(GTK_BOX(actions),ui.back,false,false,0);

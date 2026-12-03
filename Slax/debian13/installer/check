@@ -27,8 +27,9 @@ import hashlib,lzma,sys
 data=Path(sys.argv[1]).read_bytes()
 Path(sys.argv[2]).write_text('#pragma once\n#include <cstddef>\ninline constexpr unsigned char grubArchiveSha256[32]={'+','.join(map(str,hashlib.sha256(data).digest()))+'};\ninline constexpr size_t grubArchiveBytes='+str(len(data))+';\ninline constexpr size_t grubArchiveRawBytes='+str(len(lzma.decompress(data)))+';\n')
 PY
+python3 "$THIS/build-translations" "$TEMP/translations-data.h"
 g++ -std=c++17 -O1 -Wall -Wextra -Werror -pthread -DINSTALLER_TEST \
    -fsanitize=address,undefined -g "$THIS/main.cpp" "$THIS/image.cpp" "$THIS/install.cpp" "$THIS/boot-menu.cpp" \
-   "$THIS/disk-format.cpp" "$THIS/firmware.cpp" "$THIS/grub-assets.cpp" "$THIS/test-storage.cpp" "$THIS/tests.cpp" \
+   "$THIS/disk-format.cpp" "$THIS/firmware.cpp" "$THIS/grub-assets.cpp" "$THIS/translations.cpp" "$THIS/test-storage.cpp" "$THIS/tests.cpp" \
    -I"$TEMP" $(pkg-config --cflags --libs glib-2.0 liblzma) -o "$TEMP/check"
 "$TEMP/check" "$ISO" "$TEMP/source.iso" "$TEMP"

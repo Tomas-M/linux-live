@@ -1,6 +1,8 @@
 #pragma once
 
+#include "translations.h"
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <cstdint>
@@ -48,13 +50,21 @@ struct Image
 
 enum Action { None, Browse, BrowseDirectory, Back, Next, Erase, Select, CheckSource, Confirm, Close };
 enum WizardPage { WelcomePage, SourcePage, TargetPage, InstallationPage, FinishPage, PageCount };
-inline constexpr const char *wizardSteps[]={"Welcome","Slax source","Target drive","Installation","Finish"};
+// Use the same translated step names and welcome text on both platforms.
+inline std::array<const char *,PageCount> wizardSteps()
+{
+   return {tr("Welcome"),tr("Slax source"),tr("Target drive"),tr("Installation"),tr("Finish")};
+}
+
 // Share the approved welcome copy between both native frontends.
-inline constexpr const char *welcomeText[]={
-   "Slax Installer copies Slax to your chosen drive and makes it bootable, so you can start your computer directly into Slax.",
-   "You will choose a source ISO image or a folder containing Slax files, then select the drive you want to install to.",
-   "You can keep your existing files or erase the entire disk. Before installation begins, you will review and confirm a plan showing what will change."
-};
+inline std::array<const char *,3> welcomeText()
+{
+   return {
+      tr("Slax Installer copies Slax to your chosen drive and makes it bootable, so you can start your computer directly into Slax."),
+      tr("You will choose a source ISO image or a folder containing Slax files, then select the drive you want to install to."),
+      tr("You can keep your existing files or erase the entire disk. Before installation begins, you will review and confirm a plan showing what will change.")
+   };
+}
 struct InstallPlan;
 
 std::vector<Device> scanDevices(const std::string &source);
@@ -112,9 +122,11 @@ public:
    bool indeterminate() const;
    bool busy() const;
    std::string heading() const;
+   std::string stepText() const;
    std::string introduction() const;
    std::string progressText() const;
    std::string message() const;
+   const char *nextLabel() const;
    bool canContinue() const;
 };
 

@@ -704,7 +704,7 @@ void writeFat(Disk &disk,const Partition &partition,const std::vector<Content> &
          if (file.entry.offset==UINT64_MAX) memcpy(buffer.data(),file.data.data()+copied,bytes);
          else input.read(buffer.data(),bytes);
          expected.add(buffer.data(),bytes); disk.write(at+copied,buffer.data(),rounded); copied+=bytes;
-         progress("Copying "+file.entry.path,payload?int((completed+copied)*75/payload):75);
+         progress(tr("Copying {1}",{file.entry.path}),payload?int((completed+copied)*75/payload):75);
       }
       disk.flush();
       for (uint64_t copied=0; copied<size;)

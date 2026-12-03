@@ -214,17 +214,27 @@ static LRESULT CALLBACK pathEvents(HWND hwnd,UINT message,WPARAM wp,LPARAM lp,UI
    return result;
 }
 
-// Match native wrapping, keeping progress status to one line at every DPI.
-static float textHeight(int id,float width)
+// Measure native captions with the same font that the control uses to paint.
+static RECT textBounds(HWND item,int width,UINT flags)
 {
-   HWND item=ui.controls[id];
    std::wstring value(GetWindowTextLengthW(item)+1,L'\0'); GetWindowTextW(item,value.data(),value.size());
    HDC dc=GetDC(item); auto previous=SelectObject(dc,reinterpret_cast<HFONT>(SendMessageW(item,WM_GETFONT,0,0)));
-   UINT flags=DT_CALCRECT|DT_NOPREFIX;
-   flags|=id==Status?DT_SINGLELINE:DT_WORDBREAK|DT_EDITCONTROL;
-   RECT rect={0,0,LONG(width*scale),0}; DrawTextW(dc,value.c_str(),-1,&rect,flags);
+   RECT rect={0,0,width,0}; DrawTextW(dc,value.c_str(),-1,&rect,flags|DT_CALCRECT|DT_NOPREFIX);
    SelectObject(dc,previous); ReleaseDC(item,dc);
-   return std::max(1.0f,rect.bottom/scale);
+   return rect;
+}
+
+// Keep progress to one line and measure the remaining captions as wrapped text.
+static float textHeight(int id,float width)
+{
+   auto bounds=textBounds(ui.controls[id],int(width*scale),id==Status?DT_SINGLELINE:DT_WORDBREAK|DT_EDITCONTROL);
+   return std::max(1.0f,std::ceil(bounds.bottom/scale));
+}
+
+// Leave space for the native button padding and, where needed, the Browse arrow.
+static float buttonWidth(HWND item,float minimum,float padding=24)
+{
+   return std::max(minimum,std::ceil(textBounds(item,0,DT_SINGLELINE).right/scale)+padding);
 }
 
 // Draw only the card's decoration; its text and radio button remain standard controls.
@@ -434,8 +444,9 @@ static void layoutContent()
       }
       if (page==SourcePage)
       {
-         add(PathLabel,x,y,w,21); y+=27;
-         add(Path,x,y,w-108,35); add(BrowseButton,x+w-100,y,100,35); y+=48;
+         h=std::max(21.0f,textHeight(PathLabel,w)); add(PathLabel,x,y,w,h); y+=h+6;
+         float browse=buttonWidth(ui.controls[BrowseButton],100,44);
+         add(Path,x,y,w-browse-8,35); add(BrowseButton,x+w-browse,y,browse,35); y+=48;
          messageHeight=std::max(42.0f,messageHeight);
       }
       if (page==TargetPage)
@@ -463,7 +474,7 @@ static void layoutContent()
       }
       if (messageVisible)
       {
-         add(SourceCheck,x,y+(textHeight(PathLabel,w)-16)/2,16,16);
+         add(SourceCheck,x,y,16,16);
          add(Message,x+messageInset,y,messageWidth,messageHeight); y+=messageHeight;
       }
       SCROLLINFO scroll={}; scroll.cbSize=sizeof(scroll); scroll.fMask=SIF_RANGE|SIF_PAGE|SIF_POS;
@@ -487,15 +498,19 @@ static void layoutWindow()
    for (int id:{Rail,Brand,Wordmark}) ShowWindow(ui.controls[id],SW_SHOW);
    place(Rail,0,0,rail,footer,false);
    place(Brand,25,28,32,32,false); place(Wordmark,66,29,83,30,false);
+   // Keep all five steps at the same positions across languages and pages.
    for (int i=0; i<PageCount; i++)
    {
       ShowWindow(ui.controls[StepNumber+i],SW_SHOW); ShowWindow(ui.controls[StepName+i],SW_SHOW);
       place(StepNumber+i,22,86+i*40,24,24,false); place(StepName+i,56,83+i*40,rail-66,31,false);
    }
    position(ui.panel,int(rail*scale),0,int((width-rail)*scale),int(footer*scale));
-   place(Separator,0,footer,width,1,false); place(Footer,15,footer+11,rail-30,35,false); ShowWindow(ui.controls[Footer],SW_SHOW);
-   place(FooterStatus,rail+30,footer+11,width-rail-217,35,false); ShowWindow(ui.controls[FooterStatus],SW_SHOW);
-   place(BackButton,width-175,footer+11,59,35,false); place(NextButton,width-108,footer+11,92,35,false);
+   place(Separator,0,footer,width,1,false);
+   place(Footer,15,footer+11,rail-30,35,false); ShowWindow(ui.controls[Footer],SW_SHOW);
+   float next=buttonWidth(ui.controls[NextButton],92),back=buttonWidth(ui.controls[BackButton],59);
+   float buttons=width-16-next-8-back,statusWidth=buttons-rail-42;
+   place(FooterStatus,rail+30,footer+11,statusWidth,35,false); ShowWindow(ui.controls[FooterStatus],SW_SHOW);
+   place(BackButton,buttons,footer+11,back,35,false); place(NextButton,width-16-next,footer+11,next,35,false);
    layoutContent();
 }
 
@@ -505,11 +520,11 @@ static void updateWindow()
    if (ui.updating || !ui.panel) return;
    ui.updating=true;
    int page=app.page;
-   text(Step,"Step "+std::to_string(page+1)+" of "+std::to_string(PageCount)); text(Heading,app.heading()); text(Intro,app.introduction());
+   text(Step,app.stepText()); text(Heading,app.heading()); text(Intro,app.introduction());
    text(Path,app.iso.path); text(Message,app.message());
    text(FooterStatus,page>=SourcePage && page<InstallationPage && app.pending!=None?app.progressText():"");
    text(Target,app.target); text(Status,app.progressText()); text(Percent,std::to_string(app.percent)+"%");
-   text(NextButton,app.page==FinishPage?(app.error.empty()?"Finish":"Try again"):"Next");
+   text(NextButton,app.nextLabel());
    LONG progressStyle=GetWindowLongW(ui.controls[Progress],GWL_STYLE); bool pulse=app.indeterminate();
    if (pulse!=bool(progressStyle&PBS_MARQUEE))
    {
@@ -601,11 +616,12 @@ std::string chooseImage(bool directory)
    if (directory)
    {
       if (FAILED(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED))) return "";
+      auto title=wide(tr("Choose a Slax source directory"));
       std::string path; IFileOpenDialog *picker=nullptr;
       if (SUCCEEDED(CoCreateInstance(CLSID_FileOpenDialog,nullptr,CLSCTX_INPROC_SERVER,IID_PPV_ARGS(&picker))))
       {
          DWORD options=0; picker->GetOptions(&options); picker->SetOptions(options|FOS_PICKFOLDERS|FOS_FORCEFILESYSTEM|FOS_PATHMUSTEXIST);
-         picker->SetTitle(L"Choose a Slax source directory");
+         picker->SetTitle(title.c_str());
          if (SUCCEEDED(picker->Show(window)))
          {
             IShellItem *item=nullptr;
@@ -621,7 +637,7 @@ std::string chooseImage(bool directory)
       else
       {
          // XP has no Common Item Dialog; use its native folder picker without a new DLL dependency.
-         BROWSEINFOW info={}; info.hwndOwner=window; info.lpszTitle=L"Choose a Slax source directory";
+         BROWSEINFOW info={}; info.hwndOwner=window; info.lpszTitle=title.c_str();
          info.ulFlags=BIF_RETURNONLYFSDIRS|BIF_USENEWUI|BIF_NONEWFOLDERBUTTON;
          auto item=SHBrowseForFolderW(&info);
          if (item) { wchar_t name[MAX_PATH]; if (SHGetPathFromIDListW(item,name)) path=utf8(name); CoTaskMemFree(item); }
@@ -629,9 +645,13 @@ std::string chooseImage(bool directory)
       CoUninitialize(); return path;
    }
    std::vector<wchar_t> filename(32768); auto previous=wide(app.iso.path); wcsncpy(filename.data(),previous.c_str(),filename.size()-1);
+   auto title=wide(tr("Choose a source Slax ISO image"));
+   std::wstring filter;
+   for (const auto &part:{wide(tr("ISO images (*.iso)")),std::wstring(L"*.iso"),wide(tr("All files")),std::wstring(L"*.*")})
+   { filter+=part; filter+=L'\0'; }
    OPENFILENAMEW dialog={}; dialog.lStructSize=sizeof(dialog); dialog.hwndOwner=window;
-   dialog.lpstrFilter=L"ISO images (*.iso)\0*.iso\0All files\0*.*\0"; dialog.lpstrFile=filename.data(); dialog.nMaxFile=filename.size();
-   dialog.lpstrTitle=L"Choose a source Slax ISO image"; dialog.Flags=OFN_FILEMUSTEXIST|OFN_PATHMUSTEXIST|OFN_NOCHANGEDIR|OFN_EXPLORER;
+   dialog.lpstrFilter=filter.c_str(); dialog.lpstrFile=filename.data(); dialog.nMaxFile=filename.size();
+   dialog.lpstrTitle=title.c_str(); dialog.Flags=OFN_FILEMUSTEXIST|OFN_PATHMUSTEXIST|OFN_NOCHANGEDIR|OFN_EXPLORER;
    return GetOpenFileNameW(&dialog)?utf8(filename.data()):"";
 }
 
@@ -642,8 +662,8 @@ static INT_PTR CALLBACK confirmEvents(HWND dialog,UINT message,WPARAM wp,LPARAM 
    {
       auto text=reinterpret_cast<const std::wstring *>(lp);
       HWND body=CreateWindowExW(WS_EX_CLIENTEDGE,L"EDIT",text->c_str(),WS_CHILD|WS_VISIBLE|WS_TABSTOP|WS_VSCROLL|ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL,0,0,1,1,dialog,reinterpret_cast<HMENU>(100),GetModuleHandleW(nullptr),nullptr);
-      HWND no=CreateWindowExW(0,L"BUTTON",L"Cancel",WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_DEFPUSHBUTTON,0,0,1,1,dialog,reinterpret_cast<HMENU>(IDNO),GetModuleHandleW(nullptr),nullptr);
-      HWND yes=CreateWindowExW(0,L"BUTTON",L"Install",WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_PUSHBUTTON,0,0,1,1,dialog,reinterpret_cast<HMENU>(IDYES),GetModuleHandleW(nullptr),nullptr);
+      HWND yes=CreateWindowExW(0,L"BUTTON",wide(tr("Install")).c_str(),WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_PUSHBUTTON,0,0,1,1,dialog,reinterpret_cast<HMENU>(IDYES),GetModuleHandleW(nullptr),nullptr);
+      HWND no=CreateWindowExW(0,L"BUTTON",wide(tr("Cancel")).c_str(),WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_DEFPUSHBUTTON,0,0,1,1,dialog,reinterpret_cast<HMENU>(IDNO),GetModuleHandleW(nullptr),nullptr);
       for (auto item:{body,yes,no}) SendMessageW(item,WM_SETFONT,reinterpret_cast<WPARAM>(ui.body),TRUE);
       RECT work,parent; SystemParametersInfoW(SPI_GETWORKAREA,0,&work,0); GetWindowRect(window,&parent);
       int width=std::min(int(650*scale),int(work.right-work.left-32)),height=std::min(int(430*scale),int(work.bottom-work.top-48));
@@ -654,10 +674,12 @@ static INT_PTR CALLBACK confirmEvents(HWND dialog,UINT message,WPARAM wp,LPARAM 
    }
    if (message==WM_SIZE)
    {
-      RECT client; GetClientRect(dialog,&client); int margin=int(14*scale),button=int(86*scale),height=int(35*scale),gap=int(8*scale);
+      RECT client; GetClientRect(dialog,&client); int margin=int(14*scale),height=int(35*scale),gap=int(8*scale);
+      auto yes=GetDlgItem(dialog,IDYES),no=GetDlgItem(dialog,IDNO);
+      int accept=int(buttonWidth(yes,86)*scale),cancel=int(buttonWidth(no,86)*scale);
       position(GetDlgItem(dialog,100),margin,margin,client.right-margin*2,client.bottom-margin*3-height);
-      position(GetDlgItem(dialog,IDNO),client.right-margin-button*2-gap,client.bottom-margin-height,button,height);
-      position(GetDlgItem(dialog,IDYES),client.right-margin-button,client.bottom-margin-height,button,height);
+      position(yes,client.right-margin-cancel-gap-accept,client.bottom-margin-height,accept,height);
+      position(no,client.right-margin-cancel,client.bottom-margin-height,cancel,height);
       SCROLLINFO scroll={}; scroll.cbSize=sizeof(scroll); scroll.fMask=SIF_RANGE|SIF_PAGE;
       GetScrollInfo(GetDlgItem(dialog,100),SB_VERT,&scroll); ShowScrollBar(GetDlgItem(dialog,100),SB_VERT,scroll.nPage && scroll.nMax>=int(scroll.nPage));
       RedrawWindow(dialog,nullptr,nullptr,RDW_INVALIDATE|RDW_ERASE|RDW_ALLCHILDREN);
@@ -675,7 +697,7 @@ bool confirmInstall(const std::string &target,bool erase)
    DLGTEMPLATE layout={}; layout.style=WS_POPUP|WS_CAPTION|WS_SYSMENU|WS_THICKFRAME|WS_CLIPCHILDREN|DS_MODALFRAME; layout.cx=320; layout.cy=220;
    std::wstring text;
    for (auto c:wide(target)) { if (c==L'\n') text+=L'\r'; text+=c; }
-   std::wstring title=erase?L"Erase disk and install Slax?":L"Install Slax?";
+   auto title=wide(erase?tr("Erase disk and install Slax?"):tr("Install Slax?"));
    std::vector<unsigned char> resource(sizeof(layout)+4+(title.size()+1)*sizeof(wchar_t));
    memcpy(resource.data(),&layout,sizeof(layout)); memcpy(resource.data()+sizeof(layout)+4,title.c_str(),(title.size()+1)*sizeof(wchar_t));
    return DialogBoxIndirectParamW(GetModuleHandleW(nullptr),reinterpret_cast<DLGTEMPLATE *>(resource.data()),window,confirmEvents,reinterpret_cast<LPARAM>(&text))==IDYES;
@@ -684,9 +706,10 @@ bool confirmInstall(const std::string &target,bool erase)
 // Report source and target failures using the ordinary native dialog palette.
 void showInstallError(const std::string &message)
 {
-   auto text=wide(message); MSGBOXPARAMSW dialog={}; dialog.cbSize=sizeof(dialog);
+   auto text=wide(message),title=wide(app.page==SourcePage?tr("Cannot use this Slax source"):tr("Cannot install Slax"));
+   MSGBOXPARAMSW dialog={}; dialog.cbSize=sizeof(dialog);
    dialog.hwndOwner=window; dialog.hInstance=GetModuleHandleW(nullptr); dialog.lpszText=text.c_str();
-   dialog.lpszCaption=app.page==SourcePage?L"Cannot use this Slax source":L"Cannot install Slax"; dialog.dwStyle=MB_OK|MB_USERICON; dialog.lpszIcon=MAKEINTRESOURCEW(2);
+   dialog.lpszCaption=title.c_str(); dialog.dwStyle=MB_OK|MB_USERICON; dialog.lpszIcon=MAKEINTRESOURCEW(2);
    MessageBoxIndirectW(&dialog);
 }
 
@@ -775,7 +798,7 @@ static LRESULT CALLBACK events(HWND hwnd,UINT message,WPARAM wp,LPARAM lp)
       if (id==BrowseButton)
       {
          auto menu=CreatePopupMenu();
-         AppendMenuW(menu,MF_STRING,Browse,L"Source ISO image…"); AppendMenuW(menu,MF_STRING,BrowseDirectory,L"Source Slax directory…");
+         AppendMenuW(menu,MF_STRING,Browse,wide(tr("Source ISO image…")).c_str()); AppendMenuW(menu,MF_STRING,BrowseDirectory,wide(tr("Source Slax directory…")).c_str());
          RECT rect; GetWindowRect(ui.controls[BrowseButton],&rect);
          auto action=TrackPopupMenu(menu,TPM_RIGHTALIGN|TPM_TOPALIGN|TPM_RETURNCMD|TPM_NONOTIFY,rect.right,rect.bottom,0,window,nullptr);
          DestroyMenu(menu); if (action) app.activate(static_cast<Action>(action));
@@ -840,7 +863,7 @@ int runWindow()
    auto bounds=windowBounds(832,540); int width=bounds.right-bounds.left,height=bounds.bottom-bounds.top;
    RECT workarea; SystemParametersInfoW(SPI_GETWORKAREA,0,&workarea,0);
    width=std::min(width,int(workarea.right-workarea.left-16)); height=std::min(height,int(workarea.bottom-workarea.top-16));
-   window=CreateWindowExW(WS_EX_CONTROLPARENT,L"SlaxUsbInstaller",L"Slax Installer",windowStyle,workarea.left+(workarea.right-workarea.left-width)/2,workarea.top+(workarea.bottom-workarea.top-height)/2,width,height,nullptr,nullptr,instance,nullptr);
+   window=CreateWindowExW(WS_EX_CONTROLPARENT,L"SlaxUsbInstaller",wide(tr("Slax Installer")).c_str(),windowStyle,workarea.left+(workarea.right-workarea.left-width)/2,workarea.top+(workarea.bottom-workarea.top-height)/2,width,height,nullptr,nullptr,instance,nullptr);
    if (!window) return 1;
    HRESULT com=CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED);
    taskbarCreated=RegisterWindowMessageW(L"TaskbarButtonCreated");
@@ -851,31 +874,33 @@ int runWindow()
    ui.rail=CreateSolidBrush(RGB(236,243,231)); ui.green=CreateSolidBrush(RGB(57,119,33)); ui.selected=CreateSolidBrush(RGB(238,247,231)); fonts();
    control(Rail,L"SlaxInstallerRail",WS_CLIPCHILDREN,window); control(Brand,L"STATIC",SS_ICON|SS_REALSIZEIMAGE,ui.controls[Rail]); control(Wordmark,L"STATIC",SS_BITMAP,ui.controls[Rail]);
 
+   auto steps=wizardSteps();
    for (int i=0; i<PageCount; i++)
    {
       control(StepNumber+i,L"STATIC",SS_CENTER|SS_CENTERIMAGE,ui.controls[Rail]); text(StepNumber+i,std::to_string(i+1));
-      control(StepName+i,L"STATIC",SS_LEFT|SS_CENTERIMAGE,ui.controls[Rail]); text(StepName+i,wizardSteps[i]);
+      control(StepName+i,L"STATIC",SS_LEFT|SS_CENTERIMAGE|SS_ENDELLIPSIS|SS_NOPREFIX,ui.controls[Rail]); text(StepName+i,steps[i]);
    }
    ui.panel=CreateWindowExW(WS_EX_CONTROLPARENT,L"SlaxInstallerContent",L"",WS_CHILD|WS_VISIBLE|WS_VSCROLL|WS_CLIPCHILDREN,0,0,1,1,window,nullptr,instance,nullptr);
    for (int id:{Step,Heading,Intro,PathLabel,Message,Empty,Target,Percent})
    {
-      bool single=id==Step || id==PathLabel || id==Percent;
+      bool single=id==Step || id==Percent;
       control(id,L"STATIC",SS_LEFT|SS_NOPREFIX|(single?SS_CENTERIMAGE:SS_EDITCONTROL),ui.panel);
    }
    control(Status,L"STATIC",SS_LEFT|SS_CENTERIMAGE|SS_PATHELLIPSIS|SS_NOPREFIX,ui.panel);
    // Ordinary static labels use native font metrics and wrap each welcome paragraph.
-   for (int i=0; i<3; i++) { control(WelcomeText+i,L"STATIC",SS_LEFT|SS_NOPREFIX|SS_EDITCONTROL,ui.panel); text(WelcomeText+i,welcomeText[i]); }
+   auto paragraphs=welcomeText();
+   for (size_t i=0; i<paragraphs.size(); i++) { control(WelcomeText+i,L"STATIC",SS_LEFT|SS_NOPREFIX|SS_EDITCONTROL,ui.panel); text(WelcomeText+i,paragraphs[i]); }
    control(Path,L"EDIT",ES_MULTILINE|ES_AUTOHSCROLL|WS_TABSTOP,ui.panel,WS_EX_CLIENTEDGE); SetWindowSubclass(ui.controls[Path],pathEvents,1,0);
    control(BrowseButton,L"BUTTON",BS_PUSHBUTTON|WS_TABSTOP,ui.panel);
    SetWindowSubclass(ui.controls[BrowseButton],browseEvents,1,0);
    control(Drives,L"SlaxInstallerDevices",WS_VSCROLL|WS_CLIPCHILDREN|WS_TABSTOP,ui.panel,WS_EX_CONTROLPARENT);
    control(EraseButton,L"BUTTON",BS_AUTOCHECKBOX|BS_MULTILINE|WS_TABSTOP,ui.panel); control(Progress,PROGRESS_CLASSW,0,ui.panel); SendMessageW(ui.controls[Progress],PBM_SETRANGE32,0,100);
-   control(Result,L"STATIC",SS_BITMAP,ui.panel); control(Separator,L"STATIC",SS_ETCHEDHORZ,window); control(Footer,L"STATIC",SS_LEFT|SS_NOPREFIX|SS_CENTERIMAGE,window);
+   control(Result,L"STATIC",SS_BITMAP,ui.panel); control(Separator,L"STATIC",SS_ETCHEDHORZ,window); control(Footer,L"STATIC",SS_LEFT|SS_CENTERIMAGE|SS_ENDELLIPSIS|SS_NOPREFIX,window);
    control(SourceCheck,L"STATIC",SS_BITMAP,ui.panel);
    control(FooterStatus,L"STATIC",SS_LEFT|SS_CENTERIMAGE|SS_ENDELLIPSIS|SS_NOPREFIX,window);
    control(BackButton,L"BUTTON",BS_PUSHBUTTON|WS_TABSTOP,window); control(NextButton,L"BUTTON",BS_DEFPUSHBUTTON|WS_TABSTOP,window);
-   text(PathLabel,"Source ISO image or Slax directory"); text(BrowseButton,"Browse…"); text(Empty,"No suitable disks found. Connect a disk to continue.");
-   text(EraseButton,"Erase entire selected disk (including all other partitions on it)"); text(Footer,"Slax Installer"); text(BackButton,"Back");
+   text(PathLabel,tr("Source ISO image or Slax directory")); text(BrowseButton,tr("Browse…")); text(Empty,tr("No suitable disks found. Connect a disk to continue."));
+   text(EraseButton,tr("Erase entire selected disk (including all other partitions on it)")); text(Footer,tr("Slax Installer")); text(BackButton,tr("Back"));
    fonts(); branding(); updateWindow(); SetTimer(window,1,100,nullptr); ShowWindow(window,SW_SHOW); UpdateWindow(window); app.startScan();
    MSG message;
    while (GetMessageW(&message,nullptr,0,0)>0)
@@ -895,6 +920,23 @@ int runWindow()
    return 0;
 }
 
+// Prefer the Windows UI language, including XP's regional Chinese and Norwegian variants.
+static void selectWindowsLanguage(LANGID language)
+{
+   auto primary=PRIMARYLANGID(language),variant=SUBLANGID(language);
+   if (primary==LANG_CHINESE)
+   {
+      bool traditional=variant==SUBLANG_CHINESE_TRADITIONAL || variant==SUBLANG_CHINESE_HONGKONG || variant==SUBLANG_CHINESE_MACAU;
+      useInstallerLocale(traditional || language==0x7c04?"zh-Hant":"zh-Hans");
+   }
+   else if (primary==LANG_NORWEGIAN) useInstallerLocale(variant==SUBLANG_NORWEGIAN_NYNORSK?"nn":"nb");
+   else
+   {
+      char tag[16]={};
+      if (GetLocaleInfoA(MAKELCID(language,SORT_DEFAULT),LOCALE_SISO639LANGNAME|LOCALE_NOUSEROVERRIDE,tag,sizeof(tag))) useInstallerLocale(tag);
+   }
+}
+
 // Native command-line checks share discovery and ISO validation with the GUI.
 int WINAPI wWinMain(HINSTANCE,HINSTANCE,LPWSTR,int)
 {
@@ -907,6 +949,7 @@ int WINAPI wWinMain(HINSTANCE,HINSTANCE,LPWSTR,int)
       if (!image.error.empty()) { fprintf(stderr,"%s\n",image.error.c_str()); return 1; }
       printf("%s · %s\n",image.name.c_str(),sizeText(image.bytes,true).c_str()); return 0;
    }
+   selectWindowsLanguage(GetUserDefaultUILanguage());
    app.setImagePath(count==2?utf8(args[1]):sourceImage(),true);
    LocalFree(args);
    return runWindow();

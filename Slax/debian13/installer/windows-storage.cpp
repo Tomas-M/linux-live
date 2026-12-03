@@ -272,7 +272,7 @@ std::vector<Device> scanDevices(const std::string &source)
          }
       }
       else if (GetLastError()!=ERROR_NOT_READY) whole.blocked="The complete partition layout could not be read. Run the installer as administrator.";
-      whole.id=whole.diskId+":"+whole.layout; whole.detail="Disk · "+std::to_string(whole.partitions.size())+" partitions";
+      whole.id=whole.diskId+":"+whole.layout; whole.detail=tr("Disk")+std::string(" · ")+tr("Partitions: {1}",{std::to_string(whole.partitions.size())});
       if (whole.partitions.empty())
       {
          for (const auto &volume:volumes) if (volume.extents.size()==1 && volume.extents[0].DiskNumber==number.DeviceNumber && !volume.extents[0].StartingOffset.QuadPart)
@@ -286,7 +286,8 @@ std::vector<Device> scanDevices(const std::string &source)
          Device target=whole; static_cast<Partition &>(target)=part;
          target.id=whole.id+":"+std::to_string(part.number); target.name=whole.name;
          if (!part.volumeLabel.empty()) target.name+=" · "+part.volumeLabel;
-         target.detail=(part.filesystem.empty()?"Unformatted":part.filesystem)+(part.free==UINT64_MAX?"":" · "+sizeText(part.free)+" free");
+         target.detail=part.filesystem.empty()?tr("Unformatted"):part.filesystem;
+         if (part.free!=UINT64_MAX) target.detail+=" · "+tr("{1} free",{sizeText(part.free)});
          filesystemHeader(disk,target,whole.sector);
          result.push_back(target);
       }
@@ -296,7 +297,7 @@ std::vector<Device> scanDevices(const std::string &source)
    for (const auto &volume:volumes) if (volume.extents.size()>1)
    {
       Device target; static_cast<Partition &>(target)=volume.part;
-      target.path=target.mount; target.id=target.path; target.name=target.volumeLabel.empty()?"Dynamic volume":target.volumeLabel;
+      target.path=target.mount; target.id=target.path; target.name=target.volumeLabel.empty()?tr("Dynamic volume"):target.volumeLabel;
       target.blocked="Spanned, striped or dynamic volumes cannot be modified safely. Select a basic partition.";
       result.push_back(target);
    }
