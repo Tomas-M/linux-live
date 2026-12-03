@@ -889,9 +889,10 @@ must follow the general Slax repair rules above.
   entry available for icon lookup and MIME handling with `NoDisplay=true`; xlunch
   must respect that field.
 - Maintain xlunch changes in the sibling `../xlunch` repository. Slax downloads
-  the tagged upstream release (currently `v5.11.0`) and builds it with
+  the tagged upstream release (currently `v5.13.0`) and builds it with
   `make PANGO=1` for Fontconfig fallback and shaping. Upstream's default build
-  uses Imlib2. Keep the xlunch implementation in its upstream repository.
+  uses Imlib2. Use upstream's XIM support for the session input method and
+  its Xlib fallback. Keep the xlunch implementation in its upstream repository.
   Commit the fix and version update separately there,
   regenerate `docs/usage.txt` from the compiled program and tag the release.
   Fullscreen xlunch sets `_NET_WM_STATE_FULLSCREEN` and `_NET_WM_STATE_SKIP_PAGER`
