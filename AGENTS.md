@@ -1910,9 +1910,14 @@ must follow the general Slax repair rules above.
   when leaving or returning to the picker and only the account controls
   between sign-in views. Fit the full-width layouts within 90 percent of
   the monitor width, scaling uniformly without responsive reflow. Draw frame
-  borders at one device pixel. Keep the language choice scoped to the authenticated session
-  and pass it to the keyboard tray for a new profile's initial layout. Use
-  logind for restart and shutdown, and return to the greeter on logout.
+  borders at one device pixel. Save the selected language system-wide through
+  systemd-localed before opening the account chooser. Authorize only the
+  dedicated LightDM account for its locale action. Start on the localized
+  account chooser when the system's LANG matches the catalog. Keep C.UTF-8 as
+  the factory default that opens the language picker, and return to that picker
+  through the account chooser's back arrow. Read the system language in the
+  Slax Xsession hook so applications and the keyboard tray use the new choice.
+  Use logind for restart and shutdown, and return to the greeter on logout.
 - Keep tty1's getty ordered after `display-manager.service`. Allow a bounded
   wait for LightDM to switch to its graphical VT so getty retains the splash
   during startup. The `slax-xserver` wrapper reuses the shared xserverrc,

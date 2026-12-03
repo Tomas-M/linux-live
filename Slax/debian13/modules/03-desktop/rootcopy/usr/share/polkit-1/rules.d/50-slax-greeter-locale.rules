@@ -1,0 +1,5 @@
+// Let the dedicated LightDM greeter account set the system language before sign-in.
+polkit.addRule(function(action,subject)
+{
+    if (action.id=="org.freedesktop.locale1.set-locale" && subject.user=="lightdm") return polkit.Result.YES;
+});

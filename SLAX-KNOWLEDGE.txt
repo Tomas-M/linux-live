@@ -47,13 +47,13 @@ DESKTOP
   Ctrl+Shift, Alt+Shift and Super+Space switch layouts when the keys are released.
 - The desktop and application launcher use bundled fallback fonts for Thai and
   CJK text.
-- Choose a language on the first sign-in screen to use the available
-  application translations for that session. The back arrow on the account
-  chooser returns to the language list. Run locale -a to list installed locales.
-  The launcher also uses the session language for its categories, search,
-  keyboard hints and session actions.
-  Set LANG in /etc/locale.conf to change the system default. Chromium ships
-  with an English interface.
+- The first sign-in screen sets the system language. Slax then opens the
+  localized account chooser directly. Use its back arrow to change the
+  language. Slax remembers the system language across reboots when changes are
+  saved. The choice applies to launcher text and available application
+  translations. The system language is stored as LANG in /etc/locale.conf.
+  Run locale -a to list installed locales. Chromium ships with an English
+  interface.
 - To reorder tray icons, run xfce4-panel --preferences, open Items, select Status
   Tray Plugin and open its settings. In Systray Icons, select an item and use the
   up/down arrows.

@@ -11,6 +11,9 @@
 #ifndef GREETER_WALLPAPER
 #define GREETER_WALLPAPER "/usr/share/wallpapers/slax_wallpaper.jpg"
 #endif
+#ifndef GREETER_LOCALE_CONF
+#define GREETER_LOCALE_CONF "/etc/locale.conf"
+#endif
 
 #define INK 0xf4f9efff
 #define MUTED 0xc0d0c0ff

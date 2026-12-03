@@ -12,7 +12,8 @@ LDFLAGS=-s sh "$HERE/build" package/usr/libexec/slax-greeter
 ${CC:-cc} -std=c11 -Os -s -Wall -Wextra -o package/usr/libexec/slax-xserver "$HERE/xserver.c"
 ARTWORK=$HERE/../../../installer
 ASSETS=package/usr/share/slax/greeter
-install -m 644 "$HERE/languages.tsv" "$HERE/strings.ini" "$HERE/icons.svg" "$ARTWORK/slax.ico" "$ARTWORK/wordmark.png" "$ASSETS/"
+install -m 644 "$HERE/languages.tsv" "$HERE/strings.ini" "$HERE/icons.svg" "$HERE/locale-language.awk" \
+   "$ARTWORK/slax.ico" "$ARTWORK/wordmark.png" "$ASSETS/"
 install -m 644 "$ARTWORK/icons/LICENSE.txt" "$ASSETS/LICENSE.icons"
 
 cat > debian/control <<'EOF'

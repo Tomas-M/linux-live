@@ -3,7 +3,7 @@
 #include <math.h>
 #include <string.h>
 
-enum Attempt { IDLE, AWAITING_PASSWORD, PASSWORD_SENT, REJECTING, STARTING_SESSION };
+enum Attempt { IDLE, SAVING_LANGUAGE, AWAITING_PASSWORD, PASSWORD_SENT, REJECTING, STARTING_SESSION };
 
 static Scene scene={.activating=-1,.opacity=1};
 static LightDMGreeter *manager;
@@ -214,6 +214,50 @@ static void change_page(enum Page page, unsigned language, int trigger, int focu
    start_ticking();
 }
 
+/* Advance only after the system service has saved the selected locale. */
+static void language_saved(GObject *source, GAsyncResult *result, gpointer data)
+{
+   unsigned index=GPOINTER_TO_UINT(data);
+   g_autoptr(GError) error=NULL;
+   g_autoptr(GVariant) reply=g_dbus_connection_call_finish(G_DBUS_CONNECTION(source),result,&error);
+   attempt=IDLE;
+   if (!reply) {
+      g_warning("Could not save the system language: %s",error->message);
+      scene.activating=-1;
+      feedback("Could not save the system language.",TRUE);
+      return;
+   }
+   change_page(ACCOUNTS,index,CONTROL_COUNT+index,-1,NULL,NULL);
+}
+
+/* Give systemd-localed only the locale selected from the shipped catalog. */
+static void select_language(unsigned index)
+{
+   if (!manager) {
+      change_page(ACCOUNTS,index,CONTROL_COUNT+index,-1,NULL,NULL);
+      return;
+   }
+   g_autoptr(GError) error=NULL;
+   g_autoptr(GDBusConnection) bus=g_bus_get_sync(G_BUS_TYPE_SYSTEM,NULL,&error);
+   if (!bus) {
+      g_warning("Could not connect to the system bus: %s",error->message);
+      feedback("Could not save the system language.",TRUE);
+      return;
+   }
+   const char *locale=language_at(&scene,index)->locale;
+   g_autofree char *lang=g_strconcat("LANG=",locale,NULL);
+   g_autofree char *messages=g_strconcat("LC_MESSAGES=",locale,NULL);
+   g_autofree char *language=g_strconcat("LANGUAGE=",locale,NULL);
+   /* localed drops overrides that match LANG. */
+   const char *settings[]={lang,messages,language,NULL};
+   attempt=SAVING_LANGUAGE;
+   scene.activating=CONTROL_COUNT+index;
+   feedback(NULL,FALSE);
+   g_dbus_connection_call(bus,"org.freedesktop.locale1","/org/freedesktop/locale1",
+                          "org.freedesktop.locale1","SetLocale",g_variant_new("(^asb)",settings,FALSE),
+                          G_VARIANT_TYPE("()"),G_DBUS_CALL_FLAGS_NONE,10000,NULL,language_saved,GUINT_TO_POINTER(index));
+}
+
 /* Reject an incomplete exchange even if a PAM module reports success without a password. */
 static void reject_attempt(void)
 {
@@ -247,11 +291,9 @@ static void authentication_complete(LightDMGreeter *greeter, gpointer data)
    attempt=IDLE;
    gtk_entry_set_text(GTK_ENTRY(scene.buttons[PASSWORD].widget),"");
    if (supplied && lightdm_greeter_get_is_authenticated(greeter)) {
-      Language *language=&g_array_index(scene.languages,Language,scene.language);
       attempt=STARTING_SESSION;
       feedback("Starting Slax…",FALSE);
-      if (lightdm_greeter_set_language(greeter,language->locale,NULL) &&
-          lightdm_greeter_start_session_sync(greeter,"slax",NULL)) return;
+      if (lightdm_greeter_start_session_sync(greeter,"slax",NULL)) return;
       attempt=IDLE;
       feedback("Could not start the desktop session.",TRUE);
       return;
@@ -351,7 +393,7 @@ static void activate(GtkWidget *widget, gpointer data)
       return;
    }
    if (action>=CONTROL_COUNT) {
-      change_page(ACCOUNTS,action-CONTROL_COUNT,action,-1,NULL,NULL);
+      select_language(action-CONTROL_COUNT);
       return;
    }
    switch (action) {
@@ -392,7 +434,7 @@ static gboolean window_key(GtkWidget *widget, GdkEventKey *event, gpointer data)
    (void)data;
    if (event->keyval!=GDK_KEY_Escape || attempt!=IDLE || transition.start) return FALSE;
    if (scene.power) show_power(FALSE);
-   else if (scene.page!=LANGUAGES) activate(NULL,GINT_TO_POINTER(BACK));
+   else if (scene.page==CREDENTIALS) activate(NULL,GINT_TO_POINTER(BACK));
    else return FALSE;
    return TRUE;
 }
@@ -478,6 +520,24 @@ static gboolean load_languages(void)
    scene.language=scene.title=scene.english;
    language_at(&scene,scene.english)->heading.hot=TRUE;
    return scene.languages->len>0;
+}
+
+/* Resolve a saved system locale against the same catalog as the picker. */
+static int configured_language(void)
+{
+   char *argv[]={"/usr/bin/awk","-f",GREETER_ASSETS "/locale-language.awk",GREETER_LOCALE_CONF,NULL};
+   g_autofree char *locale=NULL;
+   int status;
+   if (!g_spawn_sync(NULL,argv,NULL,G_SPAWN_STDERR_TO_DEV_NULL,NULL,NULL,&locale,NULL,&status,NULL) ||
+       !g_spawn_check_wait_status(status,NULL)) return -1;
+   g_strstrip(locale);
+   size_t length=strcspn(locale,".");
+   if (g_ascii_strcasecmp(locale+length,".UTF-8") && g_ascii_strcasecmp(locale+length,".utf8")) return -1;
+   for (unsigned i=0; i<scene.languages->len; i++) {
+      const char *candidate=language_at(&scene,i)->locale;
+      if (strcspn(candidate,".")==length && !strncmp(candidate,locale,length)) return i;
+   }
+   return -1;
 }
 
 /* Keep native entry text and insets at the same scale as the painted form. */
@@ -603,7 +663,12 @@ int main(int argc, char **argv)
    g_signal_connect(screen,"monitors-changed",G_CALLBACK(resize),NULL);
    resize(screen,NULL);
    gtk_widget_show_all(overlay);
-   update_controls();
+   int language=configured_language();
+   if (language>=0) {
+      transition.next=ACCOUNTS;
+      transition.language=language;
+      swap_page();
+   } else update_controls();
    gtk_widget_grab_focus(scene.canvas);
    gtk_widget_realize(scene.window);
    GdkWindow *window=gtk_widget_get_window(scene.window);
