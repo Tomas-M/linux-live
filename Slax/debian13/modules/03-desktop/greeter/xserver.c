@@ -10,19 +10,40 @@
 #include <unistd.h>
 
 /* Preserve an administrator's selected Xorg configuration. */
+static int has_explicit_config(char **arguments)
+{
+   if (getenv("XORGCONFIG") || access("/etc/X11/xorg.conf",F_OK)==0) return 1;
+   for (char **arg=arguments+1; *arg; arg++)
+      if (!strcmp(*arg,"-config") || !strcmp(*arg,"-configdir")) return 1;
+   return 0;
+}
+
+/* Retry failed autodetection only when a firmware framebuffer is available. */
 static int can_use_framebuffer(char **arguments)
 {
    struct stat fb;
-   if (stat("/dev/fb0",&fb) || !S_ISCHR(fb.st_mode) || access("/etc/X11/xorg.conf",F_OK)==0) return 0;
-   if (getenv("XORGCONFIG")) return 0;
-   for (char **arg=arguments+1; *arg; arg++)
-      if (!strcmp(*arg,"-config") || !strcmp(*arg,"-configdir")) return 0;
-   return 1;
+   return !has_explicit_config(arguments) && !stat("/dev/fb0",&fb) && S_ISCHR(fb.st_mode);
+}
+
+/* Apply LightDM's saved virtual monitor modes before Xorg makes them visible. */
+static void use_saved_layout(char **arguments)
+{
+   if (has_explicit_config(arguments)) return;
+   for (char **arg=arguments+1; *arg; arg++) {
+      if ((*arg)[0]!=':') continue;
+      const char *display=*arg+1;
+      if (!*display || display[strspn(display,"0123456789")]) continue;
+      char path[128];
+      int length=snprintf(path,sizeof(path),"/run/lightdm/slax-display-%s.conf",display);
+      if (length>0 && length<(int)sizeof(path) && access(path,R_OK)==0) setenv("XORGCONFIG",path,1);
+      return;
+   }
 }
 
 /* Share the normal Xorg command and nomodeset handling with startx. */
 static void run_xserver(char **arguments)
 {
+   use_saved_layout(arguments);
    arguments[0]="/etc/X11/xinit/xserverrc";
    execv(arguments[0],arguments);
    perror(arguments[0]);

@@ -457,14 +457,18 @@ static void activate(GtkWidget *widget, gpointer data)
    }
 }
 
-/* Dismiss the power menu on an outside click or Escape. */
-static gboolean background_press(GtkWidget *widget, GdkEventButton *event, gpointer data)
+/* Consume a press outside the power menu before an underlying control sees it. */
+static void power_press(GtkGestureMultiPress *gesture, gint count, gdouble x, gdouble y, gpointer data)
 {
-   (void)widget;
-   (void)event;
+   (void)count;
    (void)data;
-   if (scene.power) show_power(FALSE);
-   return FALSE;
+   if (!scene.power) return;
+   x=(x-scene.monitor.x)/scene.scale;
+   y=(y-scene.monitor.y)/scene.scale;
+   Rect menu=scene.menu;
+   if (x>=menu.x && x<menu.x+menu.w && y>=menu.y && y<menu.y+menu.h) return;
+   gtk_gesture_set_state(GTK_GESTURE(gesture),GTK_EVENT_SEQUENCE_CLAIMED);
+   show_power(FALSE);
 }
 
 /* Return one step from either sign-in view. */
@@ -676,7 +680,6 @@ int main(int argc, char **argv)
    scene.canvas=gtk_drawing_area_new();
    gtk_widget_set_can_focus(scene.canvas,TRUE);
    atk_object_set_name(gtk_widget_get_accessible(scene.canvas),copy(&scene,PICKER));
-   gtk_widget_add_events(scene.canvas,GDK_BUTTON_PRESS_MASK);
    gtk_container_add(GTK_CONTAINER(overlay),scene.canvas);
    scene.controls=gtk_fixed_new();
    gtk_overlay_add_overlay(GTK_OVERLAY(overlay),scene.controls);
@@ -714,7 +717,10 @@ int main(int argc, char **argv)
    gtk_widget_set_tooltip_text(scene.buttons[POWER].widget,"Power");
    gtk_widget_set_tooltip_text(scene.buttons[KEYBOARD].widget,"Choose a language");
    g_signal_connect(scene.canvas,"draw",G_CALLBACK(draw_scene),&scene);
-   g_signal_connect(scene.canvas,"button-press-event",G_CALLBACK(background_press),NULL);
+   g_autoptr(GtkGesture) outside=gtk_gesture_multi_press_new(scene.window);
+   gtk_gesture_single_set_button(GTK_GESTURE_SINGLE(outside),0);
+   gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(outside),GTK_PHASE_CAPTURE);
+   g_signal_connect(outside,"pressed",G_CALLBACK(power_press),NULL);
    g_signal_connect(scene.window,"key-press-event",G_CALLBACK(window_key),NULL);
    g_signal_connect(scene.window,"set-focus",G_CALLBACK(focus_changed),NULL);
    g_signal_connect(scene.window,"destroy",G_CALLBACK(gtk_main_quit),NULL);

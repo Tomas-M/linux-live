@@ -7,6 +7,7 @@
 #define TITLE_LINE (TITLE_SIZE*1.13)
 #define TITLE_TRACKING (-.043*TITLE_SIZE)
 #define ROLE_LINE (14*1.35)
+#define ACCOUNT_NAME_LINE 1.2
 
 /* Match the CSS bezier curves using elapsed time as the horizontal axis. */
 double ease(double fraction, double x1, double y1, double x2, double y2)
@@ -73,7 +74,7 @@ static double measure_panel(Scene *s, Language *language, double inset)
    for (int i=ROOT; i<=GUEST; i++) {
       s->role_height[i]=paragraph(s,NULL,language->copy[ROOT_DESCRIPTION+i],language->tag,
                                  (Rect){0,0,inner-80,0},14,ROLE_LINE,FALSE,0,0,FALSE);
-      double h=MAX(74,14+32+1+s->role_height[i]);
+      double h=MAX(74,14+s->quick_size*ACCOUNT_NAME_LINE+1+s->role_height[i]);
       s->buttons[i].box=(Rect){inset,y,inner,h};
       y+=h+14;
    }
@@ -193,13 +194,12 @@ static void account(Scene *s, cairo_t *cr, int id, gint64 now)
    const char *tag=language_at(s,s->language)->tag;
    double x=badge.x+54, arrow_x=b.x+b.w-30, copy_w=b.x+b.w-13-x;
    const char *description=copy(s,ROOT_DESCRIPTION+id);
-   double h=s->role_height[id];
-   double y=b.y+(b.h-32-1-h)/2, shift=(1-motion)*(ROLE_LINE+1)/2;
-   double size=32-8*motion;
-   line(s,cr,id==ROOT ? "root" : "guest","en",(Rect){x,y+shift,arrow_x-12-x,32},
-        size,TRUE,-.025*size,INK,FALSE,FALSE);
-   symbol(s,cr,"#next",(Rect){arrow_x,y+shift+7.5,17,17},INK);
-   if (motion>0) paragraph(s,cr,description,tag,(Rect){x,y+33+(1-motion)*3,copy_w,h},
+   double h=s->role_height[id], name_h=s->quick_size*ACCOUNT_NAME_LINE;
+   double y=b.y+(b.h-name_h-1-h)/2, shift=(1-motion)*(h+1)/2;
+   line(s,cr,id==ROOT ? "root" : "guest","en",(Rect){x,y+shift,arrow_x-12-x,name_h},
+        s->quick_size,TRUE,0,INK,FALSE,FALSE);
+   symbol(s,cr,"#next",(Rect){arrow_x,y+shift+(name_h-17)/2,17,17},INK);
+   if (motion>0) paragraph(s,cr,description,tag,(Rect){x,y+name_h+1+(1-motion)*3,copy_w,h},
                            14,ROLE_LINE,FALSE,0,(MUTED&~255u)|(unsigned)round(255*motion),FALSE);
    focus(s,cr,control,13);
 }
