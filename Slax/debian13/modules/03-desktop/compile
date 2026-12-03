@@ -141,8 +141,16 @@ wget -O xlunch.tar.gz "https://github.com/Tomas-M/xlunch/archive/v$XLUNCH_VERSIO
 tar -xf xlunch.tar.gz
 cd "xlunch-$XLUNCH_VERSION"
 make PANGO=1 GENERATE_ENTRIES=0
-# Reject releases without Focus support before packaging the launcher profile.
-./xlunch --check-ui-config "$CWD/rootcopy/etc/xlunch/focus.ini"
+if ! readelf -d xlunch | grep -q 'libpangocairo-1\.0\.so'; then
+   echo "xlunch was built without Pango." >&2
+   exit 1
+fi
+# Validate the Focus profile together with each locale overlay.
+FOCUS="$CWD/rootcopy/etc/xlunch"
+./xlunch --check-ui-config "$FOCUS/focus.ini"
+for LABELS in "$FOCUS"/focus-locale/*.ini; do
+   ./xlunch --check-ui-config "$FOCUS/focus.ini" --ui-config "$LABELS"
+done
 cp xlunch "$PACKAGE/usr/bin/"
 cp extra/gentriesquick "$PACKAGE/usr/bin/xlunch_genquick"
 cp extra/ghost.png "$PACKAGE/usr/share/icons/hicolor/48x48/apps/xlunch_ghost.png"

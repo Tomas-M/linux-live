@@ -50,6 +50,8 @@ DESKTOP
 - Choose a language on the first sign-in screen to use the available
   application translations for that session. The back arrow on the account
   chooser returns to the language list. Run locale -a to list installed locales.
+  The launcher also uses the session language for its categories, search,
+  keyboard hints and session actions.
   Set LANG in /etc/locale.conf to change the system default. Chromium ships
   with an English interface.
 - To reorder tray icons, run xfce4-panel --preferences, open Items, select Status

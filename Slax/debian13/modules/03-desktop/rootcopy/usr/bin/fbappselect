@@ -10,4 +10,15 @@ BUTTON=$(mktemp /tmp/fbappselect.XXXXXX.png)
 trap 'rm -f "$BUTTON"' 0
 HEIGHT=$(xrandr --current | sed -n '1s/.*current [0-9]* x \([0-9]*\),.*/\1/p')
 scrot -o -a "0,$((HEIGHT - 52)),52,52" "$BUTTON"
-xlunch --focuslostterminate --ui-config /etc/xlunch/focus.ini --button "$BUTTON;$BUTTON;0,-0;:quit"
+set -- --focuslostterminate --ui-config /etc/xlunch/focus.ini --button "$BUTTON;$BUTTON;0,-0;:quit"
+
+# Apply the same messages locale that xlunch uses for desktop entries.
+APP_LOCALE=${LC_ALL:-${LC_MESSAGES:-${LANG:-C}}}
+APP_LOCALE=${APP_LOCALE%%[.@]*}
+if [ -n "${APP_LOCALE##*[!a-zA-Z0-9_]*}" ]; then
+   LABELS=/etc/xlunch/focus-locale/$APP_LOCALE.ini
+   if [ ! -r "$LABELS" ]; then LABELS=/etc/xlunch/focus-locale/${APP_LOCALE%%_*}.ini; fi
+   if [ -r "$LABELS" ]; then set -- "$@" --ui-config "$LABELS"; fi
+fi
+
+xlunch "$@"

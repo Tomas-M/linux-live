@@ -922,6 +922,10 @@ must follow the general Slax repair rules above.
   `RemainAfterExit=yes`. Transient automount services otherwise pull in sysinit
   again and repeatedly rerun the cleanup until systemd's start limit is hit.
 - Slax's `fbappselect` starts xlunch with `/etc/xlunch/focus.ini` by default.
+  Load a second, labels-only INI from `/etc/xlunch/focus-locale` for the
+  session's messages locale. Prefer the regional match, then the language.
+  Keep the Simplified and Traditional Chinese overlays distinct. Use the
+  base profile's English labels when no translation is available.
   Use `--focuslostterminate` so Alt+Tab and Alt+F3 close the launcher when focus
   moves away. Temporary keyboard grabs and focus within its children do not close it.
   Keep Slax branding, Session commands and terminal/GUI command routing in its

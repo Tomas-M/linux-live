@@ -32,6 +32,10 @@ Slax
 - Start the native Slax sign-in screen before Fluxbox. Choose the desktop
   language first, then sign in as root or guest with the factory password
   or enter account credentials. The power menu can restart or shut down Slax.
+- Improve the sign-in account hover animation by repainting only the affected
+  controls.
+- Use Pango in the packaged launcher and translate its categories, search
+  controls, session actions and keyboard hints.
 - Apply the VirtualBox startup display mode before showing the sign-in screen.
 - Shorten localized application names to fit the launcher tiles.
 - Fix opening saved-state files when the module directory contains stray entries.

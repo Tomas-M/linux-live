@@ -69,7 +69,14 @@ not to a copied local C patch inside Slax.
 
 03-desktop/compile builds the published xlunch v5.11.0 release with PANGO=1.
 Pango uses the system's fallback fonts and shapes UTF-8 text in both interfaces.
-The profile validation prevents an incompatible executable from being packaged.
+The build checks that the binary links to PangoCairo and validates every
+localized Focus profile.
+
+fbappselect loads the base profile, then a labels-only overlay from
+/etc/xlunch/focus-locale for the session's LC_MESSAGES locale. A regional
+overlay takes precedence over a language overlay. Without an overlay the
+English labels come from focus.ini. Keep executable commands, category IDs,
+icons and layout settings in the base profile.
 
 For an incremental rebuild, replace the executable and assets in 03-desktop,
 apply the new rootcopy files, retain /usr/bin/fblogout and
