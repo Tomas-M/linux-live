@@ -8,9 +8,9 @@ MEDIA=${3:?}
 RUN=$(mktemp -d "$WORK/rootfs.XXXXXX")
 UNION=$RUN/root
 BRANCH=$RUN/branches/01-core
-LOWER=$RUN/empty
+LOWER=empty
 ARTIFACTS=$RUN/artifacts
-mkdir -p "$UNION" "$BRANCH" "$LOWER" "$RUN/work" "$MEDIA/slax/modules" "$ARTIFACTS" "$WORK/manifests"
+mkdir -p "$UNION" "$BRANCH" "$RUN/$LOWER" "$RUN/work" "$MEDIA/slax/modules" "$ARTIFACTS" "$WORK/manifests"
 
 # Build the pinned parallel sorter in temporary host storage.
 SORTER=$RUN/fragment-sort
@@ -45,7 +45,11 @@ trap 'exit 143' TERM
 open_root()
 {
    mkdir -p "$RUN/work/$(basename "$BRANCH")"
-   mount -t overlay overlay -o "lowerdir=$LOWER,upperdir=$BRANCH,workdir=$RUN/work/$(basename "$BRANCH"),index=off,metacopy=off,redirect_dir=off,xino=off" "$UNION"
+   # Relative layer paths keep lowerdir within the kernel's fsconfig string limit.
+   (
+      cd "$RUN"
+      mount -t overlay overlay -o "lowerdir=$LOWER,upperdir=${BRANCH#"$RUN"/},workdir=work/$(basename "$BRANCH"),index=off,metacopy=off,redirect_dir=off,xino=off" root
+   )
    for DIR in dev proc sys run tmp boot build kit artifacts var/cache/apt var/lib/apt/lists; do
       mkdir -p "$UNION/$DIR"
    done
@@ -70,7 +74,7 @@ open_root()
 new_branch()
 {
    close_root
-   LOWER=$BRANCH:$LOWER
+   LOWER=${BRANCH#"$RUN"/}:$LOWER
    BRANCH=$RUN/branches/$1
    mkdir "$BRANCH"
    open_root
