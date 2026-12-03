@@ -526,7 +526,11 @@ must follow the general Slax repair rules above.
 - The greeter's `languages.tsv` lists the exact UTF-8 locales to include.
   `Slax/debian13/languages` reads it before cleaning Debian's source definitions. After each layer's
   rootcopy, keep resources for those locales and their generic language
-  catalogs. Build the xlunch snapshots after pruning the final desktop files.
+  catalogs. Keep only the gettext domains listed in `prune-translations`,
+  including libraries that supply messages to the GUI and Midnight Commander.
+  Update the list when adding a translated desktop component.
+  Build the xlunch snapshots after
+  pruning the final desktop files.
   Keep the English fallback for Fluxbox and desktop entries. Ship Chromium's
   built-in English interface.
 - Slax boots with OverlayFS. Generic Live Kit still supports AUFS when available,

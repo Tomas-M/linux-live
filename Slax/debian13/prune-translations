@@ -16,6 +16,24 @@ for DIR in /usr/share/locale/* /usr/local/share/locale/* /usr/share/fluxbox/nls/
    fi
 done
 
+# Keep gettext domains used by the desktop, including its shared libraries.
+# Linux-PAM supplies authentication messages to the graphical sign-in screen.
+# Midnight Commander retains its translated terminal interface.
+set --
+for DOMAIN in Linux-PAM at-spi2-core avahi connman-gtk exo fbinstall fontconfig fontconfig-conf \
+   galculator garcon gdk-pixbuf glib20 gsettings-desktop-schemas gtk20 gtk20-properties \
+   gtk30 gtk30-properties json-glib-1.0 libexif-12 libfm libwnck-3.0 libxfce4ui \
+   libxfce4util libxfce4windowing lightdm mc menu-sections partition-manager pcmanfm polkit-1 \
+   shared-mime-info slax-games slax-places slax-status su-to-root volumeicon xarchiver \
+   xdg-user-dirs xfce4-docklike-plugin xfce4-panel xfconf xkeyboard-config; do
+   set -- "$@" ! -name "$DOMAIN.mo"
+done
+for DIR in /usr/share/locale /usr/local/share/locale; do
+   if [ -d "$DIR" ]; then
+      find "$DIR" \( -type f -o -type l \) -name '*.mo' "$@" -delete
+   fi
+done
+
 # GTK embeds its English emoji data. Midnight Commander ships English help without a suffix.
 for FILE in /usr/share/gtk-[34].0/emoji/*.gresource; do
    NAME=${FILE##*/}

@@ -58,9 +58,10 @@ DESKTOP
 - The first sign-in screen sets the system language. Slax then opens the
   localized account chooser directly. Use its back arrow to change the
   language. Slax remembers the system language across reboots when changes are
-  saved. The launcher supports all sign-in languages. Applications use the
-  selected language when a translation is available. The system language is
-  stored as LANG in /etc/locale.conf.
+  saved. The launcher supports all sign-in languages. Graphical applications
+  and Midnight Commander use the selected language when a translation is
+  available. Other console tools generally display English messages. Slax
+  stores the system language as LANG in /etc/locale.conf.
   Run locale -a to list installed locales. Chromium ships with an English
   interface.
 - To reorder tray icons, run xfce4-panel --preferences, open Items, select Status
