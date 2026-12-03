@@ -44,3 +44,5 @@ Slax
 - Add offline Japanese romaji conversion and Simplified and Traditional Chinese
   input with Pinyin or Traditional Zhuyin. Choose a method from the tray or
   toggle it with Ctrl+Alt+Space. The sign-in language supplies the initial mode.
+- Keep the chosen language heading visible until the sign-in screen opens.
+- Shorten the Lithuanian language picker and sign-in headings.

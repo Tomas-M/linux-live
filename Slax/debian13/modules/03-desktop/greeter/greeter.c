@@ -54,15 +54,21 @@ static void feedback(const char *text, gboolean error)
    update_controls();
 }
 
+/* Set a settled heading independently of pointer or keyboard focus. */
+static void set_picker_title(unsigned index)
+{
+   scene.title=index;
+   scene.title_start=0;
+   for (unsigned i=0; i<scene.languages->len; i++) language_at(&scene,i)->heading=(Hover){.hot=i==index};
+}
+
 /* Install the next localized view while the outgoing controls are transparent. */
 static void swap_page(void)
 {
    GtkWidget *user=scene.buttons[USERNAME].widget, *password=scene.buttons[PASSWORD].widget;
    scene.page=transition.next;
    scene.language=transition.language;
-   scene.title=scene.english;
-   scene.title_start=0;
-   for (unsigned i=0; i<scene.languages->len; i++) language_at(&scene,i)->heading=(Hover){.hot=i==scene.english};
+   set_picker_title(scene.english);
    scene.activating=-1;
    memset(scene.account_hover,0,sizeof(scene.account_hover));
    memset(scene.account_border,0,sizeof(scene.account_border));
@@ -156,7 +162,8 @@ static gboolean animate(GtkWidget *widget, GdkFrameClock *clock, gpointer data)
    }
 
    gboolean active=transition.start!=0;
-   if (scene.page==LANGUAGES && !transition.start && !scene.power) {
+   gboolean previewing=scene.page==LANGUAGES && attempt==IDLE;
+   if (previewing && !transition.start && !scene.power) {
       unsigned index=preview_language();
       if (index!=scene.title) {
          animate_hover(&language_at(&scene,scene.title)->heading,FALSE,now,160,0);
@@ -233,6 +240,7 @@ static void language_saved(GObject *source, GAsyncResult *result, gpointer data)
 /* Give systemd-localed only the locale selected from the shipped catalog. */
 static void select_language(unsigned index)
 {
+   set_picker_title(index);
    if (!manager) {
       change_page(ACCOUNTS,index,CONTROL_COUNT+index,-1,NULL,NULL);
       return;
