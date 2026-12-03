@@ -5,12 +5,9 @@ if pkill -u "$(id -u)" -x xlunch 2>/dev/null; then
    exit
 fi
 
-# Preserve the panel launcher's actual icon and background as the close button.
-BUTTON=$(mktemp /tmp/fbappselect.XXXXXX.png)
-trap 'rm -f "$BUTTON"' 0
-HEIGHT=$(xrandr --current | sed -n '1s/.*current [0-9]* x \([0-9]*\),.*/\1/p')
-scrot -o -a "0,$((HEIGHT - 52)),52,52" "$BUTTON"
-set -- --focuslostterminate --ui-config /etc/xlunch/focus.ini --button "$BUTTON;$BUTTON;0,-0;:quit"
+# Use the panel's artwork so the close button works before Xfce finishes drawing.
+BUTTON=/usr/share/icons/hicolor/48x48/apps/org.xfce.panel.applicationsmenu
+set -- --focuslostterminate --ui-config /etc/xlunch/focus.ini --button "$BUTTON.png;$BUTTON-hi.png;2,-2;:quit"
 
 # Apply the same messages locale that xlunch uses for desktop entries.
 APP_LOCALE=${LC_ALL:-${LC_MESSAGES:-${LANG:-C}}}
@@ -21,4 +18,4 @@ if [ -n "${APP_LOCALE##*[!a-zA-Z0-9_]*}" ]; then
    if [ -r "$LABELS" ]; then set -- "$@" --ui-config "$LABELS"; fi
 fi
 
-xlunch "$@"
+exec xlunch "$@"

@@ -979,9 +979,9 @@ must follow the general Slax repair rules above.
   Keep help text unchanged. Availability is derived from the
   executable even with cached metadata; do not persist installation status.
   Its footer uses `align=grid`, leaving the lower left corner for the close button.
-  Capture the live 52 px panel launcher with scrot before opening xlunch, so the
-  close button preserves its actual icon, theme and background; remove the
-  temporary image after xlunch closes. Do not substitute a power icon there.
+  Use the Xfce panel's bundled launcher artwork and its hover variant for the
+  xlunch close button, centered in the 52 px corner. Draw it over the launcher
+  background so it is available as soon as the launcher opens.
   `fblogout` and `logout.dsv` remain available for the Fluxbox Exit / Logout entry.
   Desktop entries launch through `fbstartupnotify --desktop`; `fbinstall`
   and Fluxbox pass the actual command and arguments to the same compiled helper.
