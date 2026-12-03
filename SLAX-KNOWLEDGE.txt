@@ -54,8 +54,9 @@ DESKTOP
 - The first sign-in screen sets the system language. Slax then opens the
   localized account chooser directly. Use its back arrow to change the
   language. Slax remembers the system language across reboots when changes are
-  saved. The choice applies to launcher text and available application
-  translations. The system language is stored as LANG in /etc/locale.conf.
+  saved. The launcher supports all sign-in languages. Applications use the
+  selected language when a translation is available. The system language is
+  stored as LANG in /etc/locale.conf.
   Run locale -a to list installed locales. Chromium ships with an English
   interface.
 - To reorder tray icons, run xfce4-panel --preferences, open Items, select Status
@@ -131,7 +132,7 @@ FILES AND DRIVES
 - Print Screen (fbprintscreen) saves a screenshot in ~/Pictures and opens a viewer.
 
 NETWORK, AUDIO AND KEYBOARD
-- Open Net Manager from the launcher or network tray icon to select wired/Wi-Fi
+- Open Network Settings from the launcher or network tray icon to select wired/Wi-Fi
   connections and enter credentials. Use the gear beside a connection to edit
   its settings. ConnMan provides networking and time sync. Its command-line
   interface is connmanctl.
@@ -183,8 +184,9 @@ Super+Tab switches grouped tabs. These differ from File Manager's own tabs.
 
 APPLICATIONS AND PACKAGES
 - Included: Web Browser (Chromium), File Manager (PCManFM), Terminal (xterm),
-  Text Editor (SciTE), Calculator (galculator), X Archiver, Net Manager,
-  Partition Manager, Slax Installer and Slax Assistant.
+  Text Editor (SciTE), Calculator (galculator), Pack & Extract (Xarchiver),
+  Network Settings, Disk Partitioning (Partition Manager), Slax Installer and
+  Slax Assistant.
 - Open the Games app from the launcher and choose Pulse Breaker, Stack Circuit, Prism Shift
   or Maze Relay. The games run offline. Use Games (G) to return to the chooser
   and continue a game later in the same window. Esc pauses or resumes play. R starts
@@ -200,7 +202,7 @@ APPLICATIONS AND PACKAGES
   at the destination while drones keep moving. Right-click the board to dash.
   Collect a violet lightning bolt and catch flashing drones during the surge.
 - Click-to-install entries: Drawing, Video Player (VLC), Remote Desktop (Remmina),
-  Task Manager (LXTask), Document Scanner (Simple Scan), CD/DVD Burner (Xfburn),
+  Process List (LXTask), Document Scanner (Simple Scan), CD/DVD Burner (Xfburn),
   and Sudoku. Click normally: fbinstall downloads the required packages
   and launches the app. Subsequent launches open it directly. First use needs
   internet; persistent profiles retain installed applications.
