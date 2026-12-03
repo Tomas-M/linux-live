@@ -1,5 +1,5 @@
-#ifndef SLAX_CNJP_ENGINE_H
-#define SLAX_CNJP_ENGINE_H
+#ifndef SLAX_CJK_ENGINE_H
+#define SLAX_CJK_ENGINE_H
 
 #include <glib.h>
 #include <hangul.h>

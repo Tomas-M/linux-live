@@ -112,7 +112,7 @@ static void slax_input_class_init(SlaxInputClass *klass)
 static void slax_input_class_finalize(SlaxInputClass *klass) { (void)klass; }
 static void slax_input_init(SlaxInput *self) { (void)self; }
 
-static const GtkIMContextInfo info={"slax-cnjp", "Slax Input Method", "", "", ""};
+static const GtkIMContextInfo info={"slax-cjk", "Slax Input Method", "", "", ""};
 static const GtkIMContextInfo *const contexts[]={&info};
 
 // Publish this input context without changing GTK's default context list.

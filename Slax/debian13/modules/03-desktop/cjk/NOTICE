@@ -25,5 +25,5 @@ library by Choe Hwanjin and contributors. See libhangul-copyright and
 LGPL-2.1.
 
 The build recipe and dictionary generator are in the Linux Live Kit
-source tree under Slax/debian13/modules/03-desktop/cnjp:
+source tree under Slax/debian13/modules/03-desktop/cjk:
 https://github.com/Tomas-M/linux-live

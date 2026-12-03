@@ -1,8 +1,8 @@
-#ifndef SLAX_CNJP_MODE_H
-#define SLAX_CNJP_MODE_H
+#ifndef SLAX_CJK_MODE_H
+#define SLAX_CJK_MODE_H
 
-#define SLAX_IME "slax-cnjp"
-#define SLAX_GREETER_IME "slax-cnjp-greeter"
+#define SLAX_IME "slax-cjk"
+#define SLAX_GREETER_IME "slax-cjk-greeter"
 #define SLAX_IM_MODE "_SLAX_INPUT_METHOD"
 #define SLAX_GREETER_IM_MODE "_SLAX_GREETER_INPUT_METHOD"
 

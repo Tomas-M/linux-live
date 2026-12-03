@@ -3,7 +3,7 @@ set -eu
 SOURCE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 OUTPUT=$1
 ARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
-WORK=$(mktemp -d /tmp/slax-cnjp.XXXXXX)
+WORK=$(mktemp -d /tmp/slax-cjk.XXXXXX)
 trap 'rm -rf -- "$WORK"' 0
 cd "$WORK"
 
@@ -28,7 +28,7 @@ tar -xf essay.tar.xz --strip-components=1
 tar -xOf cedict.tar.xz cedict_ts.u8 > cedict_ts.u8
 
 LIB=$OUTPUT/usr/lib/$ARCH
-DATA=$OUTPUT/usr/share/slax/cnjp
+DATA=$OUTPUT/usr/share/slax/cjk
 mkdir -p "$LIB" "$DATA" "$OUTPUT/usr/libexec" include
 XIM=$WORK/xcb-imdkit-1.0.9
 ln -s "$XIM/src" include/xcb-imdkit
@@ -41,7 +41,7 @@ cc -std=gnu11 -Os -s -shared -fPIC -ffunction-sections -fdata-sections -fvisibil
    "$XIM/src/protocolhandler.c" "$XIM/src/message.c" "$XIM/src/common.c" \
    $(pkg-config --cflags --libs xcb xcb-util)
 cc -std=c11 -Os -s -Wall -Wextra -Wformat=2 -Wno-deprecated-declarations -I include \
-   -o "$OUTPUT/usr/libexec/slax-cnjp" "$SOURCE/ime.c" "$SOURCE/engine.c" "$SOURCE/mode.c" \
+   -o "$OUTPUT/usr/libexec/slax-cjk" "$SOURCE/ime.c" "$SOURCE/engine.c" "$SOURCE/mode.c" \
    -L "$LIB" -lslax-xim $(pkg-config --cflags --libs gtk+-3.0 x11 xcb libhangul)
 # The Dubeolsik keyboard is built into libhangul.
 cp -a "/usr/lib/$ARCH"/libhangul.so.1* "$LIB/"
@@ -50,7 +50,7 @@ install -m 644 /usr/share/common-licenses/LGPL-2.1 "$DATA/"
 GTK_IMS=$LIB/gtk-3.0/3.0.0/immodules
 mkdir -p "$GTK_IMS"
 cc -std=c11 -Os -s -shared -fPIC -Wall -Wextra -Wformat=2 -Wl,-z,defs \
-   -o "$GTK_IMS/im-slax-cnjp.so" "$SOURCE/gtk-input.c" $(pkg-config --cflags --libs gtk+-3.0)
+   -o "$GTK_IMS/im-slax-cjk.so" "$SOURCE/gtk-input.c" $(pkg-config --cflags --libs gtk+-3.0)
 
 python3 "$SOURCE/generate.py" "$WORK" "$DATA"
 sed -n '/^#/p; /^#/!q' cedict_ts.u8 > "$DATA/CC-CEDICT-NOTICE"

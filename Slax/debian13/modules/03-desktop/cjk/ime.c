@@ -13,7 +13,7 @@
 #include <xcb-imdkit/imdkit.h>
 
 #ifndef DICTIONARIES
-#define DICTIONARIES "/usr/share/slax/cnjp"
+#define DICTIONARIES "/usr/share/slax/cjk"
 #endif
 
 static xcb_connection_t *connection;
@@ -391,13 +391,13 @@ static void build_widgets(void)
 {
    GtkCssProvider *css=gtk_css_provider_new();
    gtk_css_provider_load_from_data(css,
-      "#slax-cnjp-candidates button.selected { background: @theme_selected_bg_color; color: @theme_selected_fg_color; }",
+      "#slax-cjk-candidates button.selected { background: @theme_selected_bg_color; color: @theme_selected_fg_color; }",
       -1, NULL);
    gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(css),
                                              GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
    g_object_unref(css);
    popup=gtk_window_new(GTK_WINDOW_POPUP);
-   gtk_widget_set_name(popup, "slax-cnjp-candidates");
+   gtk_widget_set_name(popup, "slax-cjk-candidates");
    gtk_window_set_title(GTK_WINDOW(popup), "Input Candidates");
    gtk_window_set_accept_focus(GTK_WINDOW(popup), FALSE);
    gtk_window_set_resizable(GTK_WINDOW(popup), FALSE);
