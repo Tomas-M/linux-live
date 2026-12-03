@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Repack Debian's Chromium locales with the interface strings selected for Slax."""
+
+import argparse
+import csv
+import hashlib
+import os
+from pathlib import Path
+import pwd
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+
+
+HERE = Path(__file__).resolve().parent
+ASSETS = Path("usr/lib/chromium")
+LOCALES = ASSETS / "locales"
+HEADER = struct.Struct("<IB3xHH")
+ENTRY = struct.Struct("<HI")
+ALIAS = struct.Struct("<HH")
+
+
+def read_pack(path):
+    """Read GRIT DataPack v5, expanding aliases to their resource IDs."""
+    data = path.read_bytes()
+    version, encoding, count, alias_count = HEADER.unpack_from(data)
+    if version != 5 or encoding != 1:
+        raise ValueError(f"{path.name}: expected a v5 UTF-8 Chromium resource pack")
+    alias_start = HEADER.size + (count + 1) * ENTRY.size
+    data_start = alias_start + alias_count * ALIAS.size
+    entries = list(ENTRY.iter_unpack(data[HEADER.size:alias_start]))
+    offsets = [offset for _, offset in entries]
+    if len(entries) != count + 1 or offsets != sorted(offsets) or (
+        offsets[0] != data_start or offsets[-1] != len(data)
+    ):
+        raise ValueError(f"{path.name}: invalid Chromium locale pack offsets")
+    strings = {
+        number: data[start:end]
+        for (number, start), end in zip(entries, offsets[1:])
+    }
+    for number, index in ALIAS.iter_unpack(data[alias_start:data_start]):
+        if index >= count or number in strings:
+            raise ValueError(f"{path.name}: invalid Chromium locale pack alias")
+        strings[number] = strings[entries[index][0]]
+    if len(strings) != count + alias_count:
+        raise ValueError(f"{path.name}: duplicate Chromium resource IDs")
+    return strings
+
+
+def write_pack(path, strings):
+    """Write sorted resource and alias tables, storing identical strings once."""
+    entries, aliases, indexes = [], [], {}
+    payload = bytearray()
+    for number, value in sorted(strings.items()):
+        if value in indexes:
+            aliases.append(ALIAS.pack(number, indexes[value]))
+            continue
+        indexes[value] = len(entries)
+        entries.append((number, len(payload)))
+        payload.extend(value)
+    data_start = HEADER.size + (len(entries) + 1) * ENTRY.size + len(aliases) * ALIAS.size
+    table = [ENTRY.pack(number, data_start + offset) for number, offset in entries]
+    table.append(ENTRY.pack(0, data_start + len(payload)))
+    header = HEADER.pack(5, 1, len(entries), len(aliases))
+    path.write_bytes(b"".join([header, *table, *aliases, payload]))
+
+
+def download_packages(downloads, version):
+    """Use APT's authenticated index and match both packages to one version."""
+    downloads.mkdir()
+    if os.geteuid() == 0:
+        # APT drops download privileges to this account on Debian.
+        apt_user = pwd.getpwnam("_apt")
+        downloads.parent.chmod(0o711)
+        os.chown(downloads, apt_user.pw_uid, apt_user.pw_gid)
+    installed = subprocess.run(
+        ["dpkg-query", "-W", "-f=${db:Status-Status} ${Version}", "chromium-common"],
+        text=True, capture_output=True,
+    ).stdout.split()
+    if not version and installed[:1] == ["installed"]:
+        version = installed[1]
+
+    l10n = f"chromium-l10n={version}" if version else "chromium-l10n"
+    subprocess.run(["apt-get", "download", l10n], cwd=downloads, check=True)
+    archive, = downloads.glob("chromium-l10n_*.deb")
+    version = subprocess.check_output(
+        ["dpkg-deb", "-f", archive, "Version"], text=True
+    ).strip()
+    subprocess.run(["apt-get", "download", f"chromium-common={version}"], cwd=downloads, check=True)
+    common, = downloads.glob("chromium-common_*.deb")
+    return archive, common, version
+
+
+def share_english(package):
+    """Move English strings into Chromium's shared resource fallback."""
+    english_path = package / LOCALES / "en-US.pak"
+    resources_path = package / ASSETS / "resources.pak"
+    english = read_pack(english_path)
+    shared = read_pack(resources_path)
+    reserved = set(shared)
+    for path in resources_path.parent.glob("chrome_*_percent.pak"):
+        reserved.update(read_pack(path))
+    if overlap := reserved & english.keys():
+        raise ValueError(f"English locale IDs collide with common resources: {sorted(overlap)}")
+
+    # ResourceBundle requires a nonempty string when looking up a missing locale ID.
+    empty_strings = {number: value for number, value in english.items() if not value}
+    write_pack(resources_path, shared | {number: value for number, value in english.items() if value})
+    write_pack(english_path, empty_strings)
+    return english, empty_strings
+
+
+def repack_locales(package, english, empty_strings):
+    """Keep selected interface translations that differ from English."""
+    keep = {
+        line.strip() for line in (HERE / "locale-messages").read_text(encoding="utf-8").splitlines()
+        if line.startswith("IDS_")
+    }
+    folder = package / LOCALES
+    with (folder / "en-US.pak.info").open(encoding="utf-8", newline="") as info:
+        resources = {
+            name: int(number) for name, number, _ in csv.reader(info)
+            if name in keep and int(number) in english
+        }
+    if not {"IDS_TAB_LOADING_TITLE", "IDS_NEW_TAB", "IDS_SETTINGS"} <= resources.keys():
+        raise ValueError("Chromium's GRIT map is missing the basic startup or menu resources")
+    if missing := sorted(keep - resources.keys()):
+        print(f"GRIT messages absent in this build: {', '.join(missing)}", file=sys.stderr)
+
+    languages = HERE.parent / "03-desktop/greeter/languages.tsv"
+    available = {pack.stem for pack in folder.glob("*.pak")}
+    selected, unavailable = set(), []
+    for line in languages.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        locale = line.split()[0].replace("_", "-")
+        language = locale.split("-")[0]
+        if language != "en":
+            match = next((tag for tag in (locale, language) if tag in available), None)
+            if match:
+                selected.add(match)
+            else:
+                unavailable.append(locale)
+    if not selected:
+        raise ValueError("No matching Slax languages in the Chromium package")
+
+    selected_ids = set(resources.values())
+    for path in folder.iterdir():
+        if path.suffix == ".pak" and path.stem in selected:
+            translated = read_pack(path)
+            overrides = {
+                number: translated[number] for number in selected_ids & translated.keys()
+                if translated[number] != english[number]
+            }
+            write_pack(path, empty_strings | overrides)
+        else:
+            path.unlink()
+    print(f"Selected {len(selected_ids)} resource IDs for {len(selected)} Chromium locales")
+    if unavailable:
+        print(f"No Debian Chromium locale for {', '.join(unavailable)}")
+    return sorted(selected)
+
+
+def build_package(package, output, description, field, relationship):
+    """Keep Debian's dependencies and notices, and update the package manifest."""
+    control = package / "DEBIAN/control"
+    installed_size = subprocess.check_output(
+        ["du", "-sk", "--exclude=DEBIAN", package], text=True
+    ).split()[0]
+    fields = control.read_text(encoding="utf-8")
+    fields = re.sub(r"^Installed-Size: .*", f"Installed-Size: {installed_size}", fields, flags=re.M)
+    fields = re.sub(
+        r"^Description:[^\n]*(?:\n[ \t][^\n]*)*", f"Description: {description}", fields, flags=re.M
+    )
+    fields, updated = re.subn(
+        rf"^{field}:[^\n]*(?:\n[ \t][^\n]*)*", lambda match: f"{match[0]}, {relationship}",
+        fields, count=1, flags=re.M,
+    )
+    if not updated:
+        fields = fields.rstrip("\n") + f"\n{field}: {relationship}\n"
+    control.write_text(fields, encoding="utf-8")
+    checksums = package / "DEBIAN/md5sums"
+    entries = checksums.read_text(encoding="utf-8").splitlines()
+    with checksums.open("w", encoding="utf-8") as output_checksums:
+        for line in entries:
+            _, filename = line.split(maxsplit=1)
+            path = package / filename
+            if path.is_file():
+                digest = hashlib.md5(path.read_bytes(), usedforsecurity=False).hexdigest()
+                output_checksums.write(f"{digest}  {filename}\n")
+    subprocess.run(
+        ["dpkg-deb", "--root-owner-group", "-Zxz", "-z9", "--threads-max=1", "--build", package, output],
+        check=True,
+    )
+
+
+def main():
+    """Download and repack locales on a Debian build host."""
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Run on Debian with current APT indexes and Python 3. Install both output packages together.",
+    )
+    parser.add_argument("output", type=Path, help="locale .deb path. Writes the matching common package next to it.")
+    parser.add_argument("--version", help="Debian package version. Defaults to the installed version or APT candidate.")
+    args = parser.parse_args()
+    output = args.output.absolute()
+    with tempfile.TemporaryDirectory(prefix="slax-chromium-locales-") as temp:
+        scratch = Path(temp)
+        archive, common_archive, version = download_packages(scratch / "download", args.version)
+        package = scratch / "package"
+        common = scratch / "common"
+        common_output = output.with_name(f"slax-{common_archive.name}")
+        if output == common_output:
+            parser.error("Choose a different filename for the locale package")
+        subprocess.run(["dpkg-deb", "--raw-extract", archive, package], check=True)
+        subprocess.run(["dpkg-deb", "--raw-extract", common_archive, common], check=True)
+        english, empty_strings = share_english(common)
+        locales = repack_locales(package, english, empty_strings)
+        shared_base = f"slax-chromium-locale-base (= {version})"
+        with tempfile.TemporaryDirectory(prefix=".chromium-locales-", dir=output.parent) as staging:
+            staged_common = Path(staging) / common_output.name
+            staged_locales = Path(staging) / output.name
+            build_package(
+                common, staged_common,
+                "Chromium common resources with a shared English locale for Slax\n"
+                " Shared English strings for Chromium's compact language packs.",
+                "Provides", shared_base,
+            )
+            build_package(
+                package, staged_locales,
+                "Compact Chromium language packs for the Slax browser interface\n"
+                " Startup, menu and common settings translations backed by shared English resources.\n"
+                f" .\n Supported locales: {', '.join(locales)}.",
+                "Depends", shared_base,
+            )
+            os.replace(staged_common, common_output)
+            os.replace(staged_locales, output)
+        print(f"{output}: {output.stat().st_size:,} bytes of locale data and package metadata")
+        print(f"{common_output}: matching replacement for Chromium's common resources")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, struct.error, subprocess.CalledProcessError) as error:
+        sys.exit(f"build-locales: {error}")

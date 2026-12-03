@@ -7,6 +7,8 @@ Linux Live Kit
 Slax
 ----
 
+- Localize Chromium's startup controls, menus and common settings with a shared
+  English fallback.
 - Keep gettext translations for graphical apps, their desktop dependencies and
   Midnight Commander. Remove catalogs for other console tools.
 - Localize the Linux and Windows Slax Installer wizard in all Slax sign-in

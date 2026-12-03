@@ -531,8 +531,11 @@ must follow the general Slax repair rules above.
   Update the list when adding a translated desktop component.
   Build the xlunch snapshots after
   pruning the final desktop files.
-  Keep the English fallback for Fluxbox and desktop entries. Ship Chromium's
-  built-in English interface.
+  Keep the English fallback for Fluxbox and desktop entries. In `04-chromium`,
+  run `build-locales` in the disposable compile branch. Select startup, menu
+  and common settings strings by their GRIT names from `locale-messages`.
+  Store the English fallback in `resources.pak` and install the matching
+  Debian `chromium-common` and `chromium-l10n` rebuilds together.
 - Slax boots with OverlayFS. Generic Live Kit still supports AUFS when available,
   and `UNIONFS=overlay` explicitly selects OverlayFS. `slax activate/deactivate`
   require an available AUFS driver and an AUFS root; otherwise explain that live

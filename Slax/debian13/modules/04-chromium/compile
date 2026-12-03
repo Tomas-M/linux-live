@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+
+apt-get install --yes --no-install-recommends python3
+python3 build-locales /artifacts/04-chromium/chromium-l10n.deb
