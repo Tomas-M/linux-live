@@ -765,6 +765,41 @@ static gboolean save_view(View *view, GError **error)
    g_free(base); json_object_unref(record); return ok;
 }
 
+/* Build the read-only view from the saved changes and the mounted system modules. */
+static gboolean mount_view(View *view, GError **error)
+{
+   const char bundles[]="/run/initramfs/memory/bundles/";
+   FILE *table=setmntent("/proc/self/mounts","r"); struct mntent *entry;
+   if (!table) return fail(error,errno,g_strerror(errno));
+   GPtrArray *modules=g_ptr_array_new_with_free_func(g_free);
+   while ((entry=getmntent(table)))
+   {
+      if (strcmp(entry->mnt_type,"squashfs") || !g_str_has_prefix(entry->mnt_dir,bundles)) continue;
+      const char *name=entry->mnt_dir+sizeof(bundles)-1;
+      if (!*name || strchr(name,'/')) continue;
+      if (!g_ptr_array_find_with_equal_func(modules,entry->mnt_dir,g_str_equal,NULL))
+         g_ptr_array_add(modules,g_strdup(entry->mnt_dir));
+   }
+   endmntent(table);
+   if (!modules->len)
+   {
+      g_ptr_array_unref(modules);
+      return fail(error,ENOENT,"The Slax system modules for this saved-state view are unavailable.");
+   }
+   /* Higher-numbered modules override earlier ones. */
+   for (guint i=0;i<modules->len;i++) for (guint j=i+1;j<modules->len;j++)
+      if (strverscmp(g_ptr_array_index(modules,i),g_ptr_array_index(modules,j))<0)
+      { gpointer swap=modules->pdata[i]; modules->pdata[i]=modules->pdata[j]; modules->pdata[j]=swap; }
+
+   char *upper=g_build_filename(view->image,"changes",NULL); GString *lower=g_string_new("lowerdir=");
+   g_string_append(lower,g_file_test(upper,G_FILE_TEST_IS_DIR) ? upper : view->image); g_free(upper);
+   for (guint i=0;i<modules->len;i++) g_string_append_printf(lower,":%s",(char *)g_ptr_array_index(modules,i));
+   g_ptr_array_unref(modules); g_string_append(lower,",ro,nosuid,nodev,noexec");
+   const char *overlay[]={"/bin/mount","-t","overlay","-o",lower->str,"overlay",view->path,NULL};
+   char *out=command(overlay,error); gboolean ok=out!=NULL;
+   g_free(out); g_string_free(lower,TRUE); return ok;
+}
+
 /* Mount immutable snapshots without replay, then overlay their upper layer over the current base modules. */
 static JsonObject *open_files(Store *store, const char *id, uid_t uid, pid_t pid, GError **error)
 {
@@ -784,22 +819,8 @@ static JsonObject *open_files(Store *store, const char *id, uid_t uid, pid_t pid
    const char *mount[]={"/bin/mount","-t","xfs","-o","loop,ro,nouuid,norecovery,nosuid,nodev,noexec",image,view->image,NULL};
    char *out=command(mount,error); mounted_image=out!=NULL; g_free(out); g_free(image); g_free(filename); json_object_unref(catalog);
 
-   if (!mounted_image) goto failed;
-   char *upper=g_build_filename(view->image,"changes",NULL); GString *lower=g_string_new("lowerdir=");
-   g_string_append(lower,g_file_test(upper,G_FILE_TEST_IS_DIR) ? upper : view->image); g_free(upper);
-   GPtrArray *modules=g_ptr_array_new_with_free_func(g_free); GDir *dir=g_dir_open("/run/initramfs/memory/bundles",0,error); const char *entry;
-   if (!dir) { g_string_free(lower,TRUE); g_ptr_array_unref(modules); goto failed; }
-   while ((entry=g_dir_read_name(dir))) g_ptr_array_add(modules,g_strdup(entry));
-   g_dir_close(dir);
-   /* Module names are ordinal-prefixed; compare strings through their pointer-array slots. */
-   for (guint i=0;i<modules->len;i++) for (guint j=i+1;j<modules->len;j++)
-      if (strverscmp(g_ptr_array_index(modules,i),g_ptr_array_index(modules,j))<0)
-      { gpointer swap=modules->pdata[i]; modules->pdata[i]=modules->pdata[j]; modules->pdata[j]=swap; }
-   for (guint i=0;i<modules->len;i++) g_string_append_printf(lower,":/run/initramfs/memory/bundles/%s",(char *)g_ptr_array_index(modules,i));
-   g_ptr_array_unref(modules); g_string_append(lower,",ro,nosuid,nodev,noexec");
-   const char *overlay[]={"/bin/mount","-t","overlay","-o",lower->str,"overlay",view->path,NULL}; out=command(overlay,error); g_string_free(lower,TRUE);
-   if (!out) goto failed;
-   g_free(out); view->overlay=TRUE;
+   if (!mounted_image || !mount_view(view,error)) goto failed;
+   view->overlay=TRUE;
    g_ptr_array_add(views,view); g_free(base);
    JsonObject *result=json_object_new(); json_object_set_string_member(result,"viewId",view->id); json_object_set_string_member(result,"path",view->path); return result;
 failed:

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Slax
+Comment=Slax desktop
+Exec=/usr/bin/startfluxbox
+TryExec=/usr/bin/startfluxbox
+Type=Application
+DesktopNames=Fluxbox

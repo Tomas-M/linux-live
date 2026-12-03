@@ -4,7 +4,7 @@
 #
 # Lines starting with a '#' are ignored.
 
-# Logout ends this window manager and lets xinit stop its own X server.
+# Logout ends this window manager and returns control to the session manager.
 SLAX_DESKTOP_PID=$$
 export SLAX_DESKTOP_PID
 
@@ -61,14 +61,8 @@ fi
 # Start desktop integration only on its matching hypervisor.
 slax-guest-desktop &
 
-# Apply the startup modes directly; SPICE follows the host's preferred mode.
-if [ ! -e /dev/virtio-ports/com.redhat.spice.0 ] && [ "$(systemd-detect-virt --vm | grep -Ex 'oracle|vmware|qemu|kvm')" != "" ]; then
-   SCREEN_OUTPUT=$(xrandr --query | awk '$2 == "connected" { print $1; exit }')
-   for MODE in 1440x900 1280x800; do
-      xrandr --output "$SCREEN_OUTPUT" --mode "$MODE"
-      fbvboxpointer
-   done
-fi
+# Apply any startup modes still needed by this session.
+/usr/libexec/slax-display-setup
 
 # Restart failed desktop components while preserving clean exits and the X session lifetime.
 supervise_desktop()

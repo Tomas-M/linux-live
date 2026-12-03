@@ -4,6 +4,11 @@ Prefer graphical instructions for desktop users. Users can customize defaults;
 check the running system when needed. Older Slax guides may describe other versions.
 
 DESKTOP
+- At sign-in, choose a desktop language and select the root or guest card to
+  use that account's factory password. If you have changed the password, enter
+  it in the sign-in form. Use Sign in with another account to enter credentials
+  directly. The guest account has its own files and settings.
+- The power button in the bottom-right corner offers Restart and Shut down.
 - Fluxbox manages windows and four workspaces. PCManFM supplies desktop icons,
   wallpaper and File Manager. The bottom panel uses Xfce components.
 - Open the launcher: click the bottom-left Slax button, tap Super (Windows key),
@@ -36,15 +41,17 @@ DESKTOP
   see its charge and status.
 - Click EN (or the current layout label) in the taskbar to select a keyboard layout.
   Slax restores your saved layout at login. With no saved layout or only US
-  English saved, it uses the keyboard for the system locale when available.
+  English saved, it uses the keyboard for the selected desktop language when
+  available, or for the system locale on manually started desktops.
   US English is the fallback.
   Ctrl+Shift, Alt+Shift and Super+Space switch layouts when the keys are released.
 - The desktop and application launcher use bundled fallback fonts for Thai and
   CJK text.
-- Slax includes Czech, German, Spanish, Portuguese, French and Russian locale
-  data and available application translations. English is the default.
-  Set LANG in /etc/locale.conf, for example LANG=pt_PT.UTF-8, and start a new
-  desktop session to change the language. Run locale -a to list available locales.
+- Choose a language on the first sign-in screen to use the available
+  application translations for that session. The back arrow on the account
+  chooser returns to the language list. Run locale -a to list installed locales.
+  Set LANG in /etc/locale.conf to change the system default. Chromium ships
+  with an English interface.
 - To reorder tray icons, run xfce4-panel --preferences, open Items, select Status
   Tray Plugin and open its settings. In Systray Icons, select an item and use the
   up/down arrows.
@@ -64,7 +71,8 @@ DESKTOP
 - Drag title bars to move windows and borders/corners to resize them. Double-click
   a title bar to maximize/restore; right-click it for window options.
 - Launcher > Session provides Logout, Restart and Shut down. Logout ends the
-  graphical session. Restart/Shut down act immediately: save open work first.
+  graphical session and returns to sign-in. Save open work before using Restart
+  or Shut down.
 
 FILES AND DRIVES
 - Open File Manager from the launcher. Double-click files/folders to open them.

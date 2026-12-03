@@ -1,8 +1,8 @@
 [Unit]
 Description=Shutdown splash
 DefaultDependencies=no
-# Slax starts X directly; wait for it to release the console before painting.
-After=xorg.service getty@tty1.service display-manager.service
+# Wait for the graphical and text sessions to release their consoles.
+After=getty@tty1.service display-manager.service
 Before=shutdown.target
 # Final process termination releases the console before systemd enters the initramfs.
 ConditionKernelCommandLine=quiet

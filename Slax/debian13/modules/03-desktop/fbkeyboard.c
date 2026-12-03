@@ -61,6 +61,8 @@ static int layout_for_locale(const char *locale)
 /* Read the last LANG assignment without executing locale.conf. */
 static int configured_layout(void)
 {
+    const char *session_locale=g_getenv("GDM_LANG");
+    if (session_locale && *session_locale) return layout_for_locale(session_locale);
     g_autofree char *contents=NULL;
     if (!g_file_get_contents("/etc/locale.conf", &contents, NULL, NULL)) return 0;
     g_auto(GStrv) lines=g_strsplit(contents, "\n", -1);

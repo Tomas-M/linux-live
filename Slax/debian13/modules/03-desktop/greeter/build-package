@@ -1,0 +1,38 @@
+#!/bin/sh
+set -e
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+OUTPUT=$(realpath -m "${1:?Usage: build-package output.deb}")
+WORK=$(mktemp -d)
+trap 'rm -rf -- "$WORK"' 0
+cd "$WORK"
+
+# Install a native greeter provider in the same transaction as Debian's LightDM.
+mkdir -p package/DEBIAN package/usr/libexec package/usr/share/slax/greeter debian
+LDFLAGS=-s sh "$HERE/build" package/usr/libexec/slax-greeter
+${CC:-cc} -std=c11 -Os -s -Wall -Wextra -o package/usr/libexec/slax-xserver "$HERE/xserver.c"
+ARTWORK=$HERE/../../../installer
+ASSETS=package/usr/share/slax/greeter
+install -m 644 "$HERE/languages.tsv" "$HERE/strings.ini" "$HERE/icons.svg" "$ARTWORK/slax.ico" "$ARTWORK/wordmark.png" "$ASSETS/"
+install -m 644 "$ARTWORK/icons/LICENSE.txt" "$ASSETS/LICENSE.icons"
+
+cat > debian/control <<'EOF'
+Source: slax-greeter
+Section: x11
+Priority: optional
+Maintainer: Slax <build@slax.org>
+
+Package: slax-greeter
+Architecture: any
+Description: Native Slax greeter for LightDM
+EOF
+DEPENDS=$(dpkg-shlibdeps -O package/usr/libexec/slax-greeter package/usr/libexec/slax-xserver)
+cat > package/DEBIAN/control <<EOF
+Package: slax-greeter
+Version: 1
+Architecture: $(dpkg --print-architecture)
+Maintainer: Slax <build@slax.org>
+Depends: lightdm, ${DEPENDS#shlibs:Depends=}
+Provides: lightdm-greeter
+Description: Native Slax greeter for LightDM
+EOF
+dpkg-deb --build --root-owner-group package "$OUTPUT"

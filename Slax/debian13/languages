@@ -1,5 +1,5 @@
-# List the exact locale identifiers to include, without the UTF-8 suffix.
-SLAX_LOCALES="cs_CZ de_DE es_ES pt_PT fr_FR ru_RU"
+# Include the UTF-8 locales offered on the sign-in screen.
+SLAX_LOCALES=$(awk '!/^#/ && NF { print $1 }' /build/modules/03-desktop/greeter/languages.tsv)
 
 # Keep each selected locale and its generic language catalog.
 keep_language()

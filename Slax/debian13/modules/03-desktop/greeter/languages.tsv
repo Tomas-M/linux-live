@@ -1,0 +1,33 @@
+# Locale	Language tag	Name	Shortcut position
+en_US	en	English	1
+ca_ES	ca	Català
+hr_HR	hr	Hrvatski
+cs_CZ	cs	Čeština	2
+da_DK	da	Dansk
+nl_NL	nl	Nederlands
+et_EE	et	Eesti
+fi_FI	fi	Suomi
+fr_FR	fr	Français	5
+sl_SI	sl	Slovenščina
+de_DE	de	Deutsch	3
+el_GR	el	Ελληνικά
+hu_HU	hu	Magyar
+is_IS	is	Íslenska
+it_IT	it	Italiano
+ja_JP	ja	日本語
+lt_LT	lt	Lietuvių
+nb_NO	nb	Norsk bokmål
+nn_NO	nn	Norsk nynorsk
+pl_PL	pl	Polski
+pt_PT	pt	Português	6
+ro_RO	ro	Română
+ru_RU	ru	Русский
+zh_CN	zh-Hans	简体中文
+sk_SK	sk	Slovenčina
+gl_ES	gl	Galego
+es_ES	es	Español	4
+sv_SE	sv	Svenska
+th_TH	th	ไทย
+zh_TW	zh-Hant	繁體中文
+tr_TR	tr	Türkçe
+uk_UA	uk	Українська

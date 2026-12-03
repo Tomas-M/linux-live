@@ -26,7 +26,9 @@ done < cursor-aliases
 
 mkdir -p /usr/share/icons/default
 update-alternatives --install /usr/share/icons/default/index.theme x-cursor-theme /usr/share/icons/Windows-Modern-Light/cursor.theme 100
-ln -sf /usr/lib/systemd/system/xorg.service /etc/systemd/system/display-manager.service
+# Enable the authenticated display manager and its Slax session.
+printf '/usr/sbin/lightdm\n' > /etc/X11/default-display-manager
+ln -sf /usr/lib/systemd/system/lightdm.service /etc/systemd/system/display-manager.service
 
 # Native names under /usr/local keep application installs from replacing Slax's artwork.
 while read NAME ICON; do
@@ -47,7 +49,8 @@ chmod 755 /root/.xinitrc /root/.fluxbox/startup
 chmod 755 /etc/X11/xinit/xserverrc
 chmod 755 /usr/libexec/slax-fbcon-palette /usr/libexec/fbmenu-driver
 chmod 755 /usr/libexec/slax-places-mount
-chmod 644 /usr/lib/systemd/system/xorg.service /etc/systemd/system/getty@tty1.service.d/xorg.conf /etc/systemd/system/getty@.service.d/framebuffer.conf
+chmod 755 /usr/libexec/slax-display-setup
+chmod 644 /etc/systemd/system/lightdm.service.d/slax.conf /etc/systemd/system/getty@tty1.service.d/display-manager.conf /etc/systemd/system/getty@.service.d/framebuffer.conf
 chmod 644 /usr/lib/systemd/system/slax-shutdown-splash.service
 systemctl enable slax-shutdown-splash.service
 chmod 644 /usr/lib/systemd/system/slax-status.service

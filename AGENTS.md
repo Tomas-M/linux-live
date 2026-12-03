@@ -87,8 +87,8 @@ reporting progress.
   alternate. US English alone never ends exploration. Menu selections replace
   the alternate. Restore the active layout and alternate at login. Treat a
   saved US layout with no valid alternate as the default. With no saved choice,
-  use `LANG` in `/etc/locale.conf` to select an available regional or language
-  layout and fall back to US English.
+  use the LightDM session's locale or `LANG` in `/etc/locale.conf` to select an
+  available regional or language layout and fall back to US English.
   Keep the automatic default out of the saved settings.
   Save manual or external layout changes and the alternate as two lines of XKB
   identifiers in `~/.config/slax/keyboard` (respecting `XDG_CONFIG_HOME`). Observe
@@ -365,10 +365,11 @@ reporting progress.
   asynchronous coldplug. VirtualBox automounts host shares under `/media/sf_*`;
   VMware exposes its shares under `/mnt/hgfs`.
   Host clipboard and folder sharing still require the host owner's settings.
-  Preserve Fluxbox startup's initial 1440x900 then 1280x800 resolution switch
-  in VirtualBox and VMware through direct, per-output `xrandr` commands, followed
-  by `fbvboxpointer`. Desktop Preferences owns manual resolution selection;
-  do not add a separate Fluxbox resolution submenu or helper script.
+  Apply VirtualBox's initial 1440x900 then 1280x800 resolution switch in
+  LightDM's display setup before the greeter appears. The same
+  `slax-display-setup` helper serves console-started desktops and VMware at
+  Fluxbox startup. Use direct, per-output `xrandr` commands followed by
+  `fbvboxpointer`. Desktop Preferences owns manual resolution selection.
   Guest tools still handle later host resize requests.
   The small X11 resize listener synchronizes the guest pointer after automatic
   screen changes without polling. PCManFM resizes its desktop and wallpaper.
@@ -377,8 +378,7 @@ reporting progress.
   Debian's udev rule activates the system daemon's socket. Keep the shared
   guest resize listener active for this session too. The host must expose
   the agent channel and enable clipboard/display integration.
-  Set `SPICE_VDAGENTD_EXTRA_ARGS="-X"`: Slax starts one X11 session directly
-  without an active logind seat, so the daemon must use its single-session mode.
+  Keep `SPICE_VDAGENTD_EXTRA_ARGS="-X"` for Slax's single graphical desktop.
   In SPICE sessions, `slax-guest-resize --follow-preferred` follows RandR output
   changes: Virtio publishes host resize requests as new preferred modes. Apply
   only changed preferences so manual mode selection remains possible, and skip
@@ -501,11 +501,12 @@ must follow the general Slax repair rules above.
   scores the grouping candidates and XZ with the x86 BCJ filter compresses the module.
   Cleanup preserves English man pages and removes info and unused documentation.
   Service startup inside the chroot is blocked with `policy-rc.d`.
-- `Slax/debian13/languages` lists the exact UTF-8 locales to include. Compile
-  them before cleaning Debian's source definitions. After each layer's
+- The greeter's `languages.tsv` lists the exact UTF-8 locales to include.
+  `Slax/debian13/languages` reads it before cleaning Debian's source definitions. After each layer's
   rootcopy, keep resources for those locales and their generic language
   catalogs. Build the xlunch snapshots after pruning the final desktop files.
-  Keep the English fallback for Fluxbox, Chromium and desktop entries.
+  Keep the English fallback for Fluxbox and desktop entries. Ship Chromium's
+  built-in English interface.
 - Slax boots with OverlayFS. Generic Live Kit still supports AUFS when available,
   and `UNIONFS=overlay` explicitly selects OverlayFS. `slax activate/deactivate`
   require an available AUFS driver and an AUFS root; otherwise explain that live
@@ -584,8 +585,9 @@ must follow the general Slax repair rules above.
   and publish it to `Tomas-M/partition-manager`. Slax downloads current HEAD
   without version or hash pins, runs `make check` and builds it into
   `slax-desktop-tools`. Use the package's localized desktop entry and
-  `slax-partition-manager` icon. Keep application sources, launcher assets
-  and design mockups in the Partition Manager repository.
+  `slax-partition-manager` icon. Keep short localized launcher names, full
+  generic names and descriptions in the upstream desktop entry. Keep application
+  sources, launcher assets and design mockups in the Partition Manager repository.
   Resolve HEAD before downloading its commit archive so GitHub's cached HEAD archive
   cannot package an older revision.
   Do not install GParted or its otherwise unused libparted libraries; retain
@@ -1892,12 +1894,28 @@ must follow the general Slax repair rules above.
   Initramfs shutdown remounts AUFS unions with `notrunc_xino` before unmounting.
   This stops cleanup of pseudo-links from queuing inode-index truncation after
   AUFS has cleared its branch xino pointers, which otherwise crashes the worker.
-- Keep tty1's getty ordered after `xorg.service`, whose `ExecStartPost` waits
-  for X client connections. `Xdetect` must pass the service's display and VT
-  arguments to `startx`. Try native hardware autodetection first; if startup
-  fails and `/dev/fb0` is available, retry with the bundled slax-framebuffer.conf
-  through `XORGCONFIG` for that invocation only. Preserve explicit configurations
-  and the desktop user's HOME. Do not run `Xorg -configure` automatically.
+- LightDM starts an authenticated local Xorg display on VT7 or above and
+  launches the unprivileged Slax greeter. It starts Fluxbox through Debian's
+  Xsession only after PAM authenticates the selected Linux account. The two
+  shortcut cards submit the factory passwords through PAM. If rejected, open
+  the ordinary sign-in form with the selected username. Keep text boots on getty.
+  The greeter uses the bundled DejaVu Sans, Garuda and Micro Hei families and
+  the exact same wallpaper file PCManFM uses. Follow the language picker,
+  account chooser and credentials form in `VM/mockups/slax-login.html`.
+  Preview the picker heading on hover or keyboard focus. Fade the foreground
+  when leaving or returning to the picker and only the account controls
+  between sign-in views. Fit the full-width layouts within 90 percent of
+  the monitor width, scaling uniformly without responsive reflow. Draw frame
+  borders at one device pixel. Keep the language choice scoped to the authenticated session
+  and pass it to the keyboard tray for a new profile's initial layout. Use
+  logind for restart and shutdown, and return to the greeter on logout.
+- Keep tty1's getty ordered after `display-manager.service`. Allow a bounded
+  wait for LightDM to switch to its graphical VT so getty retains the splash
+  during startup. The `slax-xserver` wrapper reuses the shared xserverrc,
+  relays Xorg's ready signal, and retries a failed startup with the bundled
+  framebuffer configuration when available. `Xdetect` retains the equivalent
+  fallback for manual console launches. Preserve explicit configurations and
+  the desktop user's HOME. Do not run `Xorg -configure` automatically.
   Boot-time tmpfiles cleanup removes the old
   `/etc/X11/xorg.conf.d/01-xautodetected.conf` before graphical or text login.
 - When Xorg switches away from tty1, fbmenu must preserve its graphics and
@@ -2219,6 +2237,8 @@ must follow the general Slax repair rules above.
   Explicit manual points remain intentional saves.
   Keep this independent of shutdown hooks; an interrupted run must also discard.
   Keep immutable file views read-only with XFS norecovery/nouuid or ext4 noload.
+  Build the OverlayFS view from the saved changes and the mounted SquashFS
+  modules, preserving their precedence.
   Open saved filesystem roots through a separate slax-status --open-files helper
   that execs PCManFM --standalone on the same PID. The broker records SO_PEERCRED
   PID and its /proc start time before mounting, then automatically releases the

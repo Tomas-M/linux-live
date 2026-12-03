@@ -29,3 +29,9 @@ Slax
   and their selected UTF-8 locales.
 - Compile the parallel fragment-sort from GitHub during Slax builds to speed up
   SquashFS module packing.
+- Start the native Slax sign-in screen before Fluxbox. Choose the desktop
+  language first, then sign in as root or guest with the factory password
+  or enter account credentials. The power menu can restart or shut down Slax.
+- Apply the VirtualBox startup display mode before showing the sign-in screen.
+- Shorten localized application names to fit the launcher tiles.
+- Fix opening saved-state files when the module directory contains stray entries.

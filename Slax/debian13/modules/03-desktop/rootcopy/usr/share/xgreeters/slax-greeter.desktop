@@ -1,0 +1,4 @@
+[Desktop Entry]
+Name=Slax Greeter
+Exec=/usr/libexec/slax-greeter
+Type=Application

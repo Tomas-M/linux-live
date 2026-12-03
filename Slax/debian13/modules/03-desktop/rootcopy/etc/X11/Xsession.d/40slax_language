@@ -1,0 +1,15 @@
+# LightDM writes the new choice to .dmrc before starting the authenticated session.
+if [ "${DESKTOP_SESSION:-}" = slax ]; then
+   SLAX_LANG=
+   if [ -r "$HOME/.dmrc" ]; then
+      SLAX_LANG=$(awk '/^\[/ { desktop=($0=="[Desktop]") }
+         desktop && /^Language=/ { language=substr($0,10) }
+         END { print language }' "$HOME/.dmrc")
+   fi
+   SLAX_LANG=${SLAX_LANG:-${GDM_LANG:-}}
+   if [ -n "$SLAX_LANG" ]; then
+      unset LC_ALL LC_MESSAGES LANGUAGE
+      export LANG="$SLAX_LANG" GDM_LANG="$SLAX_LANG"
+   fi
+   unset SLAX_LANG
+fi

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+OUTPUT=${1:-./slax-greeter}
+
+# CPPFLAGS can point a development build at an unpacked asset directory.
+${CC:-cc} -std=c11 -O2 -Wall -Wextra -Wformat=2 ${CPPFLAGS:-} ${CFLAGS:-} \
+   -o "$OUTPUT" "$HERE/greeter.c" "$HERE/scene.c" "$HERE/paint.c" \
+   $(pkg-config --cflags --libs gtk+-3.0 pangocairo librsvg-2.0 liblightdm-gobject-1) -lm ${LDFLAGS:-}

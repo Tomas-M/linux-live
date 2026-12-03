@@ -25,14 +25,6 @@ for FILE in /usr/share/mc/help/mc.hlp.* /usr/share/mc/hints/mc.hint.* /usr/share
    if ! keep_language "${FILE##*.}"; then rm -f "$FILE"; fi
 done
 
-# Chromium uses en-US as its built-in fallback, including its locale variants.
-for FILE in /usr/lib/chromium/locales/*.pak /usr/lib/chromium/locales/*.pak.info; do
-   NAME=${FILE##*/}
-   TAG=${NAME%%[._]*}
-   if [ "$TAG" = en-US ] || keep_language "$(printf '%s' "$TAG" | tr '-' '_')"; then continue; fi
-   rm -f "$FILE"
-done
-
 # Drop localized desktop keys after rootcopy. Write only changed files to avoid copy-up.
 set --
 for DIR in /usr/share /usr/local/share /etc/xdg /etc/skel /root/.config /home/guest/.config; do
