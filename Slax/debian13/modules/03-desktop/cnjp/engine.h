@@ -2,8 +2,9 @@
 #define SLAX_CNJP_ENGINE_H
 
 #include <glib.h>
+#include <hangul.h>
+#include "mode.h"
 
-enum Mode { DIRECT, JAPANESE, PINYIN_SIMPLIFIED, PINYIN_TRADITIONAL, ZHUYIN, MODE_COUNT };
 enum { PAGE_SIZE=7, INPUT_LIMIT=96, CANDIDATE_LIMIT=140 };
 
 typedef struct
@@ -15,13 +16,13 @@ typedef struct
 typedef struct
 {
    GString *input, *preview, *kana;
+   HangulInputContext *hangul;
    Candidate choices[CANDIDATE_LIMIT];
    guint count, selected;
    gboolean picking;
 } Composition;
 
 gboolean dictionary_load(const char *dir);
-enum Mode locale_mode(const char *lang);
 Composition *composition_new(void);
 void composition_free(gpointer data);
 void composition_update(Composition *text, enum Mode mode);

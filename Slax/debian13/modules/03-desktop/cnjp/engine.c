@@ -130,18 +130,6 @@ gboolean dictionary_load(const char *dir)
    return pinyin->len && zhuyin->len && japanese_count;
 }
 
-// Apply only the sign-in locale's language and region.
-enum Mode locale_mode(const char *lang)
-{
-   if (!lang) return DIRECT;
-   size_t length=strcspn(lang, ".@");
-   if (length!=5) return DIRECT;
-   if (!strncmp(lang, "ja_JP", length)) return JAPANESE;
-   if (!strncmp(lang, "zh_CN", length)) return PINYIN_SIMPLIFIED;
-   if (!strncmp(lang, "zh_TW", length)) return PINYIN_TRADITIONAL;
-   return DIRECT;
-}
-
 // Each XIM context owns its composition and candidates.
 Composition *composition_new(void)
 {
@@ -159,6 +147,7 @@ void composition_free(gpointer data)
    g_string_free(text->input, TRUE);
    g_string_free(text->preview, TRUE);
    g_string_free(text->kana, TRUE);
+   if (text->hangul) hangul_ic_delete(text->hangul);
    g_free(text);
 }
 

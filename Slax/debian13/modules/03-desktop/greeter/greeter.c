@@ -1,7 +1,13 @@
 #include "greeter.h"
+#include "../fbkeyboard.h"
+#include "../cnjp/mode.h"
 #include <lightdm.h>
 #include <math.h>
 #include <string.h>
+
+#ifndef SLAX_CNJP_PROGRAM
+#define SLAX_CNJP_PROGRAM "/usr/libexec/slax-cnjp"
+#endif
 
 enum Attempt { IDLE, SAVING_LANGUAGE, AWAITING_PASSWORD, PASSWORD_SENT, REJECTING, STARTING_SESSION };
 
@@ -42,6 +48,7 @@ static void update_controls(void)
    }
    gtk_widget_set_visible(scene.buttons[RESTART].widget,scene.power);
    gtk_widget_set_visible(scene.buttons[SHUT_DOWN].widget,scene.power);
+   gtk_widget_set_sensitive(scene.buttons[KEYBOARD].widget,ready && scene.page!=LANGUAGES);
    gtk_widget_set_sensitive(scene.buttons[POWER].widget,ready);
    gtk_widget_queue_draw(scene.canvas);
 }
@@ -62,6 +69,27 @@ static void set_picker_title(unsigned index)
    for (unsigned i=0; i<scene.languages->len; i++) language_at(&scene,i)->heading=(Hover){.hot=i==index};
 }
 
+/* Use candidate input for the password only while the user reveals it. */
+static void show_password(gboolean visible)
+{
+   GtkEntry *field=GTK_ENTRY(scene.buttons[PASSWORD].widget);
+   gtk_entry_reset_im_context(field);
+   g_object_set(field,"im-module",visible ? SLAX_IME : "gtk-im-context-simple",NULL);
+   gtk_entry_set_visibility(field,visible);
+   fbkeyboard_show_direct(!visible && gtk_widget_has_focus(GTK_WIDGET(field)));
+   atk_object_set_name(gtk_widget_get_accessible(scene.buttons[EYE].widget),copy(&scene,visible ? HIDE_PASSWORD : SHOW_PASSWORD));
+   gtk_widget_queue_draw(scene.canvas);
+}
+
+/* Indicate the layout applied to the focused field. */
+static void focus_changed(GtkWindow *window, GtkWidget *focused, gpointer data)
+{
+   (void)window;
+   (void)data;
+   GtkWidget *password=scene.buttons[PASSWORD].widget;
+   fbkeyboard_show_direct(focused==password && !gtk_entry_get_visibility(GTK_ENTRY(password)));
+}
+
 /* Install the next localized view while the outgoing controls are transparent. */
 static void swap_page(void)
 {
@@ -74,7 +102,7 @@ static void swap_page(void)
    memset(scene.account_border,0,sizeof(scene.account_border));
    gtk_entry_set_text(GTK_ENTRY(user),transition.username ? transition.username : "");
    gtk_entry_set_text(GTK_ENTRY(password),"");
-   gtk_entry_set_visibility(GTK_ENTRY(password),FALSE);
+   show_password(FALSE);
    const enum Copy labels[]={USER_LABEL,PASSWORD_LABEL,SHOW_PASSWORD,SUBMIT_LABEL,BACK_LABEL};
    for (int i=USERNAME; i<=BACK; i++)
       atk_object_set_name(gtk_widget_get_accessible(scene.buttons[i].widget),copy(&scene,labels[i-USERNAME]));
@@ -234,6 +262,7 @@ static void language_saved(GObject *source, GAsyncResult *result, gpointer data)
       feedback("Could not save the system language.",TRUE);
       return;
    }
+   fbkeyboard_set_locale(language_at(&scene,index)->locale);
    change_page(ACCOUNTS,index,CONTROL_COUNT+index,-1,NULL,NULL);
 }
 
@@ -242,6 +271,7 @@ static void select_language(unsigned index)
 {
    set_picker_title(index);
    if (!manager) {
+      fbkeyboard_set_locale(language_at(&scene,index)->locale);
       change_page(ACCOUNTS,index,CONTROL_COUNT+index,-1,NULL,NULL);
       return;
    }
@@ -309,8 +339,7 @@ static void authentication_complete(LightDMGreeter *greeter, gpointer data)
    if (shortcut>=0) {
       change_page(CREDENTIALS,scene.language,-1,PASSWORD,accounts[shortcut],"Sign in with your password.");
    } else {
-      gtk_entry_set_visibility(GTK_ENTRY(scene.buttons[PASSWORD].widget),FALSE);
-      atk_object_set_name(gtk_widget_get_accessible(scene.buttons[EYE].widget),copy(&scene,SHOW_PASSWORD));
+      show_password(FALSE);
       feedback("Sign-in failed. Check your username and password.",TRUE);
       gtk_widget_grab_focus(scene.buttons[PASSWORD].widget);
    }
@@ -338,6 +367,7 @@ static void authenticate(int account)
       return;
    }
    attempt=AWAITING_PASSWORD;
+   show_password(FALSE);
    feedback("Signing in…",FALSE);
    if (!lightdm_greeter_authenticate(manager,username,NULL)) {
       attempt=IDLE;
@@ -394,6 +424,7 @@ static void power_action(gboolean restart)
 /* Route pointer and keyboard activation through the same buttons. */
 static void activate(GtkWidget *widget, gpointer data)
 {
+   (void)widget;
    if (transition.start || attempt!=IDLE) return;
    int action=GPOINTER_TO_INT(data);
    if (scene.power && action!=POWER && action!=RESTART && action!=SHUT_DOWN) {
@@ -414,12 +445,13 @@ static void activate(GtkWidget *widget, gpointer data)
       case SIGN_IN: authenticate(-1); break;
       case EYE: {
          GtkEntry *entry=GTK_ENTRY(scene.buttons[PASSWORD].widget);
-         gboolean visible=!gtk_entry_get_visibility(entry);
-         gtk_entry_set_visibility(entry,visible);
-         atk_object_set_name(gtk_widget_get_accessible(widget),copy(&scene,visible ? HIDE_PASSWORD : SHOW_PASSWORD));
-         gtk_widget_queue_draw(scene.canvas);
+         show_password(!gtk_entry_get_visibility(entry));
+         gtk_widget_grab_focus(GTK_WIDGET(entry));
          break;
       }
+      case KEYBOARD:
+         if (scene.page!=LANGUAGES) change_page(LANGUAGES,scene.english,KEYBOARD,-1,NULL,NULL);
+         break;
       case POWER: show_power(!scene.power); break;
       case RESTART: case SHUT_DOWN: power_action(action==RESTART); break;
    }
@@ -438,9 +470,10 @@ static gboolean background_press(GtkWidget *widget, GdkEventButton *event, gpoin
 /* Return one step from either sign-in view. */
 static gboolean window_key(GtkWidget *widget, GdkEventKey *event, gpointer data)
 {
-   (void)widget;
    (void)data;
    if (event->keyval!=GDK_KEY_Escape || attempt!=IDLE || transition.start) return FALSE;
+   GtkWidget *focused=gtk_window_get_focus(GTK_WINDOW(widget));
+   if (GTK_IS_ENTRY(focused) && gtk_entry_im_context_filter_keypress(GTK_ENTRY(focused),event)) return TRUE;
    if (scene.power) show_power(FALSE);
    else if (scene.page==CREDENTIALS) activate(NULL,GINT_TO_POINTER(BACK));
    else return FALSE;
@@ -486,14 +519,20 @@ static void create_control(Control *control, int action, const char *label)
       if (action==PASSWORD) {
          gtk_entry_set_input_purpose(GTK_ENTRY(widget),GTK_INPUT_PURPOSE_PASSWORD);
          gtk_entry_set_visibility(GTK_ENTRY(widget),FALSE);
-      }
+         g_object_set(widget,"im-module","gtk-im-context-simple",NULL);
+      } else g_object_set(widget,"im-module",SLAX_IME,NULL);
       g_signal_connect(widget,"activate",G_CALLBACK(activate),GINT_TO_POINTER(SIGN_IN));
       g_signal_connect(widget,"changed",G_CALLBACK(entry_changed),NULL);
    } else {
-      widget=gtk_button_new();
+      widget=action==KEYBOARD ? gtk_button_new_with_label("EN") : gtk_button_new();
+      if (action==KEYBOARD) {
+         gtk_widget_set_name(widget,"slax-greeter-keyboard");
+         gtk_widget_set_focus_on_click(widget,FALSE);
+      }
       g_signal_connect(widget,"clicked",G_CALLBACK(activate),GINT_TO_POINTER(action));
       g_signal_connect(widget,"realize",G_CALLBACK(button_realized),NULL);
    }
+   gtk_style_context_add_class(gtk_widget_get_style_context(widget),"slax-greeter-control");
    atk_object_set_name(gtk_widget_get_accessible(widget),label);
    g_signal_connect(widget,"state-flags-changed",G_CALLBACK(state_changed),GINT_TO_POINTER(action));
    gtk_fixed_put(GTK_FIXED(scene.controls),widget,0,0);
@@ -513,11 +552,11 @@ static gboolean load_languages(void)
    scene.languages=g_array_new(FALSE,FALSE,sizeof(Language));
    for (char **row=rows; *row; row++) {
       if (!**row || **row=='#') continue;
-      g_auto(GStrv) fields=g_strsplit(*row,"\t",4);
+      g_auto(GStrv) fields=g_strsplit(*row,"\t",5);
       unsigned count=g_strv_length(fields);
-      if (count<3) return FALSE;
+      if (count!=5) return FALSE;
       Language language={.locale=g_strconcat(fields[0],".UTF-8",NULL),.tag=g_strdup(fields[1]),
-                         .name=g_strdup(fields[2]),.shortcut=count==4 ? atoi(fields[3]) : 0};
+                         .name=g_strdup(fields[2]),.shortcut=atoi(fields[3])};
       for (int i=0; i<COPY_COUNT; i++) {
          language.copy[i]=g_key_file_get_string(strings,language.tag,keys[i],NULL);
          if (!language.copy[i]) return FALSE;
@@ -554,13 +593,15 @@ static void apply_css(void)
    double scale=scene.scale;
    g_autofree char *css=g_strdup_printf(
       "#slax-greeter { background:#283b25; }"
-      "#slax-greeter button, #slax-greeter entry { padding:0; margin:0; min-height:0; min-width:0;"
+      ".slax-greeter-control { padding:0; margin:0; min-height:0; min-width:0;"
       "background:none; border:none; box-shadow:none; text-shadow:none; outline:none; color:#f4f9ef;"
       "caret-color:#f4f9ef; font-family:'DejaVu Sans', Garuda, 'WenQuanYi Micro Hei'; font-size:%dpx; }"
       "#slax-greeter entry { padding-left:%dpx; padding-right:%dpx; }"
       "#slax-greeter entry.password { padding-right:%dpx; }"
-      "#slax-greeter entry selection { background:#d7edb5; color:#193224; }",
-      (int)round(16*scale),(int)round(13*scale),(int)round(13*scale),(int)round(47*scale));
+      "#slax-greeter entry selection { background:#d7edb5; color:#193224; }"
+      "#slax-greeter-keyboard { font-size:%dpx; }"
+      "#slax-greeter-keyboard:hover, #slax-greeter-keyboard:focus { color:#d7edb5; }",
+      (int)round(16*scale),(int)round(13*scale),(int)round(13*scale),(int)round(47*scale),(int)round(14*scale));
    gtk_css_provider_load_from_data(style,css,-1,NULL);
 }
 
@@ -596,6 +637,7 @@ int main(int argc, char **argv)
    g_setenv("GDK_SCALE","1",TRUE);
    g_setenv("XCURSOR_THEME","Windows-Modern-Light",TRUE);
    g_setenv("XCURSOR_SIZE","32",TRUE);
+   g_setenv("XMODIFIERS","@im=" SLAX_GREETER_IME,TRUE);
    gtk_init(NULL,NULL);
    g_object_get(gtk_settings_get_default(),"gtk-enable-animations",&scene.motion,NULL);
    if (!preview) {
@@ -617,6 +659,12 @@ int main(int argc, char **argv)
       g_printerr("Could not load Slax greeter assets.\n");
       return 1;
    }
+   int language=configured_language();
+   const char *locale=language>=0 ? language_at(&scene,language)->locale : "C.UTF-8";
+   g_autoptr(GError) input_error=NULL;
+   g_autoptr(GSubprocess) ime=g_subprocess_new(G_SUBPROCESS_FLAGS_NONE,&input_error,
+                                              SLAX_CNJP_PROGRAM,"--greeter",locale,NULL);
+   if (!ime) g_warning("Could not start sign-in input: %s",input_error->message);
 
    scene.window=gtk_window_new(GTK_WINDOW_TOPLEVEL);
    gtk_widget_set_name(scene.window,"slax-greeter");
@@ -646,7 +694,7 @@ int main(int argc, char **argv)
    gtk_style_context_add_provider_for_screen(screen,GTK_STYLE_PROVIDER(style),GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
    pointer=gdk_cursor_new_from_name(gdk_screen_get_display(screen),"pointer");
    const char *labels[]={"root","guest","Sign in with another account","Username","Password",
-                        "Show password","Sign in","Back","Power","Restart","Shut down"};
+                        "Show password","Sign in","Back","Choose a language","Power","Restart","Shut down"};
    for (int i=ROOT; i<=BACK; i++) create_control(&scene.buttons[i],i,labels[i]);
    for (int order=1; order<=7; order++) {
       for (unsigned i=0; i<scene.languages->len; i++) {
@@ -656,22 +704,24 @@ int main(int argc, char **argv)
          g_signal_connect(language->control.widget,"key-press-event",G_CALLBACK(language_key),GUINT_TO_POINTER(i));
       }
    }
-   for (int i=POWER; i<CONTROL_COUNT; i++) create_control(&scene.buttons[i],i,labels[i]);
+   for (int i=KEYBOARD; i<CONTROL_COUNT; i++) create_control(&scene.buttons[i],i,labels[i]);
+   fbkeyboard_start(scene.buttons[KEYBOARD].widget,locale);
    /* Follow the mockup's control order even though Back is drawn above the heading. */
    g_autoptr(GList) chain=gtk_container_get_children(GTK_CONTAINER(scene.controls));
    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
    gtk_container_set_focus_chain(GTK_CONTAINER(scene.controls),chain);
    G_GNUC_END_IGNORE_DEPRECATIONS
    gtk_widget_set_tooltip_text(scene.buttons[POWER].widget,"Power");
+   gtk_widget_set_tooltip_text(scene.buttons[KEYBOARD].widget,"Choose a language");
    g_signal_connect(scene.canvas,"draw",G_CALLBACK(draw_scene),&scene);
    g_signal_connect(scene.canvas,"button-press-event",G_CALLBACK(background_press),NULL);
    g_signal_connect(scene.window,"key-press-event",G_CALLBACK(window_key),NULL);
+   g_signal_connect(scene.window,"set-focus",G_CALLBACK(focus_changed),NULL);
    g_signal_connect(scene.window,"destroy",G_CALLBACK(gtk_main_quit),NULL);
    g_signal_connect(screen,"size-changed",G_CALLBACK(resize),NULL);
    g_signal_connect(screen,"monitors-changed",G_CALLBACK(resize),NULL);
    resize(screen,NULL);
    gtk_widget_show_all(overlay);
-   int language=configured_language();
    if (language>=0) {
       transition.next=ACCOUNTS;
       transition.language=language;
@@ -685,5 +735,6 @@ int main(int argc, char **argv)
    gtk_widget_show(scene.window);
    if (!preview) gdk_window_focus(window,GDK_CURRENT_TIME);
    gtk_main();
+   if (ime) g_subprocess_force_exit(ime);
    return 0;
 }

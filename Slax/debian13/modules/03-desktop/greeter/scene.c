@@ -54,7 +54,7 @@ static double measure_picker(Scene *s)
       double w=line(s,NULL,language->name,language->tag,(Rect){0},14,FALSE,0,0,FALSE,FALSE)+14;
       if (x+w>PICKER_WIDTH-17) { x=17; y+=35; }
       language->control.box=(Rect){x,y,w,32};
-      x+=w+10;
+      x+=w+6;
    }
    double height=y+32+17;
    s->extra=(Rect){0,extra_top,PICKER_WIDTH,height-extra_top};
@@ -82,9 +82,9 @@ static double measure_panel(Scene *s, Language *language, double inset)
    s->buttons[USERNAME].box=(Rect){inset,top,inner,60};
    s->buttons[PASSWORD].box=(Rect){inset,top+70,inner,60};
    s->buttons[EYE].box=(Rect){inset+inner-42,top+73,38,54};
-   s->buttons[SIGN_IN].box=(Rect){inset,top+148,inner,60};
+   s->buttons[SIGN_IN].box=(Rect){inset,top+148,inner,46};
    s->buttons[BACK].box=(Rect){21,21,36,36};
-   return MAX(y+37,top+208)+inset;
+   return y+37+inset;
 }
 
 /* Move a rectangle without disturbing its size. */
@@ -124,6 +124,10 @@ void arrange_scene(Scene *s)
    offset(&s->identity,x,y);
    offset(&s->heading,x,y);
    for (int i=ROOT; i<=BACK; i++) offset(&s->buttons[i].box,x,y);
+   if (s->page==CREDENTIALS) {
+      Rect submit=s->buttons[SIGN_IN].box;
+      s->feedback.y=submit.y+submit.h+10;
+   }
    x=(width-PICKER_WIDTH)/2;
    y=center-picker_h/2;
    offset(&s->language_title,x,y);
@@ -131,6 +135,7 @@ void arrange_scene(Scene *s)
    for (unsigned i=0; i<s->languages->len; i++) offset(&language_at(s,i)->control.box,x,y);
 
    Rect power={width-60,height-60,36,36};
+   s->buttons[KEYBOARD].box=(Rect){power.x-32,power.y,32,36};
    s->buttons[POWER].box=power;
    s->menu=(Rect){power.x+power.w-160,power.y-84,160,76};
    s->buttons[RESTART].box=(Rect){s->menu.x+5,s->menu.y+5,s->menu.w-10,32};
@@ -224,7 +229,7 @@ static void form(Scene *s, cairo_t *cr)
    double text_w=line(s,NULL,label,tag,(Rect){0},16,TRUE,0,0,FALSE,FALSE);
    double x=b.x+(b.w-text_w-25)/2;
    line(s,cr,label,tag,(Rect){x,b.y,text_w,b.h},16,TRUE,0,BUTTON_INK,FALSE,FALSE);
-   symbol(s,cr,"#next",(Rect){x+text_w+9,b.y+22,16,16},BUTTON_INK);
+   symbol(s,cr,"#next",(Rect){x+text_w+9,b.y+(b.h-16)/2,16,16},BUTTON_INK);
    focus(s,cr,submit,10);
 }
 
@@ -335,14 +340,13 @@ static void login(Scene *s, cairo_t *cr, gint64 now, Rect clip)
    }
 }
 
-/* Keep the existing power affordance in the corner occupied by preview controls. */
+/* Use the power glyph itself for pointer and keyboard feedback. */
 static void power_menu(Scene *s, cairo_t *cr)
 {
    Control power=s->buttons[POWER];
    Rect b=power.box;
-   frame(cr,b,8,FIELD,hot(power) || s->power ? MUTED : LINE,s->scale);
-   symbol(s,cr,"#power",(Rect){b.x+8,b.y+8,20,20},PRIMARY);
-   focus(s,cr,power,8);
+   gboolean active=hot(power) || gtk_widget_has_visible_focus(power.widget) || s->power;
+   symbol(s,cr,"#power",(Rect){b.x+8,b.y+8,20,20},active ? INK : PRIMARY);
    if (!s->power) return;
    shadow(cr,s->menu,12,9,24,0x0b1a136b);
    glass(s,cr,s->menu,12,0x102f25ed,0xc4e7b075);
@@ -382,7 +386,7 @@ gboolean draw_scene(GtkWidget *widget, cairo_t *cr, Scene *s)
    }
    if (s->page==LANGUAGES && s->status) {
       Rect b=s->buttons[POWER].box;
-      line(s,cr,s->status,NULL,(Rect){b.x-414,b.y,400,b.h},13,FALSE,0,s->error ? 0xffc7b5ff : MUTED,TRUE,FALSE);
+      line(s,cr,s->status,NULL,(Rect){b.x-446,b.y,400,b.h},13,FALSE,0,s->error ? 0xffc7b5ff : MUTED,TRUE,FALSE);
    }
    if (intersects(clip,s->buttons[POWER].box,6/s->scale) || (s->power && intersects(clip,s->menu,42)))
       power_menu(s,cr);

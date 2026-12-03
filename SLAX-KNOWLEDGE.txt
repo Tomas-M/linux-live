@@ -39,12 +39,16 @@ DESKTOP
   select has an outline in its own month. Right-click the clock for its properties.
 - On computers with a system battery, hover over the battery icon in the tray to
   see its charge and status.
-- Click EN (or the current layout label) in the taskbar to select a keyboard layout.
-  Slax restores your saved layout at login. With no saved layout or only US
-  English saved, it uses the keyboard for the selected desktop language when
-  available, or for the system locale on manually started desktops.
-  US English is the fallback.
-  Ctrl+Shift, Alt+Shift and Super+Space switch layouts when the keys are released.
+- Click EN (or the current label) in the taskbar to select a keyboard layout or
+  input method. At sign-in, the label next to the power icon shows the current
+  input and opens the language picker.
+  Each session starts with the sign-in language's input. The menu offers the
+  English keyboard and the local keyboard. Chinese, Japanese and Korean
+  sessions offer related input methods alongside English. Entries show the
+  tray abbreviation and the keyboard or input method name in the desktop
+  language. A checkmark shows the active input.
+  Ctrl+Shift, Alt+Shift and Super+Space switch between English and the other
+  layout or most recently selected input method when the keys are released.
 - The desktop and application launcher use bundled fallback fonts for Thai and
   CJK text.
 - The first sign-in screen sets the system language. Slax then opens the
@@ -135,18 +139,18 @@ NETWORK, AUDIO AND KEYBOARD
   use systemctl start ssh as root.
 - Moving the volume slider unmutes; mute remembers the selected level.
   Right-click the speaker icon for additional audio settings.
-- In the keyboard menu, Show all lists additional available direct-input layouts
-  alphabetically.
-- Use the Input Method keyboard icon in the taskbar for offline Chinese or
-  Japanese typing. The Japanese, Simplified Chinese and Traditional Chinese
-  desktop languages start in their corresponding input mode. Other languages
-  start in Direct. Ctrl+Alt+Space toggles Direct and the selected input method
-  in a text field. The keyboard layout is independent of this choice.
+- Choose Chinese, Japanese or Korean at sign-in to use its input method.
+  The desktop keyboard menu offers the related methods alongside English.
+  Ctrl+Alt+Space toggles English and the selected method in a text field.
+  At sign-in, the username supports composition. Use the eye beside the
+  password field to compose while the password is visible.
 - Type romaji for Japanese and press Space to see kanji and kana choices.
   Enter without conversion inserts hiragana. Both Chinese modes accept Pinyin
   with optional tone numbers, tone marks and apostrophes. Traditional Chinese
   also offers the standard Taiwanese Zhuyin keyboard, with apostrophe available
   to separate syllables. Space accepts the highlighted Chinese candidate.
+- Korean Dubeolsik composes Jamo into Hangul syllables as you type. Space and
+  punctuation finish the current syllable, and Enter can confirm it on its own.
 - Use arrows or click to choose a candidate. When navigating the list, use
   1–7 for the current page or Enter for the highlighted result. Escape cancels
   and Backspace edits the reading. For words missing from the compact dictionary,
@@ -430,7 +434,7 @@ Filesystem/module commands run as root; quote paths containing spaces.
   fbappselect / fbprintscreen / fblogout
     Open launcher / take screenshot / open session actions.
   fbsetkb us / fbsetkb cz
-    Select US English / Czech through the running keyboard tray.
+    Select US English / Czech through the running tray in a Czech session.
   fbliveapp COMMAND [ARGS...]
     Run an app as guest from the root desktop with its own D-Bus session.
   fbstartupnotify COMMAND [ARGS...]
@@ -456,7 +460,7 @@ QUICK DIAGNOSTICS AND SETTINGS
   diagnostics. Use aplay -l to list audio devices. Terminal tools include htop
   and Midnight Commander (mc).
 - timedatectl set-timezone REGION/CITY changes timezone (default UTC).
-- Saved keyboard: ~/.config/slax/keyboard (or $XDG_CONFIG_HOME/slax/keyboard);
-  window shortcuts: ~/.fluxbox/keys; launcher appearance: /etc/xlunch/focus.ini.
+- Window shortcuts are in ~/.fluxbox/keys. Launcher appearance is in
+  /etc/xlunch/focus.ini.
 - tmux prefix is Ctrl+A: then | splits left/right, _ splits top/bottom;
   Alt+Arrow selects panes. Mouse support is enabled.

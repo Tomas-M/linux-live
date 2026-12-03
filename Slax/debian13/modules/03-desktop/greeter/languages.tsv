@@ -1,33 +1,34 @@
-# Locale	Language tag	Name	Shortcut position
-en_US	en	English	1
-ca_ES	ca	Català
-hr_HR	hr	Hrvatski
-cs_CZ	cs	Čeština	2
-da_DK	da	Dansk
-nl_NL	nl	Nederlands
-et_EE	et	Eesti
-fi_FI	fi	Suomi
-fr_FR	fr	Français	5
-sl_SI	sl	Slovenščina
-de_DE	de	Deutsch	3
-el_GR	el	Ελληνικά
-hu_HU	hu	Magyar
-is_IS	is	Íslenska
-it_IT	it	Italiano
-ja_JP	ja	日本語
-lt_LT	lt	Lietuvių
-nb_NO	nb	Norsk bokmål
-nn_NO	nn	Norsk nynorsk
-pl_PL	pl	Polski
-pt_PT	pt	Português	6
-ro_RO	ro	Română
-ru_RU	ru	Русский
-zh_CN	zh-Hans	简体中文
-sk_SK	sk	Slovenčina
-gl_ES	gl	Galego
-es_ES	es	Español	4
-sv_SE	sv	Svenska
-th_TH	th	ไทย
-zh_TW	zh-Hant	繁體中文
-tr_TR	tr	Türkçe
-uk_UA	uk	Українська
+# Locale	Language tag	Name	Shortcut position	XKB layout
+en_US	en	English	1	us
+ca_ES	ca	Català		es
+hr_HR	hr	Hrvatski		hr
+cs_CZ	cs	Čeština	2	cz
+da_DK	da	Dansk		dk
+nl_NL	nl	Nederlands		nl
+et_EE	et	Eesti		ee
+fi_FI	fi	Suomi		fi
+fr_FR	fr	Français	5	fr
+sl_SI	sl	Slovenščina		si
+de_DE	de	Deutsch	3	de
+el_GR	el	Ελληνικά		gr
+hu_HU	hu	Magyar		hu
+is_IS	is	Íslenska		is
+it_IT	it	Italiano		it
+ja_JP	ja	日本語		us
+ko_KR	ko	한국어		us
+lt_LT	lt	Lietuvių		lt
+nb_NO	nb	Norsk bokmål		no
+nn_NO	nn	Norsk nynorsk		no
+pl_PL	pl	Polski		pl
+pt_PT	pt	Português	6	pt
+ro_RO	ro	Română		ro
+ru_RU	ru	Русский		ru
+zh_CN	zh-Hans	简体中文		us
+sk_SK	sk	Slovenčina		sk
+gl_ES	gl	Galego		es
+es_ES	es	Español	4	es
+sv_SE	sv	Svenska		se
+th_TH	th	ไทย		th
+zh_TW	zh-Hant	繁體中文		us
+tr_TR	tr	Türkçe		tr
+uk_UA	uk	Українська		ua

@@ -175,18 +175,13 @@ OKURI = {
     'r': 'る り ら れ ろ ります らない られる りました',
     'w': 'わ わない', 'y': 'や', 'c': 'ち', 'z': 'ず', 'x': 'っ った って',
 }
-SKK_SUPPLEMENT = set('さとう すずき たかはし たなか いとう わたなべ やまもと なかむら こばやし '
-                     'さいとう かとう よしだ やまだ ささき やまぐち まつもと いのうえ きむら '
-                     'はやし しみず みm よn のn あそn'.split())
-
-
 def japanese(sources, output):
     """Retain the SKK candidate order and explicit kana endings."""
     lines = (sources / 'SKK-JISYO.S').read_text(encoding='euc_jp').splitlines()
     extra = (sources / 'SKK-JISYO.M').read_text(encoding='euc_jp').splitlines()
     ordinary = {}
     inflected = defaultdict(list)
-    for line in lines + [line for line in extra if line.split(' ', 1)[0] in SKK_SUPPLEMENT]:
+    for line in lines + extra:
         if line.startswith(';') or ' /' not in line:
             continue
         reading, values = line.split(' /', 1)
@@ -213,8 +208,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('sources', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--characters', type=int, default=5750)
-    parser.add_argument('--words', type=int, default=3500)
+    parser.add_argument('--characters', type=int, default=12000)
+    parser.add_argument('--words', type=int, default=10000)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     chinese(args.sources, args.output, args.characters, args.words)

@@ -41,8 +41,12 @@ cc -std=gnu11 -Os -s -shared -fPIC -ffunction-sections -fdata-sections -fvisibil
    "$XIM/src/protocolhandler.c" "$XIM/src/message.c" "$XIM/src/common.c" \
    $(pkg-config --cflags --libs xcb xcb-util)
 cc -std=c11 -Os -s -Wall -Wextra -Wformat=2 -Wno-deprecated-declarations -I include \
-   -o "$OUTPUT/usr/libexec/slax-cnjp" "$SOURCE/ime.c" "$SOURCE/engine.c" \
-   -L "$LIB" -lslax-xim $(pkg-config --cflags --libs gtk+-3.0 x11 xcb)
+   -o "$OUTPUT/usr/libexec/slax-cnjp" "$SOURCE/ime.c" "$SOURCE/engine.c" "$SOURCE/mode.c" \
+   -L "$LIB" -lslax-xim $(pkg-config --cflags --libs gtk+-3.0 x11 xcb libhangul)
+# The Dubeolsik keyboard is built into libhangul.
+cp -a "/usr/lib/$ARCH"/libhangul.so.1* "$LIB/"
+install -m 644 /usr/share/doc/libhangul1/copyright "$DATA/libhangul-copyright"
+install -m 644 /usr/share/common-licenses/LGPL-2.1 "$DATA/"
 GTK_IMS=$LIB/gtk-3.0/3.0.0/immodules
 mkdir -p "$GTK_IMS"
 cc -std=c11 -Os -s -shared -fPIC -Wall -Wextra -Wformat=2 -Wl,-z,defs \

@@ -60,17 +60,17 @@ reporting progress.
   matching Fontconfig's defaults without assuming a monitor's RGB subpixel order.
   GTK reads these shared X resources at startup; do not override font rendering
   separately in Partition Manager.
-- `03-desktop/fbkeyboard.c` supplies the GTK 3 keyboard tray and `fbsetkb` selection.
+- `03-desktop/fbkeyboard.c` supplies the Xfce panel's GTK 3 keyboard and input
+  method selector, the LightDM greeter indicator, and `fbsetkb` selection.
   Display US English as white `EN` and other layouts as two-letter uppercase
-  identifiers. Share the existing labels and flags through
-  `/usr/share/slax/keyboard-layouts.tsv`, supplementing them from installed XKB
-  layouts. Keep layout selection in the tray only; do not generate a Fluxbox submenu.
-  Ctrl+Shift, Alt+Shift and Super+Space initially cycle only layouts with flags.
-  Show all lists available direct-input layouts alphabetically without flags; unflagged layouts
-  can be the remembered alternate. Keep concise display names in the shared catalog.
-  Omit missing XKB symbols and the `cn`/`kr` default maps: they provide Latin
-  keys and IME triggers, not Chinese or Hangul input. This applet does not select
-  input methods. Keep Japanese JIS and Taiwanese layouts explicitly labeled as Latin.
+  identifiers. Show `JP`, `CN`, `TW`, or `KO` while a CJK method is active.
+  Take the language and XKB mapping from the greeter's `languages.tsv`. Offer
+  English and the sign-in language, or English and the related CJK methods for
+  a CJK session. Prefix each choice with its tray abbreviation and use localized
+  keyboard and input method names from `/usr/share/slax/keyboard-menu.ini`.
+  Mark the active choice with a checkmark.
+  CJK methods use the US physical map. Start each session from the sign-in
+  language and keep manual input choices in memory for that session.
   Filter the catalog against the combined Fontconfig coverage of installed fonts
   and each default XKB layout's normal/Shift letters, numbers and combining marks. Hide layouts
   whose basic text would render as missing-glyph boxes. Leave optional AltGr
@@ -81,30 +81,23 @@ reporting progress.
   without rebuilding the tray or changing layout indexes or user selections.
   Apply a pending locale default only after the font check and only if the
   layout has not been selected or changed in the meantime.
-  Align the Show all label with the main list's flags and use a separate themed arrow.
-  A menu selection or thirty continuous seconds on a non-English layout
-  remembers the alternate. The shortcut then toggles US English and that
-  alternate. US English alone never ends exploration. Menu selections replace
-  the alternate. Restore the active layout and alternate at login. Treat a
-  saved US layout with no valid alternate as the default. With no saved choice,
-  use the LightDM session's locale or `LANG` in `/etc/locale.conf` to select an
-  available regional or language layout and fall back to US English.
-  Keep the automatic default out of the saved settings.
-  Save manual or external layout changes and the alternate as two lines of XKB
-  identifiers in `~/.config/slax/keyboard` (respecting `XDG_CONFIG_HOME`). Observe
-  modifier chords without grabbing application input. Ctrl+Shift plus another
-  key leaves the layout unchanged. Keep the tray synchronized with external
-  XKB changes.
+  Ctrl+Shift, Alt+Shift and desktop Super+Space toggle English and the sign-in
+  layout or most recently selected related method. Observe modifier chords
+  without grabbing application input. Ctrl+Shift plus another key leaves the
+  layout unchanged. Keep the tray synchronized with external XKB changes.
   The tray handles either bare Super key on release to open `fbappselect`, suppressing
   it for combinations. Fluxbox binds Super+Space to `Exec true` so the focused app
   receives no space. Preserve its other Super shortcuts and AltGr typing.
   Render the tray abbreviation as a native GTK label in an XEmbed plug, not
   a raster icon. Its GTK 3 popup has a themed rounded body and a tail pointing
-  at the tray label, with a scrollable Show all page. Use a separate popup window:
+  at the tray label. Use a separate popup window:
   X11 clips an ordinary GtkPopover to the tiny embedded tray window.
   Leave the themed body outline open at the tail junction. The popup's
   `slax-keyboard-popup` role enables Picom's ordinary window fades without
   enabling fades for unrelated menus or animating opacity in the applet.
+  In LightDM, place the text indicator beside the frameless power icon.
+  Clicking the text opens the language picker, which selects the corresponding
+  input defaults.
   Interactive status, keyboard and volume bubbles use undecorated GTK top-level
   utility windows, hidden from taskbar and pager. Use ordinary focus and focus-out
   dismissal, without GTK/GDK input grabs, so Fluxbox's global shortcuts work.
@@ -349,10 +342,17 @@ reporting progress.
 - Keep CJK input independent of the physical XKB layout. The Slax Xsession
   starts `slax-cnjp` after applying the sign-in language and exports input
   settings only after XIM registration. Use Direct for other desktop
-  languages. Ctrl+Alt+Space toggles input in the active client without a
-  global grab. Keep normal GTK Compose and Unicode entry through the small
-  GTK 3 input module. The build reproduces both compact dictionaries from
-  pinned sources and preserves their notices in `/usr/share/slax/cnjp`.
+  languages. The shared selector reads the active mode from the owning XIM
+  server. Ctrl+Alt+Space toggles input in the active client of a CJK session
+  without a global grab. Run a separate XIM instance under the LightDM greeter account for
+  username entry and for the password while it is explicitly revealed.
+  A masked password uses GTK Simple. Reset composition when hiding the
+  password and mask it during authentication. End the greeter instance with
+  the greeter process. Keep normal GTK Compose and Unicode entry through
+  the small GTK 3 input module. Compose Korean Dubeolsik with Debian's
+  unmodified libhangul shared library and its built-in keyboard. The build
+  reproduces the Chinese and Japanese dictionaries from pinned sources and
+  preserves their notices in `/usr/share/slax/cnjp`.
   Measure the compressed desktop and ISO size when changing these tables.
 - For a small change in an existing module, update the source and repack only
   that module in tmpfs, then recreate the ISO. Do not rebuild Debian and every

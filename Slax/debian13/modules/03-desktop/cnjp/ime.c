@@ -8,28 +8,24 @@
 #include <signal.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/prctl.h>
+#include <unistd.h>
 #include <xcb-imdkit/imdkit.h>
 
 #ifndef DICTIONARIES
 #define DICTIONARIES "/usr/share/slax/cnjp"
 #endif
 
-#define SERVER "slax-cnjp"
-
 static xcb_connection_t *connection;
 static xcb_im_t *server;
+static xcb_window_t root, server_window;
+static xcb_atom_t mode_atom;
 static xcb_im_input_context_t *active;
 static xcb_im_client_t *active_client;
 static GHashTable *utf8_clients;
 static Display *display;
-static GtkWidget *popup, *reading, *page_label, *rows[PAGE_SIZE], *picker;
-static GtkStatusIcon *tray;
-static enum Mode mode, last_method;
-static char *preference;
-
-static const char *const modes[]={"Direct", "Japanese", "Chinese Simplified · Pinyin",
-                                  "Chinese Traditional · Pinyin", "Chinese Traditional · Zhuyin"};
-static const char *const mode_ids[]={"direct", "japanese", "simplified", "traditional", "zhuyin"};
+static GtkWidget *popup, *reading, *page_label, *rows[PAGE_SIZE];
+static enum Mode mode, language_mode, last_method;
 
 // Keep the window in the caret's monitor and place it above the anchor if needed.
 static void place_popup(GtkWidget *window, int x, int above, int below)
@@ -75,7 +71,7 @@ static gboolean place_candidates(xcb_im_input_context_t *ic)
 static void show_composition(void)
 {
    Composition *text=active ? xcb_im_input_context_get_data(active) : NULL;
-   if (!text || !text->input->len)
+   if (!text || !(mode==KOREAN ? text->preview->len : text->input->len))
    {
       gtk_widget_hide(popup);
       return;
@@ -110,15 +106,15 @@ static void cancel(xcb_im_input_context_t *ic)
 {
    if (!ic) return;
    Composition *text=xcb_im_input_context_get_data(ic);
+   if (text->hangul) hangul_ic_reset(text->hangul);
    g_string_truncate(text->input, 0);
    text->picking=FALSE;
    composition_update(text, mode);
    if (ic==active) gtk_widget_hide(popup);
 }
 
-// Send complete text with the client's negotiated encoding and preserve an uncommitted suffix.
-static void commit(xcb_im_client_t *client, xcb_im_input_context_t *ic,
-                   Composition *text, const char *value, guint bytes)
+// Deliver a commit with the client's negotiated encoding.
+static gboolean send_text(xcb_im_client_t *client, xcb_im_input_context_t *ic, const char *value)
 {
    if (g_hash_table_contains(utf8_clients, client))
       xcb_im_commit_string(server, ic, XCB_XIM_LOOKUP_CHARS, value, strlen(value), 0);
@@ -130,8 +126,16 @@ static void commit(xcb_im_client_t *client, xcb_im_input_context_t *ic,
       if (!status)
          xcb_im_commit_string(server, ic, XCB_XIM_LOOKUP_CHARS, (const char *)property.value, property.nitems, 0);
       if (property.value) XFree(property.value);
-      if (status) return;
+      if (status) return FALSE;
    }
+   return TRUE;
+}
+
+// Keep any uncommitted Chinese or Japanese reading after sending a candidate.
+static void commit(xcb_im_client_t *client, xcb_im_input_context_t *ic,
+                   Composition *text, const char *value, guint bytes)
+{
+   if (!send_text(client, ic, value)) return;
    g_string_erase(text->input, 0, bytes);
    text->picking=FALSE;
    composition_update(text, mode);
@@ -151,57 +155,45 @@ static void pick_candidate(GtkButton *button, gpointer data)
 }
 
 // Switch the input method without touching XKB or the locale.
-static void set_mode(enum Mode next, gboolean remember)
+static void set_mode(enum Mode next)
 {
    cancel(active);
-   gtk_widget_hide(picker);
    mode=next;
-   if (mode!=DIRECT)
+   if (mode!=DIRECT) last_method=mode;
+   uint32_t selection[]={server_window, mode};
+   xcb_change_property(connection, XCB_PROP_MODE_REPLACE, root, mode_atom, XCB_ATOM_CARDINAL, 32, 2, selection);
+   xcb_flush(connection);
+}
+
+// Compose Dubeolsik syllables and forward punctuation and shortcuts after a commit.
+static gboolean hangul_key(xcb_im_client_t *client, xcb_im_input_context_t *ic, Composition *text, KeySym key)
+{
+   gboolean letter=key<128 && g_ascii_isalpha(key);
+   if (letter && !text->hangul) text->hangul=hangul_ic_new("2");
+   if (!text->hangul) return FALSE;
+   gboolean handled=TRUE;
+   const ucschar *value=NULL;
+   if (letter)
    {
-      last_method=mode;
-      if (remember)
-      {
-         char *dir=g_path_get_dirname(preference);
-         if (!g_mkdir_with_parents(dir, 0700))
-            g_file_set_contents(preference, mode_ids[mode], -1, NULL);
-         g_free(dir);
-      }
+      handled=hangul_ic_process(text->hangul, key);
+      value=hangul_ic_get_commit_string(text->hangul);
    }
-   char *tip=g_strdup_printf("Input Method · %s\nCtrl+Alt+Space", modes[mode]);
-   gtk_status_icon_set_tooltip_text(tray, tip);
-   g_free(tip);
-}
-
-// The mode picker takes ordinary window focus only while it is open.
-static void choose_mode(GtkButton *button, gpointer data)
-{
-   (void)button;
-   set_mode(GPOINTER_TO_UINT(data), TRUE);
-}
-
-// Restore focus to the previous client when the picker closes.
-static gboolean picker_dismiss(GtkWidget *window, GdkEvent *event, gpointer data)
-{
-   (void)data;
-   if (event->type==GDK_KEY_PRESS && event->key.keyval!=GDK_KEY_Escape) return FALSE;
-   gtk_widget_hide(window);
-   return TRUE;
-}
-
-// Anchor the picker at the tray without taking an input grab.
-static void toggle_picker(GtkStatusIcon *icon, gpointer data)
-{
-   (void)data;
-   if (gtk_widget_get_visible(picker))
+   else if (key==XK_BackSpace) handled=hangul_ic_backspace(text->hangul);
+   else if (key==XK_Escape && !hangul_ic_is_empty(text->hangul)) hangul_ic_reset(text->hangul);
+   else
    {
-      gtk_widget_hide(picker);
-      return;
+      handled=!hangul_ic_is_empty(text->hangul) && (key==XK_Return || key==XK_KP_Enter);
+      value=hangul_ic_flush(text->hangul);
    }
-   GdkRectangle anchor;
-   if (!gtk_status_icon_get_geometry(icon, NULL, &anchor, NULL)) return;
-   gtk_widget_show(picker);
-   place_popup(picker, anchor.x, anchor.y-4, anchor.y+anchor.height+4);
-   gtk_window_present(GTK_WINDOW(picker));
+   if (value && *value)
+   {
+      g_autofree char *commit=g_ucs4_to_utf8(value, -1, NULL, NULL, NULL);
+      send_text(client, ic, commit);
+   }
+   g_autofree char *preview=g_ucs4_to_utf8(hangul_ic_get_preedit_string(text->hangul), -1, NULL, NULL, NULL);
+   g_string_assign(text->preview, preview);
+   show_composition();
+   return handled;
 }
 
 // Keep page navigation and numeric selection consistent across the input modes.
@@ -232,15 +224,22 @@ static gboolean handle_key(xcb_im_client_t *client, xcb_im_input_context_t *ic, 
 {
    KeySym key;
    unsigned int consumed;
-   if (!XkbLookupKeySym(display, event->detail, event->state, &consumed, &key)) return FALSE;
+   unsigned state=mode==KOREAN ? event->state&~LockMask : event->state;
+   if (!XkbLookupKeySym(display, event->detail, state, &consumed, &key)) return FALSE;
    unsigned modifiers=event->state&(ShiftMask|ControlMask|Mod1Mask|Mod4Mask);
-   if (key==XK_space && modifiers==(ControlMask|Mod1Mask))
+   gboolean toggle=key==XK_space && modifiers==(ControlMask|Mod1Mask);
+   Composition *text=xcb_im_input_context_get_data(ic);
+   if (language_mode!=DIRECT && (toggle || key==XK_Hangul))
    {
-      set_mode(mode==DIRECT ? last_method : DIRECT, FALSE);
+      if (mode==KOREAN) hangul_key(client, ic, text, NoSymbol);
+      enum Mode next=mode==DIRECT ? last_method : DIRECT;
+      if (key==XK_Hangul) next=mode==KOREAN ? DIRECT : KOREAN;
+      set_mode(next);
       return TRUE;
    }
-   if (mode==DIRECT || (modifiers&~consumed&(ControlMask|Mod1Mask|Mod4Mask))) return FALSE;
-   Composition *text=xcb_im_input_context_get_data(ic);
+   gboolean shortcut=modifiers&~consumed&(ControlMask|Mod1Mask|Mod4Mask);
+   if (mode==KOREAN) return hangul_key(client, ic, text, shortcut ? NoSymbol : key);
+   if (mode==DIRECT || shortcut) return FALSE;
    if (text->input->len)
    {
       if (key==XK_Escape) { cancel(ic); return TRUE; }
@@ -354,7 +353,7 @@ static void message(xcb_im_t *im, xcb_im_client_t *client, xcb_im_input_context_
 static gboolean dispatch_xim(gint fd, GIOCondition condition, gpointer data)
 {
    (void)fd;
-   (void)data;
+   gboolean greeter=GPOINTER_TO_INT(data);
    if (condition&(G_IO_ERR|G_IO_HUP) || xcb_connection_has_error(connection))
    {
       gtk_main_quit();
@@ -363,7 +362,16 @@ static gboolean dispatch_xim(gint fd, GIOCondition condition, gpointer data)
    xcb_generic_event_t *event;
    while ((event=xcb_poll_for_event(connection)))
    {
-      xcb_im_filter_event(server, event);
+      xcb_client_message_event_t *request=(xcb_client_message_event_t *)event;
+      if ((event->response_type&0x7f)==XCB_CLIENT_MESSAGE && request->type==mode_atom &&
+          request->window==root && request->format==32 && request->data.data32[0]<=MODE_COUNT)
+      {
+         enum Mode next=request->data.data32[0];
+         if (greeter && request->data.data32[1] && next!=MODE_COUNT) language_mode=next;
+         if (next==MODE_COUNT) next=mode==DIRECT ? last_method : DIRECT;
+         if (next==DIRECT || language_mode!=DIRECT) set_mode(next);
+      }
+      else xcb_im_filter_event(server, event);
       free(event);
    }
    xcb_flush(connection);
@@ -378,7 +386,7 @@ static gboolean stop(gpointer data)
    return G_SOURCE_REMOVE;
 }
 
-// Build the native candidate window and the small tray mode picker.
+// Build the native non-focusable candidate window.
 static void build_widgets(void)
 {
    GtkCssProvider *css=gtk_css_provider_new();
@@ -417,58 +425,44 @@ static void build_widgets(void)
    gtk_box_pack_start(GTK_BOX(box), page_label, FALSE, FALSE, 0);
    gtk_widget_show_all(frame);
 
-   picker=gtk_window_new(GTK_WINDOW_TOPLEVEL);
-   gtk_window_set_title(GTK_WINDOW(picker), "Input Method");
-   gtk_window_set_decorated(GTK_WINDOW(picker), FALSE);
-   gtk_window_set_resizable(GTK_WINDOW(picker), FALSE);
-   gtk_window_set_type_hint(GTK_WINDOW(picker), GDK_WINDOW_TYPE_HINT_UTILITY);
-   gtk_window_set_skip_taskbar_hint(GTK_WINDOW(picker), TRUE);
-   gtk_window_set_skip_pager_hint(GTK_WINDOW(picker), TRUE);
-   g_signal_connect(picker, "focus-out-event", G_CALLBACK(picker_dismiss), NULL);
-   g_signal_connect(picker, "key-press-event", G_CALLBACK(picker_dismiss), NULL);
-   g_signal_connect(picker, "delete-event", G_CALLBACK(picker_dismiss), NULL);
-   box=gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
-   gtk_container_set_border_width(GTK_CONTAINER(box), 5);
-   gtk_container_add(GTK_CONTAINER(picker), box);
-   for (enum Mode item=DIRECT; item<MODE_COUNT; item++)
-   {
-      GtkWidget *button=gtk_button_new_with_label(modes[item]);
-      gtk_button_set_relief(GTK_BUTTON(button), GTK_RELIEF_NONE);
-      gtk_label_set_xalign(GTK_LABEL(gtk_bin_get_child(GTK_BIN(button))), 0);
-      g_signal_connect(button, "clicked", G_CALLBACK(choose_mode), GUINT_TO_POINTER(item));
-      gtk_box_pack_start(GTK_BOX(box), button, FALSE, FALSE, 0);
-   }
-   gtk_widget_show_all(box);
-   tray=gtk_status_icon_new_from_icon_name("input-keyboard-symbolic");
-   gtk_status_icon_set_title(tray, "Input Method");
-   g_signal_connect(tray, "activate", G_CALLBACK(toggle_picker), NULL);
+   // The popup has its own X window even when LightDM runs without a window manager.
+   gtk_widget_realize(popup);
+   GdkWindow *window=gtk_widget_get_window(popup);
+   g_autoptr(GdkCursor) arrow=gdk_cursor_new_from_name(gdk_window_get_display(window), "left_ptr");
+   gdk_window_set_cursor(window, arrow);
 }
 
 // Announce readiness only after the X server confirms the selection owner.
 int main(int argc, char **argv)
 {
-   if (argc!=2 || !gtk_init_check(&argc, &argv) || !GDK_IS_X11_DISPLAY(gdk_display_get_default()))
+   gboolean greeter=argc==3 && !strcmp(argv[1], "--greeter");
+   if (greeter)
+   {
+      // The greeter can disappear while LightDM starts the user's session.
+      pid_t parent=getppid();
+      if (parent==1 || prctl(PR_SET_PDEATHSIG, SIGTERM)<0 || getppid()!=parent) return 1;
+   }
+   if ((!greeter && argc!=2) || !gtk_init_check(&argc, &argv) || !GDK_IS_X11_DISPLAY(gdk_display_get_default()))
       return 1;
    if (!dictionary_load(DICTIONARIES)) return 1;
    display=GDK_DISPLAY_XDISPLAY(gdk_display_get_default());
-   preference=g_build_filename(g_get_user_config_dir(), "slax", "input-method", NULL);
-   char *saved=NULL;
-   last_method=JAPANESE;
-   if (g_file_get_contents(preference, &saved, NULL, NULL))
-   {
-      g_strstrip(saved);
-      for (enum Mode item=JAPANESE; item<MODE_COUNT; item++)
-         if (!strcmp(saved, mode_ids[item])) last_method=item;
-      g_free(saved);
-   }
    int screen_number;
    connection=xcb_connect(NULL, &screen_number);
    if (xcb_connection_has_error(connection)) return 1;
    xcb_screen_iterator_t screen=xcb_setup_roots_iterator(xcb_get_setup(connection));
    for (int i=0; i<screen_number; i++) xcb_screen_next(&screen);
-   xcb_window_t window=xcb_generate_id(connection);
-   xcb_create_window(connection, XCB_COPY_FROM_PARENT, window, screen.data->root, 0, 0, 1, 1, 0,
+   root=screen.data->root;
+   server_window=xcb_generate_id(connection);
+   xcb_create_window(connection, XCB_COPY_FROM_PARENT, server_window, root, 0, 0, 1, 1, 0,
                      XCB_WINDOW_CLASS_INPUT_OUTPUT, screen.data->root_visual, 0, NULL);
+   uint32_t events=XCB_EVENT_MASK_PROPERTY_CHANGE;
+   xcb_change_window_attributes(connection, root, XCB_CW_EVENT_MASK, &events);
+   const char *property=greeter ? SLAX_GREETER_IM_MODE : SLAX_IM_MODE;
+   xcb_intern_atom_reply_t *atom=xcb_intern_atom_reply(connection,
+      xcb_intern_atom(connection, FALSE, strlen(property), property), NULL);
+   if (!atom) return 1;
+   mode_atom=atom->atom;
+   free(atom);
    uint32_t values[]={XCB_IM_PreeditPosition|XCB_IM_StatusNothing, XCB_IM_PreeditPosition|XCB_IM_StatusNone,
                       XCB_IM_PreeditNothing|XCB_IM_StatusNothing, XCB_IM_PreeditNothing|XCB_IM_StatusNone};
    xcb_im_styles_t styles={G_N_ELEMENTS(values), values};
@@ -476,29 +470,30 @@ int main(int argc, char **argv)
    char *names[]={"COMPOUND_TEXT", "UTF8_STRING"};
    xcb_im_encodings_t encodings={G_N_ELEMENTS(names), names};
    utf8_clients=g_hash_table_new(g_direct_hash, g_direct_equal);
-   server=xcb_im_create(connection, screen_number, window, SERVER, XCB_IM_ALL_LOCALES,
+   const char *name=greeter ? SLAX_GREETER_IME : SLAX_IME;
+   server=xcb_im_create(connection, screen_number, server_window, name, XCB_IM_ALL_LOCALES,
                         &styles, NULL, NULL, &encodings, 0, message, NULL);
    if (!server || !xcb_im_open_im(server)) return 1;
-   xcb_intern_atom_reply_t *atom=xcb_intern_atom_reply(connection,
-      xcb_intern_atom(connection, FALSE, sizeof("@server=" SERVER)-1, "@server=" SERVER), NULL);
+   g_autofree char *selection=g_strconcat("@server=", name, NULL);
+   atom=xcb_intern_atom_reply(connection, xcb_intern_atom(connection, FALSE, strlen(selection), selection), NULL);
    if (!atom) return 1;
    xcb_get_selection_owner_reply_t *owner=xcb_get_selection_owner_reply(connection,
       xcb_get_selection_owner(connection, atom->atom), NULL);
    free(atom);
-   gboolean registered=owner && owner->owner==window;
+   gboolean registered=owner && owner->owner==server_window;
    free(owner);
    if (!registered) return 1;
    build_widgets();
-   set_mode(locale_mode(g_getenv("LANG")), FALSE);
-   g_unix_fd_add(xcb_get_file_descriptor(connection), G_IO_IN|G_IO_HUP|G_IO_ERR, dispatch_xim, NULL);
+   language_mode=locale_mode(greeter ? argv[2] : g_getenv("LANG"));
+   set_mode(language_mode);
+   g_unix_fd_add(xcb_get_file_descriptor(connection), G_IO_IN|G_IO_HUP|G_IO_ERR, dispatch_xim, GINT_TO_POINTER(greeter));
    g_unix_signal_add(SIGTERM, stop, NULL);
    g_unix_signal_add(SIGINT, stop, NULL);
-   if (!g_file_set_contents(argv[1], "", 0, NULL)) return 1;
+   if (!greeter && !g_file_set_contents(argv[1], "", 0, NULL)) return 1;
    gtk_main();
    xcb_im_close_im(server);
    xcb_im_destroy(server);
    xcb_disconnect(connection);
    g_hash_table_unref(utf8_clients);
-   g_free(preference);
    return 0;
 }
