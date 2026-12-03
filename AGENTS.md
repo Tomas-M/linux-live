@@ -345,7 +345,15 @@ reporting progress.
 - Add an item to `TODO.md` only when Tomas explicitly requests a TODO entry.
   Other change requests are work to complete, not backlog items.
 - Tomas has authorized focused testing and a combined final deployment of the
-  current source changes. CJK input remains a proposal, not an installation.
+  current source changes.
+- Keep CJK input independent of the physical XKB layout. The Slax Xsession
+  starts `slax-cnjp` after applying the sign-in language and exports input
+  settings only after XIM registration. Use Direct for other desktop
+  languages. Ctrl+Alt+Space toggles input in the active client without a
+  global grab. Keep normal GTK Compose and Unicode entry through the small
+  GTK 3 input module. The build reproduces both compact dictionaries from
+  pinned sources and preserves their notices in `/usr/share/slax/cnjp`.
+  Measure the compressed desktop and ISO size when changing these tables.
 - For a small change in an existing module, update the source and repack only
   that module in tmpfs, then recreate the ISO. Do not rebuild Debian and every
   application merely to change one configuration file.

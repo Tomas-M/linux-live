@@ -13,6 +13,8 @@ sh "$CWD/build-skippy" "$OUTPUT"
 apt-get build-dep --yes --no-install-recommends fluxbox picom libwnck3 xfce4-panel xfce4-docklike-plugin
 apt-get install --yes --no-install-recommends build-essential dpkg-dev gettext git quilt libimlib2-dev libgtk2.0-dev libpango1.0-dev libjson-glib-dev libudev-dev libmount-dev libblkid-dev libnotify-dev libstartup-notification0-dev libxcursor-dev libxfixes-dev libxi-dev libfontconfig-dev libxkbcommon-dev libasound2-dev
 apt-get install --yes --no-install-recommends liblightdm-gobject-dev librsvg2-dev
+apt-get install --yes --no-install-recommends libxcb-util-dev uthash-dev python3
+sh "$CWD/cnjp/build" "$OUTPUT/cnjp"
 sh "$CWD/greeter/build-package" "$OUTPUT/slax-greeter.deb"
 mkdir -p /tmp/fluxbox-rebuild
 cd /tmp/fluxbox-rebuild
@@ -140,6 +142,9 @@ XLUNCH_VERSION=5.11.0
 wget -O xlunch.tar.gz "https://github.com/Tomas-M/xlunch/archive/v$XLUNCH_VERSION.tar.gz"
 tar -xf xlunch.tar.gz
 cd "xlunch-$XLUNCH_VERSION"
+# v5.11.0 stores its classic input handler with Windows line endings.
+sed -i 's/\r$//' src/input.c
+patch -p1 < "$CWD/patches/xlunch-xim.diff"
 make PANGO=1 GENERATE_ENTRIES=0
 if ! readelf -d xlunch | grep -q 'libpangocairo-1\.0\.so'; then
    echo "xlunch was built without Pango." >&2

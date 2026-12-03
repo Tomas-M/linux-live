@@ -1,0 +1,274 @@
+--- a/src/main.c
++++ b/src/main.c
+@@ -32,6 +32,7 @@
+ 
+ XIM im;
+ XIC ic;
++static int input_position;
+ 
+ int screen;
+ int screen_width;
+@@ -245,12 +246,94 @@
+     else if (!windowed) XRaiseWindow(disp,win);
+ }
+ 
++// A closed server also invalidates its input context.
++static void input_closed(XIM handle, XPointer client, XPointer call)
++{
++    (void)handle; (void)client; (void)call;
++    im=NULL; ic=NULL; input_position=0;
++}
++
++// Use the session's input service when available and keep Xlib's local input as a fallback.
++static int open_input_method(int local)
++{
++    if (!XSetLocaleModifiers(local ? "@im=none" : "")) return 0;
++    im=XOpenIM(disp,NULL,NULL,NULL);
++    if (!im) return 0;
++    if (!local)
++    {
++        XIMStyles *styles=NULL;
++        if (!XGetIMValues(im,XNQueryInputStyle,&styles,NULL) && styles)
++        {
++            for (unsigned short i=0;i<styles->count_styles;i++)
++                if (styles->supported_styles[i]==(XIMPreeditPosition|XIMStatusNothing))
++                {
++                    XPoint spot={0,0};
++                    XVaNestedList attrs=XVaCreateNestedList(0,XNSpotLocation,&spot,NULL);
++                    ic=XCreateIC(im,XNInputStyle,XIMPreeditPosition|XIMStatusNothing,
++                                 XNClientWindow,win,XNFocusWindow,win,XNPreeditAttributes,attrs,NULL);
++                    XFree(attrs);
++                    input_position=ic!=NULL;
++                    break;
++                }
++            XFree(styles);
++        }
++    }
++    if (!ic) ic=XCreateIC(im,XNInputStyle,XIMPreeditNothing|XIMStatusNothing,XNClientWindow,win,NULL);
++    if (ic)
++    {
++        XIMCallback closed={.callback=input_closed};
++        XSetIMValues(im,XNDestroyCallback,&closed,NULL);
++        const char *modifiers=getenv("XMODIFIERS");
++        input_position=!local && (input_position || (modifiers && *modifiers));
++        return 1;
++    }
++    XCloseIM(im); im=NULL;
++    return 0;
++}
++
++// Move the candidate anchor only when the rendered caret moves.
++void input_spot(int x, int y)
++{
++    static XPoint last={-1,-1};
++    if (!ic || !input_position || (last.x==x && last.y==y)) return;
++    last=(XPoint){x,y};
++    XVaNestedList attrs=XVaCreateNestedList(0,XNSpotLocation,&last,NULL);
++    XSetICValues(ic,XNPreeditAttributes,attrs,NULL);
++    XFree(attrs);
++}
++
++// XIM may deliver several UTF-8 characters in one commit without a keysym.
++char *lookup_input(XKeyPressedEvent *event, KeySym *key)
++{
++    int capacity=127,count=0;
++    char *text=malloc(capacity+1);
++    if (!text) return NULL;
++    Status status=XLookupNone;
++    *key=NoSymbol;
++    if (!ic && open_input_method(1)) XSetICFocus(ic);
++    if (ic) count=Xutf8LookupString(ic,event,text,capacity,key,&status);
++    if (status==XBufferOverflow)
++    {
++        capacity=count;
++        char *larger=realloc(text,capacity+1);
++        if (!larger) { free(text); return NULL; }
++        text=larger;
++        count=Xutf8LookupString(ic,event,text,capacity,key,&status);
++    }
++    if (status!=XLookupKeySym && status!=XLookupBoth) *key=NoSymbol;
++    if (status!=XLookupChars && status!=XLookupBoth) count=0;
++    text[count]='\0';
++    return text;
++}
++
+ void cleanup()
+ {
+     cache_cancel();
+     focus_cleanup();
+     flock(lock, LOCK_UN | LOCK_NB);
+     // destroy window, disconnect display, and exit
++    if (ic) XDestroyIC(ic);
++    if (im) XCloseIM(im);
+     XDestroyWindow(disp,win);
+     XFlush(disp);
+     XCloseDisplay(disp);
+@@ -520,21 +603,9 @@
+     if (force_reposition)
+        XMoveWindow(disp,win,uposx,uposy);
+ 
+-    // prepare for keyboard UTF8 input
+-    if (XSetLocaleModifiers("@im=none") == NULL) {
+-        cleanup();
+-        exit(LOCALEERROR);
+-    }
+-    im = XOpenIM(disp, NULL, NULL, NULL);
+-    if (im == NULL) {
+-        fputs("Could not open input method\n", stdout);
+-        cleanup();
+-        exit(INPUTMERROR);
+-    }
+-
+-    ic = XCreateIC(im, XNInputStyle, XIMPreeditNothing | XIMStatusNothing, XNClientWindow, win, NULL);
+-    if (ic == NULL) {
+-        fprintf(stderr,"Could not open input context, without it we can't properly handle UTF8\n");
++    if (!open_input_method(0) && !open_input_method(1))
++    {
++        fputs("Could not open input context\n",stderr);
+         cleanup();
+         exit(INPUTCERROR);
+     }
+@@ -616,7 +687,7 @@
+                     if (ev.type==ButtonRelease && ev.xbutton.button<=Button3) pointer_buttons&=~(1U<<ev.xbutton.button);
+ 
+-                    // allow through only UTF8 events
+-                    if (XFilterEvent(&ev, win)) continue;
++                    // Route XIM messages through their transport window as well as the launcher.
++                    if (XFilterEvent(&ev, None)) continue;
+                     if (focus_mode && focus_event(&ev)) continue;
+ 
+                     switch (ev.type)
+@@ -629,10 +700,13 @@
+                         break;
+ 
+                     case FocusIn:
++                        if (!ic) open_input_method(1);
++                        if (ic && ev.xfocus.mode==NotifyNormal && ev.xfocus.detail!=NotifyInferior) XSetICFocus(ic);
+                         restack();
+                         break;
+ 
+                     case FocusOut:
++                        if (ic && ev.xfocus.mode==NotifyNormal && ev.xfocus.detail!=NotifyInferior) XUnsetICFocus(ic);
+                         if (focus_lost_terminate)
+                         {
+                             // Grabs and focus moves into child windows do not leave the launcher.
+@@ -835,6 +909,13 @@
+                         } else {
+                             draw_text_with_shadow(font, prompt_x - up_x, prompt_y - up_y, commandlinetext, prompt_color);
+                         }
++                        if (input_position)
++                        {
++                            int width;
++                            text_size(font,commandlinetext,&width,NULL);
++                            int y=upside_down ? screen_height-prompt_y : prompt_y+prompt_font_height;
++                            input_spot(prompt_x+width,y);
++                        }
+                         /* free the font */
+                         text_font_free(font);
+                     }
+--- a/src/xlunch.h
++++ b/src/xlunch.h
+@@ -108,6 +108,8 @@
+ extern struct pollfd eventfds[3];
+ extern XIM im;
+ extern XIC ic;
++void input_spot(int x, int y);
++char *lookup_input(XKeyPressedEvent *event, KeySym *key);
+ extern int screen;
+ extern int screen_width;
+ extern int screen_height;
+--- a/src/focus.c
++++ b/src/focus.c
+@@ -824,6 +824,7 @@
+             if (caret<query_scroll) query_scroll=caret;
+             if (caret-query_scroll>=label.w-2) query_scroll=caret-label.w+2;
+         }
++        input_spot(label.x+caret-query_scroll,label.y+label.h);
+         imlib_context_set_cliprect(label.x-ox,label.y-oy,label.w,label.h);
+         size_t start=query_anchor<query_cursor ? query_anchor : query_cursor,end=query_anchor>query_cursor ? query_anchor : query_cursor;
+         int selection_x=label.x+query_width(start)-query_scroll,selection_width=query_width(end)-query_width(start);
+@@ -1169,9 +1170,9 @@
+ static void focus_key(XEvent *event)
+ {
+     query_cursor=fmin(query_cursor,strlen(commandline));
+-    KeySym key=NoSymbol; Status status=0; char *input=calloc(128,1); int count=Xutf8LookupString(ic,&event->xkey,input,127,&key,&status);
+-    if (status==XBufferOverflow) { input=realloc(input,count+1); count=Xutf8LookupString(ic,&event->xkey,input,count,&key,&status); }
+-    input[count]=0;
++    KeySym key;
++    char *input=lookup_input(&event->xkey,&key);
++    if (!input) return;
+     if (confirm_action>=0)
+     {
+         if (key==XK_Escape) confirm_action=-1;
+@@ -1275,7 +1276,7 @@
+         else if (key==XK_BackSpace) query_edit(control ? query_word(query_cursor,-1) : query_step(query_cursor,-1),query_cursor,"");
+         else query_edit(query_cursor,control ? query_word(query_cursor,1) : query_step(query_cursor,1),"");
+     }
+-    else if (count>0 && !(event->xkey.state&(ControlMask|Mod1Mask)) && (unsigned char)input[0]>=32)
++    else if (*input && !(event->xkey.state&(ControlMask|Mod1Mask)) && (unsigned char)input[0]>=32)
+     {
+         query_edit(fmin(query_anchor,query_cursor),fmax(query_anchor,query_cursor),input);
+     }
+--- a/src/input.c
++++ b/src/input.c
+@@ -166,11 +166,9 @@
+ 
+ void handleKeyPress(XEvent ev) {
+     // keyboard events
+-    int count = 0;
+-    KeySym keycode = 0;
+-    Status status = 0;
+-    char kbdbuf[20]= {0};
+-    count = Xutf8LookupString(ic, (XKeyPressedEvent*)&ev, kbdbuf, 20, &keycode, &status);
++    KeySym keycode;
++    char *kbdbuf=lookup_input(&ev.xkey,&keycode);
++    if (!kbdbuf) return;
+ 
+     if (keycode==XK_Escape && !desktop_mode)
+     {
+@@ -228,25 +226,31 @@
+         }
+         i = hovered_entry + i;
+         hover_entry(i);
++        free(kbdbuf);
+         return;
+     }
+ 
+     if (keycode==XK_Delete || keycode==XK_BackSpace)
+         pop_key();
+-    else if (count>1 || (count==1 && kbdbuf[0]>=32)){ // ignore unprintable characterrs
+-        if (!no_prompt) push_key(kbdbuf);
+-        shortcut_t *shortcut = shortcuts;
+-        while(shortcut != NULL) {
+-            for(int i = 0; i < count; i++){
+-                if (kbdbuf[i] != shortcut->key[i]) {
+-                    break;
+-                } else if (i == count-1) {
+-                    ui_activate(shortcut->entry);
+-                }
+-            }
+-            shortcut = shortcut->next;
+-        }
+-    }
++    else if ((unsigned char)kbdbuf[0]>=32)
++    {
++        // Store a full commit as UTF-8 characters so Backspace still removes one character.
++        size_t length=strlen(commandline)+strlen(kbdbuf);
++        if (!no_prompt && length<sizeof(commandline) && length+strlen(prompt)+2<=sizeof(commandlinetext))
++        {
++            for (char *p=kbdbuf; *p;)
++            {
++                char *next=p+1;
++                while (((unsigned char)*next&0xc0)==0x80) next++;
++                char saved=*next;
++                *next='\0'; push_key(p); *next=saved;
++                p=next;
++            }
++        }
++        for (shortcut_t *shortcut=shortcuts;shortcut;shortcut=shortcut->next)
++            if (!strcmp(kbdbuf,shortcut->key)) ui_activate(shortcut->entry);
++    }
++    free(kbdbuf);
+ 
+     joincmdline();
+     joincmdlinetext();

@@ -41,3 +41,6 @@ Slax
 - Apply the VirtualBox startup display mode before showing the sign-in screen.
 - Shorten localized application names to fit the launcher tiles.
 - Fix opening saved-state files when the module directory contains stray entries.
+- Add offline Japanese romaji conversion and Simplified and Traditional Chinese
+  input with Pinyin or Traditional Zhuyin. Choose a method from the tray or
+  toggle it with Ctrl+Alt+Space. The sign-in language supplies the initial mode.

@@ -1,0 +1,25 @@
+Slax Chinese and Japanese input
+==============================
+
+The Slax input code is distributed under GPL-2.0-or-later, like Linux Live
+Kit. The XIM protocol library is the server portion of xcb-imdkit 1.0.9
+by Weng Xuetian and contributors (LGPL-2.1-only). It uses the unmodified
+server sources and the uthash headers. See XCB-IMDKIT-LICENSE and
+uthash-LICENSE.
+
+The Japanese table derives from SKK-JISYO.S and selected SKK-JISYO.M
+entries, SKK dictionary revision 4ecc785 (2023-01-09), under
+GPL-2.0-or-later. Slax removes annotations and expands selected
+inflected endings. See SKK-NOTICE and GPL-2.
+
+The Chinese table includes readings and script forms from CC-CEDICT
+(MDBG and the CC-CEDICT editors, 2025-03-29), under CC BY-SA 4.0, and
+Unihan 17.0.0, under the Unicode License. Slax extracts and normalizes
+readings, selects common characters and short words, adds standard
+Taiwanese Zhuyin spellings, and orders candidates using frequency counts
+from Rime Essay 573bbeb (LGPL-3.0). The derived Chinese table is
+available under CC BY-SA 4.0. See the accompanying notices.
+
+The build recipe and dictionary generator are in the Linux Live Kit
+source tree under Slax/debian13/modules/03-desktop/cnjp:
+https://github.com/Tomas-M/linux-live

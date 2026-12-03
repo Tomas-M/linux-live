@@ -1,0 +1,23 @@
+#!/bin/sh
+
+# Wait briefly for XIM and end the service with this desktop.
+STATE=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/slax-input.XXXXXX") || exec "$@"
+GTK_IM_MODULE=simple /usr/libexec/slax-cnjp "$STATE/ready" &
+INPUT_PID=$!
+trap 'kill "$INPUT_PID" 2>/dev/null; wait "$INPUT_PID" 2>/dev/null; rm -f -- "$STATE/ready"; rmdir -- "$STATE"' 0
+ATTEMPTS=20
+while [ "$ATTEMPTS" -gt 0 ]; do
+   if [ -f "$STATE/ready" ] || ! kill -0 "$INPUT_PID" 2>/dev/null; then break; fi
+   sleep 0.05
+   ATTEMPTS=$(( ATTEMPTS - 1 ))
+done
+if [ -f "$STATE/ready" ]; then
+   export XMODIFIERS=@im=slax-cnjp GTK_IM_MODULE=slax-cnjp:xim
+   dbus-update-activation-environment XMODIFIERS GTK_IM_MODULE
+else
+   kill "$INPUT_PID" 2>/dev/null
+fi
+"$@" &
+SESSION_PID=$!
+trap 'kill "$SESSION_PID" 2>/dev/null; wait "$SESSION_PID"; exit 143' TERM HUP INT
+wait "$SESSION_PID"

@@ -137,6 +137,20 @@ NETWORK, AUDIO AND KEYBOARD
   Right-click the speaker icon for additional audio settings.
 - In the keyboard menu, Show all lists additional available direct-input layouts
   alphabetically.
+- Use the Input Method keyboard icon in the taskbar for offline Chinese or
+  Japanese typing. The Japanese, Simplified Chinese and Traditional Chinese
+  desktop languages start in their corresponding input mode. Other languages
+  start in Direct. Ctrl+Alt+Space toggles Direct and the selected input method
+  in a text field. The keyboard layout is independent of this choice.
+- Type romaji for Japanese and press Space to see kanji and kana choices.
+  Enter without conversion inserts hiragana. Both Chinese modes accept Pinyin
+  with optional tone numbers, tone marks and apostrophes. Traditional Chinese
+  also offers the standard Taiwanese Zhuyin keyboard, with apostrophe available
+  to separate syllables. Space accepts the highlighted Chinese candidate.
+- Use arrows or click to choose a candidate. When navigating the list, use
+  1–7 for the current page or Enter for the highlighted result. Escape cancels
+  and Backspace edits the reading. For words missing from the compact dictionary,
+  convert shorter chunks or individual characters.
 - Layout shortcuts initially cycle the main flagged layouts. Picking a non-English
   layout in the menu, or using it continuously for 30 seconds, remembers it as the
   alternate; shortcuts then toggle English and that alternate. A new menu selection

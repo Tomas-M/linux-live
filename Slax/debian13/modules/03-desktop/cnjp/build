@@ -1,0 +1,60 @@
+#!/bin/sh
+set -eu
+SOURCE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+OUTPUT=$1
+ARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+WORK=$(mktemp -d /tmp/slax-cnjp.XXXXXX)
+trap 'rm -rf -- "$WORK"' 0
+cd "$WORK"
+
+# Fetch the exact upstream inputs used to produce the distributable tables.
+fetch()
+{
+   wget -nv -O "$1" "$2"
+   printf '%s  %s\n' "$3" "$1" | sha256sum -c -
+}
+
+DEBIAN=https://deb.debian.org/debian/pool/main
+fetch xcb-imdkit.tar.xz "$DEBIAN/x/xcb-imdkit/xcb-imdkit_1.0.9.orig.tar.xz" beba09147c89017440ed87e47d70861d511fb2146fe17489c202224ad556c3f1
+fetch Unihan.zip https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip f7a48b2b545acfaa77b2d607ae28747404ce02baefee16396c5d2d7a8ef34b5e
+fetch cedict.tar.xz "$DEBIAN/c/cc-cedict/cc-cedict_0.0~repack20250329.orig.tar.xz" 3fbd39aa626d7211b7cfadb3fe050061edbf6b79fd14ab1396235d2c9e237904
+fetch cedict-debian.tar.xz "$DEBIAN/c/cc-cedict/cc-cedict_0.0~repack20250329-1.debian.tar.xz" 3547e82079bf4201eee5feefa4bd4cb5e2d3d034ef0263beb233699ea18931e4
+fetch skkdic.tar.gz "$DEBIAN/s/skkdic/skkdic_20230109.orig.tar.gz" dc4f1550b84c80882a0db0b7e6db47a1baed7b40a2f821d0355464ed36d2ced4
+fetch essay.tar.xz "$DEBIAN/r/rime-essay/rime-essay_0.0~git20250407.573bbeb.orig.tar.xz" 0353f341654732e24d07b868cf3a38dcc51566ec884e2800f25195a100037760
+tar -xf xcb-imdkit.tar.xz
+tar -xOf skkdic.tar.gz skk-dev-dict-4ecc785/SKK-JISYO.S > SKK-JISYO.S
+tar -xOf skkdic.tar.gz skk-dev-dict-4ecc785/SKK-JISYO.M > SKK-JISYO.M
+tar -xf essay.tar.xz --strip-components=1
+tar -xOf cedict.tar.xz cedict_ts.u8 > cedict_ts.u8
+
+LIB=$OUTPUT/usr/lib/$ARCH
+DATA=$OUTPUT/usr/share/slax/cnjp
+mkdir -p "$LIB" "$DATA" "$OUTPUT/usr/libexec" include
+XIM=$WORK/xcb-imdkit-1.0.9
+ln -s "$XIM/src" include/xcb-imdkit
+printf '%s\n' '#define XCBIMDKIT_EXPORT __attribute__((visibility("default")))' > include/xcbimdkit_export.h
+
+# Use the upstream protocol server with Xlib's existing Compound Text converter.
+cc -std=gnu11 -Os -s -shared -fPIC -ffunction-sections -fdata-sections -fvisibility=hidden \
+   -Wl,--gc-sections,-z,defs,-soname,libslax-xim.so -I include -o "$LIB/libslax-xim.so" \
+   "$XIM/src/parser.c" "$XIM/src/ximproto.c" "$XIM/src/imdkit.c" \
+   "$XIM/src/protocolhandler.c" "$XIM/src/message.c" "$XIM/src/common.c" \
+   $(pkg-config --cflags --libs xcb xcb-util)
+cc -std=c11 -Os -s -Wall -Wextra -Wformat=2 -Wno-deprecated-declarations -I include \
+   -o "$OUTPUT/usr/libexec/slax-cnjp" "$SOURCE/ime.c" "$SOURCE/engine.c" \
+   -L "$LIB" -lslax-xim $(pkg-config --cflags --libs gtk+-3.0 x11 xcb)
+GTK_IMS=$LIB/gtk-3.0/3.0.0/immodules
+mkdir -p "$GTK_IMS"
+cc -std=c11 -Os -s -shared -fPIC -Wall -Wextra -Wformat=2 -Wl,-z,defs \
+   -o "$GTK_IMS/im-slax-cnjp.so" "$SOURCE/gtk-input.c" $(pkg-config --cflags --libs gtk+-3.0)
+
+python3 "$SOURCE/generate.py" "$WORK" "$DATA"
+sed -n '/^#/p; /^#/!q' cedict_ts.u8 > "$DATA/CC-CEDICT-NOTICE"
+tar -xOf cedict-debian.tar.xz debian/copyright > "$DATA/CC-CEDICT-LICENSE"
+install -m 644 "$SOURCE/Unicode-LICENSE" "$DATA/Unicode-LICENSE"
+install -m 644 "$SOURCE/NOTICE" "$DATA/NOTICE"
+install -m 644 AUTHORS "$DATA/Rime-Essay-AUTHORS"
+install -m 644 LICENSE "$DATA/Rime-Essay-LICENSE"
+install -m 644 /usr/share/common-licenses/GPL-2 /usr/share/common-licenses/GPL-3 "$DATA"
+install -m 644 "$XIM/LICENSES/LGPL-2.1-only.txt" "$DATA/XCB-IMDKIT-LICENSE"
+install -m 644 /usr/share/doc/uthash-dev/copyright "$DATA/uthash-LICENSE"

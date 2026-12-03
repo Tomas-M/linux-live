@@ -1,0 +1,4 @@
+# Wrap only the signed-in Slax desktop, after its language has been set.
+if [ "${DESKTOP_SESSION:-}" = slax ] && [ -x /usr/libexec/slax-cnjp ]; then
+   STARTUP="/usr/libexec/slax-cnjp-session $STARTUP"
+fi

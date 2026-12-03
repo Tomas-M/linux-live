@@ -3,6 +3,9 @@ set -e
 # Preserve patched Debian packages across ordinary system upgrades.
 apt-mark hold libimlib2t64 libgtk-3-0t64 libgtk2.0-0t64 fluxbox picom libwnck-3-0 xfce4-panel xfce4-docklike-plugin volumeicon-alsa connman-gtk libfm4t64 libfm-gtk3-4t64 libfm-modules pcmanfm
 cp -a rootcopy/. /
+# Install the input service and preserve its dictionary notices through cleanup.
+cp -a /artifacts/03-desktop/cnjp/. /
+/usr/lib/x86_64-linux-gnu/libgtk-3-0/gtk-query-immodules-3.0 --update-cache
 # New or empty profiles inherit the same approved file-manager defaults.
 install -D -m 644 /root/.config/libfm/libfm.conf /etc/xdg/libfm/libfm.conf
 install -D -m 644 /root/.config/pcmanfm/default/pcmanfm.conf /etc/xdg/pcmanfm/default/pcmanfm.conf
@@ -49,7 +52,7 @@ chmod 755 /root/.xinitrc /root/.fluxbox/startup
 chmod 755 /etc/X11/xinit/xserverrc
 chmod 755 /usr/libexec/slax-fbcon-palette /usr/libexec/fbmenu-driver
 chmod 755 /usr/libexec/slax-places-mount
-chmod 755 /usr/libexec/slax-display-setup
+chmod 755 /usr/libexec/slax-display-setup /usr/libexec/slax-cnjp-session
 chmod 644 /etc/systemd/system/lightdm.service.d/slax.conf /etc/systemd/system/getty@tty1.service.d/display-manager.conf /etc/systemd/system/getty@.service.d/framebuffer.conf
 chmod 644 /usr/lib/systemd/system/slax-shutdown-splash.service
 systemctl enable slax-shutdown-splash.service
