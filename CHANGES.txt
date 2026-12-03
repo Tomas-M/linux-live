@@ -7,6 +7,8 @@ Linux Live Kit
 Slax
 ----
 
+- Localize the Linux and Windows Slax Installer wizard in all Slax sign-in
+  languages. Embed the compressed translations and keep the step labels on one line.
 - Preserve the LightDM systemd unit when building the desktop module.
 - Remove the click-to-install Mines entry from the launcher.
 - Add the Games app to the launcher. Choose and play Pulse Breaker, Stack Circuit,
@@ -39,6 +41,7 @@ Slax
 - Apply the VirtualBox startup display mode before showing the sign-in screen.
 - Shorten localized application names to fit the launcher tiles.
 - Fix opening saved-state files when the module directory contains stray entries.
+- Name the CJK input method slax-cjk.
 - Add offline Japanese romaji, Simplified and Traditional Chinese Pinyin,
   Taiwanese Zhuyin and Korean Dubeolsik input. Include larger Chinese and
   Japanese dictionaries for testing and a Korean sign-in language option.
@@ -58,3 +61,11 @@ Slax
   for partitioning, network settings, processes and archive tools.
 - Localize the tray's keyboard and input method names and prefix them with
   the abbreviation shown in the tray.
+- Offer German, French and Spanish keyboards alongside English in an English
+  desktop session.
+- Localize Games, Slax Status, software installation prompts and Slax Places
+  in all sign-in languages. Load a separate gettext catalog for each program.
+- Use the language picker text size for sign-in account names and dismiss the
+  greeter's power menu on an outside click.
+- Preserve the VirtualBox monitor layout when returning to the sign-in screen.
+- Share xlunch's prepared icons across languages to speed up the first launch.

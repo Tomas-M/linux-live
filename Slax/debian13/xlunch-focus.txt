@@ -89,13 +89,14 @@ removed by the previous cleanup, and install the new /usr/local/share/applicatio
 overrides. Include 04-chromium when restoring its package desktop entry. A fresh
 build preserves the originals automatically.
 
-04-chromium/cache-launcher runs xlunch --ui-config /etc/xlunch/focus.ini --rebuild-cache
-after all applications, icons and selected translations are in place. Root and guest get separate
-uncompressed snapshots in ~/.cache/xlunch, matching their runtime locale,
-PATH and XDG environment. Rebuild this final-module cache after changing
-desktop entries, icons or the Focus profile, then repack 04-chromium too.
-xlunch opens the snapshot immediately, refreshes it at nice priority 19 after
-the first frame and cancels refresh before launching an application.
+04-chromium/cache-launcher builds English catalogs and shared icon snapshots in
+the default root and guest homes after application metadata and icons are final.
+The icon snapshot depends on the theme, tint and icon search paths. It works
+with every language. On a catalog miss, xlunch reads the current locale's
+desktop metadata and reuses the prepared icons. It refreshes snapshots at nice
+priority 19 after the first frame and cancels refresh before starting an app.
+Refresh the final-module cache after changing desktop entries, icons or the
+Focus profile and repack 04-chromium.
 
 Do not test real shutdown actions during automatic UI checks. Use xlunch's
 --outputonly with harmless action fixtures to verify configurable icons, order,

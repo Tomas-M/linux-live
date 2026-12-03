@@ -1,9 +1,9 @@
 #!/bin/sh
 set -e
 # Prepare snapshots after application metadata, translations and icons are finalized.
-unset XDG_DATA_HOME XDG_DATA_DIRS XDG_CURRENT_DESKTOP XDG_CACHE_HOME
-export LANG=C.UTF-8 LC_ALL=C.UTF-8
+unset XDG_DATA_HOME XDG_DATA_DIRS XDG_CACHE_HOME
+export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 XDG_CURRENT_DESKTOP=Fluxbox
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 HOME=/root xlunch --ui-config /etc/xlunch/focus.ini --rebuild-cache
-HOME=/home/guest xlunch --ui-config /etc/xlunch/focus.ini --rebuild-cache
+HOME=/home/guest PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games xlunch --ui-config /etc/xlunch/focus.ini --rebuild-cache
 chown -R guest: /home/guest/.cache

@@ -66,7 +66,8 @@ reporting progress.
   identifiers. Show `JP`, `CN`, `TW`, or `KO` while a CJK method is active.
   Take the language and XKB mapping from the greeter's `languages.tsv`. Offer
   English and the sign-in language, or English and the related CJK methods for
-  a CJK session. Prefix each choice with its tray abbreviation and use localized
+  a CJK session. English desktop sessions also offer German, French and Spanish
+  keyboards. Prefix each choice with its tray abbreviation and use localized
   keyboard and input method names from `/usr/share/slax/keyboard-menu.ini`.
   Mark the active choice with a checkmark.
   CJK methods use the US physical map. Start each session from the sign-in
@@ -82,7 +83,8 @@ reporting progress.
   Apply a pending locale default only after the font check and only if the
   layout has not been selected or changed in the meantime.
   Ctrl+Shift, Alt+Shift and desktop Super+Space toggle English and the sign-in
-  layout or most recently selected related method. Observe modifier chords
+  layout or most recently selected related method. In an English desktop they
+  toggle the selected alternate keyboard and English. Observe modifier chords
   without grabbing application input. Ctrl+Shift plus another key leaves the
   layout unchanged. Keep the tray synchronized with external XKB changes.
   The tray handles either bare Super key on release to open `fbappselect`, suppressing
@@ -101,6 +103,12 @@ reporting progress.
   Interactive status, keyboard and volume bubbles use undecorated GTK top-level
   utility windows, hidden from taskbar and pager. Use ordinary focus and focus-out
   dismissal, without GTK/GDK input grabs, so Fluxbox's global shortcuts work.
+- Keep the Games, Slax Status, fbinstall and Slax Places catalogs in separate
+  domains under `03-desktop/po`. `build-ui-translations` extracts marked source
+  strings, checks coverage against the sign-in languages and compiles the `.mo`
+  files. Keep storage service identifiers and broker messages locale-neutral so
+  each desktop can translate them in its own session. Filesystem diagnostics
+  from external tools retain their original text.
 - Rebuild `volumeicon-alsa` with `03-desktop/build-volumeicon` and
   `patches/volumeicon-bubble.diff`, preserving Debian's binary version and holding
   the package. Left-click opens a GTK 3 bubble anchored to the tray, with a
@@ -128,10 +136,12 @@ reporting progress.
   windows, controls, file choosers and confirmation dialogs; retain the supplied
   wizard's general layout and green branding without recreating native frames
   or controls. USB entries use rounded cards, a tinted device badge and native
-  radio buttons. Keep the left step panel visible; use a 720 by 400 logical-pixel
-  minimum client size. Reserve one consistently spaced message area under the
-  source path for metadata. Prefix successfully validated source metadata with
-  a small bundled green check, hiding both immediately when the source changes.
+  radio buttons. Keep the left step panel visible, with five evenly spaced rows
+  and short, single-line labels in every locale. Keep the footer on one line and
+  use a 720 by 400 logical-pixel minimum client size. Reserve one consistently
+  spaced message area under the source path for metadata. Prefix successfully
+  validated source metadata with a small bundled green check, hiding both
+  immediately when the source changes.
   Show short source and target check status in a fixed
   footer area aligned with the content, without moving drive rows or Erase.
   Installation progress status stays on one line, ellipsizing long paths while
@@ -340,7 +350,7 @@ reporting progress.
 - Tomas has authorized focused testing and a combined final deployment of the
   current source changes.
 - Keep CJK input independent of the physical XKB layout. The Slax Xsession
-  starts `slax-cnjp` after applying the sign-in language and exports input
+  starts `slax-cjk` after applying the sign-in language and exports input
   settings only after XIM registration. Use Direct for other desktop
   languages. The shared selector reads the active mode from the owning XIM
   server. Ctrl+Alt+Space toggles input in the active client of a CJK session
@@ -352,7 +362,7 @@ reporting progress.
   the small GTK 3 input module. Compose Korean Dubeolsik with Debian's
   unmodified libhangul shared library and its built-in keyboard. The build
   reproduces the Chinese and Japanese dictionaries from pinned sources and
-  preserves their notices in `/usr/share/slax/cnjp`.
+  preserves their notices in `/usr/share/slax/cjk`.
   Measure the compressed desktop and ISO size when changing these tables.
 - For a small change in an existing module, update the source and repack only
   that module in tmpfs, then recreate the ISO. Do not rebuild Debian and every
@@ -374,7 +384,11 @@ reporting progress.
   VMware exposes its shares under `/mnt/hgfs`.
   Host clipboard and folder sharing still require the host owner's settings.
   Apply VirtualBox's initial 1440x900 then 1280x800 resolution switch in
-  LightDM's display setup before the greeter appears. The same
+  LightDM's display setup before the first greeter appears. Save each display's
+  active RandR layout in the LightDM session cleanup hook and pass its preferred
+  modes and positions to the next Xorg before it starts. Restore any remaining
+  RandR settings in display setup. Preserve disabled outputs and let the driver
+  handle hardware changes. The same
   `slax-display-setup` helper serves console-started desktops and VMware at
   Fluxbox startup. Use direct, per-output `xrandr` commands followed by
   `fbvboxpointer`. Desktop Preferences owns manual resolution selection.
@@ -904,8 +918,11 @@ must follow the general Slax repair rules above.
   the desktop wallpaper is catching up with a resolution change. Ignore stale or
   disappearing wallpaper pixmaps without hiding unrelated X11 errors. Alt+F5 must
   not kill clients: terminating PCManFM also destroys its desktop wallpaper.
-- xlunch's desktop catalog and prepared icon pixels live in `~/.cache/xlunch`
-  (or `$XDG_CACHE_HOME/xlunch`). Keep the cache uncompressed. Its low-priority
+- xlunch's localized catalogs and shared icon snapshots live in `~/.cache/xlunch`
+  (or `$XDG_CACHE_HOME/xlunch`). Key icon paths and pixels by the icon lookup
+  paths, theme and tint so locale changes can reuse them. On a catalog miss,
+  read desktop metadata in the current locale and reuse the prepared icons.
+  Keep both snapshots uncompressed. The low-priority
   background refresh must stop before launching a selection.
   Apply completed refreshes only after pointer buttons are released, with the
   worker pipe closed while waiting. For one second after a refresh, mouse presses
@@ -916,9 +933,11 @@ must follow the general Slax repair rules above.
   theme and inherited themes, with symbolic artwork as a final equivalent.
   Keep Adwaita's `scalable` SVG icons during cleanup; large PNG sizes and the
   unused Adwaita cursors can still be removed.
-  `04-chromium/copy` prebuilds root and guest snapshots with `--rebuild-cache`, after all desktop
-  entries and icons are present. Match the runtime profile, locale, PATH and
-  XDG environment; refresh the final module cache after changing these inputs.
+  `04-chromium/cache-launcher` prebuilds English catalogs and shared icons for
+  root and guest after all desktop entries and icons are present. Match the
+  runtime profile, locale, PATH and XDG environment. Refresh the final module
+  cache after changing these inputs. Build snapshots during packaging and
+  refresh them after xlunch has displayed its first frame.
   Incremental icon changes must also refresh the final GTK icon cache in
   `04-chromium`: its cache overrides caches from earlier modules.
 - Slax's Focus footer uses `align=grid` and `bottom_margin=0`. This places

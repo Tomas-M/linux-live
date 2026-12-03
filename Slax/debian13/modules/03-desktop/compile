@@ -141,11 +141,11 @@ make -C "$PARTITION_MANAGER_BUILD/source" DESTDIR="$PACKAGE" install
 cc -Os -shared -fPIC -s -o "$OUTPUT/libslax-app-style.so" \
    "$CWD/gtk-app-style.c" $(pkg-config --cflags --libs gtk+-3.0)
 cd /tmp
-XLUNCH_VERSION=5.11.0
+XLUNCH_VERSION=5.11.1
 wget -O xlunch.tar.gz "https://github.com/Tomas-M/xlunch/archive/v$XLUNCH_VERSION.tar.gz"
 tar -xf xlunch.tar.gz
 cd "xlunch-$XLUNCH_VERSION"
-# v5.11.0 stores its classic input handler with Windows line endings.
+# xlunch stores its classic input handler with Windows line endings.
 sed -i 's/\r$//' src/input.c
 patch -p1 < "$CWD/patches/xlunch-xim.diff"
 make PANGO=1 GENERATE_ENTRIES=0

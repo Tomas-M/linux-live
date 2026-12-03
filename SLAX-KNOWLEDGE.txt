@@ -43,12 +43,16 @@ DESKTOP
   input method. At sign-in, the label next to the power icon shows the current
   input and opens the language picker.
   Each session starts with the sign-in language's input. The menu offers the
-  English keyboard and the local keyboard. Chinese, Japanese and Korean
+  English keyboard and the local keyboard. In an English desktop it offers
+  English, German, French and Spanish keyboards. Chinese, Japanese and Korean
   sessions offer related input methods alongside English. Entries show the
   tray abbreviation and the keyboard or input method name in the desktop
   language. A checkmark shows the active input.
   Ctrl+Shift, Alt+Shift and Super+Space switch between English and the other
   layout or most recently selected input method when the keys are released.
+  In an English desktop they toggle the selected alternate keyboard and English.
+- Games, Slax Status, software installation prompts and the Slax additions to
+  the file manager and file chooser use the desktop language.
 - The desktop and application launcher use bundled fallback fonts for Thai and
   CJK text.
 - The first sign-in screen sets the system language. Slax then opens the
@@ -73,6 +77,7 @@ DESKTOP
   Remind in 15 min postpones them. Open Saved states from this bubble.
 - Right-click empty desktop space for Create New and Desktop Preferences.
   Desktop Preferences controls wallpaper, icon appearance and screen resolution.
+  VirtualBox keeps the desktop's monitor layout when returning to sign-in.
   After a resolution change, choose Keep changes within 10 seconds; Revert or
   the timeout restores the previous mode.
 - Drag title bars to move windows and borders/corners to resize them. Double-click
@@ -145,7 +150,9 @@ NETWORK, AUDIO AND KEYBOARD
   Ctrl+Alt+Space toggles English and the selected method in a text field.
   At sign-in, the username supports composition. Use the eye beside the
   password field to compose while the password is visible.
-- Type romaji for Japanese and press Space to see kanji and kana choices.
+- Type romaji for Japanese. Press Space to see kanji and kana choices for
+  the current reading, then Enter to insert the highlighted choice. Convert
+  sentences in chunks because conversion looks up one reading at a time.
   Enter without conversion inserts hiragana. Both Chinese modes accept Pinyin
   with optional tone numbers, tone marks and apostrophes. Traditional Chinese
   also offers the standard Taiwanese Zhuyin keyboard, with apostrophe available
@@ -355,6 +362,9 @@ INSTALLATION AND DISKS
   Slax data. On installation media, run /slax/installer/slax-install-linux
   as root, or run slax-install.exe from the same folder as an administrator
   on Windows XP or later.
+- Slax Installer uses the desktop language on Linux and the Windows display
+  language on Windows. It offers all Slax sign-in languages and defaults to
+  English when the detected language is unavailable.
 - Linux installer requirements: glibc 2.27 or newer, GTK 3.22 or newer, libudev,
   libblkid and liblzma5.
 - Wizard: Welcome > Slax source > Target drive > Installation > Finish.
