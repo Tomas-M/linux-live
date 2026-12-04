@@ -1888,10 +1888,10 @@ must follow the general Slax repair rules above.
   Initramfs must suppress the splash for `text` even if `quiet` is also supplied;
   non-quiet boots preserve the kernel's console log level. On BIOS set `gfxpayload=text`;
   on UEFI preserve the firmware framebuffer so the console stays visible.
-  Keep nomodeset as the emergency graphics choice. Xinit's shared xserverrc uses
-  the generic fbdev configuration only with nomodeset, an available framebuffer
-  and no DRM card; retain native autodetection and explicit Xorg configurations
-  elsewhere. Do not force a GPU driver, mode or software cursor. The Fluxbox
+  Keep nomodeset as the emergency graphics choice. With nomodeset, start with
+  fbdev when a framebuffer is available and no DRM card is present. Start normal
+  boots with native autodetection and honor explicit Xorg configurations. Do not
+  force a GPU driver, mode or software cursor during normal startup. The Fluxbox
   head-menu patch clears its submenu pointer after the owning menu deletes it,
   so a monitor-information change cannot reuse a freed Xinerama submenu.
   Use `loglevel=5 systemd.show_status=auto` for the text entry: keep warnings and
@@ -1960,10 +1960,11 @@ must follow the general Slax repair rules above.
   Use logind for restart and shutdown, and return to the greeter on logout.
 - Keep tty1's getty ordered after `display-manager.service`. Allow a bounded
   wait for LightDM to switch to its graphical VT so getty retains the splash
-  during startup. The `slax-xserver` wrapper reuses the shared xserverrc,
-  relays Xorg's ready signal, and retries a failed startup with the bundled
-  framebuffer configuration when available. `Xdetect` retains the equivalent
-  fallback for manual console launches. Preserve explicit configurations and
+  during startup. LightDM and the system `xserverrc` for `startx` and `Xdetect`
+  use `slax-xserver`. Relay Xorg's ready signal and retry only a failed launch
+  before that signal. Try unaccelerated modesetting with DRM, fbdev with a
+  framebuffer, and VESA on legacy BIOS. Keep these profiles outside Xorg's
+  auto-loaded configuration directories. Preserve explicit configurations and
   the desktop user's HOME. Do not run `Xorg -configure` automatically.
   Boot-time tmpfiles cleanup removes the old
   `/etc/X11/xorg.conf.d/01-xautodetected.conf` before graphical or text login.

@@ -245,9 +245,10 @@ BOOT AND PERSISTENCE
   for an ISO at that path on a local drive. Over wired Ethernet, use
   from=http://server/path/slax.iso ip=dhcp to load an ISO from an HTTP server
   that supports byte-range requests.
-- Slax detects graphics hardware at each startup. If automatic desktop startup
-  fails, it tries a basic framebuffer display when available; this may limit
-  screen resolution. This fallback is not remembered across boots.
+- Slax detects graphics hardware at each startup. If Xorg fails to initialize,
+  Slax tries the available display modes without graphics acceleration.
+  These modes may limit screen resolution. If Slax returns to a text login,
+  sign in and run startx to try again.
 - Slax keeps saved changes and saved states together on the selected drive.
   Each drive has one history; there are no separate profiles or sessions to manage.
 - Normal startup continues saved changes from the most recently selected writable
