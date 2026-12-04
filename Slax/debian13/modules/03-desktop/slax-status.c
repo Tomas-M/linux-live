@@ -681,6 +681,15 @@ static gboolean popup_key(GtkWidget *widget, GdkEventKey *event, gpointer data)
     (void)widget;(void)data;if (event->keyval!=GDK_KEY_Escape) return FALSE;hide_popup();return TRUE;
 }
 
+/* Give X11 a transparent background before mapping the bubble. */
+static void bubble_realized(GtkWidget *widget, gpointer data)
+{
+    (void)data;
+    GdkWindow *window=gtk_widget_get_window(widget);
+    if (GDK_IS_X11_WINDOW(window) && gdk_visual_get_depth(gdk_window_get_visual(window))==32)
+        XSetWindowBackground(GDK_WINDOW_XDISPLAY(window),GDK_WINDOW_XID(window),0);
+}
+
 /* Keep passive notifications separate: never activate, focus or grab the user's applications. */
 static void make_bubble(Bubble *bubble, const char *role)
 {
@@ -697,6 +706,7 @@ static void make_bubble(Bubble *bubble, const char *role)
     bubble->body=box(GTK_ORIENTATION_VERTICAL,12);
     gtk_widget_set_margin_start(bubble->body,20);gtk_widget_set_margin_end(bubble->body,20);
     gtk_container_add(GTK_CONTAINER(bubble->window),bubble->body);
+    g_signal_connect_after(bubble->window,"realize",G_CALLBACK(bubble_realized),NULL);
     g_signal_connect(bubble->window,"draw",G_CALLBACK(bubble_draw),bubble);
     g_signal_connect(bubble->window,"configure-event",G_CALLBACK(bubble_configure),bubble);
 }

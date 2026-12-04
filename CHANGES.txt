@@ -98,3 +98,5 @@ Slax
 - Localize the SciTE text editor using the selected desktop language.
 - Show the wait cursor after sign-in and restore cursor animation with VMware graphics.
 - Smooth the blue wait and application startup cursor edges using the original SVG frames.
+- Initialize the X11 panel and Slax Status bubble before they appear to prevent
+  stale pixels on their first frame.

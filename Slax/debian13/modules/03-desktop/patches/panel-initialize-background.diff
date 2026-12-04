@@ -1,0 +1,18 @@
+Description: Initialize the X11 panel background before the window is mapped
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/panel/panel-window.c
++++ b/panel/panel-window.c
+@@ -2066,6 +2066,12 @@
+ 
+   /* clear opaque region so compositor properly applies transparency */
+   gdkwindow = gtk_widget_get_window (widget);
++#ifdef ENABLE_X11
++  /* The first frame may arrive after mapping an RGBA window. */
++  if (GDK_IS_X11_WINDOW (gdkwindow) && gdk_visual_get_depth (gdk_window_get_visual (gdkwindow)) == 32)
++    XSetWindowBackground (GDK_WINDOW_XDISPLAY (gdkwindow), GDK_WINDOW_XID (gdkwindow), 0);
++#endif
++
+   gdk_window_set_opaque_region (gdkwindow, NULL);
+ 
+   /* set struts if we snap to an edge */
