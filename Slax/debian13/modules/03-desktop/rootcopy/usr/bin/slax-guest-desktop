@@ -2,7 +2,8 @@
 # Start the desktop agent for the exposed guest channel or detected hypervisor.
 if [ "$(systemd-detect-virt --vm)" = oracle ]; then
    VBoxClient --clipboard --session-type x11
-   VBoxClient --vmsvga-session --session-type x11
+   # LightDM already started the display's resize client before sign-in.
+   if [ -z "${GDMSESSION:-}" ]; then /usr/libexec/slax-vbox-resize & fi
 elif [ "$(systemd-detect-virt --vm)" = vmware ]; then
    vmtoolsd -n vmusr &
 elif [ -e /dev/virtio-ports/com.redhat.spice.0 ]; then

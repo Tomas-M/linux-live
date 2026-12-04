@@ -27,7 +27,8 @@ xorriso -osirrox on -indev additions.iso -extract /VBoxLinuxAdditions.run additi
 sh additions.run --noexec --target installer
 mkdir files
 tar -xf installer/VBoxGuestAdditions-amd64.tar.bz2 -C files
-cp files/bin/VBoxClient files/bin/VBoxDRMClient "$PACKAGE/usr/bin/"
+# X11 uses VBoxClient directly. Shipping VBoxDRMClient lets VBoxService claim resize events first.
+cp files/bin/VBoxClient "$PACKAGE/usr/bin/"
 cp files/sbin/VBoxService files/other/mount.vboxsf "$PACKAGE/usr/sbin/"
 cp files/LICENSE "$PACKAGE/usr/share/slax/guest-tools/licenses/virtualbox"
 printf 'VirtualBox Guest Additions %s\nopen-vm-tools %s\n' "$VBOXVERSION" \

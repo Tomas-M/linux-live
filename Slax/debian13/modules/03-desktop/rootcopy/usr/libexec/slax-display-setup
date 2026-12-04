@@ -50,7 +50,7 @@ restore_layout()
    if [ "$ACTIVE" = 1 ] && xrandr "$@"; then fbvboxpointer; fi
 }
 
-# Keep the startup mode switch on the first display server only.
+# Save and restore layouts for VirtualBox displays managed by LightDM.
 if [ -e /dev/virtio-ports/com.redhat.spice.0 ]; then exit 0; fi
 VIRTUALIZATION=$(systemd-detect-virt --vm) || exit 0
 if [ "${1:-}" = --save-virtualbox ] || [ "${1:-}" = --virtualbox-only ]; then
@@ -81,16 +81,10 @@ if [ "${1:-}" = --save-virtualbox ] || [ "${1:-}" = --virtualbox-only ]; then
    fi
    if [ -s "$LAYOUT" ]; then
       restore_layout
-      exit 0
+   else
+      fbvboxpointer
    fi
-else
-   if [ "$VIRTUALIZATION" = oracle ] && [ "${DESKTOP_SESSION:-}" = slax ]; then exit 0; fi
-   if ! printf '%s\n' "$VIRTUALIZATION" | grep -Exq 'oracle|vmware|qemu|kvm'; then exit 0; fi
+   # LightDM shares this X server with the desktop session.
+   flock -w 3 -o "$LAYOUT.resize-lock" /usr/libexec/slax-vbox-resize </dev/null >/dev/null 2>&1 &
+   exit 0
 fi
-
-OUTPUT=$(xrandr --query | awk '$2 == "connected" { print $1; exit }')
-if [ -z "$OUTPUT" ]; then exit 0; fi
-for MODE in 1440x900 1280x800; do
-   if xrandr --output "$OUTPUT" --mode "$MODE"; then fbvboxpointer; fi
-done
-exit 0

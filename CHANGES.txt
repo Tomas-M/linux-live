@@ -42,7 +42,6 @@ Slax
   controls.
 - Use Pango in the packaged launcher and translate its categories, search
   controls, session actions and keyboard hints.
-- Apply the VirtualBox startup display mode before showing the sign-in screen.
 - Shorten localized application names to fit the launcher tiles.
 - Fix opening saved-state files when the module directory contains stray entries.
 - Name the CJK input method slax-cjk.
@@ -101,3 +100,5 @@ Slax
 - Initialize the X11 panel and Slax Status bubble before they appear to prevent
   stale pixels on their first frame.
 - Stop the desktop session's Linux Assistant when signing out.
+- Start the VirtualBox X11 resize client before sign-in and keep it active
+  for the desktop.

@@ -173,6 +173,7 @@ NETWORK, AUDIO AND KEYBOARD
   alternate; shortcuts then toggle English and that alternate. A new menu selection
   replaces it. The active layout and alternate are restored on login in a persistent
   profile.
+- In VirtualBox, automatic resizing works from the graphical sign-in screen.
 - VirtualBox, VMware and QEMU/KVM with SPICE have clipboard/resize integration;
   enable corresponding host integration. Host shares: VirtualBox /media/sf_*,
   VMware /mnt/hgfs.

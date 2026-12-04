@@ -385,21 +385,23 @@ reporting progress.
   Build its package through `build-guest-tools`, with the VirtualBox download
   pinned and verified through `guest-tools.versions`. Do not create a separate module.
   Start desktop agents from Fluxbox startup only on their matching hypervisor;
-  Slax does not install a general XDG autostart runner. VBoxService also launches
-  VBoxDRMClient; do not start a second DRM daemon. Its service explicitly loads
+  Slax does not install a general XDG autostart runner. Run the VirtualBox
+  X11 resize client during LightDM display setup, before sign-in, and keep it
+  for that X server. Console-started desktops launch it through Fluxbox.
+  Retry failed exits while the display owner is alive.
+  Leave VBoxDRMClient out of the package so VBoxService cannot claim resize
+  events through the affected DRM path. The system service explicitly loads
   `vboxguest`: waiting for systemd-modules-load alone does not cover udev's
   asynchronous coldplug. VirtualBox automounts host shares under `/media/sf_*`;
   VMware exposes its shares under `/mnt/hgfs`.
   Host clipboard and folder sharing still require the host owner's settings.
-  Apply VirtualBox's initial 1440x900 then 1280x800 resolution switch in
-  LightDM's display setup before the first greeter appears. Save each display's
-  active RandR layout in the LightDM session cleanup hook and pass its preferred
+  Let Xorg select the initial mode and let the guest tools apply host requests.
+  Save each VirtualBox display's active RandR layout in the LightDM session
+  cleanup hook and pass its preferred
   modes and positions to the next Xorg before it starts. Restore any remaining
   RandR settings in display setup. Preserve disabled outputs and let the driver
-  handle hardware changes. The same
-  `slax-display-setup` helper serves console-started desktops and VMware at
-  Fluxbox startup. Use direct, per-output `xrandr` commands followed by
-  `fbvboxpointer`. Desktop Preferences owns manual resolution selection.
+  handle hardware changes. Use direct, per-output `xrandr` commands followed
+  by `fbvboxpointer`. Desktop Preferences owns manual resolution selection.
   Guest tools still handle later host resize requests.
   The small X11 resize listener synchronizes the guest pointer after automatic
   screen changes without polling. PCManFM resizes its desktop and wallpaper.
@@ -411,8 +413,7 @@ reporting progress.
   Keep `SPICE_VDAGENTD_EXTRA_ARGS="-X"` for Slax's single graphical desktop.
   In SPICE sessions, `slax-guest-resize --follow-preferred` follows RandR output
   changes: Virtio publishes host resize requests as new preferred modes. Apply
-  only changed preferences so manual mode selection remains possible, and skip
-  the startup script's fixed resolution switch when the SPICE channel is present.
+  only changed preferences so manual mode selection remains possible.
   Shared folders use the existing virtiofs or 9p kernel drivers and `mount`;
   do not pull in SPICE WebDAV/GVfs or the unrelated QEMU management agent.
 

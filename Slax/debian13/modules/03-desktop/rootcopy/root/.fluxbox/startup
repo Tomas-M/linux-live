@@ -61,9 +61,6 @@ fi
 # Start desktop integration only on its matching hypervisor.
 slax-guest-desktop &
 
-# Apply any startup modes still needed by this session.
-/usr/libexec/slax-display-setup
-
 # Restart failed desktop components while preserving clean exits and the X session lifetime.
 supervise_desktop()
 {

@@ -1,0 +1,9 @@
+#!/bin/sh
+
+# Retry a failed RandR update only while the display owner is still alive.
+while true; do
+   if [ -n "${SLAX_DESKTOP_PID:-}" ] && ! kill -0 "$SLAX_DESKTOP_PID" 2>/dev/null; then exit 0; fi
+   if ! xdpyinfo >/dev/null 2>&1; then exit 0; fi
+   if VBoxClient --vmsvga --foreground --session-type x11; then exit 0; fi
+   sleep 1
+done
