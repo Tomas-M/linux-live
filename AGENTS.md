@@ -1956,7 +1956,9 @@ must follow the general Slax repair rules above.
   launches the unprivileged Slax greeter. It starts Fluxbox through Debian's
   Xsession only after PAM authenticates the selected Linux account. The two
   shortcut cards submit the factory passwords through PAM. If rejected, open
-  the ordinary sign-in form with the selected username. Keep text boots on getty.
+  the ordinary sign-in form with the selected username and an empty feedback row.
+  Show shortcut sign-in progress in place of the other-account link. Keep text
+  boots on getty.
   The greeter uses the bundled DejaVu Sans, Garuda and Micro Hei families and
   the exact same wallpaper file PCManFM uses. Follow the language picker,
   account chooser and credentials form in `VM/mockups/slax-login.html`.

@@ -325,19 +325,23 @@ static void login(Scene *s, cairo_t *cr, gint64 now, Rect clip)
       focus(s,cr,back,7);
    }
    if (s->fading_panel) cairo_push_group(cr);
+   Rect feedback=s->feedback;
    if (s->page==CREDENTIALS) form(s,cr);
    else {
       for (int i=ROOT; i<=GUEST; i++)
          if (intersects(clip,s->buttons[i].box,pad)) account(s,cr,i,now);
       Control other=s->buttons[OTHER];
-      if (intersects(clip,other.box,pad)) {
+      if (!gtk_widget_get_visible(other.widget)) {
+         feedback.y=other.box.y;
+         feedback.h=other.box.h;
+      } else if (intersects(clip,other.box,pad)) {
          gboolean hover=hot(other) || s->activating==OTHER;
          line(s,cr,copy(s,OTHER_ACCOUNT),language_at(s,s->language)->tag,other.box,14,FALSE,0,hover ? PRIMARY : INK,TRUE,hover);
          focus(s,cr,other,4);
       }
    }
-   if (s->status && intersects(clip,s->feedback,2))
-      line(s,cr,s->status,NULL,s->feedback,13,FALSE,0,s->error ? 0xffc7b5ff : MUTED,TRUE,FALSE);
+   if (s->status && intersects(clip,feedback,2))
+      line(s,cr,s->status,NULL,feedback,13,FALSE,0,s->error ? 0xffc7b5ff : MUTED,TRUE,FALSE);
    if (s->fading_panel) {
       cairo_pop_group_to_source(cr);
       cairo_paint_with_alpha(cr,s->opacity);

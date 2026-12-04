@@ -102,3 +102,5 @@ Slax
 - Stop the desktop session's Linux Assistant when signing out.
 - Start the VirtualBox X11 resize client before sign-in and keep it active
   for the desktop.
+- Show shortcut sign-in progress in place of the other-account link and leave
+  the password form's feedback area empty until there is progress or an error.

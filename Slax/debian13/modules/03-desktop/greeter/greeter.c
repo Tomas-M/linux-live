@@ -31,7 +31,7 @@ static struct {
    enum Page next;
    unsigned language;
    int focus;
-   const char *username, *message;
+   const char *username;
    gboolean swapped;
 } transition;
 
@@ -43,10 +43,12 @@ static const char *const default_passwords[]={"toor","guest"};
 static void update_controls(void)
 {
    gboolean ready=attempt==IDLE && !transition.start;
+   /* Keep sign-in progress in place during the transition to the password form. */
+   gboolean progress=!ready && scene.status && !scene.error;
    for (int i=ROOT; i<=BACK; i++) {
       GtkWidget *widget=scene.buttons[i].widget;
       gboolean visible=scene.page==ACCOUNTS ? i<USERNAME || i==BACK : scene.page==CREDENTIALS && i>=USERNAME;
-      gtk_widget_set_visible(widget,visible);
+      gtk_widget_set_visible(widget,visible && !(i==OTHER && progress));
       gtk_widget_set_sensitive(widget,ready);
    }
    for (unsigned i=0; i<scene.languages->len; i++) {
@@ -62,7 +64,7 @@ static void update_controls(void)
    gtk_widget_queue_draw(scene.canvas);
 }
 
-/* Display short sign-in or power feedback in the account panel's reserved margin. */
+/* Update sign-in or power feedback and the controls around it. */
 static void feedback(const char *text, gboolean error)
 {
    scene.status=text;
@@ -127,7 +129,7 @@ static void swap_page(void)
    atk_object_set_description(gtk_widget_get_accessible(scene.buttons[GUEST].widget),copy(&scene,GUEST_DESCRIPTION));
    atk_object_set_name(gtk_widget_get_accessible(scene.canvas),copy(&scene,scene.page==LANGUAGES ? PICKER : TITLE));
    arrange_scene(&scene);
-   feedback(transition.message,transition.message!=NULL);
+   feedback(NULL,FALSE);
 }
 
 /* Finish the transition before handing keyboard focus to the next view. */
@@ -344,14 +346,13 @@ static gboolean picker_key(GtkEventControllerKey *controller, guint key, guint c
 
 /* Fade the whole foreground across the language boundary and just the form otherwise. */
 static void change_page(enum Page page, unsigned language, int trigger, int focus,
-                        const char *username, const char *message)
+                        const char *username)
 {
    if (transition.start) return;
    transition.next=page;
    transition.language=language;
    transition.focus=focus;
    transition.username=username;
-   transition.message=message;
    transition.swapped=FALSE;
    scene.activating=trigger;
    if (!scene.motion) {
@@ -379,7 +380,7 @@ static void select_language(unsigned index)
       }
    }
    scene.status=NULL;
-   change_page(ACCOUNTS,index,CONTROL_COUNT+index,-1,NULL,NULL);
+   change_page(ACCOUNTS,index,CONTROL_COUNT+index,-1,NULL);
 }
 
 /* Reject an incomplete exchange even if a PAM module reports success without a password. */
@@ -421,7 +422,7 @@ static void authentication_complete(LightDMGreeter *greeter, gpointer data)
       return;
    }
    if (shortcut>=0) {
-      change_page(CREDENTIALS,scene.language,-1,PASSWORD,accounts[shortcut],"Sign in with your password.");
+      change_page(CREDENTIALS,scene.language,-1,PASSWORD,accounts[shortcut]);
    } else {
       show_password(FALSE);
       feedback("Sign-in failed. Check your username and password.",TRUE);
@@ -523,10 +524,10 @@ static void activate(GtkWidget *widget, gpointer data)
    }
    switch (action) {
       case ROOT: case GUEST: authenticate(action); break;
-      case OTHER: change_page(CREDENTIALS,scene.language,OTHER,USERNAME,NULL,NULL); break;
+      case OTHER: change_page(CREDENTIALS,scene.language,OTHER,USERNAME,NULL); break;
       case BACK:
-         if (scene.page==CREDENTIALS) change_page(ACCOUNTS,scene.language,BACK,OTHER,NULL,NULL);
-         else change_page(LANGUAGES,scene.english,BACK,-1,NULL,NULL);
+         if (scene.page==CREDENTIALS) change_page(ACCOUNTS,scene.language,BACK,OTHER,NULL);
+         else change_page(LANGUAGES,scene.english,BACK,-1,NULL);
          break;
       case SIGN_IN: authenticate(-1); break;
       case EYE: {
@@ -536,7 +537,7 @@ static void activate(GtkWidget *widget, gpointer data)
          break;
       }
       case KEYBOARD:
-         if (scene.page!=LANGUAGES) change_page(LANGUAGES,scene.english,KEYBOARD,-1,NULL,NULL);
+         if (scene.page!=LANGUAGES) change_page(LANGUAGES,scene.english,KEYBOARD,-1,NULL);
          break;
       case POWER: show_power(!scene.power); break;
       case RESTART: case SHUT_DOWN: power_action(action==RESTART); break;
