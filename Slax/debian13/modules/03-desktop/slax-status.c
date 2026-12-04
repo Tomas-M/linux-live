@@ -720,7 +720,8 @@ static void make_popups(void)
     popup_repair=button(_("Check and repair…"),NULL,"repair");pack(popup_recovery,popup_repair,FALSE);pack(popup.body,popup_recovery,FALSE);
     pack(popup.body,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
     GtkWidget *capacity=box(GTK_ORIENTATION_HORIZONTAL,8);gtk_widget_set_halign(capacity,GTK_ALIGN_END);
-    GtkWidget *available_label=label("available",NULL);gtk_widget_set_valign(available_label,GTK_ALIGN_END);gtk_widget_set_margin_bottom(available_label,4);pack(capacity,available_label,FALSE);
+    /* TRANSLATORS: Label before the amount of available RAM or disk space. */
+    GtkWidget *available_label=label(_("available"),NULL);gtk_widget_set_valign(available_label,GTK_ALIGN_END);gtk_widget_set_margin_bottom(available_label,4);pack(capacity,available_label,FALSE);
     popup_space=label(_("Loading…"),"metric");pack(capacity,popup_space,FALSE);
     GtkWidget *storage=box(GTK_ORIENTATION_VERTICAL,8);pack(storage,capacity,FALSE);
     popup_meter=gtk_progress_bar_new();gtk_widget_set_tooltip_text(popup_meter,_("Space used"));pack(storage,popup_meter,FALSE);pack(popup.body,storage,FALSE);

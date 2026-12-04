@@ -90,6 +90,11 @@ msgstr "Breytingar á"
 msgid "Check and repair…"
 msgstr "Athuga og gera við…"
 
+#. TRANSLATORS: Label before the amount of available RAM or disk space.
+#: slax-status.c:724
+msgid "available"
+msgstr "tiltækt"
+
 #: slax-status.c:726
 msgid "Space used"
 msgstr "Notað pláss"

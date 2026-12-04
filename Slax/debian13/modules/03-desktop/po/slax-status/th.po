@@ -90,6 +90,11 @@ msgstr "ที่เก็บการเปลี่ยนแปลง"
 msgid "Check and repair…"
 msgstr "ตรวจสอบและซ่อมแซม…"
 
+#. TRANSLATORS: Label before the amount of available RAM or disk space.
+#: slax-status.c:724
+msgid "available"
+msgstr "เหลือ"
+
 #: slax-status.c:726
 msgid "Space used"
 msgstr "พื้นที่ที่ใช้"
