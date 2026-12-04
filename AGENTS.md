@@ -400,8 +400,10 @@ reporting progress.
   cleanup hook and pass its preferred
   modes and positions to the next Xorg before it starts. Restore any remaining
   RandR settings in display setup. Preserve disabled outputs and let the driver
-  handle hardware changes. Use direct, per-output `xrandr` commands followed
-  by `fbvboxpointer`. Desktop Preferences owns manual resolution selection.
+  handle hardware changes. Use direct, per-output `xrandr` commands for layout
+  restoration. Run `fbvboxpointer` for every new VirtualBox X server after any
+  restoration, including when its layout already matches. Desktop Preferences
+  owns manual resolution selection.
   Guest tools still handle later host resize requests.
   The small X11 resize listener synchronizes the guest pointer after automatic
   screen changes without polling. PCManFM resizes its desktop and wallpaper.

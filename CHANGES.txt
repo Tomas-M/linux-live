@@ -104,3 +104,5 @@ Slax
   for the desktop.
 - Show shortcut sign-in progress in place of the other-account link and leave
   the password form's feedback area empty until there is progress or an error.
+- Synchronize VirtualBox's pointer when returning to the sign-in screen even
+  when the new X server already has the saved monitor layout.

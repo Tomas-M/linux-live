@@ -47,7 +47,7 @@ restore_layout()
          if [ "$PRIMARY" = 1 ]; then set -- "$@" --primary; fi
       fi
    done < "$LAYOUT"
-   if [ "$ACTIVE" = 1 ] && xrandr "$@"; then fbvboxpointer; fi
+   if [ "$ACTIVE" = 1 ]; then xrandr "$@"; fi
 }
 
 # Save and restore layouts for VirtualBox displays managed by LightDM.
@@ -79,11 +79,9 @@ if [ "${1:-}" = --save-virtualbox ] || [ "${1:-}" = --virtualbox-only ]; then
       rm -f "$NEW"
       exit 0
    fi
-   if [ -s "$LAYOUT" ]; then
-      restore_layout
-   else
-      fbvboxpointer
-   fi
+   if [ -s "$LAYOUT" ]; then restore_layout; fi
+   # A fresh X server needs the current pointer even when its layout already matches.
+   fbvboxpointer
    # LightDM shares this X server with the desktop session.
    flock -w 3 -o "$LAYOUT.resize-lock" /usr/libexec/slax-vbox-resize </dev/null >/dev/null 2>&1 &
    exit 0
