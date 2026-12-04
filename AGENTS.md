@@ -896,7 +896,7 @@ must follow the general Slax repair rules above.
   entry available for icon lookup and MIME handling with `NoDisplay=true`; xlunch
   must respect that field.
 - Maintain xlunch changes in the sibling `../xlunch` repository. Slax downloads
-  the tagged upstream release (currently `v5.13.0`) and builds it with
+  the tagged upstream release (currently `v5.13.1`) and builds it with
   `make PANGO=1` for Fontconfig fallback and shaping. Upstream's default build
   uses Imlib2. Use upstream's XIM support for the session input method and
   its Xlib fallback. Keep the xlunch implementation in its upstream repository.
@@ -1058,6 +1058,8 @@ must follow the general Slax repair rules above.
 - xlunch keeps each fitted label and its measured width until the cell width
   changes. Repeated Imlib2 measurements shifted `Terminal` by one pixel on hover;
   partial redraws must preserve label geometry, including for the first entry.
+  In Focus, size each row from its tallest fitted label and align the icons
+  within that row. Use these row bounds for scrolling and click hit testing.
 - The Fluxbox patch shows themed resize cursors on all four borders and corners.
   Hover and dragging share border hit testing; restore the inherited cursor when
   leaving the frame, and do not advertise resizing on fixed-size or shaded windows.

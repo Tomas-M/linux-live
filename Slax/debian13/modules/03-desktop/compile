@@ -141,7 +141,7 @@ make -C "$PARTITION_MANAGER_BUILD/source" DESTDIR="$PACKAGE" install
 cc -Os -shared -fPIC -s -o "$OUTPUT/libslax-app-style.so" \
    "$CWD/gtk-app-style.c" $(pkg-config --cflags --libs gtk+-3.0)
 cd /tmp
-XLUNCH_VERSION=5.13.0
+XLUNCH_VERSION=5.13.1
 wget -O xlunch.tar.gz "https://github.com/Tomas-M/xlunch/archive/v$XLUNCH_VERSION.tar.gz"
 tar -xf xlunch.tar.gz
 cd "xlunch-$XLUNCH_VERSION"
