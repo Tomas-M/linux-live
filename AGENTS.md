@@ -612,8 +612,8 @@ must follow the general Slax repair rules above.
   binaries, permissions, mount.smb3 link and package hooks. Install it after
   discarding the compiler branch and hold it so upgrades cannot restore Python.
 - Maintain Partition Manager in the sibling `../partition-manager` repository
-  and publish it to `Tomas-M/partition-manager`. Slax downloads current HEAD
-  without version or hash pins, runs `make check` and builds it into
+  and publish it to `Tomas-M/partition-manager`. Slax downloads current HEAD,
+  runs `make check` and builds it into
   `slax-desktop-tools`. Use the package's localized desktop entry and
   `slax-partition-manager` icon. Keep short localized launcher names, full
   generic names and descriptions in the upstream desktop entry. Keep application
@@ -2209,8 +2209,6 @@ must follow the general Slax repair rules above.
   actions disabled from preparation through reboot; report cleanup and launch failures.
   Green action buttons retain a subtle gradient, bottom edge and shadow with
   pressed feedback in Slax Status and Partition Manager.
-  Apply `partition-manager-style.diff` when upstream lacks its changes so fresh
-  builds retain the approved button relief and operation-percentage spacing.
   Keep the saved-state manager's foreground styling when inactive. Clear GTK's
   backdrop state after its window-state handler and disable content transitions;
   draw keyboard focus from GTK's remembered target without changing real focus.
