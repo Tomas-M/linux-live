@@ -76,3 +76,4 @@ Slax
 - Use the panel launcher artwork for xlunch's close button during desktop startup.
 - Wrap application names below their icons to at most two lines using Unicode line breaks.
 - Fit each launcher row to its longest wrapped label and align its icons.
+- Shorten the language selection and sign-in titles.

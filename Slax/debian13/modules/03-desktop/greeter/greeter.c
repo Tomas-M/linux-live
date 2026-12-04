@@ -672,7 +672,7 @@ int main(int argc, char **argv)
 
    scene.window=gtk_window_new(GTK_WINDOW_TOPLEVEL);
    gtk_widget_set_name(scene.window,"slax-greeter");
-   gtk_window_set_title(GTK_WINDOW(scene.window),"Sign in to Slax");
+   gtk_window_set_title(GTK_WINDOW(scene.window),"Sign in");
    gtk_window_set_decorated(GTK_WINDOW(scene.window),FALSE);
    gtk_window_set_resizable(GTK_WINDOW(scene.window),TRUE);
    GtkWidget *overlay=gtk_overlay_new();
