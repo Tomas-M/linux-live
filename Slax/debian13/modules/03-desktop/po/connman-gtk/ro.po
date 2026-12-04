@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Configurare rețea"
+
+msgid "Settings"
+msgstr "Configurare"
+
+msgid "Wired"
+msgstr "Prin cablu"
+
+msgid "Wireless"
+msgstr "Fără fir"
+
+msgid "Cellular"
+msgstr "Rețea mobilă"
+
+msgid "Connected"
+msgstr "Conectat"
+
+msgid "Not connected"
+msgstr "Neconectat"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Disconnected"
+msgstr "Deconectat"
+
+msgid "Connecting"
+msgstr "Se conectează"
+
+msgid "Unknown"
+msgstr "Necunoscut"
+
+msgid "Network"
+msgstr "Rețea"
+
+msgid "Tethering"
+msgstr "Partajarea conexiunii"
+
+msgid "Security"
+msgstr "Securitate"
+
+msgid "_Settings"
+msgstr "_Configurare"
+
+msgid "_Connect"
+msgstr "_Conectează"
+
+msgid "Re_connect"
+msgstr "_Reconectează"
+
+msgid "Dis_connect"
+msgstr "_Deconectează"
+
+msgid "Enable _tethering"
+msgstr "Activează _partajarea"
+
+msgid "Disable _tethering"
+msgstr "Dezactivează _partajarea"
+
+msgid "_Apply"
+msgstr "_Aplică"
+
+msgid "_Cancel"
+msgstr "A_nulează"
+
+msgid "_OK"
+msgstr "_OK"
+
+msgid "_Forget"
+msgstr "_Uită"
+
+msgid "_Reset"
+msgstr "_Resetează"
+
+msgid "IPv4 address"
+msgstr "Adresă IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Poartă IPv4"
+
+msgid "IPv6 address"
+msgstr "Adresă IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Poartă IPv6"
+
+msgid "MAC address"
+msgstr "Adresă MAC"
+
+msgid "Address"
+msgstr "Adresă"
+
+msgid "Gateway"
+msgstr "Poartă"
+
+msgid "Netmask"
+msgstr "Mască de rețea"
+
+msgid "Prefix length"
+msgstr "Lungimea prefixului"
+
+msgid "Nameservers"
+msgstr "Servere DNS"
+
+msgid "Proxy method"
+msgstr "Metodă proxy"
+
+msgid "Authentication required"
+msgstr "Este necesară autentificarea"
+
+msgid "Passphrase"
+msgstr "Parolă"
+
+msgid "_Show passphrase"
+msgstr "_Arată parola"
+
+msgid "Automatic"
+msgstr "Automat"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "None"
+msgstr "Niciunul"
+
+msgid "Open app"
+msgstr "Deschide configurarea rețelei"
+
+msgid "Exit"
+msgstr "Ieșire"
+
+msgid "Autoconnect"
+msgstr "Conectare automată"
+
+msgid "Error"
+msgstr "Eroare"
+
+msgid "Operation failed"
+msgstr "Operația a eșuat"
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "State"
+msgstr "Stare"
+
+msgid "Interface"
+msgstr "Interfață"
+
+msgid "IP _details"
+msgstr "_Detalii IP"
+
+msgid "_Nameservers"
+msgstr "Servere _DNS"
+
+msgid "_Proxy"
+msgstr "_Proxy"
+
+msgid "Method"
+msgstr "Metodă"
+
+msgid "Enabled"
+msgstr "Activat"
+
+msgid "Disabled"
+msgstr "Dezactivat"
+
+msgid "Out of range"
+msgstr "În afara razei"

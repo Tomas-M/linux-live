@@ -92,3 +92,4 @@ Slax
   smoothly after the sign-in panel disappears.
 - Translate the available-space label in Slax Status.
 - Use a wider, shorter window for the Games chooser.
+- Localize the volume tray popup and the main Network Settings interface.

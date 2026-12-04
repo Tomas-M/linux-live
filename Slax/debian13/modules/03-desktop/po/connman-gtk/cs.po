@@ -1,0 +1,575 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Nastavení sítě"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Wired"
+msgstr "Kabelová síť"
+
+msgid "Wireless"
+msgstr "Wi-Fi"
+
+msgid "Cellular"
+msgstr "Mobilní síť"
+
+msgid "Connected"
+msgstr "Připojeno"
+
+msgid "Not connected"
+msgstr "Nepřipojeno"
+
+msgid "Online"
+msgstr "Přístup k internetu"
+
+msgid "Disconnected"
+msgstr "Odpojeno"
+
+msgid "Connecting"
+msgstr "Připojování"
+
+msgid "Unknown"
+msgstr "Neznámé"
+
+msgid "Network"
+msgstr "Síť"
+
+msgid "Tethering"
+msgstr "Sdílení připojení"
+
+msgid "Security"
+msgstr "Zabezpečení"
+
+msgid "_Settings"
+msgstr "Nas_tavení"
+
+msgid "_Connect"
+msgstr "_Připojit"
+
+msgid "Re_connect"
+msgstr "Připojit _znovu"
+
+msgid "Dis_connect"
+msgstr "_Odpojit"
+
+msgid "Enable _tethering"
+msgstr "_Sdílet připojení"
+
+msgid "Disable _tethering"
+msgstr "_Ukončit sdílení"
+
+msgid "_Apply"
+msgstr "_Použít"
+
+msgid "_Cancel"
+msgstr "_Zrušit"
+
+msgid "_OK"
+msgstr "_OK"
+
+msgid "_Forget"
+msgstr "_Zapomenout"
+
+msgid "_Reset"
+msgstr "_Obnovit"
+
+msgid "IPv4 address"
+msgstr "Adresa IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Brána IPv4"
+
+msgid "IPv6 address"
+msgstr "Adresa IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Brána IPv6"
+
+msgid "MAC address"
+msgstr "Adresa MAC"
+
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Gateway"
+msgstr "Brána"
+
+msgid "Netmask"
+msgstr "Maska sítě"
+
+msgid "Prefix length"
+msgstr "Délka předpony"
+
+msgid "Nameservers"
+msgstr "Servery DNS"
+
+msgid "Proxy method"
+msgstr "Nastavení proxy"
+
+msgid "Authentication required"
+msgstr "Je vyžadováno ověření"
+
+msgid "Passphrase"
+msgstr "Heslo"
+
+msgid "_Show passphrase"
+msgstr "_Zobrazit heslo"
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "Manual"
+msgstr "Ručně"
+
+msgid "None"
+msgstr "Žádné"
+
+msgid "Open app"
+msgstr "Otevřít nastavení sítě"
+
+msgid "Exit"
+msgstr "Ukončit"
+
+msgid "Autoconnect"
+msgstr "Připojovat automaticky"
+
+msgid "Error"
+msgstr "Chyba"
+
+msgid "Operation failed"
+msgstr "Operace se nezdařila"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "State"
+msgstr "Stav"
+
+msgid "Interface"
+msgstr "Rozhraní"
+
+msgid "IP _details"
+msgstr "Podrobnosti _IP"
+
+msgid "_Nameservers"
+msgstr "Servery _DNS"
+
+msgid "_Proxy"
+msgstr "Pro_xy"
+
+msgid "Method"
+msgstr "Metoda"
+
+msgid "Enabled"
+msgstr "Zapnuto"
+
+msgid "Disabled"
+msgstr "Vypnuto"
+
+msgid "Out of range"
+msgstr "Mimo dosah"
+
+msgid "Connman Settings"
+msgstr "Nastavení sítě"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;síť;nastavení;ethernet;kabel;wifi;wi-fi;bluetooth;vpn;sdílení;"
+
+msgid "Use fsid with openconnect"
+msgstr "Použít identifikátor souborového systému v OpenConnectu"
+
+msgid "Use status icon"
+msgstr "Zobrazovat ikonu v liště"
+
+msgid "Launch to tray by default"
+msgstr "Spouštět do lišty"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Ka_belová síť"
+
+msgid "_Wireless"
+msgstr "_Wi-Fi"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "_Mobilní síť"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "_Neznámé"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Připojení ke službě ConnMan se nezdařilo."
+
+msgid "Failed to connect to system DBus."
+msgstr "Připojení k systémové sběrnici D-Bus se nezdařilo."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Certifikát serveru VPN se nepodařilo ověřit. Důvod:"
+
+msgid "Continue connecting?"
+msgstr "Pokračovat v připojování?"
+
+msgid "Certificate failure"
+msgstr "Chyba certifikátu"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Zadejte přihlašovací údaje k AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "Připojení k VPN se nezdařilo."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Sítě zabezpečené pomocí IEEE 802.1X je třeba nastavit ručně."
+
+msgid "Failed to toggle connection state."
+msgstr "Stav připojení se nepodařilo změnit."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Skrytá síť s ověřováním 802.1X"
+
+msgid "Hidden WPA secured network"
+msgstr "Skrytá síť zabezpečená pomocí WPA"
+
+msgid "Hidden WPS secured network"
+msgstr "Skrytá síť s WPS"
+
+msgid "Hidden unsecured network"
+msgstr "Skrytá nezabezpečená síť"
+
+msgid "Direct"
+msgstr "Přímo"
+
+msgid "On"
+msgstr "Zapnuto"
+
+msgid "Off"
+msgstr "Vypnuto"
+
+msgid "_Info"
+msgstr "_Informace"
+
+msgid "IPv4 method"
+msgstr "Metoda IPv4"
+
+msgid "IPv6 method"
+msgstr "Metoda IPv6"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Soukromí"
+
+msgid "Preferred"
+msgstr "Upřednostnit"
+
+msgid "_Servers"
+msgstr "_Servery"
+
+msgid "Timeservers"
+msgstr "Časové servery"
+
+msgid "Domains"
+msgstr "Domény"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Servery"
+
+msgid "Excludes"
+msgstr "Výjimky"
+
+msgid "_Timeservers"
+msgstr "Ča_sové servery"
+
+msgid "Custom Timeservers"
+msgstr "Vlastní časové servery"
+
+msgid "_Domains"
+msgstr "_Domény"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Host"
+msgstr "Hostitel"
+
+msgid "Server fingerprint"
+msgstr "Otisk certifikátu serveru"
+
+msgid "Certificate Authority file"
+msgstr "Soubor certifikační autority"
+
+msgid "Client certificate file"
+msgstr "Soubor s certifikátem klienta"
+
+msgid "VPN host"
+msgstr "Server VPN"
+
+msgid "Client private key file"
+msgstr "Soubor se soukromým klíčem klienta"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maximální velikost paketu (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Typ certifikátu protistrany"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Authenticate using username/password"
+msgstr "Ověřovat uživatelským jménem a heslem"
+
+msgid "Private key password file"
+msgstr "Soubor s heslem k soukromému klíči"
+
+msgid "Do not cache password"
+msgstr "Neukládat heslo"
+
+msgid "Cipher"
+msgstr "Šifra"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Hašovací algoritmus pro ověřování paketů"
+
+msgid "Use fast LZO compression"
+msgstr "Použít rychlou kompresi LZO"
+
+msgid "External configuration file"
+msgstr "Externí konfigurační soubor"
+
+msgid "Group username"
+msgstr "Uživatelské jméno skupiny"
+
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+msgid "IKE Authentication mode"
+msgstr "Režim ověřování IKE"
+
+msgid "Diffie-Hellman group"
+msgstr "Skupina Diffie–Hellman"
+
+msgid "Domain"
+msgstr "Doména"
+
+msgid "Vendor"
+msgstr "Dodavatel"
+
+msgid "Local port"
+msgstr "Místní port"
+
+msgid "Cisco port"
+msgstr "Port Cisco"
+
+msgid "Application version"
+msgstr "Verze aplikace"
+
+msgid "NAT traversal method"
+msgstr "Metoda průchodu přes NAT"
+
+msgid "DPD idle timeout"
+msgstr "Časový limit nečinnosti DPD"
+
+msgid "Single DES encryption"
+msgstr "Šifrování jednoduchým DES"
+
+msgid "No encryption"
+msgstr "Bez šifrování"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maximální rychlost (bit/s)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Maximální rychlost odesílání (TX)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maximální rychlost příjmu (RX)"
+
+msgid "Use length bit"
+msgstr "Použít příznak délky"
+
+msgid "Use challenge authentication"
+msgstr "Použít ověřování výzvou"
+
+msgid "Default route"
+msgstr "Výchozí trasa"
+
+msgid "Use seq numbers"
+msgstr "Použít pořadová čísla"
+
+msgid "Window size"
+msgstr "Velikost okna"
+
+msgid "Use only one control channel"
+msgstr "Používat jediný řídicí kanál"
+
+msgid "Redial if disconnected"
+msgstr "Po odpojení se znovu připojit"
+
+msgid "Redial timeout"
+msgstr "Prodleva před dalším připojením"
+
+msgid "Maximum redial tries"
+msgstr "Nejvyšší počet pokusů o připojení"
+
+msgid "Require PAP"
+msgstr "Vyžadovat PAP"
+
+msgid "Require CHAP"
+msgstr "Vyžadovat CHAP"
+
+msgid "Require authentication"
+msgstr "Vyžadovat ověření"
+
+msgid "Accept only these peers"
+msgstr "Povolit pouze tyto protistrany"
+
+msgid "Authentication file location"
+msgstr "Cesta k ověřovacímu souboru"
+
+msgid "Listen address"
+msgstr "Adresa pro příjem připojení"
+
+msgid "Use IPSec SA"
+msgstr "Použít bezpečnostní asociaci IPsec"
+
+msgid "UDP Port"
+msgstr "Port UDP"
+
+msgid "Dead peer check count"
+msgstr "Počet pokusů o ověření dostupnosti protistrany"
+
+msgid "Dead peer check interval"
+msgstr "Interval ověřování dostupnosti protistrany"
+
+msgid "Debug level"
+msgstr "Úroveň ladění"
+
+msgid "Refuse EAP authentication"
+msgstr "Odmítnout ověřování EAP"
+
+msgid "Refuse PAP authentication"
+msgstr "Odmítnout ověřování PAP"
+
+msgid "Refuse CHAP authentication"
+msgstr "Odmítnout ověřování CHAP"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Odmítnout ověřování MSCHAP"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Odmítnout ověřování MSCHAPv2"
+
+msgid "Disable BSD compression"
+msgstr "Vypnout kompresi BSD"
+
+msgid "Disable DEFLATE compression"
+msgstr "Vypnout kompresi DEFLATE"
+
+msgid "Require the use of MPPE"
+msgstr "Vyžadovat MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Vyžadovat 40bitové MPPE"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Vyžadovat 128bitové MPPE"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Povolit stavový režim MPPE"
+
+msgid "No Van Jacobson compression"
+msgstr "Bez komprese Van Jacobsona"
+
+msgid "_Clear settings"
+msgstr "Vy_mazat nastavení"
+
+msgid "Set all properties to defaults."
+msgstr "Obnovit výchozí hodnoty všech vlastností."
+
+msgid "Remove this service."
+msgstr "Odebrat tuto síť."
+
+msgid "IP version"
+msgstr "Verze IP"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Sdílení připojení přes Ethernet se nepodařilo zapnout."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Sdílení přes Ethernet je třeba povolit ručně v souboru /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Nečinné"
+
+msgid "Failure"
+msgstr "Selhání"
+
+msgid "Association"
+msgstr "Navazování spojení"
+
+msgid "Configuration"
+msgstr "Nastavování připojení"
+
+msgid "Ready"
+msgstr "Připraveno"
+
+msgid "PIN missing"
+msgstr "Chybí PIN"
+
+msgid "DHCP failed"
+msgstr "Nastavení přes DHCP se nezdařilo"
+
+msgid "Connecting failed"
+msgstr "Připojení se nezdařilo"
+
+msgid "Login failed"
+msgstr "Přihlášení se nezdařilo"
+
+msgid "Authentication failed"
+msgstr "Ověření se nezdařilo"
+
+msgid "Invalid key"
+msgstr "Neplatný klíč"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Nastavte název sítě (SSID) a heslo přístupového bodu"
+
+msgid "SSID"
+msgstr "SSID"

@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "ネットワーク設定"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Wired"
+msgstr "有線"
+
+msgid "Wireless"
+msgstr "無線"
+
+msgid "Cellular"
+msgstr "モバイル通信"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Not connected"
+msgstr "未接続"
+
+msgid "Online"
+msgstr "オンライン"
+
+msgid "Disconnected"
+msgstr "切断済み"
+
+msgid "Connecting"
+msgstr "接続中"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "Network"
+msgstr "ネットワーク"
+
+msgid "Tethering"
+msgstr "テザリング"
+
+msgid "Security"
+msgstr "セキュリティ"
+
+msgid "_Settings"
+msgstr "設定(_S)"
+
+msgid "_Connect"
+msgstr "接続(_C)"
+
+msgid "Re_connect"
+msgstr "再接続(_R)"
+
+msgid "Dis_connect"
+msgstr "切断(_D)"
+
+msgid "Enable _tethering"
+msgstr "テザリングを有効にする(_T)"
+
+msgid "Disable _tethering"
+msgstr "テザリングを無効にする(_T)"
+
+msgid "_Apply"
+msgstr "適用(_A)"
+
+msgid "_Cancel"
+msgstr "キャンセル(_C)"
+
+msgid "_OK"
+msgstr "OK(_O)"
+
+msgid "_Forget"
+msgstr "保存した接続を削除(_F)"
+
+msgid "_Reset"
+msgstr "リセット(_R)"
+
+msgid "IPv4 address"
+msgstr "IPv4 アドレス"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 ゲートウェイ"
+
+msgid "IPv6 address"
+msgstr "IPv6 アドレス"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 ゲートウェイ"
+
+msgid "MAC address"
+msgstr "MAC アドレス"
+
+msgid "Address"
+msgstr "アドレス"
+
+msgid "Gateway"
+msgstr "ゲートウェイ"
+
+msgid "Netmask"
+msgstr "ネットマスク"
+
+msgid "Prefix length"
+msgstr "プレフィックス長"
+
+msgid "Nameservers"
+msgstr "DNS サーバー"
+
+msgid "Proxy method"
+msgstr "プロキシ方式"
+
+msgid "Authentication required"
+msgstr "認証が必要です"
+
+msgid "Passphrase"
+msgstr "パスワード"
+
+msgid "_Show passphrase"
+msgstr "パスワードを表示(_S)"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Manual"
+msgstr "手動"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Open app"
+msgstr "ネットワーク設定を開く"
+
+msgid "Exit"
+msgstr "終了"
+
+msgid "Autoconnect"
+msgstr "自動接続"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Operation failed"
+msgstr "操作に失敗しました"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "State"
+msgstr "状態"
+
+msgid "Interface"
+msgstr "インターフェース"
+
+msgid "IP _details"
+msgstr "IP の詳細(_D)"
+
+msgid "_Nameservers"
+msgstr "DNS サーバー(_N)"
+
+msgid "_Proxy"
+msgstr "プロキシ(_P)"
+
+msgid "Method"
+msgstr "方式"
+
+msgid "Enabled"
+msgstr "有効"
+
+msgid "Disabled"
+msgstr "無効"
+
+msgid "Out of range"
+msgstr "圏外"

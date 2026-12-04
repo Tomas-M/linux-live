@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "網路設定"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Wired"
+msgstr "有線網路"
+
+msgid "Wireless"
+msgstr "無線網路"
+
+msgid "Cellular"
+msgstr "行動網路"
+
+msgid "Connected"
+msgstr "已連線"
+
+msgid "Not connected"
+msgstr "未連線"
+
+msgid "Online"
+msgstr "已連上網際網路"
+
+msgid "Disconnected"
+msgstr "已中斷連線"
+
+msgid "Connecting"
+msgstr "連線中"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "Network"
+msgstr "網路"
+
+msgid "Tethering"
+msgstr "網路共享"
+
+msgid "Security"
+msgstr "安全性"
+
+msgid "_Settings"
+msgstr "設定(_S)"
+
+msgid "_Connect"
+msgstr "連線(_C)"
+
+msgid "Re_connect"
+msgstr "重新連線(_R)"
+
+msgid "Dis_connect"
+msgstr "中斷連線(_D)"
+
+msgid "Enable _tethering"
+msgstr "開啟網路共享(_T)"
+
+msgid "Disable _tethering"
+msgstr "關閉網路共享(_T)"
+
+msgid "_Apply"
+msgstr "套用(_A)"
+
+msgid "_Cancel"
+msgstr "取消(_C)"
+
+msgid "_OK"
+msgstr "確定(_O)"
+
+msgid "_Forget"
+msgstr "忘記網路(_F)"
+
+msgid "_Reset"
+msgstr "重設(_R)"
+
+msgid "IPv4 address"
+msgstr "IPv4 位址"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 閘道"
+
+msgid "IPv6 address"
+msgstr "IPv6 位址"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 閘道"
+
+msgid "MAC address"
+msgstr "MAC 位址"
+
+msgid "Address"
+msgstr "位址"
+
+msgid "Gateway"
+msgstr "閘道"
+
+msgid "Netmask"
+msgstr "子網路遮罩"
+
+msgid "Prefix length"
+msgstr "前綴長度"
+
+msgid "Nameservers"
+msgstr "DNS 伺服器"
+
+msgid "Proxy method"
+msgstr "代理伺服器方式"
+
+msgid "Authentication required"
+msgstr "需要身分驗證"
+
+msgid "Passphrase"
+msgstr "密碼"
+
+msgid "_Show passphrase"
+msgstr "顯示密碼(_S)"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Manual"
+msgstr "手動"
+
+msgid "None"
+msgstr "無"
+
+msgid "Open app"
+msgstr "開啟網路設定"
+
+msgid "Exit"
+msgstr "結束"
+
+msgid "Autoconnect"
+msgstr "自動連線"
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Operation failed"
+msgstr "操作失敗"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "State"
+msgstr "狀態"
+
+msgid "Interface"
+msgstr "介面"
+
+msgid "IP _details"
+msgstr "IP 詳細資訊(_D)"
+
+msgid "_Nameservers"
+msgstr "DNS 伺服器(_N)"
+
+msgid "_Proxy"
+msgstr "代理伺服器(_P)"
+
+msgid "Method"
+msgstr "方式"
+
+msgid "Enabled"
+msgstr "已啟用"
+
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Out of range"
+msgstr "超出收訊範圍"

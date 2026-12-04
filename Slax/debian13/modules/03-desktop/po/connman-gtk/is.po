@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Netstillingar"
+
+msgid "Settings"
+msgstr "Stillingar"
+
+msgid "Wired"
+msgstr "Tengt með snúru"
+
+msgid "Wireless"
+msgstr "Þráðlaust"
+
+msgid "Cellular"
+msgstr "Farsímanet"
+
+msgid "Connected"
+msgstr "Tengt"
+
+msgid "Not connected"
+msgstr "Ótengt"
+
+msgid "Online"
+msgstr "Á netinu"
+
+msgid "Disconnected"
+msgstr "Aftengt"
+
+msgid "Connecting"
+msgstr "Tengist"
+
+msgid "Unknown"
+msgstr "Óþekkt"
+
+msgid "Network"
+msgstr "Net"
+
+msgid "Tethering"
+msgstr "Deiling tengingar"
+
+msgid "Security"
+msgstr "Öryggi"
+
+msgid "_Settings"
+msgstr "_Stillingar"
+
+msgid "_Connect"
+msgstr "_Tengja"
+
+msgid "Re_connect"
+msgstr "Tengja _aftur"
+
+msgid "Dis_connect"
+msgstr "_Aftengja"
+
+msgid "Enable _tethering"
+msgstr "_Deila tengingu"
+
+msgid "Disable _tethering"
+msgstr "_Hætta deilingu"
+
+msgid "_Apply"
+msgstr "_Virkja"
+
+msgid "_Cancel"
+msgstr "_Hætta við"
+
+msgid "_OK"
+msgstr "_Í lagi"
+
+msgid "_Forget"
+msgstr "_Gleyma"
+
+msgid "_Reset"
+msgstr "_Endurstilla"
+
+msgid "IPv4 address"
+msgstr "IPv4-vistfang"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-netgátt"
+
+msgid "IPv6 address"
+msgstr "IPv6-vistfang"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-netgátt"
+
+msgid "MAC address"
+msgstr "MAC-vistfang"
+
+msgid "Address"
+msgstr "Vistfang"
+
+msgid "Gateway"
+msgstr "Netgátt"
+
+msgid "Netmask"
+msgstr "Netmaska"
+
+msgid "Prefix length"
+msgstr "Lengd forskeytis"
+
+msgid "Nameservers"
+msgstr "DNS-þjónar"
+
+msgid "Proxy method"
+msgstr "Stilling milliþjóns"
+
+msgid "Authentication required"
+msgstr "Auðkenningar krafist"
+
+msgid "Passphrase"
+msgstr "Lykilorð"
+
+msgid "_Show passphrase"
+msgstr "_Sýna lykilorð"
+
+msgid "Automatic"
+msgstr "Sjálfvirkt"
+
+msgid "Manual"
+msgstr "Handvirkt"
+
+msgid "None"
+msgstr "Ekkert"
+
+msgid "Open app"
+msgstr "Opna netstillingar"
+
+msgid "Exit"
+msgstr "Hætta"
+
+msgid "Autoconnect"
+msgstr "Tengja sjálfkrafa"
+
+msgid "Error"
+msgstr "Villa"
+
+msgid "Operation failed"
+msgstr "Aðgerð mistókst"
+
+msgid "Name"
+msgstr "Heiti"
+
+msgid "State"
+msgstr "Staða"
+
+msgid "Interface"
+msgstr "Netviðmót"
+
+msgid "IP _details"
+msgstr "IP-_upplýsingar"
+
+msgid "_Nameservers"
+msgstr "_DNS-þjónar"
+
+msgid "_Proxy"
+msgstr "_Milliþjónn"
+
+msgid "Method"
+msgstr "Aðferð"
+
+msgid "Enabled"
+msgstr "Virkt"
+
+msgid "Disabled"
+msgstr "Óvirkt"
+
+msgid "Out of range"
+msgstr "Utan drægis"

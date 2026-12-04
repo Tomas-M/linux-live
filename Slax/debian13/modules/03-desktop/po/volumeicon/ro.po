@@ -1,0 +1,23 @@
+# Volume popup messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: volumeicon\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "Muted"
+msgstr "Sunet oprit"
+
+msgid "Mute"
+msgstr "Oprește sunetul"
+
+msgid "Unmute"
+msgstr "Pornește sunetul"
+
+msgid "No audio device"
+msgstr "Niciun dispozitiv audio"

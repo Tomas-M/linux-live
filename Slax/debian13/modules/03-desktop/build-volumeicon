@@ -11,5 +11,6 @@ apt-get source "volumeicon=$SOURCEVERSION"
 cd volumeicon-*/
 sed -i "1s/([^)]*)/($VERSION)/" debian/changelog
 patch -p1 < "$CWD/patches/volumeicon-bubble.diff"
+sh "$CWD/merge-ui-translations" "$CWD/po/volumeicon"
 dpkg-buildpackage -b -us -uc
 cp ../volumeicon-alsa_*.deb "$OUTPUT/"

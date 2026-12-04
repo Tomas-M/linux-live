@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Netwerkinstellingen"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Wired"
+msgstr "Bedraad"
+
+msgid "Wireless"
+msgstr "Draadloos"
+
+msgid "Cellular"
+msgstr "Mobiel netwerk"
+
+msgid "Connected"
+msgstr "Verbonden"
+
+msgid "Not connected"
+msgstr "Niet verbonden"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Disconnected"
+msgstr "Verbinding verbroken"
+
+msgid "Connecting"
+msgstr "Bezig met verbinden"
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgid "Network"
+msgstr "Netwerk"
+
+msgid "Tethering"
+msgstr "Verbinding delen"
+
+msgid "Security"
+msgstr "Beveiliging"
+
+msgid "_Settings"
+msgstr "_Instellingen"
+
+msgid "_Connect"
+msgstr "_Verbinden"
+
+msgid "Re_connect"
+msgstr "_Opnieuw verbinden"
+
+msgid "Dis_connect"
+msgstr "Verbinding ver_breken"
+
+msgid "Enable _tethering"
+msgstr "_Delen inschakelen"
+
+msgid "Disable _tethering"
+msgstr "_Delen uitschakelen"
+
+msgid "_Apply"
+msgstr "_Toepassen"
+
+msgid "_Cancel"
+msgstr "_Annuleren"
+
+msgid "_OK"
+msgstr "_OK"
+
+msgid "_Forget"
+msgstr "_Vergeten"
+
+msgid "_Reset"
+msgstr "_Herstellen"
+
+msgid "IPv4 address"
+msgstr "IPv4-adres"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-gateway"
+
+msgid "IPv6 address"
+msgstr "IPv6-adres"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-gateway"
+
+msgid "MAC address"
+msgstr "MAC-adres"
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Netmask"
+msgstr "Netmasker"
+
+msgid "Prefix length"
+msgstr "Prefixlengte"
+
+msgid "Nameservers"
+msgstr "DNS-servers"
+
+msgid "Proxy method"
+msgstr "Proxymethode"
+
+msgid "Authentication required"
+msgstr "Authenticatie vereist"
+
+msgid "Passphrase"
+msgstr "Wachtwoord"
+
+msgid "_Show passphrase"
+msgstr "_Wachtwoord tonen"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Manual"
+msgstr "Handmatig"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Open app"
+msgstr "Netwerkinstellingen openen"
+
+msgid "Exit"
+msgstr "Afsluiten"
+
+msgid "Autoconnect"
+msgstr "Automatisch verbinden"
+
+msgid "Error"
+msgstr "Fout"
+
+msgid "Operation failed"
+msgstr "Bewerking mislukt"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "State"
+msgstr "Status"
+
+msgid "Interface"
+msgstr "Interface"
+
+msgid "IP _details"
+msgstr "IP-_details"
+
+msgid "_Nameservers"
+msgstr "_DNS-servers"
+
+msgid "_Proxy"
+msgstr "_Proxy"
+
+msgid "Method"
+msgstr "Methode"
+
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+msgid "Out of range"
+msgstr "Buiten bereik"

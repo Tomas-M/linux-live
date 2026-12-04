@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Настройки сети"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Wired"
+msgstr "Проводная сеть"
+
+msgid "Wireless"
+msgstr "Беспроводная сеть"
+
+msgid "Cellular"
+msgstr "Мобильная сеть"
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Not connected"
+msgstr "Нет подключения"
+
+msgid "Online"
+msgstr "Есть доступ в интернет"
+
+msgid "Disconnected"
+msgstr "Связь разорвана"
+
+msgid "Connecting"
+msgstr "Подключение"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Network"
+msgstr "Сеть"
+
+msgid "Tethering"
+msgstr "Раздача интернета"
+
+msgid "Security"
+msgstr "Безопасность"
+
+msgid "_Settings"
+msgstr "_Настройки"
+
+msgid "_Connect"
+msgstr "_Подключить"
+
+msgid "Re_connect"
+msgstr "Подключить _снова"
+
+msgid "Dis_connect"
+msgstr "_Отключить"
+
+msgid "Enable _tethering"
+msgstr "_Включить раздачу"
+
+msgid "Disable _tethering"
+msgstr "_Выключить раздачу"
+
+msgid "_Apply"
+msgstr "П_рименить"
+
+msgid "_Cancel"
+msgstr "_Отмена"
+
+msgid "_OK"
+msgstr "_ОК"
+
+msgid "_Forget"
+msgstr "_Забыть"
+
+msgid "_Reset"
+msgstr "_Сбросить"
+
+msgid "IPv4 address"
+msgstr "Адрес IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Шлюз IPv4"
+
+msgid "IPv6 address"
+msgstr "Адрес IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Шлюз IPv6"
+
+msgid "MAC address"
+msgstr "MAC-адрес"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "Netmask"
+msgstr "Маска сети"
+
+msgid "Prefix length"
+msgstr "Длина префикса"
+
+msgid "Nameservers"
+msgstr "Серверы DNS"
+
+msgid "Proxy method"
+msgstr "Настройка прокси"
+
+msgid "Authentication required"
+msgstr "Требуется аутентификация"
+
+msgid "Passphrase"
+msgstr "Пароль"
+
+msgid "_Show passphrase"
+msgstr "П_оказать пароль"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "Manual"
+msgstr "Вручную"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Open app"
+msgstr "Открыть настройки сети"
+
+msgid "Exit"
+msgstr "Выход"
+
+msgid "Autoconnect"
+msgstr "Подключаться автоматически"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Operation failed"
+msgstr "Не удалось выполнить операцию"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "State"
+msgstr "Состояние"
+
+msgid "Interface"
+msgstr "Интерфейс"
+
+msgid "IP _details"
+msgstr "_Сведения об IP"
+
+msgid "_Nameservers"
+msgstr "Серверы _DNS"
+
+msgid "_Proxy"
+msgstr "Прокс_и"
+
+msgid "Method"
+msgstr "Метод"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Disabled"
+msgstr "Выключено"
+
+msgid "Out of range"
+msgstr "Вне зоны действия"

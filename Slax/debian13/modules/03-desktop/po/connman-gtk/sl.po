@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: sl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Omrežne nastavitve"
+
+msgid "Settings"
+msgstr "Nastavitve"
+
+msgid "Wired"
+msgstr "Žično omrežje"
+
+msgid "Wireless"
+msgstr "Brezžično omrežje"
+
+msgid "Cellular"
+msgstr "Mobilno omrežje"
+
+msgid "Connected"
+msgstr "Povezano"
+
+msgid "Not connected"
+msgstr "Brez povezave"
+
+msgid "Online"
+msgstr "Dostop do interneta"
+
+msgid "Disconnected"
+msgstr "Povezava prekinjena"
+
+msgid "Connecting"
+msgstr "Povezovanje"
+
+msgid "Unknown"
+msgstr "Neznano"
+
+msgid "Network"
+msgstr "Omrežje"
+
+msgid "Tethering"
+msgstr "Deljenje povezave"
+
+msgid "Security"
+msgstr "Varnost"
+
+msgid "_Settings"
+msgstr "_Nastavitve"
+
+msgid "_Connect"
+msgstr "_Poveži"
+
+msgid "Re_connect"
+msgstr "_Ponovno poveži"
+
+msgid "Dis_connect"
+msgstr "P_rekini povezavo"
+
+msgid "Enable _tethering"
+msgstr "_Omogoči deljenje"
+
+msgid "Disable _tethering"
+msgstr "_Onemogoči deljenje"
+
+msgid "_Apply"
+msgstr "_Uveljavi"
+
+msgid "_Cancel"
+msgstr "_Prekliči"
+
+msgid "_OK"
+msgstr "_V redu"
+
+msgid "_Forget"
+msgstr "_Pozabi"
+
+msgid "_Reset"
+msgstr "P_onastavi"
+
+msgid "IPv4 address"
+msgstr "Naslov IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Prehod IPv4"
+
+msgid "IPv6 address"
+msgstr "Naslov IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Prehod IPv6"
+
+msgid "MAC address"
+msgstr "Naslov MAC"
+
+msgid "Address"
+msgstr "Naslov"
+
+msgid "Gateway"
+msgstr "Prehod"
+
+msgid "Netmask"
+msgstr "Omrežna maska"
+
+msgid "Prefix length"
+msgstr "Dolžina predpone"
+
+msgid "Nameservers"
+msgstr "Strežniki DNS"
+
+msgid "Proxy method"
+msgstr "Način posrednika"
+
+msgid "Authentication required"
+msgstr "Zahtevano je preverjanje pristnosti"
+
+msgid "Passphrase"
+msgstr "Geslo"
+
+msgid "_Show passphrase"
+msgstr "_Pokaži geslo"
+
+msgid "Automatic"
+msgstr "Samodejno"
+
+msgid "Manual"
+msgstr "Ročno"
+
+msgid "None"
+msgstr "Brez"
+
+msgid "Open app"
+msgstr "Odpri omrežne nastavitve"
+
+msgid "Exit"
+msgstr "Končaj"
+
+msgid "Autoconnect"
+msgstr "Samodejno poveži"
+
+msgid "Error"
+msgstr "Napaka"
+
+msgid "Operation failed"
+msgstr "Dejanje ni uspelo"
+
+msgid "Name"
+msgstr "Ime"
+
+msgid "State"
+msgstr "Stanje"
+
+msgid "Interface"
+msgstr "Vmesnik"
+
+msgid "IP _details"
+msgstr "_Podrobnosti IP"
+
+msgid "_Nameservers"
+msgstr "Strežniki _DNS"
+
+msgid "_Proxy"
+msgstr "Posre_dnik"
+
+msgid "Method"
+msgstr "Način"
+
+msgid "Enabled"
+msgstr "Omogočeno"
+
+msgid "Disabled"
+msgstr "Onemogočeno"
+
+msgid "Out of range"
+msgstr "Zunaj dosega"

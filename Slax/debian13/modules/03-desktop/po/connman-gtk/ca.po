@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Configuració de xarxa"
+
+msgid "Settings"
+msgstr "Configuració"
+
+msgid "Wired"
+msgstr "Amb fil"
+
+msgid "Wireless"
+msgstr "Sense fil"
+
+msgid "Cellular"
+msgstr "Xarxa mòbil"
+
+msgid "Connected"
+msgstr "Connectat"
+
+msgid "Not connected"
+msgstr "No connectat"
+
+msgid "Online"
+msgstr "En línia"
+
+msgid "Disconnected"
+msgstr "Desconnectat"
+
+msgid "Connecting"
+msgstr "S’està connectant"
+
+msgid "Unknown"
+msgstr "Desconegut"
+
+msgid "Network"
+msgstr "Xarxa"
+
+msgid "Tethering"
+msgstr "Compartició de connexió"
+
+msgid "Security"
+msgstr "Seguretat"
+
+msgid "_Settings"
+msgstr "_Configuració"
+
+msgid "_Connect"
+msgstr "_Connecta"
+
+msgid "Re_connect"
+msgstr "_Torna a connectar"
+
+msgid "Dis_connect"
+msgstr "_Desconnecta"
+
+msgid "Enable _tethering"
+msgstr "Activa la _compartició"
+
+msgid "Disable _tethering"
+msgstr "Desactiva la _compartició"
+
+msgid "_Apply"
+msgstr "_Aplica"
+
+msgid "_Cancel"
+msgstr "_Cancel·la"
+
+msgid "_OK"
+msgstr "_D’acord"
+
+msgid "_Forget"
+msgstr "_Oblida"
+
+msgid "_Reset"
+msgstr "_Restableix"
+
+msgid "IPv4 address"
+msgstr "Adreça IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Passarel·la IPv4"
+
+msgid "IPv6 address"
+msgstr "Adreça IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Passarel·la IPv6"
+
+msgid "MAC address"
+msgstr "Adreça MAC"
+
+msgid "Address"
+msgstr "Adreça"
+
+msgid "Gateway"
+msgstr "Passarel·la"
+
+msgid "Netmask"
+msgstr "Màscara de xarxa"
+
+msgid "Prefix length"
+msgstr "Longitud del prefix"
+
+msgid "Nameservers"
+msgstr "Servidors DNS"
+
+msgid "Proxy method"
+msgstr "Mètode del servidor intermediari"
+
+msgid "Authentication required"
+msgstr "Cal autenticar-se"
+
+msgid "Passphrase"
+msgstr "Contrasenya"
+
+msgid "_Show passphrase"
+msgstr "_Mostra la contrasenya"
+
+msgid "Automatic"
+msgstr "Automàtic"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "None"
+msgstr "Cap"
+
+msgid "Open app"
+msgstr "Obre la configuració de xarxa"
+
+msgid "Exit"
+msgstr "Surt"
+
+msgid "Autoconnect"
+msgstr "Connecta automàticament"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Operation failed"
+msgstr "No s’ha pogut completar l’operació"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "State"
+msgstr "Estat"
+
+msgid "Interface"
+msgstr "Interfície"
+
+msgid "IP _details"
+msgstr "_Detalls d’IP"
+
+msgid "_Nameservers"
+msgstr "Servidors _DNS"
+
+msgid "_Proxy"
+msgstr "Servidor _intermediari"
+
+msgid "Method"
+msgstr "Mètode"
+
+msgid "Enabled"
+msgstr "Activat"
+
+msgid "Disabled"
+msgstr "Desactivat"
+
+msgid "Out of range"
+msgstr "Fora de l’abast"

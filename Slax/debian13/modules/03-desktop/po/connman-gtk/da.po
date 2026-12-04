@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Netværksindstillinger"
+
+msgid "Settings"
+msgstr "Indstillinger"
+
+msgid "Wired"
+msgstr "Kabelforbundet"
+
+msgid "Wireless"
+msgstr "Trådløst"
+
+msgid "Cellular"
+msgstr "Mobilnetværk"
+
+msgid "Connected"
+msgstr "Tilsluttet"
+
+msgid "Not connected"
+msgstr "Ikke tilsluttet"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Disconnected"
+msgstr "Frakoblet"
+
+msgid "Connecting"
+msgstr "Opretter forbindelse"
+
+msgid "Unknown"
+msgstr "Ukendt"
+
+msgid "Network"
+msgstr "Netværk"
+
+msgid "Tethering"
+msgstr "Forbindelsesdeling"
+
+msgid "Security"
+msgstr "Sikkerhed"
+
+msgid "_Settings"
+msgstr "_Indstillinger"
+
+msgid "_Connect"
+msgstr "_Tilslut"
+
+msgid "Re_connect"
+msgstr "Tilslut _igen"
+
+msgid "Dis_connect"
+msgstr "_Frakobl"
+
+msgid "Enable _tethering"
+msgstr "Slå _deling til"
+
+msgid "Disable _tethering"
+msgstr "Slå _deling fra"
+
+msgid "_Apply"
+msgstr "_Anvend"
+
+msgid "_Cancel"
+msgstr "_Annuller"
+
+msgid "_OK"
+msgstr "_OK"
+
+msgid "_Forget"
+msgstr "_Glem"
+
+msgid "_Reset"
+msgstr "_Nulstil"
+
+msgid "IPv4 address"
+msgstr "IPv4-adresse"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-gateway"
+
+msgid "IPv6 address"
+msgstr "IPv6-adresse"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-gateway"
+
+msgid "MAC address"
+msgstr "MAC-adresse"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Netmask"
+msgstr "Netmaske"
+
+msgid "Prefix length"
+msgstr "Præfikslængde"
+
+msgid "Nameservers"
+msgstr "DNS-servere"
+
+msgid "Proxy method"
+msgstr "Proxymetode"
+
+msgid "Authentication required"
+msgstr "Godkendelse påkrævet"
+
+msgid "Passphrase"
+msgstr "Adgangskode"
+
+msgid "_Show passphrase"
+msgstr "_Vis adgangskode"
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "Manual"
+msgstr "Manuel"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Open app"
+msgstr "Åbn netværksindstillinger"
+
+msgid "Exit"
+msgstr "Afslut"
+
+msgid "Autoconnect"
+msgstr "Tilslut automatisk"
+
+msgid "Error"
+msgstr "Fejl"
+
+msgid "Operation failed"
+msgstr "Handlingen mislykkedes"
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "State"
+msgstr "Tilstand"
+
+msgid "Interface"
+msgstr "Grænseflade"
+
+msgid "IP _details"
+msgstr "IP-_detaljer"
+
+msgid "_Nameservers"
+msgstr "_DNS-servere"
+
+msgid "_Proxy"
+msgstr "_Proxy"
+
+msgid "Method"
+msgstr "Metode"
+
+msgid "Enabled"
+msgstr "Aktiveret"
+
+msgid "Disabled"
+msgstr "Deaktiveret"
+
+msgid "Out of range"
+msgstr "Uden for rækkevidde"

@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "การตั้งค่าเครือข่าย"
+
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+msgid "Wired"
+msgstr "แบบใช้สาย"
+
+msgid "Wireless"
+msgstr "ไร้สาย"
+
+msgid "Cellular"
+msgstr "เครือข่ายมือถือ"
+
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+msgid "Not connected"
+msgstr "ยังไม่เชื่อมต่อ"
+
+msgid "Online"
+msgstr "ออนไลน์"
+
+msgid "Disconnected"
+msgstr "ตัดการเชื่อมต่อแล้ว"
+
+msgid "Connecting"
+msgstr "กำลังเชื่อมต่อ"
+
+msgid "Unknown"
+msgstr "ไม่ทราบ"
+
+msgid "Network"
+msgstr "เครือข่าย"
+
+msgid "Tethering"
+msgstr "การแชร์การเชื่อมต่อ"
+
+msgid "Security"
+msgstr "ความปลอดภัย"
+
+msgid "_Settings"
+msgstr "การตั้งค่า (_S)"
+
+msgid "_Connect"
+msgstr "เชื่อมต่อ (_C)"
+
+msgid "Re_connect"
+msgstr "เชื่อมต่อใหม่ (_R)"
+
+msgid "Dis_connect"
+msgstr "ตัดการเชื่อมต่อ (_D)"
+
+msgid "Enable _tethering"
+msgstr "เปิดการแชร์ (_T)"
+
+msgid "Disable _tethering"
+msgstr "ปิดการแชร์ (_T)"
+
+msgid "_Apply"
+msgstr "นำไปใช้ (_A)"
+
+msgid "_Cancel"
+msgstr "ยกเลิก (_C)"
+
+msgid "_OK"
+msgstr "ตกลง (_O)"
+
+msgid "_Forget"
+msgstr "ลืมเครือข่าย (_F)"
+
+msgid "_Reset"
+msgstr "คืนค่า (_R)"
+
+msgid "IPv4 address"
+msgstr "ที่อยู่ IPv4"
+
+msgid "IPv4 gateway"
+msgstr "เกตเวย์ IPv4"
+
+msgid "IPv6 address"
+msgstr "ที่อยู่ IPv6"
+
+msgid "IPv6 gateway"
+msgstr "เกตเวย์ IPv6"
+
+msgid "MAC address"
+msgstr "ที่อยู่ MAC"
+
+msgid "Address"
+msgstr "ที่อยู่"
+
+msgid "Gateway"
+msgstr "เกตเวย์"
+
+msgid "Netmask"
+msgstr "เน็ตมาสก์"
+
+msgid "Prefix length"
+msgstr "ความยาวคำนำหน้า"
+
+msgid "Nameservers"
+msgstr "เซิร์ฟเวอร์ DNS"
+
+msgid "Proxy method"
+msgstr "วิธีตั้งค่าพร็อกซี"
+
+msgid "Authentication required"
+msgstr "ต้องยืนยันตัวตน"
+
+msgid "Passphrase"
+msgstr "รหัสผ่าน"
+
+msgid "_Show passphrase"
+msgstr "แสดงรหัสผ่าน (_S)"
+
+msgid "Automatic"
+msgstr "อัตโนมัติ"
+
+msgid "Manual"
+msgstr "กำหนดเอง"
+
+msgid "None"
+msgstr "ไม่มี"
+
+msgid "Open app"
+msgstr "เปิดการตั้งค่าเครือข่าย"
+
+msgid "Exit"
+msgstr "ออก"
+
+msgid "Autoconnect"
+msgstr "เชื่อมต่ออัตโนมัติ"
+
+msgid "Error"
+msgstr "ข้อผิดพลาด"
+
+msgid "Operation failed"
+msgstr "ดำเนินการไม่สำเร็จ"
+
+msgid "Name"
+msgstr "ชื่อ"
+
+msgid "State"
+msgstr "สถานะ"
+
+msgid "Interface"
+msgstr "อินเทอร์เฟซ"
+
+msgid "IP _details"
+msgstr "รายละเอียด IP (_D)"
+
+msgid "_Nameservers"
+msgstr "เซิร์ฟเวอร์ DNS (_N)"
+
+msgid "_Proxy"
+msgstr "พร็อกซี (_P)"
+
+msgid "Method"
+msgstr "วิธีการ"
+
+msgid "Enabled"
+msgstr "เปิดใช้"
+
+msgid "Disabled"
+msgstr "ปิดใช้"
+
+msgid "Out of range"
+msgstr "อยู่นอกระยะสัญญาณ"

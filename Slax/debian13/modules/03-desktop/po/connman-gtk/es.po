@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Ajustes de red"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Wired"
+msgstr "Cableada"
+
+msgid "Wireless"
+msgstr "Inalámbrica"
+
+msgid "Cellular"
+msgstr "Red móvil"
+
+msgid "Connected"
+msgstr "Conectada"
+
+msgid "Not connected"
+msgstr "Sin conectar"
+
+msgid "Online"
+msgstr "En línea"
+
+msgid "Disconnected"
+msgstr "Desconectada"
+
+msgid "Connecting"
+msgstr "Conectando"
+
+msgid "Unknown"
+msgstr "Desconocida"
+
+msgid "Network"
+msgstr "Red"
+
+msgid "Tethering"
+msgstr "Conexión compartida"
+
+msgid "Security"
+msgstr "Seguridad"
+
+msgid "_Settings"
+msgstr "_Ajustes"
+
+msgid "_Connect"
+msgstr "_Conectar"
+
+msgid "Re_connect"
+msgstr "_Reconectar"
+
+msgid "Dis_connect"
+msgstr "_Desconectar"
+
+msgid "Enable _tethering"
+msgstr "Activar conexión _compartida"
+
+msgid "Disable _tethering"
+msgstr "Desactivar conexión _compartida"
+
+msgid "_Apply"
+msgstr "_Aplicar"
+
+msgid "_Cancel"
+msgstr "_Cancelar"
+
+msgid "_OK"
+msgstr "_Aceptar"
+
+msgid "_Forget"
+msgstr "_Olvidar"
+
+msgid "_Reset"
+msgstr "_Restablecer"
+
+msgid "IPv4 address"
+msgstr "Dirección IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Puerta de enlace IPv4"
+
+msgid "IPv6 address"
+msgstr "Dirección IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Puerta de enlace IPv6"
+
+msgid "MAC address"
+msgstr "Dirección MAC"
+
+msgid "Address"
+msgstr "Dirección"
+
+msgid "Gateway"
+msgstr "Puerta de enlace"
+
+msgid "Netmask"
+msgstr "Máscara de red"
+
+msgid "Prefix length"
+msgstr "Longitud del prefijo"
+
+msgid "Nameservers"
+msgstr "Servidores DNS"
+
+msgid "Proxy method"
+msgstr "Método del proxy"
+
+msgid "Authentication required"
+msgstr "Se requiere autenticación"
+
+msgid "Passphrase"
+msgstr "Contraseña"
+
+msgid "_Show passphrase"
+msgstr "_Mostrar contraseña"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "None"
+msgstr "Ninguno"
+
+msgid "Open app"
+msgstr "Abrir ajustes de red"
+
+msgid "Exit"
+msgstr "Salir"
+
+msgid "Autoconnect"
+msgstr "Conectar automáticamente"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Operation failed"
+msgstr "La operación ha fallado"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "State"
+msgstr "Estado"
+
+msgid "Interface"
+msgstr "Interfaz"
+
+msgid "IP _details"
+msgstr "_Detalles de IP"
+
+msgid "_Nameservers"
+msgstr "Servidores _DNS"
+
+msgid "_Proxy"
+msgstr "_Proxy"
+
+msgid "Method"
+msgstr "Método"
+
+msgid "Enabled"
+msgstr "Activado"
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+msgid "Out of range"
+msgstr "Fuera de alcance"

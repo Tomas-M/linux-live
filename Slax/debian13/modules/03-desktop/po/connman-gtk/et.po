@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Võrguseaded"
+
+msgid "Settings"
+msgstr "Seaded"
+
+msgid "Wired"
+msgstr "Juhtmega"
+
+msgid "Wireless"
+msgstr "Juhtmeta"
+
+msgid "Cellular"
+msgstr "Mobiilsidevõrk"
+
+msgid "Connected"
+msgstr "Ühendatud"
+
+msgid "Not connected"
+msgstr "Ühendamata"
+
+msgid "Online"
+msgstr "Võrgus"
+
+msgid "Disconnected"
+msgstr "Ühendus katkestatud"
+
+msgid "Connecting"
+msgstr "Ühendamine"
+
+msgid "Unknown"
+msgstr "Tundmatu"
+
+msgid "Network"
+msgstr "Võrk"
+
+msgid "Tethering"
+msgstr "Ühenduse jagamine"
+
+msgid "Security"
+msgstr "Turvalisus"
+
+msgid "_Settings"
+msgstr "_Seaded"
+
+msgid "_Connect"
+msgstr "_Ühenda"
+
+msgid "Re_connect"
+msgstr "Ühenda _uuesti"
+
+msgid "Dis_connect"
+msgstr "_Katkesta ühendus"
+
+msgid "Enable _tethering"
+msgstr "_Jaga ühendust"
+
+msgid "Disable _tethering"
+msgstr "_Lõpeta jagamine"
+
+msgid "_Apply"
+msgstr "_Rakenda"
+
+msgid "_Cancel"
+msgstr "_Loobu"
+
+msgid "_OK"
+msgstr "_Sobib"
+
+msgid "_Forget"
+msgstr "_Unusta"
+
+msgid "_Reset"
+msgstr "_Lähtesta"
+
+msgid "IPv4 address"
+msgstr "IPv4-aadress"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-lüüs"
+
+msgid "IPv6 address"
+msgstr "IPv6-aadress"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-lüüs"
+
+msgid "MAC address"
+msgstr "MAC-aadress"
+
+msgid "Address"
+msgstr "Aadress"
+
+msgid "Gateway"
+msgstr "Lüüs"
+
+msgid "Netmask"
+msgstr "Võrgumask"
+
+msgid "Prefix length"
+msgstr "Prefiksi pikkus"
+
+msgid "Nameservers"
+msgstr "DNS-serverid"
+
+msgid "Proxy method"
+msgstr "Puhverserveri meetod"
+
+msgid "Authentication required"
+msgstr "Autentimine on vajalik"
+
+msgid "Passphrase"
+msgstr "Parool"
+
+msgid "_Show passphrase"
+msgstr "_Näita parooli"
+
+msgid "Automatic"
+msgstr "Automaatne"
+
+msgid "Manual"
+msgstr "Käsitsi"
+
+msgid "None"
+msgstr "Puudub"
+
+msgid "Open app"
+msgstr "Ava võrguseaded"
+
+msgid "Exit"
+msgstr "Välju"
+
+msgid "Autoconnect"
+msgstr "Ühenda automaatselt"
+
+msgid "Error"
+msgstr "Viga"
+
+msgid "Operation failed"
+msgstr "Toiming nurjus"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "State"
+msgstr "Olek"
+
+msgid "Interface"
+msgstr "Liides"
+
+msgid "IP _details"
+msgstr "IP _üksikasjad"
+
+msgid "_Nameservers"
+msgstr "_DNS-serverid"
+
+msgid "_Proxy"
+msgstr "_Puhverserver"
+
+msgid "Method"
+msgstr "Meetod"
+
+msgid "Enabled"
+msgstr "Lubatud"
+
+msgid "Disabled"
+msgstr "Keelatud"
+
+msgid "Out of range"
+msgstr "Levialast väljas"

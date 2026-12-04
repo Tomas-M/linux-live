@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+# Give explicit Slax translations priority and keep upstream messages for the rest.
+for CATALOG in "$1"/*.po; do
+   TARGET=po/${CATALOG##*/}
+   if [ -f "$TARGET" ]; then
+      msgcat --use-first --no-wrap "$CATALOG" "$TARGET" -o "$TARGET.new"
+      mv "$TARGET.new" "$TARGET"
+   else
+      cp "$CATALOG" "$TARGET"
+   fi
+   msgfmt --check-format -o /dev/null "$TARGET"
+done
+
+# Activate added locales alongside the original package languages.
+{
+   cat po/LINGUAS
+   for CATALOG in "$1"/*.po; do basename "$CATALOG" .po; done
+} | awk '{ sub(/#.*/, ""); for (i=1; i<=NF; i++) if (!seen[$i]++) print $i }' > po/LINGUAS.new
+mv po/LINGUAS.new po/LINGUAS

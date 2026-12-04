@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: uk_UA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Налаштування мережі"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "Wired"
+msgstr "Дротова мережа"
+
+msgid "Wireless"
+msgstr "Бездротова мережа"
+
+msgid "Cellular"
+msgstr "Мобільна мережа"
+
+msgid "Connected"
+msgstr "Підключено"
+
+msgid "Not connected"
+msgstr "Не підключено"
+
+msgid "Online"
+msgstr "Є доступ до інтернету"
+
+msgid "Disconnected"
+msgstr "Від’єднано"
+
+msgid "Connecting"
+msgstr "Підключення"
+
+msgid "Unknown"
+msgstr "Невідомо"
+
+msgid "Network"
+msgstr "Мережа"
+
+msgid "Tethering"
+msgstr "Спільний доступ до інтернету"
+
+msgid "Security"
+msgstr "Безпека"
+
+msgid "_Settings"
+msgstr "_Налаштування"
+
+msgid "_Connect"
+msgstr "_Підключити"
+
+msgid "Re_connect"
+msgstr "Підключити _знову"
+
+msgid "Dis_connect"
+msgstr "_Від’єднати"
+
+msgid "Enable _tethering"
+msgstr "Увімкнути _спільний доступ"
+
+msgid "Disable _tethering"
+msgstr "Вимкнути _спільний доступ"
+
+msgid "_Apply"
+msgstr "_Застосувати"
+
+msgid "_Cancel"
+msgstr "_Скасувати"
+
+msgid "_OK"
+msgstr "_Гаразд"
+
+msgid "_Forget"
+msgstr "За_бути"
+
+msgid "_Reset"
+msgstr "С_кинути"
+
+msgid "IPv4 address"
+msgstr "Адреса IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Шлюз IPv4"
+
+msgid "IPv6 address"
+msgstr "Адреса IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Шлюз IPv6"
+
+msgid "MAC address"
+msgstr "MAC-адреса"
+
+msgid "Address"
+msgstr "Адреса"
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "Netmask"
+msgstr "Маска мережі"
+
+msgid "Prefix length"
+msgstr "Довжина префікса"
+
+msgid "Nameservers"
+msgstr "Сервери DNS"
+
+msgid "Proxy method"
+msgstr "Метод налаштування проксі"
+
+msgid "Authentication required"
+msgstr "Потрібна автентифікація"
+
+msgid "Passphrase"
+msgstr "Пароль"
+
+msgid "_Show passphrase"
+msgstr "По_казати пароль"
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "Manual"
+msgstr "Вручну"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Open app"
+msgstr "Відкрити налаштування мережі"
+
+msgid "Exit"
+msgstr "Вийти"
+
+msgid "Autoconnect"
+msgstr "Підключатися автоматично"
+
+msgid "Error"
+msgstr "Помилка"
+
+msgid "Operation failed"
+msgstr "Не вдалося виконати дію"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "State"
+msgstr "Стан"
+
+msgid "Interface"
+msgstr "Інтерфейс"
+
+msgid "IP _details"
+msgstr "_Відомості про IP"
+
+msgid "_Nameservers"
+msgstr "Сервери _DNS"
+
+msgid "_Proxy"
+msgstr "Про_ксі"
+
+msgid "Method"
+msgstr "Метод"
+
+msgid "Enabled"
+msgstr "Увімкнено"
+
+msgid "Disabled"
+msgstr "Вимкнено"
+
+msgid "Out of range"
+msgstr "Поза зоною дії"

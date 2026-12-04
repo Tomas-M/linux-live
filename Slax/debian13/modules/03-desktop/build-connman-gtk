@@ -14,5 +14,6 @@ sed -i "1s/([^)]*)/($VERSION)/" debian/changelog
 patch -p1 < "$CWD/patches/connman-gtk-activation.diff"
 # Use the settings gear shipped by current Adwaita instead of a removed emblem.
 patch -p1 < "$CWD/patches/connman-gtk-icons.diff"
+sh "$CWD/merge-ui-translations" "$CWD/po/connman-gtk"
 dpkg-buildpackage -b -us -uc
 cp ../connman-gtk_*.deb "$OUTPUT/"

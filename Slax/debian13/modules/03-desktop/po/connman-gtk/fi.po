@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Verkkoasetukset"
+
+msgid "Settings"
+msgstr "Asetukset"
+
+msgid "Wired"
+msgstr "Kiinteä"
+
+msgid "Wireless"
+msgstr "Langaton"
+
+msgid "Cellular"
+msgstr "Mobiiliverkko"
+
+msgid "Connected"
+msgstr "Yhdistetty"
+
+msgid "Not connected"
+msgstr "Ei yhdistetty"
+
+msgid "Online"
+msgstr "Verkossa"
+
+msgid "Disconnected"
+msgstr "Yhteys katkaistu"
+
+msgid "Connecting"
+msgstr "Yhdistetään"
+
+msgid "Unknown"
+msgstr "Tuntematon"
+
+msgid "Network"
+msgstr "Verkko"
+
+msgid "Tethering"
+msgstr "Yhteyden jako"
+
+msgid "Security"
+msgstr "Suojaus"
+
+msgid "_Settings"
+msgstr "_Asetukset"
+
+msgid "_Connect"
+msgstr "_Yhdistä"
+
+msgid "Re_connect"
+msgstr "Yhdistä _uudelleen"
+
+msgid "Dis_connect"
+msgstr "_Katkaise yhteys"
+
+msgid "Enable _tethering"
+msgstr "_Jaa yhteys"
+
+msgid "Disable _tethering"
+msgstr "_Lopeta jakaminen"
+
+msgid "_Apply"
+msgstr "_Käytä"
+
+msgid "_Cancel"
+msgstr "_Peruuta"
+
+msgid "_OK"
+msgstr "_OK"
+
+msgid "_Forget"
+msgstr "_Unohda"
+
+msgid "_Reset"
+msgstr "_Palauta"
+
+msgid "IPv4 address"
+msgstr "IPv4-osoite"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-yhdyskäytävä"
+
+msgid "IPv6 address"
+msgstr "IPv6-osoite"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-yhdyskäytävä"
+
+msgid "MAC address"
+msgstr "MAC-osoite"
+
+msgid "Address"
+msgstr "Osoite"
+
+msgid "Gateway"
+msgstr "Yhdyskäytävä"
+
+msgid "Netmask"
+msgstr "Verkkopeite"
+
+msgid "Prefix length"
+msgstr "Etuliitteen pituus"
+
+msgid "Nameservers"
+msgstr "Nimipalvelimet"
+
+msgid "Proxy method"
+msgstr "Välityspalvelimen menetelmä"
+
+msgid "Authentication required"
+msgstr "Tunnistautuminen vaaditaan"
+
+msgid "Passphrase"
+msgstr "Salasana"
+
+msgid "_Show passphrase"
+msgstr "_Näytä salasana"
+
+msgid "Automatic"
+msgstr "Automaattinen"
+
+msgid "Manual"
+msgstr "Manuaalinen"
+
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "Open app"
+msgstr "Avaa verkkoasetukset"
+
+msgid "Exit"
+msgstr "Lopeta"
+
+msgid "Autoconnect"
+msgstr "Yhdistä automaattisesti"
+
+msgid "Error"
+msgstr "Virhe"
+
+msgid "Operation failed"
+msgstr "Toiminto epäonnistui"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "State"
+msgstr "Tila"
+
+msgid "Interface"
+msgstr "Liitäntä"
+
+msgid "IP _details"
+msgstr "IP-_tiedot"
+
+msgid "_Nameservers"
+msgstr "_Nimipalvelimet"
+
+msgid "_Proxy"
+msgstr "_Välityspalvelin"
+
+msgid "Method"
+msgstr "Menetelmä"
+
+msgid "Enabled"
+msgstr "Käytössä"
+
+msgid "Disabled"
+msgstr "Pois käytöstä"
+
+msgid "Out of range"
+msgstr "Kantaman ulkopuolella"

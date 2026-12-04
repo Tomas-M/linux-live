@@ -111,8 +111,10 @@ reporting progress.
   from external tools retain their original text.
 - Rebuild `volumeicon-alsa` with `03-desktop/build-volumeicon` and
   `patches/volumeicon-bubble.diff`, preserving Debian's binary version and holding
-  the package. Left-click opens a GTK 3 bubble anchored to the tray, with a
-  horizontal volume slider, percentage and symbolic mute toggle. Match the keyboard
+  the package. Merge Slax's volume popup catalog entries into the upstream
+  gettext catalogs during the package build. Left-click opens a GTK 3 bubble
+  anchored to the tray, with a horizontal volume slider, percentage and symbolic
+  mute toggle. Match the keyboard
   bubble's continuous outline and use the `slax-volume-popup` role for Picom fades.
   Keep the popup open during adjustment; Escape, an outside click or another tray
   click dismisses it. Preserve scrolling, media keys and the right-click menu.
@@ -870,7 +872,8 @@ must follow the general Slax repair rules above.
   Fluxbox startup runs `connman-gtk --tray` after the panel appears, without
   opening Network Settings. The tray still opens the settings on demand.
   Rebuild ConnMan GTK with `build-connman-gtk` and hold its original Debian
-  package version. `connman-gtk-activation.diff` supplies the GTK application ID
+  package version. Merge the Slax Network Settings catalogs into its upstream
+  domain before compiling the package. `connman-gtk-activation.diff` supplies the GTK application ID
   `net.connman.gtk` and presents its window on activation. The menu launcher
   calls `connman-gtk` directly with native startup notification. Subsequent
   launches reopen the session's tray

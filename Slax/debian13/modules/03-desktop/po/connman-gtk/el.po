@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Ρυθμίσεις δικτύου"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Wired"
+msgstr "Ενσύρματο"
+
+msgid "Wireless"
+msgstr "Ασύρματο"
+
+msgid "Cellular"
+msgstr "Δίκτυο κινητής"
+
+msgid "Connected"
+msgstr "Συνδεδεμένο"
+
+msgid "Not connected"
+msgstr "Μη συνδεδεμένο"
+
+msgid "Online"
+msgstr "Σε σύνδεση"
+
+msgid "Disconnected"
+msgstr "Αποσυνδεδεμένο"
+
+msgid "Connecting"
+msgstr "Σύνδεση σε εξέλιξη"
+
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+msgid "Network"
+msgstr "Δίκτυο"
+
+msgid "Tethering"
+msgstr "Κοινή χρήση σύνδεσης"
+
+msgid "Security"
+msgstr "Ασφάλεια"
+
+msgid "_Settings"
+msgstr "_Ρυθμίσεις"
+
+msgid "_Connect"
+msgstr "_Σύνδεση"
+
+msgid "Re_connect"
+msgstr "_Επανασύνδεση"
+
+msgid "Dis_connect"
+msgstr "_Αποσύνδεση"
+
+msgid "Enable _tethering"
+msgstr "_Κοινή χρήση σύνδεσης"
+
+msgid "Disable _tethering"
+msgstr "_Διακοπή κοινής χρήσης"
+
+msgid "_Apply"
+msgstr "_Εφαρμογή"
+
+msgid "_Cancel"
+msgstr "_Ακύρωση"
+
+msgid "_OK"
+msgstr "_Εντάξει"
+
+msgid "_Forget"
+msgstr "_Διαγραφή δικτύου"
+
+msgid "_Reset"
+msgstr "_Επαναφορά"
+
+msgid "IPv4 address"
+msgstr "Διεύθυνση IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Πύλη IPv4"
+
+msgid "IPv6 address"
+msgstr "Διεύθυνση IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Πύλη IPv6"
+
+msgid "MAC address"
+msgstr "Διεύθυνση MAC"
+
+msgid "Address"
+msgstr "Διεύθυνση"
+
+msgid "Gateway"
+msgstr "Πύλη"
+
+msgid "Netmask"
+msgstr "Μάσκα δικτύου"
+
+msgid "Prefix length"
+msgstr "Μήκος προθέματος"
+
+msgid "Nameservers"
+msgstr "Διακομιστές DNS"
+
+msgid "Proxy method"
+msgstr "Μέθοδος διαμεσολάβησης"
+
+msgid "Authentication required"
+msgstr "Απαιτείται έλεγχος ταυτότητας"
+
+msgid "Passphrase"
+msgstr "Κωδικός πρόσβασης"
+
+msgid "_Show passphrase"
+msgstr "_Εμφάνιση κωδικού"
+
+msgid "Automatic"
+msgstr "Αυτόματα"
+
+msgid "Manual"
+msgstr "Χειροκίνητα"
+
+msgid "None"
+msgstr "Καμία"
+
+msgid "Open app"
+msgstr "Άνοιγμα ρυθμίσεων δικτύου"
+
+msgid "Exit"
+msgstr "Έξοδος"
+
+msgid "Autoconnect"
+msgstr "Αυτόματη σύνδεση"
+
+msgid "Error"
+msgstr "Σφάλμα"
+
+msgid "Operation failed"
+msgstr "Η ενέργεια απέτυχε"
+
+msgid "Name"
+msgstr "Όνομα"
+
+msgid "State"
+msgstr "Κατάσταση"
+
+msgid "Interface"
+msgstr "Διεπαφή"
+
+msgid "IP _details"
+msgstr "_Λεπτομέρειες IP"
+
+msgid "_Nameservers"
+msgstr "_Διακομιστές DNS"
+
+msgid "_Proxy"
+msgstr "Δια_μεσολαβητής"
+
+msgid "Method"
+msgstr "Μέθοδος"
+
+msgid "Enabled"
+msgstr "Ενεργό"
+
+msgid "Disabled"
+msgstr "Ανενεργό"
+
+msgid "Out of range"
+msgstr "Εκτός εμβέλειας"

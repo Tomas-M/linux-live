@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Nätverksinställningar"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Wired"
+msgstr "Trådbundet"
+
+msgid "Wireless"
+msgstr "Trådlöst"
+
+msgid "Cellular"
+msgstr "Mobilnät"
+
+msgid "Connected"
+msgstr "Ansluten"
+
+msgid "Not connected"
+msgstr "Inte ansluten"
+
+msgid "Online"
+msgstr "Ansluten till internet"
+
+msgid "Disconnected"
+msgstr "Frånkopplad"
+
+msgid "Connecting"
+msgstr "Ansluter"
+
+msgid "Unknown"
+msgstr "Okänt"
+
+msgid "Network"
+msgstr "Nätverk"
+
+msgid "Tethering"
+msgstr "Anslutningsdelning"
+
+msgid "Security"
+msgstr "Säkerhet"
+
+msgid "_Settings"
+msgstr "_Inställningar"
+
+msgid "_Connect"
+msgstr "_Anslut"
+
+msgid "Re_connect"
+msgstr "_Återanslut"
+
+msgid "Dis_connect"
+msgstr "_Koppla från"
+
+msgid "Enable _tethering"
+msgstr "Slå på _delning"
+
+msgid "Disable _tethering"
+msgstr "Slå av _delning"
+
+msgid "_Apply"
+msgstr "_Verkställ"
+
+msgid "_Cancel"
+msgstr "_Avbryt"
+
+msgid "_OK"
+msgstr "_OK"
+
+msgid "_Forget"
+msgstr "_Glöm"
+
+msgid "_Reset"
+msgstr "Å_terställ"
+
+msgid "IPv4 address"
+msgstr "IPv4-adress"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-gateway"
+
+msgid "IPv6 address"
+msgstr "IPv6-adress"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-gateway"
+
+msgid "MAC address"
+msgstr "MAC-adress"
+
+msgid "Address"
+msgstr "Adress"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Netmask"
+msgstr "Nätmask"
+
+msgid "Prefix length"
+msgstr "Prefixlängd"
+
+msgid "Nameservers"
+msgstr "DNS-servrar"
+
+msgid "Proxy method"
+msgstr "Proxymetod"
+
+msgid "Authentication required"
+msgstr "Autentisering krävs"
+
+msgid "Passphrase"
+msgstr "Lösenord"
+
+msgid "_Show passphrase"
+msgstr "_Visa lösenord"
+
+msgid "Automatic"
+msgstr "Automatiskt"
+
+msgid "Manual"
+msgstr "Manuellt"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Open app"
+msgstr "Öppna nätverksinställningar"
+
+msgid "Exit"
+msgstr "Avsluta"
+
+msgid "Autoconnect"
+msgstr "Anslut automatiskt"
+
+msgid "Error"
+msgstr "Fel"
+
+msgid "Operation failed"
+msgstr "Åtgärden misslyckades"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "State"
+msgstr "Status"
+
+msgid "Interface"
+msgstr "Gränssnitt"
+
+msgid "IP _details"
+msgstr "IP-_detaljer"
+
+msgid "_Nameservers"
+msgstr "_DNS-servrar"
+
+msgid "_Proxy"
+msgstr "_Proxy"
+
+msgid "Method"
+msgstr "Metod"
+
+msgid "Enabled"
+msgstr "Aktiverad"
+
+msgid "Disabled"
+msgstr "Inaktiverad"
+
+msgid "Out of range"
+msgstr "Utom räckhåll"

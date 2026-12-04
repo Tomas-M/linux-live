@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Nastavenia siete"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "Wired"
+msgstr "Káblová sieť"
+
+msgid "Wireless"
+msgstr "Wi-Fi"
+
+msgid "Cellular"
+msgstr "Mobilná sieť"
+
+msgid "Connected"
+msgstr "Pripojené"
+
+msgid "Not connected"
+msgstr "Nepripojené"
+
+msgid "Online"
+msgstr "Prístup na internet"
+
+msgid "Disconnected"
+msgstr "Odpojené"
+
+msgid "Connecting"
+msgstr "Pripája sa"
+
+msgid "Unknown"
+msgstr "Neznáme"
+
+msgid "Network"
+msgstr "Sieť"
+
+msgid "Tethering"
+msgstr "Zdieľanie pripojenia"
+
+msgid "Security"
+msgstr "Zabezpečenie"
+
+msgid "_Settings"
+msgstr "Nas_tavenia"
+
+msgid "_Connect"
+msgstr "_Pripojiť"
+
+msgid "Re_connect"
+msgstr "Pripojiť _znova"
+
+msgid "Dis_connect"
+msgstr "_Odpojiť"
+
+msgid "Enable _tethering"
+msgstr "_Zdieľať pripojenie"
+
+msgid "Disable _tethering"
+msgstr "_Ukončiť zdieľanie"
+
+msgid "_Apply"
+msgstr "Po_užiť"
+
+msgid "_Cancel"
+msgstr "Z_rušiť"
+
+msgid "_OK"
+msgstr "_OK"
+
+msgid "_Forget"
+msgstr "Za_budnúť"
+
+msgid "_Reset"
+msgstr "O_bnoviť"
+
+msgid "IPv4 address"
+msgstr "Adresa IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Brána IPv4"
+
+msgid "IPv6 address"
+msgstr "Adresa IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Brána IPv6"
+
+msgid "MAC address"
+msgstr "Adresa MAC"
+
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Gateway"
+msgstr "Brána"
+
+msgid "Netmask"
+msgstr "Maska siete"
+
+msgid "Prefix length"
+msgstr "Dĺžka predpony"
+
+msgid "Nameservers"
+msgstr "Servery DNS"
+
+msgid "Proxy method"
+msgstr "Nastavenie proxy"
+
+msgid "Authentication required"
+msgstr "Vyžaduje sa overenie"
+
+msgid "Passphrase"
+msgstr "Heslo"
+
+msgid "_Show passphrase"
+msgstr "_Zobraziť heslo"
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "Manual"
+msgstr "Ručne"
+
+msgid "None"
+msgstr "Žiadne"
+
+msgid "Open app"
+msgstr "Otvoriť nastavenia siete"
+
+msgid "Exit"
+msgstr "Ukončiť"
+
+msgid "Autoconnect"
+msgstr "Pripájať automaticky"
+
+msgid "Error"
+msgstr "Chyba"
+
+msgid "Operation failed"
+msgstr "Operácia zlyhala"
+
+msgid "Name"
+msgstr "Názov"
+
+msgid "State"
+msgstr "Stav"
+
+msgid "Interface"
+msgstr "Rozhranie"
+
+msgid "IP _details"
+msgstr "Podrobnosti _IP"
+
+msgid "_Nameservers"
+msgstr "Servery _DNS"
+
+msgid "_Proxy"
+msgstr "Pro_xy"
+
+msgid "Method"
+msgstr "Metóda"
+
+msgid "Enabled"
+msgstr "Zapnuté"
+
+msgid "Disabled"
+msgstr "Vypnuté"
+
+msgid "Out of range"
+msgstr "Mimo dosahu"

@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Tinklo nuostatos"
+
+msgid "Settings"
+msgstr "Nuostatos"
+
+msgid "Wired"
+msgstr "Laidinis"
+
+msgid "Wireless"
+msgstr "Belaidis"
+
+msgid "Cellular"
+msgstr "Mobilusis tinklas"
+
+msgid "Connected"
+msgstr "Prisijungta"
+
+msgid "Not connected"
+msgstr "Neprisijungta"
+
+msgid "Online"
+msgstr "Internetas pasiekiamas"
+
+msgid "Disconnected"
+msgstr "Atsijungta"
+
+msgid "Connecting"
+msgstr "Jungiamasi"
+
+msgid "Unknown"
+msgstr "Nežinoma"
+
+msgid "Network"
+msgstr "Tinklas"
+
+msgid "Tethering"
+msgstr "Ryšio bendrinimas"
+
+msgid "Security"
+msgstr "Saugumas"
+
+msgid "_Settings"
+msgstr "_Nuostatos"
+
+msgid "_Connect"
+msgstr "_Prisijungti"
+
+msgid "Re_connect"
+msgstr "Prisijungti iš _naujo"
+
+msgid "Dis_connect"
+msgstr "_Atsijungti"
+
+msgid "Enable _tethering"
+msgstr "_Bendrinti ryšį"
+
+msgid "Disable _tethering"
+msgstr "_Nebebendrinti ryšio"
+
+msgid "_Apply"
+msgstr "_Taikyti"
+
+msgid "_Cancel"
+msgstr "_Atšaukti"
+
+msgid "_OK"
+msgstr "_Gerai"
+
+msgid "_Forget"
+msgstr "_Pamiršti"
+
+msgid "_Reset"
+msgstr "Atkurti _numatytąsias"
+
+msgid "IPv4 address"
+msgstr "IPv4 adresas"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 tinklų sietuvas"
+
+msgid "IPv6 address"
+msgstr "IPv6 adresas"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 tinklų sietuvas"
+
+msgid "MAC address"
+msgstr "MAC adresas"
+
+msgid "Address"
+msgstr "Adresas"
+
+msgid "Gateway"
+msgstr "Tinklų sietuvas"
+
+msgid "Netmask"
+msgstr "Tinklo kaukė"
+
+msgid "Prefix length"
+msgstr "Priešdėlio ilgis"
+
+msgid "Nameservers"
+msgstr "DNS serveriai"
+
+msgid "Proxy method"
+msgstr "Įgaliotojo serverio metodas"
+
+msgid "Authentication required"
+msgstr "Reikia patvirtinti tapatybę"
+
+msgid "Passphrase"
+msgstr "Slaptažodis"
+
+msgid "_Show passphrase"
+msgstr "_Rodyti slaptažodį"
+
+msgid "Automatic"
+msgstr "Automatinis"
+
+msgid "Manual"
+msgstr "Rankinis"
+
+msgid "None"
+msgstr "Nėra"
+
+msgid "Open app"
+msgstr "Atverti tinklo nuostatas"
+
+msgid "Exit"
+msgstr "Išeiti"
+
+msgid "Autoconnect"
+msgstr "Prisijungti automatiškai"
+
+msgid "Error"
+msgstr "Klaida"
+
+msgid "Operation failed"
+msgstr "Veiksmas nepavyko"
+
+msgid "Name"
+msgstr "Pavadinimas"
+
+msgid "State"
+msgstr "Būsena"
+
+msgid "Interface"
+msgstr "Sąsaja"
+
+msgid "IP _details"
+msgstr "IP _išsami informacija"
+
+msgid "_Nameservers"
+msgstr "_DNS serveriai"
+
+msgid "_Proxy"
+msgstr "Į_galiotasis serveris"
+
+msgid "Method"
+msgstr "Metodas"
+
+msgid "Enabled"
+msgstr "Įjungta"
+
+msgid "Disabled"
+msgstr "Išjungta"
+
+msgid "Out of range"
+msgstr "Nepasiekiamas"

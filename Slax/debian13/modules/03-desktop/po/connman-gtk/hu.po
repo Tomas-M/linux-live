@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Hálózati beállítások"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Wired"
+msgstr "Vezetékes"
+
+msgid "Wireless"
+msgstr "Vezeték nélküli"
+
+msgid "Cellular"
+msgstr "Mobilhálózat"
+
+msgid "Connected"
+msgstr "Csatlakoztatva"
+
+msgid "Not connected"
+msgstr "Nincs kapcsolat"
+
+msgid "Online"
+msgstr "Elérhető az internet"
+
+msgid "Disconnected"
+msgstr "Kapcsolat bontva"
+
+msgid "Connecting"
+msgstr "Csatlakozás"
+
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+msgid "Network"
+msgstr "Hálózat"
+
+msgid "Tethering"
+msgstr "Kapcsolatmegosztás"
+
+msgid "Security"
+msgstr "Biztonság"
+
+msgid "_Settings"
+msgstr "_Beállítások"
+
+msgid "_Connect"
+msgstr "_Csatlakozás"
+
+msgid "Re_connect"
+msgstr "_Újracsatlakozás"
+
+msgid "Dis_connect"
+msgstr "_Kapcsolat bontása"
+
+msgid "Enable _tethering"
+msgstr "_Megosztás bekapcsolása"
+
+msgid "Disable _tethering"
+msgstr "_Megosztás kikapcsolása"
+
+msgid "_Apply"
+msgstr "_Alkalmaz"
+
+msgid "_Cancel"
+msgstr "_Mégse"
+
+msgid "_OK"
+msgstr "_OK"
+
+msgid "_Forget"
+msgstr "_Elfelejtés"
+
+msgid "_Reset"
+msgstr "_Visszaállítás"
+
+msgid "IPv4 address"
+msgstr "IPv4-cím"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-átjáró"
+
+msgid "IPv6 address"
+msgstr "IPv6-cím"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-átjáró"
+
+msgid "MAC address"
+msgstr "MAC-cím"
+
+msgid "Address"
+msgstr "Cím"
+
+msgid "Gateway"
+msgstr "Átjáró"
+
+msgid "Netmask"
+msgstr "Hálózati maszk"
+
+msgid "Prefix length"
+msgstr "Előtag hossza"
+
+msgid "Nameservers"
+msgstr "DNS-kiszolgálók"
+
+msgid "Proxy method"
+msgstr "Proxy módja"
+
+msgid "Authentication required"
+msgstr "Hitelesítés szükséges"
+
+msgid "Passphrase"
+msgstr "Jelszó"
+
+msgid "_Show passphrase"
+msgstr "Jelszó _megjelenítése"
+
+msgid "Automatic"
+msgstr "Automatikus"
+
+msgid "Manual"
+msgstr "Kézi"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "Open app"
+msgstr "Hálózati beállítások megnyitása"
+
+msgid "Exit"
+msgstr "Kilépés"
+
+msgid "Autoconnect"
+msgstr "Automatikus csatlakozás"
+
+msgid "Error"
+msgstr "Hiba"
+
+msgid "Operation failed"
+msgstr "A művelet meghiúsult"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "State"
+msgstr "Állapot"
+
+msgid "Interface"
+msgstr "Csatoló"
+
+msgid "IP _details"
+msgstr "IP-_részletek"
+
+msgid "_Nameservers"
+msgstr "_DNS-kiszolgálók"
+
+msgid "_Proxy"
+msgstr "_Proxy"
+
+msgid "Method"
+msgstr "Módszer"
+
+msgid "Enabled"
+msgstr "Engedélyezve"
+
+msgid "Disabled"
+msgstr "Letiltva"
+
+msgid "Out of range"
+msgstr "Hatótávon kívül"

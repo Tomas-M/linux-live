@@ -1,0 +1,179 @@
+# Network Settings messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Network Settings"
+msgstr "Ağ Ayarları"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Wired"
+msgstr "Kablolu"
+
+msgid "Wireless"
+msgstr "Kablosuz"
+
+msgid "Cellular"
+msgstr "Mobil ağ"
+
+msgid "Connected"
+msgstr "Bağlı"
+
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+msgid "Online"
+msgstr "Çevrimiçi"
+
+msgid "Disconnected"
+msgstr "Bağlantı kesildi"
+
+msgid "Connecting"
+msgstr "Bağlanıyor"
+
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+msgid "Network"
+msgstr "Ağ"
+
+msgid "Tethering"
+msgstr "Bağlantı paylaşımı"
+
+msgid "Security"
+msgstr "Güvenlik"
+
+msgid "_Settings"
+msgstr "_Ayarlar"
+
+msgid "_Connect"
+msgstr "_Bağlan"
+
+msgid "Re_connect"
+msgstr "_Yeniden bağlan"
+
+msgid "Dis_connect"
+msgstr "Bağlantıyı _kes"
+
+msgid "Enable _tethering"
+msgstr "Paylaşımı _aç"
+
+msgid "Disable _tethering"
+msgstr "Paylaşımı _kapat"
+
+msgid "_Apply"
+msgstr "_Uygula"
+
+msgid "_Cancel"
+msgstr "_İptal"
+
+msgid "_OK"
+msgstr "_Tamam"
+
+msgid "_Forget"
+msgstr "_Unut"
+
+msgid "_Reset"
+msgstr "_Sıfırla"
+
+msgid "IPv4 address"
+msgstr "IPv4 adresi"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 ağ geçidi"
+
+msgid "IPv6 address"
+msgstr "IPv6 adresi"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 ağ geçidi"
+
+msgid "MAC address"
+msgstr "MAC adresi"
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "Gateway"
+msgstr "Ağ geçidi"
+
+msgid "Netmask"
+msgstr "Ağ maskesi"
+
+msgid "Prefix length"
+msgstr "Ön ek uzunluğu"
+
+msgid "Nameservers"
+msgstr "DNS sunucuları"
+
+msgid "Proxy method"
+msgstr "Vekil sunucu yöntemi"
+
+msgid "Authentication required"
+msgstr "Kimlik doğrulama gerekli"
+
+msgid "Passphrase"
+msgstr "Parola"
+
+msgid "_Show passphrase"
+msgstr "Parolayı _göster"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "Manual"
+msgstr "Elle"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Open app"
+msgstr "Ağ ayarlarını aç"
+
+msgid "Exit"
+msgstr "Çıkış"
+
+msgid "Autoconnect"
+msgstr "Otomatik bağlan"
+
+msgid "Error"
+msgstr "Hata"
+
+msgid "Operation failed"
+msgstr "İşlem başarısız oldu"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "State"
+msgstr "Durum"
+
+msgid "Interface"
+msgstr "Arayüz"
+
+msgid "IP _details"
+msgstr "IP _ayrıntıları"
+
+msgid "_Nameservers"
+msgstr "_DNS sunucuları"
+
+msgid "_Proxy"
+msgstr "_Vekil sunucu"
+
+msgid "Method"
+msgstr "Yöntem"
+
+msgid "Enabled"
+msgstr "Etkin"
+
+msgid "Disabled"
+msgstr "Devre dışı"
+
+msgid "Out of range"
+msgstr "Kapsama alanı dışında"
