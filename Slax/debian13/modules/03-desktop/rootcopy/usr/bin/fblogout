@@ -15,19 +15,15 @@ if [ -z "$COMMAND" ]; then
 )
 fi
 
-if [ "$COMMAND" = "logout" ]; then
-   # Let LightDM take over as soon as the desktop session ends.
-   kill "$SLAX_DESKTOP_PID"
-   exit $?
-fi
-
 SND=/usr/share/sounds/shutdown.wav
 
-if [ "$COMMAND" != "" -a -r $SND ]; then
-   # blank desktop with smooth effect (if picom still running)
-   xlunch --noprompt --input /dev/null --bc 111111ff &
-   # play shutdown sound
-   aplay $SND
+if [ -n "$COMMAND" ] && [ -r "$SND" ]; then
+   aplay "$SND"
+fi
+
+if [ "$COMMAND" = "logout" ]; then
+   kill "$SLAX_DESKTOP_PID"
+   exit $?
 fi
 
 if [ "$COMMAND" = "restart" ]; then

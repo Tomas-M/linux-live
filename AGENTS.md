@@ -995,8 +995,8 @@ must follow the general Slax repair rules above.
   xlunch close button, centered in the 52 px corner. Draw it over the launcher
   background so it is available as soon as the launcher opens.
   `fblogout` and `logout.dsv` remain available for the Fluxbox Exit / Logout entry.
-  End Fluxbox immediately on logout so LightDM can show the greeter. Play the
-  shutdown sound and fade the desktop only for restart and shutdown.
+  Play the logout sound with the desktop visible, then end Fluxbox so LightDM
+  shows the greeter. Fade the desktop during the sound for restart and shutdown.
   Desktop entries launch through `fbstartupnotify --desktop`; `fbinstall`
   and Fluxbox pass the actual command and arguments to the same compiled helper.
   Its on-demand monitor follows startup notification IDs, matching application
