@@ -91,5 +91,5 @@ Slax
 - Fade the language picker while saving the language and darken the greeter
   smoothly after the sign-in panel disappears.
 - Translate the available-space label in Slax Status.
-- Use a wider, shorter Games chooser and keep the original game window size.
+- Use a wider, shorter Games chooser and open the board at a consistent size.
 - Localize the volume tray popup and the main Network Settings interface.

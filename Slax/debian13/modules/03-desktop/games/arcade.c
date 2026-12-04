@@ -13,7 +13,7 @@ static const Game *const games[]={&pulse_breaker, &stack_circuit, &prism_shift, 
 typedef struct
 {
    Arcade runs[G_N_ELEMENTS(games)], *arcade;
-   GtkWidget *window, *stack, *home, *canvas, *cards[G_N_ELEMENTS(games)];
+   GtkWidget *chooser_window, *game_window, *canvas, *cards[G_N_ELEMENTS(games)];
    guint tick;
    gint64 frame_time;
    double pointer_x, pointer_y, scroll_delta;
@@ -280,7 +280,7 @@ static void save_score(Arcade *a)
 static void sync_sound(Session *s)
 {
    Arcade *a=s->arcade;
-   gboolean ready=a && !s->muted && gtk_window_is_active(GTK_WINDOW(s->window));
+   gboolean ready=a && !s->muted && gtk_window_is_active(GTK_WINDOW(s->game_window));
    sound_set(a ? a->game->track : TRACK_NONE, ready && a->phase!=PAUSED, ready && a->phase==PLAYING);
 }
 
@@ -383,28 +383,33 @@ static void leave_game(Session *s)
    sync_sound(s);
 }
 
-/* Keep the window centered around its current position during page changes. */
-static void resize_page(Session *s, gboolean home)
+/* Set geometry before mapping either window, centered on the previous view. */
+static void place_window(GtkWidget *widget, GtkWidget *anchor, gboolean home)
 {
-   GtkWindow *window=GTK_WINDOW(s->window);
-   GdkDisplay *display=gtk_widget_get_display(s->window);
-   GdkWindow *surface=gtk_widget_get_window(s->window);
+   GtkWindow *window=GTK_WINDOW(widget);
+   GdkDisplay *display=gtk_widget_get_display(widget);
+   GdkWindow *surface=anchor ? gtk_widget_get_window(anchor) : NULL;
    GdkMonitor *monitor=surface ? gdk_display_get_monitor_at_window(display, surface) : gdk_display_get_primary_monitor(display);
    if (!monitor) monitor=gdk_display_get_monitor(display, 0);
    GdkRectangle work={0,0,WIDTH+32,HEIGHT+48};
    if (monitor) gdk_monitor_get_workarea(monitor, &work);
    double zoom=CLAMP(MIN((work.width-32.0)/WIDTH, (work.height-48.0)/HEIGHT), 0.64, 1);
    int width=home ? HOME_W : WIDTH*zoom, height=home ? HOME_H : HEIGHT*zoom;
-   if (!gtk_widget_get_mapped(s->window))
+   if (gtk_widget_get_realized(widget))
    {
-      gtk_window_set_default_size(window, width, height);
+      if (gtk_window_is_maximized(window)) gtk_window_unmaximize(window);
+      gtk_window_resize(window, width, height);
+   }
+   else gtk_window_set_default_size(window, width, height);
+   if (!surface)
+   {
+      gtk_window_set_position(window, GTK_WIN_POS_CENTER);
       return;
    }
    int x, y, old_width, old_height;
-   gtk_window_get_position(window, &x, &y);
-   gtk_window_get_size(window, &old_width, &old_height);
-   if (home && gtk_window_is_maximized(window)) gtk_window_unmaximize(window);
-   gtk_window_resize(window, width, height);
+   gtk_window_get_position(GTK_WINDOW(anchor), &x, &y);
+   gtk_window_get_size(GTK_WINDOW(anchor), &old_width, &old_height);
+   gtk_window_set_position(window, GTK_WIN_POS_NONE);
    gtk_window_move(window,
       CLAMP(x+(old_width-width)/2, work.x, MAX(work.x, work.x+work.width-width-8)),
       CLAMP(y+(old_height-height)/2, work.y, MAX(work.y, work.y+work.height-height-36)));
@@ -413,24 +418,28 @@ static void resize_page(Session *s, gboolean home)
 /* Return focus to the tile for the game the user just left. */
 static void show_home(Session *s)
 {
-   gboolean from_game=s->arcade!=NULL;
    guint card=s->arcade ? s->arcade-s->runs : 0;
    leave_game(s);
-   gtk_window_set_title(GTK_WINDOW(s->window), _(APP_TITLE));
-   gtk_stack_set_visible_child(GTK_STACK(s->stack), s->home);
-   if (from_game) resize_page(s, TRUE);
+   if (s->game_window)
+   {
+      place_window(s->chooser_window, s->game_window, TRUE);
+      gtk_widget_destroy(s->game_window);
+      s->game_window=s->canvas=NULL;
+   }
+   gtk_window_present(GTK_WINDOW(s->chooser_window));
    gtk_widget_grab_focus(s->cards[card]);
 }
+
+static void create_game_window(Session *s);
 
 /* Selecting a tile immediately starts or resumes its game. */
 static void play_game(Session *s, guint index)
 {
    if (s->arcade==&s->runs[index])
    {
-      gtk_window_present(GTK_WINDOW(s->window));
+      gtk_window_present(GTK_WINDOW(s->game_window));
       return;
    }
-   gboolean from_home=s->arcade==NULL;
    leave_game(s);
    Arcade *a=s->arcade=&s->runs[index];
    if (!a->state)
@@ -444,10 +453,10 @@ static void play_game(Session *s, guint index)
    }
    else if (a->phase!=PLAYING) advance(a);
    s->pointer_x=s->pointer_y=-1;
-   gtk_window_set_title(GTK_WINDOW(s->window), _(a->game->title));
-   gtk_stack_set_visible_child(GTK_STACK(s->stack), s->canvas);
-   if (from_home) resize_page(s, FALSE);
-   gtk_window_present(GTK_WINDOW(s->window));
+   if (!s->game_window) create_game_window(s);
+   gtk_window_set_title(GTK_WINDOW(s->game_window), _(a->game->title));
+   gtk_widget_hide(s->chooser_window);
+   gtk_window_present(GTK_WINDOW(s->game_window));
    gtk_widget_grab_focus(s->canvas);
    refresh(s);
 }
@@ -658,50 +667,78 @@ static GtkWidget *chooser(Session *s)
          " background-color:#202d42; background-image:none; box-shadow:none; }"
       "#arcade-home button:hover { background-color:#2b3d55; border-color:#81cfbd; }"
       "#arcade-home button:focus { border-color:#a1e9d7; }", -1, NULL);
-   gtk_style_context_add_provider_for_screen(gtk_widget_get_screen(s->window), GTK_STYLE_PROVIDER(css), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+   gtk_style_context_add_provider_for_screen(gtk_widget_get_screen(s->chooser_window), GTK_STYLE_PROVIDER(css), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
    g_object_unref(css);
    return home;
 }
 
-/* Use one application window and one taskbar icon for all four games. */
-static void create_window(GtkApplication *app, Session *s)
+/* Closing either visible window exits the application. */
+static gboolean close_window(GtkWidget *widget, GdkEvent *event, gpointer data)
 {
-   s->window=gtk_application_window_new(app);
-   gtk_window_set_title(GTK_WINDOW(s->window), _(APP_TITLE));
-   gtk_window_set_icon_name(GTK_WINDOW(s->window), APP_ICON);
-   gtk_window_set_wmclass(GTK_WINDOW(s->window), APP_ID, APP_ID);
-   gtk_window_set_default_size(GTK_WINDOW(s->window), HOME_W, HOME_H);
-   gtk_window_set_position(GTK_WINDOW(s->window), GTK_WIN_POS_CENTER);
-   s->stack=gtk_stack_new();
-   gtk_stack_set_homogeneous(GTK_STACK(s->stack), FALSE);
-   s->home=chooser(s);
-   gtk_container_add(GTK_CONTAINER(s->window), s->stack);
-   gtk_stack_add_named(GTK_STACK(s->stack), s->home, "games");
+   (void)widget;
+   (void)event;
+   Session *s=data;
+   leave_game(s);
+   if (s->game_window) gtk_widget_destroy(s->game_window);
+   gtk_widget_destroy(s->chooser_window);
+   s->game_window=s->chooser_window=s->canvas=NULL;
+   return TRUE;
+}
+
+/* Give both views the same application identity and taskbar icon. */
+static GtkWidget *new_window(GtkApplication *app, Session *s)
+{
+   GtkWidget *window=gtk_application_window_new(app);
+   gtk_window_set_icon_name(GTK_WINDOW(window), APP_ICON);
+   gtk_window_set_wmclass(GTK_WINDOW(window), APP_ID, APP_ID);
+   g_signal_connect(window, "delete-event", G_CALLBACK(close_window), s);
+   return window;
+}
+
+/* Keep the chooser ready when the player returns from a game. */
+static void create_chooser(GtkApplication *app, Session *s)
+{
+   if (s->chooser_window) return;
+   s->chooser_window=new_window(app, s);
+   gtk_window_set_title(GTK_WINDOW(s->chooser_window), _(APP_TITLE));
+   gtk_window_set_default_size(GTK_WINDOW(s->chooser_window), HOME_W, HOME_H);
+   gtk_window_set_position(GTK_WINDOW(s->chooser_window), GTK_WIN_POS_CENTER);
+   GtkWidget *home=chooser(s);
+   gtk_container_add(GTK_CONTAINER(s->chooser_window), home);
+   gtk_widget_show_all(home);
+}
+
+/* Create the board at its gameplay size before it reaches the window manager. */
+static void create_game_window(Session *s)
+{
+   GtkApplication *app=gtk_window_get_application(GTK_WINDOW(s->chooser_window));
+   s->game_window=new_window(app, s);
+   place_window(s->game_window, s->chooser_window, FALSE);
    s->canvas=gtk_drawing_area_new();
    gtk_widget_set_size_request(s->canvas, 600, 412);
    gtk_widget_set_can_focus(s->canvas, TRUE);
    gtk_widget_add_events(s->canvas, GDK_POINTER_MOTION_MASK|GDK_BUTTON_PRESS_MASK|GDK_BUTTON_RELEASE_MASK|
                          GDK_LEAVE_NOTIFY_MASK|GDK_SCROLL_MASK|GDK_SMOOTH_SCROLL_MASK);
-   gtk_stack_add_named(GTK_STACK(s->stack), s->canvas, "board");
+   gtk_container_add(GTK_CONTAINER(s->game_window), s->canvas);
    g_signal_connect(s->canvas, "draw", G_CALLBACK(draw), s);
    g_signal_connect(s->canvas, "motion-notify-event", G_CALLBACK(pointer), s);
    g_signal_connect(s->canvas, "button-press-event", G_CALLBACK(pointer), s);
    g_signal_connect(s->canvas, "button-release-event", G_CALLBACK(pointer), s);
    g_signal_connect(s->canvas, "leave-notify-event", G_CALLBACK(pointer), s);
    g_signal_connect(s->canvas, "scroll-event", G_CALLBACK(pointer), s);
-   g_signal_connect(s->window, "key-press-event", G_CALLBACK(key), s);
-   g_signal_connect(s->window, "key-release-event", G_CALLBACK(key), s);
-   g_signal_connect(s->window, "focus-out-event", G_CALLBACK(focus_out), s);
-   g_signal_connect(s->window, "notify::is-active", G_CALLBACK(active_changed), s);
-   gtk_widget_show_all(s->stack);
+   g_signal_connect(s->game_window, "key-press-event", G_CALLBACK(key), s);
+   g_signal_connect(s->game_window, "key-release-event", G_CALLBACK(key), s);
+   g_signal_connect(s->game_window, "focus-out-event", G_CALLBACK(focus_out), s);
+   g_signal_connect(s->game_window, "notify::is-active", G_CALLBACK(active_changed), s);
+   gtk_widget_show(s->canvas);
 }
 
-/* Open the chooser when the application is activated without a game ID. */
+/* Present the current view when the application is activated. */
 static void activate(GtkApplication *app, gpointer data)
 {
    Session *s=data;
-   if (!s->window) create_window(app, s);
-   gtk_window_present(GTK_WINDOW(s->window));
+   create_chooser(app, s);
+   gtk_window_present(GTK_WINDOW(s->game_window ? s->game_window : s->chooser_window));
 }
 
 /* The menu opens the chooser, and a game ID remains usable from the terminal. */
@@ -712,7 +749,7 @@ static gint command_line(GApplication *app, GApplicationCommandLine *command, gp
    g_auto(GStrv) argv=g_application_command_line_get_arguments(command, &argc);
    if (argc==1)
    {
-      g_application_activate(app);
+      create_chooser(GTK_APPLICATION(app), s);
       show_home(s);
       return 0;
    }
@@ -720,7 +757,7 @@ static gint command_line(GApplication *app, GApplicationCommandLine *command, gp
       for (guint i=0; i<G_N_ELEMENTS(games); i++)
          if (g_str_equal(argv[1], games[i]->id))
          {
-            if (!s->window) create_window(GTK_APPLICATION(app), s);
+            create_chooser(GTK_APPLICATION(app), s);
             play_game(s, i);
             return 0;
          }
