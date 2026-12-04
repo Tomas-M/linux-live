@@ -93,3 +93,4 @@ Slax
 - Translate the available-space label in Slax Status.
 - Use a wider, shorter Games chooser and open the board at a consistent size.
 - Localize the volume tray popup and the main Network Settings interface.
+- Localize the SciTE text editor using the selected desktop language.

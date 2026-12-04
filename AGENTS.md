@@ -109,6 +109,9 @@ reporting progress.
   files. Keep storage service identifiers and broker messages locale-neutral so
   each desktop can translate them in its own session. Filesystem diagnostics
   from external tools retain their original text.
+- SciTE reads its native UTF-8 catalogs from `/usr/share/scite/locales` using
+  the session's `LANG`. Keep the catalogs in `03-desktop/rootcopy` and preserve
+  their translator credits, license notices and substitution markers.
 - Rebuild `volumeicon-alsa` with `03-desktop/build-volumeicon` and
   `patches/volumeicon-bubble.diff`, preserving Debian's binary version and holding
   the package. Merge Slax's volume popup catalog entries into the upstream
@@ -470,14 +473,13 @@ must follow the general Slax repair rules above.
   autodetection. Get approval before restarting an active work desktop session
   with open applications, except for a rebuild/reinstall Tomas has requested.
 - Stop only our unneeded test VMs/processes. Leave unrelated VMs untouched.
-- Keep only one ISO under `VM`: the latest verified image at
-  `VM/slax-build-trixie/slax-amd64.iso`. Replace this file for subsequent builds
-  instead of retaining differently named copies, and keep the test VM attached
-  to this path. Remove superseded ISO files, preserving kernel packages and disks.
-  Never truncate or overwrite the ISO in place while a VM may be reading it.
-  Download to a sibling temporary file, verify its SHA256, then replace the image
-  atomically. If replacement is blocked, retain the active image until guest
-  shutdown. Changes in RAM do not imply that the boot medium is no longer used.
+- Use `VM/slax-build-trixie/slax-amd64.iso` as the sole working ISO for full builds
+  and incremental updates. Keep the Slax test VM attached to this path. Create
+  a separate ISO copy only for an explicitly requested release.
+  If the test VM holds the working ISO open, shut it down normally and wait for
+  VirtualBox to release it. Stage the replacement in a sibling temporary file,
+  verify its SHA-256, replace the working image atomically and reattach the same
+  path. Remove superseded working images while preserving kernel packages and disks.
 - Always include the resulting ISO size in MiB when reporting a build or ISO update.
 - Save requested Slax releases in the Git-ignored repository directory `releases`,
   named `slax-YYYY.MM-64bit-n.iso`, with a four-digit year, two-digit month
@@ -1618,7 +1620,8 @@ must follow the general Slax repair rules above.
   data when creating SquashFS modules.
 - Generic AUFS runtime remounts retain BusyBox's existing colon syntax.
   Slax's OverlayFS build does not use AUFS tools or exported AUFS headers.
-- Final output is `/var/tmp/slax-build-trixie/slax-amd64.iso`, plus package
+- Full builds and incremental updates publish the same final output in the work
+  VM at `/var/tmp/slax-build-trixie/slax-amd64.iso`, plus package
   manifests and the selected Debian kernel release. Staging `/tmp/slax-build.*/media/slax/modules`
   is retained after a successful Slax build, together with filesystem branches,
   artifacts and other build files. Print the build directory at completion;
