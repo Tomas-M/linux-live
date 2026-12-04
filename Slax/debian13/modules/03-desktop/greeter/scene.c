@@ -370,6 +370,11 @@ static void power_menu(Scene *s, cairo_t *cr)
 gboolean draw_scene(GtkWidget *widget, cairo_t *cr, Scene *s)
 {
    (void)widget;
+   if (s->handoff) {
+      cairo_set_source_rgb(cr,17/255.,17/255.,17/255.);
+      cairo_paint(cr);
+      return FALSE;
+   }
    if (!s->background) return FALSE;
    gint64 now=g_get_monotonic_time();
    cairo_set_source_surface(cr,s->background,0,0);

@@ -330,8 +330,18 @@ static void authentication_complete(LightDMGreeter *greeter, gpointer data)
    gtk_entry_set_text(GTK_ENTRY(scene.buttons[PASSWORD].widget),"");
    if (supplied && lightdm_greeter_get_is_authenticated(greeter)) {
       attempt=STARTING_SESSION;
-      feedback("Starting Slax…",FALSE);
+      scene.handoff=TRUE;
+      gtk_widget_hide(scene.controls);
+      /* Finish the solid frame before LightDM switches to the desktop. */
+      GdkWindow *window=gtk_widget_get_window(scene.window);
+      gdk_window_invalidate_rect(window,NULL,TRUE);
+      G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+      gdk_window_process_updates(window,TRUE);
+      G_GNUC_END_IGNORE_DEPRECATIONS
+      gdk_display_sync(gdk_window_get_display(window));
       if (lightdm_greeter_start_session_sync(greeter,"slax",NULL)) return;
+      scene.handoff=FALSE;
+      gtk_widget_show(scene.controls);
       attempt=IDLE;
       feedback("Could not start the desktop session.",TRUE);
       return;

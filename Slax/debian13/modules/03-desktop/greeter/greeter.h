@@ -50,7 +50,7 @@ typedef struct {
    gint64 title_start;
    enum Page page;
    Hover account_hover[2], account_border[2], back_hover;
-   gboolean power, motion, fading_panel;
+   gboolean power, motion, fading_panel, handoff;
    int activating;
    double opacity;
    const char *status;

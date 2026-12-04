@@ -1955,6 +1955,8 @@ must follow the general Slax repair rules above.
   the factory default that opens the language picker, and return to that picker
   through the account chooser's back arrow. Read the system language in the
   Slax Xsession hook so applications and the keyboard tray use the new choice.
+  Paint the full greeter window #111111 after authentication and complete the
+  redraw before asking LightDM to start the desktop session.
   Use logind for restart and shutdown, and return to the greeter on logout.
 - Keep tty1's getty ordered after `display-manager.service`. Allow a bounded
   wait for LightDM to switch to its graphical VT so getty retains the splash
