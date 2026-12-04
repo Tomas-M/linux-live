@@ -97,9 +97,9 @@ reporting progress.
   Leave the themed body outline open at the tail junction. The popup's
   `slax-keyboard-popup` role enables Picom's ordinary window fades without
   enabling fades for unrelated menus or animating opacity in the applet.
-  In LightDM, place the text indicator beside the frameless power icon.
-  Clicking the text opens the language picker, which selects the corresponding
-  input defaults.
+  Show the text indicator beside the frameless power icon on the LightDM account
+  and credential screens. Clicking the text opens the language picker, which
+  selects the corresponding input defaults.
   Interactive status, keyboard and volume bubbles use undecorated GTK top-level
   utility windows, hidden from taskbar and pager. Use ordinary focus and focus-out
   dismissal, without GTK/GDK input grabs, so Fluxbox's global shortcuts work.

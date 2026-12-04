@@ -40,8 +40,8 @@ DESKTOP
 - On computers with a system battery, hover over the battery icon in the tray to
   see its charge and status.
 - Click EN (or the current label) in the taskbar to select a keyboard layout or
-  input method. At sign-in, the label next to the power icon shows the current
-  input and opens the language picker.
+  input method. On the account and password screens, the label next to the power
+  icon shows the current input. Click it to reopen the language picker.
   Each session starts with the sign-in language's input. The menu offers the
   English keyboard and the local keyboard. In an English desktop it offers
   English, German, French and Spanish keyboards. Chinese, Japanese and Korean

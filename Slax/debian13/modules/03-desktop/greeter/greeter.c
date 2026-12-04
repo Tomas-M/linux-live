@@ -48,7 +48,8 @@ static void update_controls(void)
    }
    gtk_widget_set_visible(scene.buttons[RESTART].widget,scene.power);
    gtk_widget_set_visible(scene.buttons[SHUT_DOWN].widget,scene.power);
-   gtk_widget_set_sensitive(scene.buttons[KEYBOARD].widget,ready && scene.page!=LANGUAGES);
+   gtk_widget_set_visible(scene.buttons[KEYBOARD].widget,scene.page!=LANGUAGES);
+   gtk_widget_set_sensitive(scene.buttons[KEYBOARD].widget,ready);
    gtk_widget_set_sensitive(scene.buttons[POWER].widget,ready);
    gtk_widget_queue_draw(scene.canvas);
 }

@@ -77,11 +77,13 @@ Slax
 - Wrap application names below their icons to at most two lines using Unicode line breaks.
 - Fit each launcher row to its longest wrapped label and align its icons.
 - Shorten the language selection and sign-in titles.
-- Offer Brazilian Portuguese as Brasileiro, with localized Slax applications,
-  including Partition Manager, and use Bokmål for the Norwegian desktop.
+- Offer Brazilian Portuguese as Brasileiro among the language shortcuts, with
+  localized Slax applications including Partition Manager. Use Bokmål for the
+  Norwegian desktop.
 - Include Brazilian Portuguese in the native installer and clarify translated
   storage, game and launcher actions. Localize the sign-in power menu.
 - Redraw the full sign-in screen in dark gray before starting the desktop.
 - Retry failed Xorg startup with unaccelerated modesetting, framebuffer or VESA
   where supported.
 - Give launcher icons and labels more vertical space.
+- Show the keyboard indicator on the account and password screens.
