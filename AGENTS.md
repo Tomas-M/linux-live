@@ -992,6 +992,8 @@ must follow the general Slax repair rules above.
   xlunch close button, centered in the 52 px corner. Draw it over the launcher
   background so it is available as soon as the launcher opens.
   `fblogout` and `logout.dsv` remain available for the Fluxbox Exit / Logout entry.
+  End Fluxbox immediately on logout so LightDM can show the greeter. Play the
+  shutdown sound and fade the desktop only for restart and shutdown.
   Desktop entries launch through `fbstartupnotify --desktop`; `fbinstall`
   and Fluxbox pass the actual command and arguments to the same compiled helper.
   Its on-demand monitor follows startup notification IDs, matching application
@@ -1948,15 +1950,15 @@ must follow the general Slax repair rules above.
   when leaving or returning to the picker and only the account controls
   between sign-in views. Fit the full-width layouts within 90 percent of
   the monitor width, scaling uniformly without responsive reflow. Draw frame
-  borders at one device pixel. Save the selected language system-wide through
-  systemd-localed before opening the account chooser. Authorize only the
-  dedicated LightDM account for its locale action. Start on the localized
-  account chooser when the system's LANG matches the catalog. Keep C.UTF-8 as
+  borders at one device pixel. Publish the chosen language in `/run/slax-greeter`
+  and start the page transition immediately. The Slax Xsession hook uses this
+  choice for the desktop and input defaults. The path-triggered locale service
+  runs as LightDM and saves the latest choice through systemd-localed. Use the
+  saved system language when the runtime locale file is empty. Keep C.UTF-8 as
   the factory default that opens the language picker, and return to that picker
-  through the account chooser's back arrow. Read the system language in the
-  Slax Xsession hook so applications and the keyboard tray use the new choice.
-  Paint the full greeter window #111111 after authentication and complete the
-  redraw before asking LightDM to start the desktop session.
+  through the account chooser's back arrow.
+  After authentication, fade out the sign-in panel, then fade the full greeter
+  window to #111111. Complete the redraw before starting the desktop session.
   Use logind for restart and shutdown, and return to the greeter on logout.
 - Keep tty1's getty ordered after `display-manager.service`. Allow a bounded
   wait for LightDM to switch to its graphical VT so getty retains the splash

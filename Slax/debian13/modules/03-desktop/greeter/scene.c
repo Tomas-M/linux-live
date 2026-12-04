@@ -370,7 +370,7 @@ static void power_menu(Scene *s, cairo_t *cr)
 gboolean draw_scene(GtkWidget *widget, cairo_t *cr, Scene *s)
 {
    (void)widget;
-   if (s->handoff) {
+   if (s->blackout>=1) {
       cairo_set_source_rgb(cr,17/255.,17/255.,17/255.);
       cairo_paint(cr);
       return FALSE;
@@ -401,5 +401,9 @@ gboolean draw_scene(GtkWidget *widget, cairo_t *cr, Scene *s)
    }
    if (intersects(clip,s->buttons[POWER].box,6/s->scale) || (s->power && intersects(clip,s->menu,42)))
       power_menu(s,cr);
+   if (s->blackout>0) {
+      cairo_set_source_rgba(cr,17/255.,17/255.,17/255.,s->blackout);
+      cairo_paint(cr);
+   }
    return FALSE;
 }

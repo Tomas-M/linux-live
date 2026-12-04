@@ -1,0 +1,7 @@
+[Unit]
+Description=Save the Slax sign-in language
+
+[Service]
+Type=oneshot
+User=lightdm
+ExecStart=/usr/libexec/slax-save-greeter-language

@@ -15,6 +15,12 @@ if [ -z "$COMMAND" ]; then
 )
 fi
 
+if [ "$COMMAND" = "logout" ]; then
+   # Let LightDM take over as soon as the desktop session ends.
+   kill "$SLAX_DESKTOP_PID"
+   exit $?
+fi
+
 SND=/usr/share/sounds/shutdown.wav
 
 if [ "$COMMAND" != "" -a -r $SND ]; then
@@ -22,10 +28,6 @@ if [ "$COMMAND" != "" -a -r $SND ]; then
    xlunch --noprompt --input /dev/null --bc 111111ff &
    # play shutdown sound
    aplay $SND
-fi
-
-if [ "$COMMAND" = "logout" ]; then
-   kill "$SLAX_DESKTOP_PID"
 fi
 
 if [ "$COMMAND" = "restart" ]; then

@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch Slax sign-in language choices
+Before=lightdm.service
+
+[Path]
+PathChanged=/run/slax-greeter/locale.conf
+
+[Install]
+WantedBy=multi-user.target

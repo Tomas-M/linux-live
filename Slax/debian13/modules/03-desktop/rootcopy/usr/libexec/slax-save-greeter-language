@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+# Read the current choice without interpreting it as shell code.
+read_locale()
+{
+   awk -f /usr/share/slax/greeter/locale-language.awk /run/slax-greeter/locale.conf
+}
+
+# Serialize saves and pick up a newer choice made during the previous write.
+while true; do
+   LOCALE=$(read_locale)
+   if [ -z "$LOCALE" ]; then exit 0; fi
+   awk -F '\t' -v locale="$LOCALE" '($1 ".UTF-8")==locale { found=1 } END { exit !found }' /usr/share/slax/greeter/languages.tsv
+   localectl --no-ask-password set-locale "LANG=$LOCALE" "LC_MESSAGES=$LOCALE" "LANGUAGE=$LOCALE"
+   if [ "$LOCALE" = "$(read_locale)" ]; then exit 0; fi
+done

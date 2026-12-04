@@ -14,6 +14,7 @@
 #ifndef GREETER_LOCALE_CONF
 #define GREETER_LOCALE_CONF "/etc/locale.conf"
 #endif
+#define GREETER_RUNTIME_LOCALE_CONF "/run/slax-greeter/locale.conf"
 
 #define INK 0xf4f9efff
 #define MUTED 0xc0d0c0ff
@@ -50,9 +51,9 @@ typedef struct {
    gint64 title_start;
    enum Page page;
    Hover account_hover[2], account_border[2], back_hover;
-   gboolean power, motion, fading_panel, handoff;
+   gboolean power, motion, fading_panel;
    int activating;
-   double opacity;
+   double opacity, blackout;
    const char *status;
    gboolean error;
    GdkRectangle monitor;
