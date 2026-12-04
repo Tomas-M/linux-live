@@ -231,7 +231,7 @@ def main():
             build_package(
                 package, staged_locales,
                 "Compact Chromium language packs for the Slax browser interface\n"
-                " Startup, menu and common settings translations backed by shared English resources.\n"
+                " Startup, browser menu and settings translations backed by shared English resources.\n"
                 f" .\n Supported locales: {', '.join(locales)}.",
                 "Depends", shared_base,
             )
