@@ -81,7 +81,7 @@
   "Step {1} of {2}": "Skref {1} af {2}",
   "Target drive": "Markdrif",
   "The BIOS loader needs {1} KiB of safe empty space outside the filesystems. None of the available areas is large enough.": "BIOS-ræsihleðsluforritið þarf {1} KiB af öruggu lausu plássi utan skráakerfanna. Ekkert laust svæði er nógu stórt.",
-  "The approved disk may already have been repartitioned or partially overwritten. Installation did not finish.": "Staðfesti diskurinn kann þegar að hafa verið endursneiddur eða skrifað að hluta yfir hann. Uppsetningunni lauk ekki.",
+  "The approved disk may already have been repartitioned or partially overwritten. Installation did not finish.": "Skipting valda disksins kann þegar að hafa breyst eða hluti gagna á honum verið yfirskrifaður. Uppsetningunni lauk ekki.",
   "The existing EFI fallback loader will be kept. Select Slax Linux in the firmware boot menu.": "Núverandi EFI-vararæsihleðsluforrit verður varðveitt. Veldu Slax Linux í ræsivalmynd fastbúnaðarins.",
   "The installation plan changed after confirmation. Review and confirm the target again.": "Uppsetningaráætlunin breyttist eftir staðfestingu. Skoðaðu og staðfestu markdrifið aftur.",
   "The selected target changed or is no longer available. Select the target again.": "Valið markdrif hefur breyst eða er ekki lengur tiltækt. Veldu það aftur.",

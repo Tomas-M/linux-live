@@ -233,11 +233,11 @@ msgstr "Nabitie šprintu"
 #: games/relay.c:518
 #, c-format
 msgid "Surge %us"
-msgstr "Prepätie %u s"
+msgstr "Posilnenie %u s"
 
 #: games/relay.c:519
 msgid "Surge"
-msgstr "Prepätie"
+msgstr "Posilnenie"
 
 #: games/relay.c:521
 msgid "Shield active"
@@ -253,7 +253,7 @@ msgstr "Bludisko"
 
 #: games/relay.c:594
 msgid "Find relays to unlock the exit. Use a surge to catch drones."
-msgstr "Nájdite relé a odomknite východ. Pri prepätí môžete chytať drony."
+msgstr "Nájdite relé a odomknite východ. S posilnením môžete chytať drony."
 
 #: games/relay.c:595
 msgid "Click   Move to target\nArrows / WASD   Steer\nSpace / right click   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones"

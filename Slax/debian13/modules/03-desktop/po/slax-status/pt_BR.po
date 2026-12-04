@@ -360,7 +360,7 @@ msgstr "Descarte as alterações desta sessão ao reiniciar. Os estados salvos a
 
 #: slax-status.c:1353
 msgid "Start fresh?"
-msgstr "Começar do zero?"
+msgstr "Iniciar no estado inicial?"
 
 #: slax-status.c:1353
 #, c-format
@@ -369,7 +369,7 @@ msgstr "Restaurar “%s”?"
 
 #: slax-status.c:1355
 msgid "Start fresh"
-msgstr "Começar do zero"
+msgstr "Usar o estado inicial"
 
 #: slax-status.c:1355
 msgid "Restore saved state"
@@ -390,7 +390,7 @@ msgstr "%s\n\nSalve seus documentos primeiro. Os estados salvos não incluem jan
 
 #: slax-status.c:1368
 msgid "Start fresh and restart"
-msgstr "Começar do zero e reiniciar"
+msgstr "Reiniciar no estado inicial"
 
 #: slax-status.c:1368
 msgid "Restore and restart"

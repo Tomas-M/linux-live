@@ -79,3 +79,5 @@ Slax
 - Shorten the language selection and sign-in titles.
 - Offer Brazilian Portuguese as Brasileiro, with localized Slax applications,
   including Partition Manager, and use Bokmål for the Norwegian desktop.
+- Include Brazilian Portuguese in the native installer and clarify translated
+  storage, game and launcher actions. Localize the sign-in power menu.

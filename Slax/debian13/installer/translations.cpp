@@ -17,11 +17,11 @@ bool useInstallerLocale(std::string locale)
       if (c>='A' && c<='Z') c+='a'-'A';
       if (c=='_') c='-';
    }
-   bool nynorsk=locale.find("@nynorsk")!=std::string::npos;
    locale=locale.substr(0,locale.find_first_of(".@"));
    auto separator=locale.find('-');
    auto tag=locale.substr(0,separator);
-   if (tag=="no") tag=nynorsk?"nn":"nb";
+   if (tag=="no" || tag=="nn") tag="nb";
+   if (tag=="pt" && (locale=="pt-br" || locale.rfind("pt-br-",0)==0)) tag="pt-br";
    if (tag=="zh")
    {
       auto region=separator==std::string::npos?"":locale.substr(separator+1);

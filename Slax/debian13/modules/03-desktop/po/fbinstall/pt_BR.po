@@ -11,7 +11,7 @@ msgstr ""
 
 #: fbinstall.c:45
 msgid "Closing after current operation"
-msgstr "Fechar após a operação atual"
+msgstr "A janela será fechada ao fim da operação"
 
 #: fbinstall.c:46
 msgid "This window will close when the current package operation finishes."

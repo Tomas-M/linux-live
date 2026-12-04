@@ -81,7 +81,7 @@
   "Step {1} of {2}": "Vaihe {1}/{2}",
   "Target drive": "Kohdeasema",
   "The BIOS loader needs {1} KiB of safe empty space outside the filesystems. None of the available areas is large enough.": "BIOS-käynnistyslatain tarvitsee {1} KiB turvallista vapaata tilaa tiedostojärjestelmien ulkopuolelta. Yksikään käytettävissä oleva alue ei ole riittävän suuri.",
-  "The approved disk may already have been repartitioned or partially overwritten. Installation did not finish.": "Vahvistetun levyn osiointi on ehkä jo muutettu tai levylle on voitu kirjoittaa osittain. Asennus jäi kesken.",
+  "The approved disk may already have been repartitioned or partially overwritten. Installation did not finish.": "Valitun levyn osiointia on saatettu jo muuttaa tai osa levyn tiedoista on saatettu korvata. Asennus jäi kesken.",
   "The existing EFI fallback loader will be kept. Select Slax Linux in the firmware boot menu.": "Nykyinen EFI-varakäynnistyslatain säilytetään. Valitse Slax Linux laiteohjelmiston käynnistysvalikosta.",
   "The installation plan changed after confirmation. Review and confirm the target again.": "Asennussuunnitelma muuttui vahvistamisen jälkeen. Tarkista ja vahvista kohde uudelleen.",
   "The selected target changed or is no longer available. Select the target again.": "Valittu kohde on muuttunut tai poistunut käytöstä. Valitse se uudelleen.",

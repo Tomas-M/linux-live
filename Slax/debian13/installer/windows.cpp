@@ -929,7 +929,8 @@ static void selectWindowsLanguage(LANGID language)
       bool traditional=variant==SUBLANG_CHINESE_TRADITIONAL || variant==SUBLANG_CHINESE_HONGKONG || variant==SUBLANG_CHINESE_MACAU;
       useInstallerLocale(traditional || language==0x7c04?"zh-Hant":"zh-Hans");
    }
-   else if (primary==LANG_NORWEGIAN) useInstallerLocale(variant==SUBLANG_NORWEGIAN_NYNORSK?"nn":"nb");
+   else if (primary==LANG_NORWEGIAN) useInstallerLocale("nb");
+   else if (primary==LANG_PORTUGUESE) useInstallerLocale(variant==SUBLANG_PORTUGUESE_BRAZILIAN?"pt-BR":"pt");
    else
    {
       char tag[16]={};

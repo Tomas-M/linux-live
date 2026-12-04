@@ -81,7 +81,7 @@
   "Step {1} of {2}": "Шаг {1} из {2}",
   "Target drive": "Целевой диск",
   "The BIOS loader needs {1} KiB of safe empty space outside the filesystems. None of the available areas is large enough.": "Загрузчику BIOS требуется {1} КиБ безопасного свободного места вне файловых систем. Ни одна доступная область не подходит по размеру.",
-  "The approved disk may already have been repartitioned or partially overwritten. Installation did not finish.": "Разделы на подтверждённом диске могли уже измениться, а его данные могли быть частично перезаписаны. Установка не завершена.",
+  "The approved disk may already have been repartitioned or partially overwritten. Installation did not finish.": "Разметка выбранного диска уже могла измениться либо его данные могли быть частично перезаписаны. Установка не завершена.",
   "The existing EFI fallback loader will be kept. Select Slax Linux in the firmware boot menu.": "Существующий резервный загрузчик EFI сохранится. Выберите Slax Linux в меню загрузки прошивки.",
   "The installation plan changed after confirmation. Review and confirm the target again.": "План установки изменился после подтверждения. Проверьте и подтвердите целевой диск ещё раз.",
   "The selected target changed or is no longer available. Select the target again.": "Выбранное устройство изменилось или больше недоступно. Выберите его заново.",

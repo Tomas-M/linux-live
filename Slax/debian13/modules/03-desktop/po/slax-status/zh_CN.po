@@ -545,7 +545,7 @@ msgstr "存储元数据不是普通文件。"
 
 #: slax-statusd.c:524
 msgid "The running changes filesystem is no longer mounted."
-msgstr "当前更改所在的文件系统已卸载。"
+msgstr "当前更改所在的文件系统已取消挂载。"
 
 #: slax-statusd.c:583
 msgid "Live system"
@@ -855,11 +855,11 @@ msgstr "Slax 将检查文件系统，并修复可以安全处理的错误。修�
 
 #: slax-status-repair-ui.h:213
 msgid "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
-msgstr "请关闭正在使用此磁盘的文件和终端，以便 Slax 卸载磁盘。当前会话将保留在内存中。"
+msgstr "请关闭正在使用此磁盘的文件和终端，以便 Slax 取消挂载磁盘。当前会话将保留在内存中。"
 
 #: slax-status-repair-ui.h:214
 msgid "The drive must remain unmounted during the check."
-msgstr "检查期间必须保持磁盘处于卸载状态。"
+msgstr "检查期间不得挂载磁盘。"
 
 #: slax-status-repair-ui.h:249
 msgid "Filesystem check failed"
@@ -939,7 +939,7 @@ msgstr "Btrfs 成员磁盘缺失或无法确定。请连接所有成员后再检
 
 #: slax-status-repair.h:274
 msgid "The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."
-msgstr "文件系统已挂载或正在使用。请先卸载再检查。如果此磁盘提供正在运行的 Slax 系统或保存的更改，请从其他磁盘启动 Slax。"
+msgstr "文件系统已挂载或正在使用。请先取消挂载再检查。如果此磁盘提供正在运行的 Slax 系统或保存的更改，请从其他磁盘启动 Slax。"
 
 #: slax-status-repair.h:275
 msgid "The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."

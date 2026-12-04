@@ -11,7 +11,7 @@ msgstr ""
 
 #: slax-places.c:312
 msgid "In use by Slax; cannot unmount"
-msgstr "Slax 正在使用，无法卸载"
+msgstr "Slax 正在使用，无法取消挂载"
 
 #: slax-places.c:411
 msgid "Needs filesystem check"
@@ -49,7 +49,7 @@ msgstr "文件系统已更改。请等待条目更新后重试。"
 #: slax-places.c:526
 #, c-format
 msgid "Cannot remember the manual unmount: %s"
-msgstr "无法记录手动卸载：%s"
+msgstr "无法记录手动取消挂载：%s"
 
 #: slax-places.c:575
 #, c-format
@@ -91,7 +91,7 @@ msgstr "正在挂载…"
 
 #: places-labels.h:24
 msgid "Unmounting…"
-msgstr "正在卸载…"
+msgstr "正在取消挂载…"
 
 #: gtk-places.h:9
 msgid "Places"
@@ -123,7 +123,7 @@ msgstr "磁盘映像"
 
 #: gtk-places.h:183
 msgid "Unable to unmount the filesystem"
-msgstr "无法卸载文件系统"
+msgstr "无法取消挂载文件系统"
 
 #: gtk-places.h:183
 msgid "Unable to mount the filesystem"
@@ -135,7 +135,7 @@ msgstr "无法访问文件系统"
 
 #: gtk-places-row.h:84 libfm-places-view.h:236
 msgid "Unmount"
-msgstr "卸载"
+msgstr "取消挂载"
 
 #: gtk-places-row.h:84 libfm-places-view.h:236
 msgid "Mount"

@@ -360,7 +360,7 @@ msgstr "Pri reštarte zahodiť zmeny z tejto relácie. Predtým uložené stavy 
 
 #: slax-status.c:1353
 msgid "Start fresh?"
-msgstr "Začať s čistým Slaxom?"
+msgstr "Spustiť Slax v počiatočnom stave?"
 
 #: slax-status.c:1353
 #, c-format
@@ -369,7 +369,7 @@ msgstr "Obnoviť „%s“?"
 
 #: slax-status.c:1355
 msgid "Start fresh"
-msgstr "Začať odznova"
+msgstr "Použiť počiatočný stav"
 
 #: slax-status.c:1355
 msgid "Restore saved state"
@@ -390,7 +390,7 @@ msgstr "%s\n\nNajprv uložte dokumenty. Uložené stavy nezahŕňajú otvorené 
 
 #: slax-status.c:1368
 msgid "Start fresh and restart"
-msgstr "Reštartovať s čistým Slaxom"
+msgstr "Reštartovať do počiatočného stavu"
 
 #: slax-status.c:1368
 msgid "Restore and restart"

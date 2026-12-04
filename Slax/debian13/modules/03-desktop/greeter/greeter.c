@@ -404,6 +404,8 @@ static void show_power(gboolean visible)
    scene.power=visible;
    update_controls();
    if (visible) {
+      atk_object_set_name(gtk_widget_get_accessible(scene.buttons[RESTART].widget),copy(&scene,RESTART_LABEL));
+      atk_object_set_name(gtk_widget_get_accessible(scene.buttons[SHUT_DOWN].widget),copy(&scene,SHUT_DOWN_LABEL));
       for (int i=RESTART; i<=SHUT_DOWN; i++) gdk_window_raise(gtk_button_get_event_window(GTK_BUTTON(scene.buttons[i].widget)));
    }
    gtk_widget_grab_focus(scene.buttons[visible ? RESTART : POWER].widget);
@@ -549,7 +551,7 @@ static gboolean load_languages(void)
    g_autoptr(GKeyFile) strings=g_key_file_new();
    if (!g_key_file_load_from_file(strings,GREETER_ASSETS "/strings.ini",G_KEY_FILE_NONE,NULL)) return FALSE;
    const char *keys[]={"picker","title","root","guest","other","username","password","sign-in","back",
-                       "show-password","hide-password","username-required","password-required"};
+                       "show-password","hide-password","username-required","password-required","restart","shut-down"};
    g_autofree char *content=NULL;
    if (!g_file_get_contents(GREETER_ASSETS "/languages.tsv",&content,NULL,NULL)) return FALSE;
    g_auto(GStrv) rows=g_strsplit(content,"\n",-1);

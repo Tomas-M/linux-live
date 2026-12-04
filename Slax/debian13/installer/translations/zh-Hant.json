@@ -81,7 +81,7 @@
   "Step {1} of {2}": "第 {1} 步，共 {2} 步",
   "Target drive": "目標磁碟機",
   "The BIOS loader needs {1} KiB of safe empty space outside the filesystems. None of the available areas is large enough.": "BIOS 載入程式需要檔案系統之外 {1} KiB 的安全可用空間。沒有足夠大的可用區域。",
-  "The approved disk may already have been repartitioned or partially overwritten. Installation did not finish.": "已確認的磁碟可能已經被重新分割或部分覆蓋。安裝未完成。",
+  "The approved disk may already have been repartitioned or partially overwritten. Installation did not finish.": "所選磁碟可能已重新分割，或部分資料已被覆寫。安裝未完成。",
   "The existing EFI fallback loader will be kept. Select Slax Linux in the firmware boot menu.": "將保留現有的 EFI 備用載入程式。請在韌體開機選單中選擇 Slax Linux。",
   "The installation plan changed after confirmation. Review and confirm the target again.": "安裝計畫在確認後發生了變更。請檢查並重新確認目標。",
   "The selected target changed or is no longer available. Select the target again.": "選取的目標已經變更或不再可用。請重新選擇目標。",

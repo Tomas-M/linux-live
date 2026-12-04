@@ -123,7 +123,7 @@ msgstr "Pulse Breaker"
 
 #: games/breaker.c:368
 msgid "Wave"
-msgstr "Vaga"
+msgstr "Onda"
 
 #: games/breaker.c:369
 msgid "Break blocks, catch boosts and fire a charged pulse."

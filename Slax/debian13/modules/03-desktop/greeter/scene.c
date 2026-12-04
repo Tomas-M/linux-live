@@ -138,7 +138,11 @@ void arrange_scene(Scene *s)
    Rect power={width-60,height-60,36,36};
    s->buttons[KEYBOARD].box=(Rect){power.x-32,power.y,32,36};
    s->buttons[POWER].box=power;
-   s->menu=(Rect){power.x+power.w-160,power.y-84,160,76};
+   const char *tag=language_at(s,s->language)->tag;
+   double restart_w=line(s,NULL,copy(s,RESTART_LABEL),tag,(Rect){0},14,TRUE,0,0,FALSE,FALSE);
+   double shutdown_w=line(s,NULL,copy(s,SHUT_DOWN_LABEL),tag,(Rect){0},14,TRUE,0,0,FALSE,FALSE);
+   double menu_w=MAX(160,MAX(restart_w,shutdown_w)+52);
+   s->menu=(Rect){power.x+power.w-menu_w,power.y-84,menu_w,76};
    s->buttons[RESTART].box=(Rect){s->menu.x+5,s->menu.y+5,s->menu.w-10,32};
    s->buttons[SHUT_DOWN].box=(Rect){s->menu.x+5,s->menu.y+39,s->menu.w-10,32};
    for (int i=0; i<CONTROL_COUNT; i++) place_control(s,&s->buttons[i]);
@@ -350,12 +354,14 @@ static void power_menu(Scene *s, cairo_t *cr)
    if (!s->power) return;
    shadow(cr,s->menu,12,9,24,0x0b1a136b);
    glass(s,cr,s->menu,12,0x102f25ed,0xc4e7b075);
+   const char *tag=language_at(s,s->language)->tag;
    for (int i=RESTART; i<=SHUT_DOWN; i++) {
       Control action=s->buttons[i];
       b=action.box;
       if (hot(action)) frame(cr,b,7,0x2a5239ff,0,s->scale);
       symbol(s,cr,i==RESTART ? "#restart" : "#power",(Rect){b.x+8,b.y+7,18,18},PRIMARY);
-      line(s,cr,i==RESTART ? "Restart" : "Shut down",NULL,(Rect){b.x+34,b.y,b.w-34,b.h},14,TRUE,0,INK,FALSE,FALSE);
+      line(s,cr,copy(s,i==RESTART ? RESTART_LABEL : SHUT_DOWN_LABEL),tag,
+           (Rect){b.x+34,b.y,b.w-34,b.h},14,TRUE,0,INK,FALSE,FALSE);
       focus(s,cr,action,7);
    }
 }
