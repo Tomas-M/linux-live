@@ -133,6 +133,8 @@ supervise_desktop xfce4-panel --disable-wm-check --sm-client-disable &
 
    # Finish the panel's initial redraw on black before showing the icon desktop.
    pcmanfm --desktop &
+   timeout 3s xdotool search --sync --onlyvisible --pid "$!" >/dev/null 2>&1 || true
+   xsetroot -cursor_name left_ptr
 
    # Announce the completed desktop instead of delaying its startup with sound.
    SND=/usr/share/sounds/startup.wav

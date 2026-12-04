@@ -1,6 +1,7 @@
 #include "greeter.h"
 #include "../fbkeyboard.h"
 #include "../cjk/mode.h"
+#include <gdk/gdkx.h>
 #include <lightdm.h>
 #include <math.h>
 #include <string.h>
@@ -12,6 +13,7 @@
 
 enum Attempt { IDLE, AWAITING_PASSWORD, PASSWORD_SENT, REJECTING, STARTING_SESSION };
 enum { FADE_OUT_US=170000, FADE_PAUSE_US=65000, FADE_IN_US=220000 };
+enum { PICKER_INTRO_MS=500 };
 
 static Scene scene={.activating=-1,.opacity=1};
 static LightDMGreeter *manager;
@@ -21,6 +23,9 @@ static enum Attempt attempt;
 static int shortcut=-1;
 static guint tick_id;
 static gint64 handoff_start;
+static gulong picker_intro_draw;
+static guint picker_intro_timer;
+static gboolean waiting_for_picker_input;
 static struct {
    gint64 start;
    enum Page next;
@@ -102,6 +107,9 @@ static void swap_page(void)
       fbkeyboard_set_locale(language_at(&scene,transition.language)->locale);
    scene.page=transition.next;
    scene.language=transition.language;
+   g_clear_signal_handler(&picker_intro_draw,scene.canvas);
+   g_clear_handle_id(&picker_intro_timer,g_source_remove);
+   waiting_for_picker_input=FALSE;
    set_picker_title(scene.english);
    scene.activating=-1;
    memset(scene.account_hover,0,sizeof(scene.account_hover));
@@ -172,17 +180,29 @@ static gboolean animate_control(Hover *hover, gboolean hot, gint64 now, int dura
    return active;
 }
 
+/* Keep the themed cursor visible when the greeter gives way to the X11 root window. */
+static void set_handoff_cursor(GdkWindow *window, const char *name)
+{
+   g_autoptr(GdkCursor) cursor=gdk_cursor_new_from_name(gdk_window_get_display(window),name);
+   gdk_window_set_cursor(window,cursor);
+   /* The desktop restores the core root cursor with xsetroot. */
+   GdkWindow *root=gdk_screen_get_root_window(gdk_window_get_screen(window));
+   if (cursor) XDefineCursor(GDK_WINDOW_XDISPLAY(root),GDK_WINDOW_XID(root),gdk_x11_cursor_get_xcursor(cursor));
+}
+
 /* Submit the solid frame before asking LightDM to start the desktop session. */
 static gboolean start_desktop_session(gpointer data)
 {
    (void)data;
    GdkWindow *window=gtk_widget_get_window(scene.window);
+   set_handoff_cursor(window,"wait");
    gdk_window_invalidate_rect(window,NULL,TRUE);
    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
    gdk_window_process_updates(window,TRUE);
    G_GNUC_END_IGNORE_DEPRECATIONS
    gdk_display_sync(gdk_window_get_display(window));
    if (!lightdm_greeter_start_session_sync(manager,"slax",NULL)) {
+      set_handoff_cursor(window,"left_ptr");
       scene.opacity=1;
       scene.blackout=0;
       for (int i=USERNAME; i<=PASSWORD; i++) gtk_widget_set_opacity(scene.buttons[i].widget,1);
@@ -236,8 +256,9 @@ static gboolean animate(GtkWidget *widget, GdkFrameClock *clock, gpointer data)
    }
 
    gboolean active=transition.start!=0;
-   gboolean previewing=scene.page==LANGUAGES && attempt==IDLE;
-   if (previewing && !transition.start && !scene.power) {
+   gboolean previewing=scene.page==LANGUAGES && attempt==IDLE && !scene.power;
+   gboolean preview_ready=!picker_intro_draw && !picker_intro_timer && !waiting_for_picker_input;
+   if (previewing && preview_ready && !transition.start) {
       unsigned index=preview_language();
       if (index!=scene.title) {
          animate_hover(&language_at(&scene,scene.title)->heading,FALSE,now,160,0);
@@ -270,6 +291,55 @@ static gboolean animate(GtkWidget *widget, GdkFrameClock *clock, gpointer data)
 static void start_ticking(void)
 {
    if (!tick_id) tick_id=gtk_widget_add_tick_callback(scene.canvas,animate,NULL,NULL);
+}
+
+/* Start the preview at the end of the intro if input has already arrived. */
+static gboolean finish_picker_intro(gpointer data)
+{
+   (void)data;
+   picker_intro_timer=0;
+   if (!waiting_for_picker_input) start_ticking();
+   return G_SOURCE_REMOVE;
+}
+
+/* Begin the delay once the first English heading has been drawn. */
+static gboolean start_picker_intro(GtkWidget *widget, cairo_t *cr, gpointer data)
+{
+   (void)cr;
+   (void)data;
+   g_clear_signal_handler(&picker_intro_draw,widget);
+   picker_intro_timer=g_timeout_add(PICKER_INTRO_MS,finish_picker_intro,NULL);
+   return FALSE;
+}
+
+/* Remember the first input and preview immediately if the intro has ended. */
+static void note_picker_input(void)
+{
+   if (!waiting_for_picker_input) return;
+   waiting_for_picker_input=FALSE;
+   if (!picker_intro_draw && !picker_intro_timer) start_ticking();
+}
+
+/* Observe motion without treating pointer crossings as input. */
+static void picker_motion(GtkEventControllerMotion *controller, double x, double y, gpointer data)
+{
+   (void)controller;
+   (void)x;
+   (void)y;
+   (void)data;
+   note_picker_input();
+}
+
+/* Observe key presses before language buttons handle their shortcuts. */
+static gboolean picker_key(GtkEventControllerKey *controller, guint key, guint code, GdkModifierType state, gpointer data)
+{
+   (void)controller;
+   (void)key;
+   (void)code;
+   (void)state;
+   (void)data;
+   note_picker_input();
+   return FALSE;
 }
 
 /* Fade the whole foreground across the language boundary and just the form otherwise. */
@@ -740,6 +810,12 @@ int main(int argc, char **argv)
    gtk_gesture_single_set_button(GTK_GESTURE_SINGLE(outside),0);
    gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(outside),GTK_PHASE_CAPTURE);
    g_signal_connect(outside,"pressed",G_CALLBACK(power_press),NULL);
+   g_autoptr(GtkEventController) motion=gtk_event_controller_motion_new(scene.window);
+   gtk_event_controller_set_propagation_phase(motion,GTK_PHASE_CAPTURE);
+   g_signal_connect(motion,"motion",G_CALLBACK(picker_motion),NULL);
+   g_autoptr(GtkEventController) keys=gtk_event_controller_key_new(scene.window);
+   gtk_event_controller_set_propagation_phase(keys,GTK_PHASE_CAPTURE);
+   g_signal_connect(keys,"key-pressed",G_CALLBACK(picker_key),NULL);
    g_signal_connect(scene.window,"key-press-event",G_CALLBACK(window_key),NULL);
    g_signal_connect(scene.window,"set-focus",G_CALLBACK(focus_changed),NULL);
    g_signal_connect(scene.window,"destroy",G_CALLBACK(gtk_main_quit),NULL);
@@ -757,9 +833,14 @@ int main(int argc, char **argv)
    GdkWindow *window=gtk_widget_get_window(scene.window);
    g_autoptr(GdkCursor) arrow=gdk_cursor_new_from_name(gdk_window_get_display(window),"left_ptr");
    gdk_window_set_cursor(window,arrow);
+   if (scene.page==LANGUAGES) {
+      waiting_for_picker_input=TRUE;
+      picker_intro_draw=g_signal_connect_after(scene.canvas,"draw",G_CALLBACK(start_picker_intro),NULL);
+   }
    gtk_widget_show(scene.window);
    if (!preview) gdk_window_focus(window,GDK_CURRENT_TIME);
    gtk_main();
+   g_clear_handle_id(&picker_intro_timer,g_source_remove);
    if (ime) g_subprocess_force_exit(ime);
    return 0;
 }

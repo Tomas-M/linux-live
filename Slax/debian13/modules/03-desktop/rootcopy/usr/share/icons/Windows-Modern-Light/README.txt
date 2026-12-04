@@ -6,9 +6,16 @@ Source release: windows-modern-cursors-v2.7z, x1 white variant.
 License: MIT; see LICENSE.txt.
 
 The CUR/ANI files were converted to Xcursor using win2xcur, preserving the
-original 32x32 canvases, hotspots, frame order and animation timing. Xcursor
-stores premultiplied ARGB pixels, including the original antialiased alpha.
-Colors are unchanged, including the blue wait and progress animations.
+original 32x32 canvases, frame order and animation timing. The blue
+rings in wait and progress use the original SVG frames from svg-files.7z,
+rendered at 256x256 with librsvg and downsampled to 32x32 with bilinear
+filtering on premultiplied pixels to soften their edges. The progress arrow
+uses the original converted pixels. Xcursor stores premultiplied ARGB.
+
+Every second animation frame shifts its image and hotspot one pixel to the
+right within the transparent canvas. The matching offsets preserve the
+position relative to the pointer and let stock vmwgfx hardware cursors update
+when the driver reuses the cursor buffer.
 
 The checked-in binaries are the build inputs. No download or conversion is
 needed when building Slax. 03-desktop/copy creates the toolkit and X11 aliases

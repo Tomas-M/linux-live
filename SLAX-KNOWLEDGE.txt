@@ -55,13 +55,14 @@ DESKTOP
   the file manager and file chooser use the desktop language.
 - The desktop and application launcher use bundled fallback fonts for Thai and
   CJK text.
-- The first sign-in screen sets the system language. Slax then opens the
-  localized account chooser directly. Use its back arrow to change the
-  language. Slax remembers the system language across reboots when changes are
-  saved. The launcher supports all sign-in languages. Graphical applications
-  and Midnight Commander use the selected language when a translation is
-  available. Other console tools generally display English messages. Slax
-  stores the system language as LANG in /etc/locale.conf.
+- The first sign-in screen sets the system language. Its prompt starts in
+  English. Move the pointer or press a key to enable translated previews.
+  On later starts, Slax opens the localized account chooser directly. Use its
+  back arrow to change the language. Slax remembers the system language across
+  reboots when changes are saved. The launcher supports all sign-in languages.
+  Graphical applications and Midnight Commander use the selected language when
+  a translation is available. Other console tools generally display English
+  messages. Slax stores the system language as LANG in /etc/locale.conf.
   Choose Brasileiro for Brazilian Portuguese or Português for European
   Portuguese. Partition Manager follows this selection. Norsk uses Bokmål.
   Run locale -a to list installed locales.

@@ -37,8 +37,11 @@ reporting progress.
 - Slax uses the bundled Windows Modern Light cursor theme at size 32 for X11
   and GTK. Its converted Xcursor files and MIT license live in `03-desktop/rootcopy`;
   do not download or convert them during a build. `03-desktop/cursor-aliases` lists
-  symlinks created by `copy`. Preserve the original blue wait and progress
-  animations, including their premultiplied alpha and timing.
+  symlinks created by `copy`. The blue rings in wait and progress are
+  downsampled from the upstream SVG frames with premultiplied alpha. Offset
+  every second frame and its hotspot by the same pixel inside the canvas so
+  stock vmwgfx refreshes the hardware cursor when its buffer is reused. Keep
+  the image aligned to the hotspot and preserve frame order and timing.
   Do not install Breeze. Keep cursor defaults in `03-desktop` and register the
   bundled `cursor.theme` with update-alternatives at priority 100, above
   Adwaita's 90. Desktop startup uses the named watch cursor from these defaults.
@@ -1748,8 +1751,8 @@ must follow the general Slax repair rules above.
   create or format disks. Never use the work VM's disk for these tests. Do not
   create a separate local test ISO or add VM-specific arguments to the
   distribution boot configuration.
-- Enable the test VM's audio output with the host's default audio driver and
-  an HDA controller. Audio was previously disabled in its local launcher.
+- Enable audio output with an HDA controller in the test VM. Preserve the
+  host audio driver selected in VirtualBox when launching the guest.
 - Enable the test VM's bridged network through the active Ethernet adapter,
   using an Intel PRO/1000 MT Desktop (`82540EM`) card with its cable connected.
   The local launcher previously used `nic1=none`, leaving Slax with no network
@@ -1952,6 +1955,8 @@ must follow the general Slax repair rules above.
   The greeter uses the bundled DejaVu Sans, Garuda and Micro Hei families and
   the exact same wallpaper file PCManFM uses. Follow the language picker,
   account chooser and credentials form in `VM/mockups/slax-login.html`.
+  Keep the initial picker heading in English until 500 ms after its first
+  draw and a pointer motion or key press has arrived.
   Preview the picker heading on hover or keyboard focus. Fade the foreground
   when leaving or returning to the picker and only the account controls
   between sign-in views. Fit the full-width layouts within 90 percent of
@@ -1965,6 +1970,9 @@ must follow the general Slax repair rules above.
   through the account chooser's back arrow.
   After authentication, fade out the sign-in panel, then fade the full greeter
   window to #111111. Complete the redraw before starting the desktop session.
+  Set the theme's animated wait cursor on the greeter and the core X11 root
+  window for the transition to the desktop. Restore the arrow when PCManFM
+  maps its desktop window.
   Use logind for restart and shutdown, and return to the greeter on logout.
 - Keep tty1's getty ordered after `display-manager.service`. Allow a bounded
   wait for LightDM to switch to its graphical VT so getty retains the splash

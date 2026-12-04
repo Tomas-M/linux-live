@@ -50,6 +50,8 @@ Slax
   Taiwanese Zhuyin and Korean Dubeolsik input. Include larger Chinese and
   Japanese dictionaries for testing and a Korean sign-in language option.
 - Keep the chosen language heading visible until the sign-in screen opens.
+- Keep the initial language picker heading in English until pointer motion or
+  a key press enables language previews.
 - Shorten the Lithuanian language picker and sign-in headings.
 - Offer English and the sign-in language in the Xfce keyboard menu, with the
   related methods in CJK sessions and a checkmark for the active choice.
@@ -94,3 +96,5 @@ Slax
 - Use a wider, shorter Games chooser and open the board at a consistent size.
 - Localize the volume tray popup and the main Network Settings interface.
 - Localize the SciTE text editor using the selected desktop language.
+- Show the wait cursor after sign-in and restore cursor animation with VMware graphics.
+- Smooth the blue wait and application startup cursor edges using the original SVG frames.
