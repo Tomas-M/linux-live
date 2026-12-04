@@ -2,9 +2,25 @@
 
 # Wait briefly for XIM and end the service with this desktop.
 STATE=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/slax-input.XXXXXX") || exec "$@"
+export SLAX_DESKTOP_SESSION=$STATE
+
+# End detached assistant processes belonging to this desktop only.
+cleanup()
+{
+   for PID in $(pgrep -u "$(id -u)" -x linux-assistant); do
+      if grep -zFxq -- "SLAX_DESKTOP_SESSION=$STATE" "/proc/$PID/environ" 2>/dev/null; then
+         kill "$PID" 2>/dev/null
+      fi
+   done
+   kill "$INPUT_PID" 2>/dev/null
+   wait "$INPUT_PID" 2>/dev/null
+   rm -f -- "$STATE/ready"
+   rmdir -- "$STATE"
+}
+
 GTK_IM_MODULE=simple /usr/libexec/slax-cjk "$STATE/ready" &
 INPUT_PID=$!
-trap 'kill "$INPUT_PID" 2>/dev/null; wait "$INPUT_PID" 2>/dev/null; rm -f -- "$STATE/ready"; rmdir -- "$STATE"' 0
+trap cleanup 0
 ATTEMPTS=20
 while [ "$ATTEMPTS" -gt 0 ]; do
    if [ -f "$STATE/ready" ] || ! kill -0 "$INPUT_PID" 2>/dev/null; then break; fi

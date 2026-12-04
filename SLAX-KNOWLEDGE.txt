@@ -229,7 +229,7 @@ APPLICATIONS AND PACKAGES
 - Slax Assistant is installed but does not start automatically. It does not run
   or perform any tasks until the user launches it. Open Slax Assistant from the
   launcher (slax-ai); this starts linux-assistant and opens its local interface
-  in a dedicated browser app.
+  in a dedicated browser app. Signing out stops the desktop session's assistant.
 - Run linux-assistant --cli for a terminal-only interface in a text console,
   including when the desktop cannot start, to help diagnose and fix the problem.
   Both interfaces require internet access. If Wi-Fi or another connection is

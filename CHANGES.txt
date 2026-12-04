@@ -100,3 +100,4 @@ Slax
 - Smooth the blue wait and application startup cursor edges using the original SVG frames.
 - Initialize the X11 panel and Slax Status bubble before they appear to prevent
   stale pixels on their first frame.
+- Stop the desktop session's Linux Assistant when signing out.

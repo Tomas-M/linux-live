@@ -780,6 +780,8 @@ must follow the general Slax repair rules above.
   `linux-assistant` as the desktop user, reading backend and branding defaults
   from `/etc/linux-assistant/config` in core rootcopy, then opens its private
   local URL through `fbliveapp` in a dedicated Chromium app profile.
+  At desktop session exit, signal detached Linux Assistant processes that
+  inherited that session's marker. Leave other sessions' assistants alone.
   Set `assistant-image` in that configuration to `/usr/share/slax/slax-assistant.png`.
   Keep this transparent PNG in `03-desktop` rootcopy, fitted within 512 by 512 pixels.
   The Fluxbox apps rules for `class=slax-ai`, `role=pop-up` and
