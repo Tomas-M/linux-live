@@ -6,7 +6,7 @@
 #define APP_TITLE N_("Games")
 #define APP_ICON "slax-arcade"
 
-enum { WIDTH=928, HEIGHT=638, HOME_W=624, HOME_H=412, BOARD_X=24, BOARD_Y=100, SIDE_X=BOARD_X+STATS_X, BUTTON_Y=562,
+enum { WIDTH=928, HEIGHT=638, HOME_W=800, HOME_H=360, BOARD_X=24, BOARD_Y=100, SIDE_X=BOARD_X+STATS_X, BUTTON_Y=562,
        GAMES_X=792, GAMES_Y=26, GAMES_W=112, SOUND_X=526, SOUND_W=126 };
 static const Game *const games[]={&pulse_breaker, &stack_circuit, &prism_shift, &maze_relay};
 
@@ -598,7 +598,7 @@ static void game_clicked(GtkButton *button, gpointer data)
 /* Four vector icons and short descriptions fit in a resizable two-column chooser. */
 static GtkWidget *chooser(Session *s)
 {
-   GtkWidget *home=gtk_box_new(GTK_ORIENTATION_VERTICAL, 24);
+   GtkWidget *home=gtk_box_new(GTK_ORIENTATION_VERTICAL, 16);
    gtk_widget_set_name(home, "arcade-home");
    GtkWidget *heading=gtk_label_new(_("Choose a game"));
    gtk_label_set_xalign(GTK_LABEL(heading), 0);
@@ -606,7 +606,7 @@ static GtkWidget *chooser(Session *s)
    gtk_box_pack_start(GTK_BOX(home), heading, FALSE, FALSE, 0);
    GtkWidget *grid=gtk_grid_new();
    gtk_grid_set_column_spacing(GTK_GRID(grid), 16);
-   gtk_grid_set_row_spacing(GTK_GRID(grid), 16);
+   gtk_grid_set_row_spacing(GTK_GRID(grid), 12);
    gtk_grid_set_column_homogeneous(GTK_GRID(grid), TRUE);
    gtk_grid_set_row_homogeneous(GTK_GRID(grid), TRUE);
    gtk_box_pack_start(GTK_BOX(home), grid, TRUE, TRUE, 0);
@@ -625,6 +625,7 @@ static GtkWidget *chooser(Session *s)
       gtk_label_set_line_wrap(GTK_LABEL(name), TRUE);
       gtk_label_set_xalign(GTK_LABEL(summary), 0);
       gtk_label_set_line_wrap(GTK_LABEL(summary), TRUE);
+      gtk_label_set_width_chars(GTK_LABEL(summary), 22);
       gtk_label_set_max_width_chars(GTK_LABEL(summary), 30);
       gtk_box_pack_start(GTK_BOX(labels), name, FALSE, FALSE, 0);
       gtk_box_pack_start(GTK_BOX(labels), summary, FALSE, FALSE, 0);
@@ -637,11 +638,11 @@ static GtkWidget *chooser(Session *s)
    }
    GtkCssProvider *css=gtk_css_provider_new();
    gtk_css_provider_load_from_data(css,
-      "#arcade-home { background-image: linear-gradient(135deg,#203047,#101826); padding: 32px; }"
+      "#arcade-home { background-image: linear-gradient(135deg,#203047,#101826); padding: 24px 32px; }"
       "#arcade-home label { color:#b5c5dc; font-size:14px; font-weight:400; text-shadow:none; }"
       "#arcade-home #arcade-heading { color:#f2f5fc; font-size:32px; font-weight:700; }"
       "#arcade-home #arcade-game-name { color:#f2f5fc; font-size:20px; font-weight:700; }"
-      "#arcade-home button { padding:16px; border:1px solid #3a4d67; border-radius:14px;"
+      "#arcade-home button { padding:12px 16px; border:1px solid #3a4d67; border-radius:14px;"
          " background-color:#202d42; background-image:none; box-shadow:none; }"
       "#arcade-home button:hover { background-color:#2b3d55; border-color:#81cfbd; }"
       "#arcade-home button:focus { border-color:#a1e9d7; }", -1, NULL);

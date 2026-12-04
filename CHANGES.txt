@@ -91,3 +91,4 @@ Slax
 - Fade the language picker while saving the language and darken the greeter
   smoothly after the sign-in panel disappears.
 - Translate the available-space label in Slax Status.
+- Use a wider, shorter window for the Games chooser.
