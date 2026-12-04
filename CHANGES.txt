@@ -84,3 +84,4 @@ Slax
 - Redraw the full sign-in screen in dark gray before starting the desktop.
 - Retry failed Xorg startup with unaccelerated modesetting, framebuffer or VESA
   where supported.
+- Give launcher icons and labels more vertical space.
