@@ -77,3 +77,5 @@ Slax
 - Wrap application names below their icons to at most two lines using Unicode line breaks.
 - Fit each launcher row to its longest wrapped label and align its icons.
 - Shorten the language selection and sign-in titles.
+- Offer Brazilian Portuguese as Brasileiro, with localized Slax applications,
+  including Partition Manager, and use Bokmål for the Norwegian desktop.

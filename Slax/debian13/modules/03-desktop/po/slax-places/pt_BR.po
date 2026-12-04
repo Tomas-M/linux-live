@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-04 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: pt_BR\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Em uso pelo Slax. Não é possível desmontar."
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "O sistema de arquivos precisa de verificação"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "A operação no sistema de arquivos falhou."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "O ponto de montagem configurado contém um caminho inválido."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "O ponto de montagem deve ser um diretório do sistema sem links simbólicos."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Este sistema de arquivos não está mais disponível."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Este sistema de arquivos mudou ou foi desconectado. Tente novamente."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Este sistema de arquivos não pode ser alterado aqui."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "O sistema de arquivos mudou. Aguarde a atualização da lista e tente novamente."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Não foi possível registrar a desmontagem manual: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Não foi possível bloquear este sistema de arquivos: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Não foi possível montar a pasta compartilhada: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Solicitação inválida ao sistema de arquivos.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Sistema de arquivos (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Verificação necessária"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Montado"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Não montado"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Verificando…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Montando…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Desmontando…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Locais"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Dispositivos"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Armazenamento na nuvem"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Marcadores"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Outros locais"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Pastas compartilhadas"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Imagens de disco"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Não foi possível desmontar o sistema de arquivos"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Não foi possível montar o sistema de arquivos"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Não foi possível acessar o sistema de arquivos"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Desmontar"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Montar"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Voltar"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Avançar"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Histórico"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Ir para a pasta superior"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Ir para este local"

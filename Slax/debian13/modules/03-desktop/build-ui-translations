@@ -11,7 +11,11 @@ WORK=$(mktemp -d)
 trap 'rm -rf -- "$WORK"' 0
 cd "$HERE"
 
-LOCALES=$(awk -F '\t' 'NF && !/^#/ && $2!="en" { if ($1 !~ /^zh_/) sub(/_.*/, "", $1); print $1 }' greeter/languages.tsv)
+# A script or region in the language tag selects a distinct catalog.
+LOCALES=$(awk -F '\t' 'NF && !/^#/ && $2!="en" {
+   if ($2 !~ /-/) sub(/_.*/, "", $1)
+   print $1
+}' greeter/languages.tsv)
 
 # Extract marked strings and reject incomplete catalogs during the package build.
 catalog()

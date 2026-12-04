@@ -62,6 +62,8 @@ DESKTOP
   and Midnight Commander use the selected language when a translation is
   available. Other console tools generally display English messages. Slax
   stores the system language as LANG in /etc/locale.conf.
+  Choose Brasileiro for Brazilian Portuguese or Português for European
+  Portuguese. Partition Manager follows this selection. Norsk uses Bokmål.
   Run locale -a to list installed locales.
   Chromium's startup controls, menus, settings pages and dialogs follow the
   desktop language where translated. The remaining browser text uses English.

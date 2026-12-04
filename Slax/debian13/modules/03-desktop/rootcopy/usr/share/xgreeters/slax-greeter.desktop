@@ -1,4 +1,5 @@
 [Desktop Entry]
 Name=Slax Greeter
+Name[pt_BR]=Tela de login do Slax
 Exec=/usr/libexec/slax-greeter
 Type=Application

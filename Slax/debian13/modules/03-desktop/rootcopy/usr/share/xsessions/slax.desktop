@@ -1,6 +1,8 @@
 [Desktop Entry]
 Name=Slax
+Name[pt_BR]=Slax
 Comment=Slax desktop
+Comment[pt_BR]=Área de trabalho do Slax
 Exec=/usr/bin/startfluxbox
 TryExec=/usr/bin/startfluxbox
 Type=Application
