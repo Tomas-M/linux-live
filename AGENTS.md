@@ -910,7 +910,7 @@ must follow the general Slax repair rules above.
   entry available for icon lookup and MIME handling with `NoDisplay=true`; xlunch
   must respect that field.
 - Maintain xlunch changes in the sibling `../xlunch` repository. Slax downloads
-  the tagged upstream release (currently `v5.13.1`) and builds it with
+  the tagged upstream release (currently `v5.14.0`) and builds it with
   `make PANGO=1` for Fontconfig fallback and shaping. Upstream's default build
   uses Imlib2. Use upstream's XIM support for the session input method and
   its Xlib fallback. Keep the xlunch implementation in its upstream repository.
@@ -1005,8 +1005,10 @@ must follow the general Slax repair rules above.
   xlunch close button, centered in the 52 px corner. Draw it over the launcher
   background so it is available as soon as the launcher opens.
   `fblogout` and `logout.dsv` remain available for the Fluxbox Exit / Logout entry.
-  Play the logout sound with the desktop visible, then end Fluxbox so LightDM
-  shows the greeter. Fade the desktop during the sound for restart and shutdown.
+  Fade the desktop to #111111 while the sound plays for logout, restart and
+  shutdown. Map the xlunch cover as override-redirect so it stays above the
+  desktop while Fluxbox exits and LightDM resets Xorg. Dismiss the cover if
+  the requested action fails.
   Desktop entries launch through `fbstartupnotify --desktop`; `fbinstall`
   and Fluxbox pass the actual command and arguments to the same compiled helper.
   Its on-demand monitor follows startup notification IDs, matching application

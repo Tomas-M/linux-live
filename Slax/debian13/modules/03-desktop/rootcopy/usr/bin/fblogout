@@ -15,21 +15,29 @@ if [ -z "$COMMAND" ]; then
 )
 fi
 
+if [ "$COMMAND" != "logout" ] && [ "$COMMAND" != "restart" ] && [ "$COMMAND" != "shutdown" ]; then
+   exit 0
+fi
+
+# Keep the cover mapped while Fluxbox releases its windows.
+xlunch --noprompt --input /dev/null --bc 111111ff --override-redirect --multiple --config /dev/null &
+FADE_PID=$!
+
 SND=/usr/share/sounds/shutdown.wav
 
-if [ -n "$COMMAND" ] && [ -r "$SND" ]; then
-   aplay "$SND"
+if [ ! -r "$SND" ] || ! aplay "$SND"; then
+   sleep 0.3
 fi
 
 if [ "$COMMAND" = "logout" ]; then
    kill "$SLAX_DESKTOP_PID"
-   exit $?
-fi
-
-if [ "$COMMAND" = "restart" ]; then
+elif [ "$COMMAND" = "restart" ]; then
    systemctl reboot
-fi
-
-if [ "$COMMAND" = "shutdown" ]; then
+else
    systemctl poweroff
 fi
+STATUS=$?
+
+# Reopen the desktop if the requested action failed.
+if [ "$STATUS" -ne 0 ]; then kill "$FADE_PID" 2>/dev/null; fi
+exit "$STATUS"

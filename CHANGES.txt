@@ -90,7 +90,7 @@ Slax
   where supported.
 - Give launcher icons and labels more vertical space.
 - Show the keyboard indicator on the account and password screens.
-- Keep the desktop visible during the logout sound before returning to sign-in.
+- Fade the desktop while playing the sound for logout, restart and shutdown.
 - Fade the language picker while saving the language and darken the greeter
   smoothly after the sign-in panel disappears.
 - Translate the available-space label in Slax Status.

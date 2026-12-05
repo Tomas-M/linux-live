@@ -34,8 +34,9 @@ The Session divider uses the same style with no extra margin.
 Sidebar and Session hover use a transparent fill and the same white outline as
 keyboard focus. Only the selected navigation item receives the translucent fill.
 
-The three configured commands play Slax's existing shutdown sound and then
-log out with killall Xorg, restart with reboot, or shut down with poweroff.
+The three configured actions use fblogout to fade the desktop while the
+shutdown sound plays. It ends Fluxbox for logout and calls systemctl for
+restart and shutdown.
 fblogout and logout.dsv remain available for Fluxbox's Exit / Logout entry.
 fbappselect directly starts xlunch with this profile. Desktop entries launch
 through fbstartupnotify --desktop, using GIO's desktop-file launch API.
