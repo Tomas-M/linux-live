@@ -177,3 +177,399 @@ msgstr "Išjungta"
 
 msgid "Out of range"
 msgstr "Nepasiekiamas"
+
+msgid "Connman Settings"
+msgstr "Tinklo nuostatos"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Tinklas;Nuostatos;Laidinis;Belaidis;Ryšio bendrinimas"
+
+msgid "Use fsid with openconnect"
+msgstr "Naudoti fsid su „OpenConnect“"
+
+msgid "Use status icon"
+msgstr "Rodyti būsenos piktogramą"
+
+msgid "Launch to tray by default"
+msgstr "Pagal numatytuosius nustatymus paleisti pranešimų srityje"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "La_idinis"
+
+msgid "_Wireless"
+msgstr "Belaidis (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Mobilusis tinklas (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Nežinoma (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Nepavyko prisijungti prie „ConnMan“."
+
+msgid "Failed to connect to system DBus."
+msgstr "Nepavyko prisijungti prie sistemos DBus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Nepavyko patikrinti VPN serverio sertifikato. Priežastis:"
+
+msgid "Continue connecting?"
+msgstr "Tęsti ryšį?"
+
+msgid "Certificate failure"
+msgstr "Sertifikato gedimas"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Įveskite „AnyConnect“ kredencialus"
+
+msgid "Connecting to VPN failed."
+msgstr "Nepavyko prisijungti prie VPN."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "IEEE8021x apsaugotos paslaugos turi būti sukonfigūruotos rankiniu būdu."
+
+msgid "Failed to toggle connection state."
+msgstr "Nepavyko perjungti ryšio būsenos."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Paslėptas ieee8021x apsaugotas tinklas"
+
+msgid "Hidden WPA secured network"
+msgstr "Paslėptas WPA apsaugotas tinklas"
+
+msgid "Hidden WPS secured network"
+msgstr "Paslėptas WPS apsaugotas tinklas"
+
+msgid "Hidden unsecured network"
+msgstr "Paslėptas neapsaugotas tinklas"
+
+msgid "Direct"
+msgstr "Tiesioginis"
+
+msgid "On"
+msgstr "Įjungta"
+
+msgid "Off"
+msgstr "Išjungta"
+
+msgid "_Info"
+msgstr "_Informacija"
+
+msgid "IPv4 method"
+msgstr "IPv4 metodas"
+
+msgid "IPv6 method"
+msgstr "IPv6 metodas"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Privatumas"
+
+msgid "Preferred"
+msgstr "Pageidautina"
+
+msgid "_Servers"
+msgstr "_Serveriai"
+
+msgid "Timeservers"
+msgstr "Laiko serveriai"
+
+msgid "Domains"
+msgstr "Domenai"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Serveriai"
+
+msgid "Excludes"
+msgstr "Neįtraukiama"
+
+msgid "_Timeservers"
+msgstr "Laiko serveriai (_T)"
+
+msgid "Custom Timeservers"
+msgstr "Individualūs laiko serveriai"
+
+msgid "_Domains"
+msgstr "_Domenai"
+
+msgid "Type"
+msgstr "Tipas"
+
+msgid "Host"
+msgstr "Šeimininkas"
+
+msgid "Server fingerprint"
+msgstr "Serverio pirštų atspaudai"
+
+msgid "Certificate Authority file"
+msgstr "Sertifikato institucijos failas"
+
+msgid "Client certificate file"
+msgstr "Kliento sertifikato failas"
+
+msgid "VPN host"
+msgstr "VPN priegloba"
+
+msgid "Client private key file"
+msgstr "Kliento privataus rakto failas"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maksimalus perdavimo vienetas (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Bendraamžių sertifikato tipas"
+
+msgid "Protocol"
+msgstr "protokolas"
+
+msgid "Port"
+msgstr "Uostas"
+
+msgid "Authenticate using username/password"
+msgstr "Autentifikuokite naudodami vartotojo vardą / slaptažodį"
+
+msgid "Private key password file"
+msgstr "Privataus rakto slaptažodžio failas"
+
+msgid "Do not cache password"
+msgstr "Nelaikykite slaptažodžio talpykloje"
+
+msgid "Cipher"
+msgstr "Šifravimo algoritmas"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Pranešimų santraukos algoritmas paketų autentifikavimui"
+
+msgid "Use fast LZO compression"
+msgstr "Naudokite greitą LZO suspaudimą"
+
+msgid "External configuration file"
+msgstr "Išorinis konfigūracijos failas"
+
+msgid "Group username"
+msgstr "Grupės vartotojo vardas"
+
+msgid "Username"
+msgstr "Vartotojo vardas"
+
+msgid "IKE Authentication mode"
+msgstr "IKE autentifikavimo režimas"
+
+msgid "Diffie-Hellman group"
+msgstr "Diffie-Hellman grupė"
+
+msgid "Domain"
+msgstr "Domenas"
+
+msgid "Vendor"
+msgstr "Pardavėjas"
+
+msgid "Local port"
+msgstr "Vietinis uostas"
+
+msgid "Cisco port"
+msgstr "Cisco prievadas"
+
+msgid "Application version"
+msgstr "Programos versija"
+
+msgid "NAT traversal method"
+msgstr "NAT perėjimo metodas"
+
+msgid "DPD idle timeout"
+msgstr "DPD tuščiosios eigos laikas"
+
+msgid "Single DES encryption"
+msgstr "Vieno DES šifravimas"
+
+msgid "No encryption"
+msgstr "Jokio šifravimo"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maksimalus pralaidumas (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Didžiausias perdavimo dažnių juostos plotis (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maksimalus priėmimo pralaidumas (rx)"
+
+msgid "Use length bit"
+msgstr "Naudokite ilgio antgalį"
+
+msgid "Use challenge authentication"
+msgstr "Naudokite iššūkio autentifikavimą"
+
+msgid "Default route"
+msgstr "Numatytasis maršrutas"
+
+msgid "Use seq numbers"
+msgstr "Naudokite sekančius skaičius"
+
+msgid "Window size"
+msgstr "Lango dydis"
+
+msgid "Use only one control channel"
+msgstr "Naudokite tik vieną valdymo kanalą"
+
+msgid "Redial if disconnected"
+msgstr "Perrink, jei atjungtas"
+
+msgid "Redial timeout"
+msgstr "Perrinkimo skirtasis laikas"
+
+msgid "Maximum redial tries"
+msgstr "Maksimalus perrinkimo bandymų skaičius"
+
+msgid "Require PAP"
+msgstr "Reikalauti PAP"
+
+msgid "Require CHAP"
+msgstr "Reikalauti CHAP"
+
+msgid "Require authentication"
+msgstr "Reikalauti autentifikavimo"
+
+msgid "Accept only these peers"
+msgstr "Leisti tik šiuos nuotolinius mazgus"
+
+msgid "Authentication file location"
+msgstr "Autentifikavimo failo vieta"
+
+msgid "Listen address"
+msgstr "Klausykite adreso"
+
+msgid "Use IPSec SA"
+msgstr "Naudokite IPSec SA"
+
+msgid "UDP Port"
+msgstr "UDP prievadas"
+
+msgid "Dead peer check count"
+msgstr "Mirusių kolegų patikrinimų skaičius"
+
+msgid "Dead peer check interval"
+msgstr "Negyvas tarpusavio patikros intervalas"
+
+msgid "Debug level"
+msgstr "Derinimo lygis"
+
+msgid "Refuse EAP authentication"
+msgstr "Atsisakyti EAP autentifikavimo"
+
+msgid "Refuse PAP authentication"
+msgstr "Atsisakyti PAP autentifikavimo"
+
+msgid "Refuse CHAP authentication"
+msgstr "Atsisakyti CHAP autentifikavimo"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Atsisakyti MSCHAP autentifikavimo"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Atsisakyti MSCHAPv2 autentifikavimo"
+
+msgid "Disable BSD compression"
+msgstr "Išjungti BSD glaudinimą"
+
+msgid "Disable DEFLATE compression"
+msgstr "Išjungti DEFLATE glaudinimą"
+
+msgid "Require the use of MPPE"
+msgstr "Reikalauti naudoti MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Reikalauti naudoti MPPE 40 bitų"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Reikalauti naudoti MPPE 128 bitų"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Leisti MPPE naudoti būsenos režimą"
+
+msgid "No Van Jacobson compression"
+msgstr "Nėra Van Jacobson suspaudimo"
+
+msgid "_Clear settings"
+msgstr "Išvalyti nustatymus (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Nustatykite visas ypatybes į numatytuosius nustatymus."
+
+msgid "Remove this service."
+msgstr "Pašalinkite šią paslaugą."
+
+msgid "IP version"
+msgstr "IP versija"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Nepavyko įgalinti eterneto įrenginio kaip modemo."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Ethernet pririšimas turi būti leidžiamas rankiniu būdu /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Tuščia eiga"
+
+msgid "Failure"
+msgstr "Nesėkmė"
+
+msgid "Association"
+msgstr "asociacija"
+
+msgid "Configuration"
+msgstr "Konfigūracija"
+
+msgid "Ready"
+msgstr "Paruošta"
+
+msgid "PIN missing"
+msgstr "Trūksta PIN kodo"
+
+msgid "DHCP failed"
+msgstr "DHCP nepavyko"
+
+msgid "Connecting failed"
+msgstr "Nepavyko užmegzti ryšio"
+
+msgid "Login failed"
+msgstr "Nepavyko prisijungti"
+
+msgid "Authentication failed"
+msgstr "Autentifikuoti nepavyko"
+
+msgid "Invalid key"
+msgstr "Neteisingas raktas"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Nustatykite prieigos taško SSID ir slaptafrazę"
+
+msgid "SSID"
+msgstr "SSID"

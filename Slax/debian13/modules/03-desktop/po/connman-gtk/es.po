@@ -177,3 +177,24 @@ msgstr "Desactivado"
 
 msgid "Out of range"
 msgstr "Fuera de alcance"
+
+msgid "Connman Settings"
+msgstr "Ajustes de red"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Red;Ajustes;Cableada;Inalámbrica;Conexión compartida"
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "El certificado del servidor VPN falló en la verificación. Razón:"
+
+msgid "Continue connecting?"
+msgstr "¿Continuar conectándose?"
+
+msgid "Certificate failure"
+msgstr "Fallo del certificado"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Ingrese las credenciales de AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "Error al conectarse a la VPN."

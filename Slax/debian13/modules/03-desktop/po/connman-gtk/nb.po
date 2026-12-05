@@ -177,3 +177,399 @@ msgstr "Deaktivert"
 
 msgid "Out of range"
 msgstr "Utenfor rekkevidde"
+
+msgid "Connman Settings"
+msgstr "Nettverksinnstillinger"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Nettverk;Innstillinger;Kablet;Trådløst;Tilkoblingsdeling"
+
+msgid "Use fsid with openconnect"
+msgstr "Bruk fsid med OpenConnect"
+
+msgid "Use status icon"
+msgstr "Vis statusikon"
+
+msgid "Launch to tray by default"
+msgstr "Start i systemstatusfeltet som standard"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Kablet (_I)"
+
+msgid "_Wireless"
+msgstr "Trådløst (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Mobilnett (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "_Ukjent"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Kunne ikke koble til ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Kunne ikke koble til system DBus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Sertifikat fra VPN-server mislyktes med verifisering. Årsak:"
+
+msgid "Continue connecting?"
+msgstr "Vil du fortsette å koble til?"
+
+msgid "Certificate failure"
+msgstr "Sertifikatfeil"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Skriv inn AnyConnect-legitimasjon"
+
+msgid "Connecting to VPN failed."
+msgstr "Kunne ikke koble til VPN."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "IEEE8021x sikre tjenester må konfigureres manuelt."
+
+msgid "Failed to toggle connection state."
+msgstr "Kunne ikke bytte tilkoblingstilstand."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Skjult ieee8021x sikret nettverk"
+
+msgid "Hidden WPA secured network"
+msgstr "Skjult WPA-sikret nettverk"
+
+msgid "Hidden WPS secured network"
+msgstr "Skjult WPS-sikret nettverk"
+
+msgid "Hidden unsecured network"
+msgstr "Skjult usikret nettverk"
+
+msgid "Direct"
+msgstr "Direkte"
+
+msgid "On"
+msgstr "På"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "_Info"
+msgstr "_Info"
+
+msgid "IPv4 method"
+msgstr "IPv4-metoden"
+
+msgid "IPv6 method"
+msgstr "IPv6-metoden"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Personvern"
+
+msgid "Preferred"
+msgstr "Foretrukket"
+
+msgid "_Servers"
+msgstr "_Servere"
+
+msgid "Timeservers"
+msgstr "Tidstjenere"
+
+msgid "Domains"
+msgstr "Domener"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Servere"
+
+msgid "Excludes"
+msgstr "Ekskluderer"
+
+msgid "_Timeservers"
+msgstr "_Tidstjenere"
+
+msgid "Custom Timeservers"
+msgstr "Egendefinerte tidsservere"
+
+msgid "_Domains"
+msgstr "_Domener"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Host"
+msgstr "Vert"
+
+msgid "Server fingerprint"
+msgstr "Serverfingeravtrykk"
+
+msgid "Certificate Authority file"
+msgstr "Sertifiseringsinstans-fil"
+
+msgid "Client certificate file"
+msgstr "Klientsertifikatfil"
+
+msgid "VPN host"
+msgstr "VPN-vert"
+
+msgid "Client private key file"
+msgstr "Klientens private nøkkelfil"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maksimal overføringsenhet (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Peer sertifikat type"
+
+msgid "Protocol"
+msgstr "Protokoll"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Authenticate using username/password"
+msgstr "Autentiser med brukernavn/passord"
+
+msgid "Private key password file"
+msgstr "Privat nøkkel passordfil"
+
+msgid "Do not cache password"
+msgstr "Ikke buffer passord"
+
+msgid "Cipher"
+msgstr "Krypteringsalgoritme"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Meldingssammendragsalgoritme for pakkeautentisering"
+
+msgid "Use fast LZO compression"
+msgstr "Bruk rask LZO-komprimering"
+
+msgid "External configuration file"
+msgstr "Ekstern konfigurasjonsfil"
+
+msgid "Group username"
+msgstr "Gruppebrukernavn"
+
+msgid "Username"
+msgstr "Brukernavn"
+
+msgid "IKE Authentication mode"
+msgstr "IKE-autentiseringsmodus"
+
+msgid "Diffie-Hellman group"
+msgstr "Diffie-Hellman-gruppen"
+
+msgid "Domain"
+msgstr "Domene"
+
+msgid "Vendor"
+msgstr "Leverandør"
+
+msgid "Local port"
+msgstr "Lokal havn"
+
+msgid "Cisco port"
+msgstr "Cisco port"
+
+msgid "Application version"
+msgstr "Applikasjonsversjon"
+
+msgid "NAT traversal method"
+msgstr "NAT-traverseringsmetode"
+
+msgid "DPD idle timeout"
+msgstr "DPD-tidsavbrudd for tomgang"
+
+msgid "Single DES encryption"
+msgstr "Enkel DES-kryptering"
+
+msgid "No encryption"
+msgstr "Ingen kryptering"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maksimal båndbredde (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Maksimal overføringsbåndbredde (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maksimal mottaksbåndbredde (rx)"
+
+msgid "Use length bit"
+msgstr "Bruk lengdebit"
+
+msgid "Use challenge authentication"
+msgstr "Bruk utfordringsautentisering"
+
+msgid "Default route"
+msgstr "Standard rute"
+
+msgid "Use seq numbers"
+msgstr "Bruk følgenummer"
+
+msgid "Window size"
+msgstr "Vindusstørrelse"
+
+msgid "Use only one control channel"
+msgstr "Bruk kun én kontrollkanal"
+
+msgid "Redial if disconnected"
+msgstr "Ring på nytt hvis frakoblet"
+
+msgid "Redial timeout"
+msgstr "Tidsavbrudd for repetisjon"
+
+msgid "Maximum redial tries"
+msgstr "Maksimalt gjenoppringingsforsøk"
+
+msgid "Require PAP"
+msgstr "Krever PAP"
+
+msgid "Require CHAP"
+msgstr "Krev CHAP"
+
+msgid "Require authentication"
+msgstr "Krev autentisering"
+
+msgid "Accept only these peers"
+msgstr "Tillat bare disse eksterne nodene"
+
+msgid "Authentication file location"
+msgstr "Autentiseringsfilplassering"
+
+msgid "Listen address"
+msgstr "Hør adresse"
+
+msgid "Use IPSec SA"
+msgstr "Bruk IPSec SA"
+
+msgid "UDP Port"
+msgstr "UDP-port"
+
+msgid "Dead peer check count"
+msgstr "Antall døde kollegasjekker"
+
+msgid "Dead peer check interval"
+msgstr "Død kollegasjekkintervall"
+
+msgid "Debug level"
+msgstr "Feilsøkingsnivå"
+
+msgid "Refuse EAP authentication"
+msgstr "Avslå EAP-autentisering"
+
+msgid "Refuse PAP authentication"
+msgstr "Nekt PAP-autentisering"
+
+msgid "Refuse CHAP authentication"
+msgstr "Avslå CHAP-autentisering"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Avslå MSCHAP-autentisering"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Avslå MSCHAPv2-autentisering"
+
+msgid "Disable BSD compression"
+msgstr "Deaktiver BSD-komprimering"
+
+msgid "Disable DEFLATE compression"
+msgstr "Deaktiver DEFLATE-komprimering"
+
+msgid "Require the use of MPPE"
+msgstr "Krev bruk av MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Krev bruk av MPPE 40 bit"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Krev bruk av MPPE 128 bit"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Tillat MPPE å bruke stateful modus"
+
+msgid "No Van Jacobson compression"
+msgstr "Ingen Van Jacobson-kompresjon"
+
+msgid "_Clear settings"
+msgstr "Fjern innstillinger (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Sett alle egenskaper til standardinnstillinger."
+
+msgid "Remove this service."
+msgstr "Fjern denne tjenesten."
+
+msgid "IP version"
+msgstr "IP-versjon"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Kunne ikke aktivere ethernet-tilknytning."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Ethernet-tilknytning må tillates manuelt i /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Inaktiv"
+
+msgid "Failure"
+msgstr "Feil"
+
+msgid "Association"
+msgstr "Forening"
+
+msgid "Configuration"
+msgstr "Konfigurasjon"
+
+msgid "Ready"
+msgstr "Klar"
+
+msgid "PIN missing"
+msgstr "PIN-kode mangler"
+
+msgid "DHCP failed"
+msgstr "DHCP mislyktes"
+
+msgid "Connecting failed"
+msgstr "Tilkobling mislyktes"
+
+msgid "Login failed"
+msgstr "Innlogging mislyktes"
+
+msgid "Authentication failed"
+msgstr "Autentisering mislyktes"
+
+msgid "Invalid key"
+msgstr "Ugyldig nøkkel"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Angi tilgangspunktets SSID og passordfrase"
+
+msgid "SSID"
+msgstr "SSID"

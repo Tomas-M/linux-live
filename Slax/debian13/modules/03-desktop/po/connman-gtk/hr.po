@@ -177,3 +177,399 @@ msgstr "Onemogućeno"
 
 msgid "Out of range"
 msgstr "Izvan dometa"
+
+msgid "Connman Settings"
+msgstr "Mrežne postavke"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Mreža;Postavke;Žična mreža;Bežična mreža;Dijeljenje veze"
+
+msgid "Use fsid with openconnect"
+msgstr "Koristi fsid s OpenConnectom"
+
+msgid "Use status icon"
+msgstr "Prikaži ikonu stanja"
+
+msgid "Launch to tray by default"
+msgstr "Zadano pokreni u području obavijesti"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Ž_ična mreža"
+
+msgid "_Wireless"
+msgstr "Bežična mreža (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Mobilna mreža (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Nepoznato (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Povezivanje s ConnManom nije uspjelo."
+
+msgid "Failed to connect to system DBus."
+msgstr "Neuspješno povezivanje na DBus sustava."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Certifikat s VPN poslužitelja nije prošao provjeru. razlog:"
+
+msgid "Continue connecting?"
+msgstr "Nastaviti povezivanje?"
+
+msgid "Certificate failure"
+msgstr "Neuspjeh certifikata"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Unesite vjerodajnice za AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "Spajanje na VPN nije uspjelo."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "IEEE8021x osigurane usluge moraju se ručno konfigurirati."
+
+msgid "Failed to toggle connection state."
+msgstr "Promjena stanja veze nije uspjela."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Skrivena ieee8021x zaštićena mreža"
+
+msgid "Hidden WPA secured network"
+msgstr "Skrivena WPA zaštićena mreža"
+
+msgid "Hidden WPS secured network"
+msgstr "Skrivena zaštićena WPS mreža"
+
+msgid "Hidden unsecured network"
+msgstr "Skrivena nezaštićena mreža"
+
+msgid "Direct"
+msgstr "Izravno"
+
+msgid "On"
+msgstr "Uključeno"
+
+msgid "Off"
+msgstr "Isključeno"
+
+msgid "_Info"
+msgstr "_Info"
+
+msgid "IPv4 method"
+msgstr "IPv4 metoda"
+
+msgid "IPv6 method"
+msgstr "IPv6 metoda"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Privatnost"
+
+msgid "Preferred"
+msgstr "Preferirano"
+
+msgid "_Servers"
+msgstr "po_služitelji"
+
+msgid "Timeservers"
+msgstr "Poslužitelji vremena"
+
+msgid "Domains"
+msgstr "Domene"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "poslužitelji"
+
+msgid "Excludes"
+msgstr "Isključuje"
+
+msgid "_Timeservers"
+msgstr "Posluži_telji vremena"
+
+msgid "Custom Timeservers"
+msgstr "Prilagođeni vremenski poslužitelji"
+
+msgid "_Domains"
+msgstr "_Domene"
+
+msgid "Type"
+msgstr "Vrsta"
+
+msgid "Host"
+msgstr "Domaćin"
+
+msgid "Server fingerprint"
+msgstr "Otisak prsta poslužitelja"
+
+msgid "Certificate Authority file"
+msgstr "Datoteka Izdavača certifikata"
+
+msgid "Client certificate file"
+msgstr "Datoteka certifikata klijenta"
+
+msgid "VPN host"
+msgstr "VPN host"
+
+msgid "Client private key file"
+msgstr "Datoteka privatnog ključa klijenta"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maksimalna prijenosna jedinica (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Vrsta peer certifikata"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Port"
+msgstr "Luka"
+
+msgid "Authenticate using username/password"
+msgstr "Autentificirajte se pomoću korisničkog imena/lozinke"
+
+msgid "Private key password file"
+msgstr "Datoteka zaporke privatnog ključa"
+
+msgid "Do not cache password"
+msgstr "Nemojte keširati lozinku"
+
+msgid "Cipher"
+msgstr "Algoritam šifriranja"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Algoritam sažetka poruke za autentifikaciju paketa"
+
+msgid "Use fast LZO compression"
+msgstr "Koristite brzu LZO kompresiju"
+
+msgid "External configuration file"
+msgstr "Vanjska konfiguracijska datoteka"
+
+msgid "Group username"
+msgstr "Korisničko ime grupe"
+
+msgid "Username"
+msgstr "Korisničko ime"
+
+msgid "IKE Authentication mode"
+msgstr "IKE način provjere autentičnosti"
+
+msgid "Diffie-Hellman group"
+msgstr "Diffie-Hellmanova grupa"
+
+msgid "Domain"
+msgstr "Domena"
+
+msgid "Vendor"
+msgstr "Dobavljač"
+
+msgid "Local port"
+msgstr "Lokalna luka"
+
+msgid "Cisco port"
+msgstr "Cisco priključak"
+
+msgid "Application version"
+msgstr "Verzija aplikacije"
+
+msgid "NAT traversal method"
+msgstr "NAT traversal metoda"
+
+msgid "DPD idle timeout"
+msgstr "Istek vremena mirovanja DPD-a"
+
+msgid "Single DES encryption"
+msgstr "Jedna DES enkripcija"
+
+msgid "No encryption"
+msgstr "Nema enkripcije"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maksimalna propusnost (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Maksimalna propusnost prijenosa (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maksimalna propusnost prijema (rx)"
+
+msgid "Use length bit"
+msgstr "Koristite bit duljine"
+
+msgid "Use challenge authentication"
+msgstr "Koristite provjeru autentičnosti izazova"
+
+msgid "Default route"
+msgstr "Zadana ruta"
+
+msgid "Use seq numbers"
+msgstr "Koristite redne brojeve"
+
+msgid "Window size"
+msgstr "Veličina prozora"
+
+msgid "Use only one control channel"
+msgstr "Koristite samo jedan kontrolni kanal"
+
+msgid "Redial if disconnected"
+msgstr "Ponovno biranje ako je prekinuta veza"
+
+msgid "Redial timeout"
+msgstr "Istek ponovnog biranja"
+
+msgid "Maximum redial tries"
+msgstr "Maksimalan broj pokušaja ponovnog biranja"
+
+msgid "Require PAP"
+msgstr "Zahtijevaj PAP"
+
+msgid "Require CHAP"
+msgstr "Zahtijeva CHAP"
+
+msgid "Require authentication"
+msgstr "Zahtijevaj autentifikaciju"
+
+msgid "Accept only these peers"
+msgstr "Dopusti samo ove udaljene čvorove"
+
+msgid "Authentication file location"
+msgstr "Lokacija datoteke za provjeru autentičnosti"
+
+msgid "Listen address"
+msgstr "Slušajte adresu"
+
+msgid "Use IPSec SA"
+msgstr "Koristite IPSec SA"
+
+msgid "UDP Port"
+msgstr "UDP port"
+
+msgid "Dead peer check count"
+msgstr "Broj mrtvih peer provjere"
+
+msgid "Dead peer check interval"
+msgstr "Interval mrtve ravnopravne provjere"
+
+msgid "Debug level"
+msgstr "Razina otklanjanja pogrešaka"
+
+msgid "Refuse EAP authentication"
+msgstr "Odbijte EAP autentifikaciju"
+
+msgid "Refuse PAP authentication"
+msgstr "Odbij PAP autentifikaciju"
+
+msgid "Refuse CHAP authentication"
+msgstr "Odbijte CHAP provjeru autentičnosti"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Odbijte MSCHAP autentifikaciju"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Odbijte MSCHAPv2 autentifikaciju"
+
+msgid "Disable BSD compression"
+msgstr "Onemogući BSD kompresiju"
+
+msgid "Disable DEFLATE compression"
+msgstr "Onemogući DEFLATE kompresiju"
+
+msgid "Require the use of MPPE"
+msgstr "Zahtijevati upotrebu MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Zahtijeva upotrebu MPPE 40 bita"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Zahtijeva upotrebu MPPE 128 bita"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Dopusti MPPE-u da koristi statusni način rada"
+
+msgid "No Van Jacobson compression"
+msgstr "Nema Van Jacobson kompresije"
+
+msgid "_Clear settings"
+msgstr "Obriši postavke (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Postavite sva svojstva na zadane vrijednosti."
+
+msgid "Remove this service."
+msgstr "Ukloni ovu uslugu."
+
+msgid "IP version"
+msgstr "IP verzija"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Nije uspjelo omogućavanje ethernet povezivanja."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Ethernet tethering mora biti ručno dopušten u /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "besposlen"
+
+msgid "Failure"
+msgstr "Neuspjeh"
+
+msgid "Association"
+msgstr "Udruga"
+
+msgid "Configuration"
+msgstr "Konfiguracija"
+
+msgid "Ready"
+msgstr "spreman"
+
+msgid "PIN missing"
+msgstr "Nedostaje PIN"
+
+msgid "DHCP failed"
+msgstr "DHCP nije uspio"
+
+msgid "Connecting failed"
+msgstr "Povezivanje nije uspjelo"
+
+msgid "Login failed"
+msgstr "Prijava nije uspjela"
+
+msgid "Authentication failed"
+msgstr "Autentifikacija nije uspjela"
+
+msgid "Invalid key"
+msgstr "Nevažeći ključ"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Postavite SSID pristupne točke i zaporku"
+
+msgid "SSID"
+msgstr "SSID"

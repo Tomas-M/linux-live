@@ -177,3 +177,399 @@ msgstr "Desativado"
 
 msgid "Out of range"
 msgstr "Fora de alcance"
+
+msgid "Connman Settings"
+msgstr "Configurações de rede"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Rede;Configurações;Com fio;Sem fio;Compartilhamento de conexão"
+
+msgid "Use fsid with openconnect"
+msgstr "Usar fsid com o OpenConnect"
+
+msgid "Use status icon"
+msgstr "Mostrar ícone de status"
+
+msgid "Launch to tray by default"
+msgstr "Iniciar na área de notificação por padrão"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Com f_io"
+
+msgid "_Wireless"
+msgstr "Sem fio (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Rede móvel (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Desconhecido (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Falha ao conectar-se ao ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Falha ao conectar ao sistema DBus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "O certificado do servidor VPN falhou na verificação. Razão:"
+
+msgid "Continue connecting?"
+msgstr "Continuar conectando?"
+
+msgid "Certificate failure"
+msgstr "Falha no certificado"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Insira as credenciais do AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "A conexão com a VPN falhou."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Os serviços protegidos IEEE8021x precisam ser configurados manualmente."
+
+msgid "Failed to toggle connection state."
+msgstr "Falha ao alternar o estado da conexão."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Rede protegida ieee8021x oculta"
+
+msgid "Hidden WPA secured network"
+msgstr "Rede protegida WPA oculta"
+
+msgid "Hidden WPS secured network"
+msgstr "Rede protegida WPS oculta"
+
+msgid "Hidden unsecured network"
+msgstr "Rede oculta e não segura"
+
+msgid "Direct"
+msgstr "Direto"
+
+msgid "On"
+msgstr "Ligado"
+
+msgid "Off"
+msgstr "Desligado"
+
+msgid "_Info"
+msgstr "_Informações"
+
+msgid "IPv4 method"
+msgstr "Método IPv4"
+
+msgid "IPv6 method"
+msgstr "Método IPv6"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Privacidade"
+
+msgid "Preferred"
+msgstr "Preferido"
+
+msgid "_Servers"
+msgstr "_Servidores"
+
+msgid "Timeservers"
+msgstr "Servidores de tempo"
+
+msgid "Domains"
+msgstr "Domínios"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Servidores"
+
+msgid "Excludes"
+msgstr "Exclui"
+
+msgid "_Timeservers"
+msgstr "Servidores de _tempo"
+
+msgid "Custom Timeservers"
+msgstr "Servidores de horário personalizados"
+
+msgid "_Domains"
+msgstr "_Domínios"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Host"
+msgstr "Anfitrião"
+
+msgid "Server fingerprint"
+msgstr "Impressão digital do servidor"
+
+msgid "Certificate Authority file"
+msgstr "Arquivo de autoridade de certificação"
+
+msgid "Client certificate file"
+msgstr "Arquivo de certificado de cliente"
+
+msgid "VPN host"
+msgstr "Anfitrião VPN"
+
+msgid "Client private key file"
+msgstr "Arquivo de chave privada do cliente"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Unidade máxima de transmissão (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Tipo de certificado de peer"
+
+msgid "Protocol"
+msgstr "Protocolo"
+
+msgid "Port"
+msgstr "Porto"
+
+msgid "Authenticate using username/password"
+msgstr "Autenticar usando nome de usuário/senha"
+
+msgid "Private key password file"
+msgstr "Arquivo de senha de chave privada"
+
+msgid "Do not cache password"
+msgstr "Não armazenar senha em cache"
+
+msgid "Cipher"
+msgstr "Algoritmo de criptografia"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Algoritmo de resumo de mensagens para autenticação de pacotes"
+
+msgid "Use fast LZO compression"
+msgstr "Use compactação LZO rápida"
+
+msgid "External configuration file"
+msgstr "Arquivo de configuração externo"
+
+msgid "Group username"
+msgstr "Nome de usuário do grupo"
+
+msgid "Username"
+msgstr "Nome de usuário"
+
+msgid "IKE Authentication mode"
+msgstr "Modo de autenticação IKE"
+
+msgid "Diffie-Hellman group"
+msgstr "Grupo Diffie-Hellman"
+
+msgid "Domain"
+msgstr "Domínio"
+
+msgid "Vendor"
+msgstr "Fornecedor"
+
+msgid "Local port"
+msgstr "Porta local"
+
+msgid "Cisco port"
+msgstr "Porta Cisco"
+
+msgid "Application version"
+msgstr "Versão do aplicativo"
+
+msgid "NAT traversal method"
+msgstr "Método de passagem NAT"
+
+msgid "DPD idle timeout"
+msgstr "Tempo limite de inatividade do DPD"
+
+msgid "Single DES encryption"
+msgstr "Criptografia DES única"
+
+msgid "No encryption"
+msgstr "Sem criptografia"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Largura de banda máxima (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Largura de banda máxima de transmissão (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Largura de banda máxima de recepção (rx)"
+
+msgid "Use length bit"
+msgstr "Use bit de comprimento"
+
+msgid "Use challenge authentication"
+msgstr "Use autenticação de desafio"
+
+msgid "Default route"
+msgstr "Rota padrão"
+
+msgid "Use seq numbers"
+msgstr "Use números sequenciais"
+
+msgid "Window size"
+msgstr "Tamanho da janela"
+
+msgid "Use only one control channel"
+msgstr "Use apenas um canal de controle"
+
+msgid "Redial if disconnected"
+msgstr "Rediscar se desconectado"
+
+msgid "Redial timeout"
+msgstr "Tempo limite de rediscagem"
+
+msgid "Maximum redial tries"
+msgstr "Máximo de tentativas de rediscagem"
+
+msgid "Require PAP"
+msgstr "Exigir PAP"
+
+msgid "Require CHAP"
+msgstr "Exigir CHAP"
+
+msgid "Require authentication"
+msgstr "Exigir autenticação"
+
+msgid "Accept only these peers"
+msgstr "Permitir apenas estes pares remotos"
+
+msgid "Authentication file location"
+msgstr "Localização do arquivo de autenticação"
+
+msgid "Listen address"
+msgstr "Endereço de escuta"
+
+msgid "Use IPSec SA"
+msgstr "Usar IPSec SA"
+
+msgid "UDP Port"
+msgstr "Porta UDP"
+
+msgid "Dead peer check count"
+msgstr "Contagem de verificação de pares mortos"
+
+msgid "Dead peer check interval"
+msgstr "Intervalo de verificação de peer morto"
+
+msgid "Debug level"
+msgstr "Nível de depuração"
+
+msgid "Refuse EAP authentication"
+msgstr "Recusar autenticação EAP"
+
+msgid "Refuse PAP authentication"
+msgstr "Recusar autenticação PAP"
+
+msgid "Refuse CHAP authentication"
+msgstr "Recusar autenticação CHAP"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Recusar autenticação MSCHAP"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Recusar autenticação MSCHAPv2"
+
+msgid "Disable BSD compression"
+msgstr "Desativar compactação BSD"
+
+msgid "Disable DEFLATE compression"
+msgstr "Desativar compactação DEFLATE"
+
+msgid "Require the use of MPPE"
+msgstr "Exigir o uso de MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Requer o uso de MPPE de 40 bits"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Requer o uso de MPPE de 128 bits"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Permitir que o MPPE use o modo com estado"
+
+msgid "No Van Jacobson compression"
+msgstr "Sem compressão Van Jacobson"
+
+msgid "_Clear settings"
+msgstr "Limpar _configurações"
+
+msgid "Set all properties to defaults."
+msgstr "Defina todas as propriedades para os padrões."
+
+msgid "Remove this service."
+msgstr "Remova este serviço."
+
+msgid "IP version"
+msgstr "Versão IP"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Falha ao ativar o tethering Ethernet."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "O tethering Ethernet deve ser permitido manualmente em /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Inativo"
+
+msgid "Failure"
+msgstr "Falha"
+
+msgid "Association"
+msgstr "Associação"
+
+msgid "Configuration"
+msgstr "Configuração"
+
+msgid "Ready"
+msgstr "Pronto"
+
+msgid "PIN missing"
+msgstr "PIN ausente"
+
+msgid "DHCP failed"
+msgstr "Falha no DHCP"
+
+msgid "Connecting failed"
+msgstr "Falha na conexão"
+
+msgid "Login failed"
+msgstr "Falha no login"
+
+msgid "Authentication failed"
+msgstr "Falha na autenticação"
+
+msgid "Invalid key"
+msgstr "Chave inválida"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Definir SSID e senha do ponto de acesso"
+
+msgid "SSID"
+msgstr "SSID"

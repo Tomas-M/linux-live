@@ -14,6 +14,17 @@ sed -i "1s/([^)]*)/($VERSION)/" debian/changelog
 patch -p1 < "$CWD/patches/connman-gtk-activation.diff"
 # Use the settings gear shipped by current Adwaita instead of a removed emblem.
 patch -p1 < "$CWD/patches/connman-gtk-icons.diff"
+patch -p1 < "$CWD/patches/connman-gtk-technology-labels.diff"
 sh "$CWD/merge-ui-translations" "$CWD/po/connman-gtk"
+# Check the merged catalogs against the package's complete gettext input.
+POT=$(mktemp)
+trap 'rm -f -- "$POT"' 0
+xgettext --from-code=UTF-8 --keyword=_ --keyword=N_ --keyword=C_:1c,2 -f po/POTFILES.in -o "$POT"
+for LOCALE in $(awk -F '\t' 'NF && !/^#/ && $2!="en" {
+   if ($2 !~ /-/ && $1!="uk_UA") sub(/_.*/, "", $1)
+   print $1
+}' "$CWD/greeter/languages.tsv"); do
+   msgcmp --no-fuzzy-matching "po/$LOCALE.po" "$POT"
+done
 dpkg-buildpackage -b -us -uc
 cp ../connman-gtk_*.deb "$OUTPUT/"

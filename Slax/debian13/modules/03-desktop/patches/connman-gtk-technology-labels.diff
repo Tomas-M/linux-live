@@ -1,0 +1,16 @@
+Description: Localize the headings for known network technologies
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/src/technology.c
++++ b/src/technology.c
+@@ -113,7 +113,9 @@
+ 	item = tech->settings;
+ 	connected = technology_get_property_bool(tech, "Connected");
+ 	powered = technology_get_property_bool(tech, "Powered");
+ 	tethering = technology_get_property_bool(tech, "Tethering");
+-	name = technology_get_property_string(tech, "Name");
++	/* Localize known technology names in the desktop session. */
++	name = tech->type == CONNECTION_TYPE_UNKNOWN ?
++		technology_get_property_string(tech, "Name") : translated_tech_name(tech->type);
+ 	gtk_label_set_text(GTK_LABEL(item->title), name);
+ 

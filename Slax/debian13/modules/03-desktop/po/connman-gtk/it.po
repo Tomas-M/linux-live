@@ -177,3 +177,399 @@ msgstr "Disattivato"
 
 msgid "Out of range"
 msgstr "Fuori portata"
+
+msgid "Connman Settings"
+msgstr "Impostazioni di rete"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Rete;Impostazioni;Cablata;Senza fili;Condivisione della connessione"
+
+msgid "Use fsid with openconnect"
+msgstr "Usare fsid con OpenConnect"
+
+msgid "Use status icon"
+msgstr "Mostrare l’icona di stato"
+
+msgid "Launch to tray by default"
+msgstr "Avviare nell’area di notifica per impostazione predefinita"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Cablata (_I)"
+
+msgid "_Wireless"
+msgstr "Senza fili (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Rete mobile (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Sconosci_uta"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Impossibile connettersi a ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Impossibile connettersi al DBus di sistema."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "La verifica del certificato del server VPN non è riuscita. Motivo:"
+
+msgid "Continue connecting?"
+msgstr "Continuare la connessione?"
+
+msgid "Certificate failure"
+msgstr "Errore del certificato"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Inserisci le credenziali AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "La connessione alla VPN non è riuscita."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "I servizi protetti IEEE8021x devono essere configurati manualmente."
+
+msgid "Failed to toggle connection state."
+msgstr "Impossibile attivare/disattivare lo stato della connessione."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Rete protetta ieee8021x nascosta"
+
+msgid "Hidden WPA secured network"
+msgstr "Rete protetta WPA nascosta"
+
+msgid "Hidden WPS secured network"
+msgstr "Rete protetta WPS nascosta"
+
+msgid "Hidden unsecured network"
+msgstr "Rete nascosta non protetta"
+
+msgid "Direct"
+msgstr "Diretto"
+
+msgid "On"
+msgstr "Su"
+
+msgid "Off"
+msgstr "Spento"
+
+msgid "_Info"
+msgstr "_Informazioni"
+
+msgid "IPv4 method"
+msgstr "Metodo IPv4"
+
+msgid "IPv6 method"
+msgstr "Metodo IPv6"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Privacy"
+
+msgid "Preferred"
+msgstr "Preferito"
+
+msgid "_Servers"
+msgstr "_Server"
+
+msgid "Timeservers"
+msgstr "Timeserver"
+
+msgid "Domains"
+msgstr "Domini"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Server"
+
+msgid "Excludes"
+msgstr "Esclude"
+
+msgid "_Timeservers"
+msgstr "_Timeserver"
+
+msgid "Custom Timeservers"
+msgstr "Timeserver personalizzati"
+
+msgid "_Domains"
+msgstr "_Domini"
+
+msgid "Type"
+msgstr "Digitare"
+
+msgid "Host"
+msgstr "Ospite"
+
+msgid "Server fingerprint"
+msgstr "Impronta digitale del server"
+
+msgid "Certificate Authority file"
+msgstr "File dell'autorità di certificazione"
+
+msgid "Client certificate file"
+msgstr "File del certificato cliente"
+
+msgid "VPN host"
+msgstr "Ospite VPN"
+
+msgid "Client private key file"
+msgstr "File della chiave privata del cliente"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Unità massima di trasmissione (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Tipo di certificato peer"
+
+msgid "Protocol"
+msgstr "Protocollo"
+
+msgid "Port"
+msgstr "Porto"
+
+msgid "Authenticate using username/password"
+msgstr "Autenticarsi utilizzando nome utente/password"
+
+msgid "Private key password file"
+msgstr "File della password della chiave privata"
+
+msgid "Do not cache password"
+msgstr "Non memorizzare nella cache la password"
+
+msgid "Cipher"
+msgstr "Algoritmo di cifratura"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Algoritmo di digest del messaggio per l'autenticazione dei pacchetti"
+
+msgid "Use fast LZO compression"
+msgstr "Utilizza la compressione LZO veloce"
+
+msgid "External configuration file"
+msgstr "File di configurazione esterno"
+
+msgid "Group username"
+msgstr "Nome utente del gruppo"
+
+msgid "Username"
+msgstr "Nome utente"
+
+msgid "IKE Authentication mode"
+msgstr "Modalità di autenticazione IKE"
+
+msgid "Diffie-Hellman group"
+msgstr "Gruppo Diffie-Hellman"
+
+msgid "Domain"
+msgstr "Dominio"
+
+msgid "Vendor"
+msgstr "Venditore"
+
+msgid "Local port"
+msgstr "Porto locale"
+
+msgid "Cisco port"
+msgstr "Porta Cisco"
+
+msgid "Application version"
+msgstr "Versione dell'applicazione"
+
+msgid "NAT traversal method"
+msgstr "Metodo di attraversamento NAT"
+
+msgid "DPD idle timeout"
+msgstr "Timeout di inattività DPD"
+
+msgid "Single DES encryption"
+msgstr "Crittografia DES singola"
+
+msgid "No encryption"
+msgstr "Nessuna crittografia"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Larghezza di banda massima (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Larghezza di banda di trasmissione massima (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Massima larghezza di banda di ricezione (rx)"
+
+msgid "Use length bit"
+msgstr "Usa il bit di lunghezza"
+
+msgid "Use challenge authentication"
+msgstr "Utilizza l'autenticazione con sfida"
+
+msgid "Default route"
+msgstr "Percorso predefinito"
+
+msgid "Use seq numbers"
+msgstr "Utilizza i numeri sequenziali"
+
+msgid "Window size"
+msgstr "Dimensione della finestra"
+
+msgid "Use only one control channel"
+msgstr "Utilizzare un solo canale di controllo"
+
+msgid "Redial if disconnected"
+msgstr "Ricomponi se disconnesso"
+
+msgid "Redial timeout"
+msgstr "Timeout di ricomposizione"
+
+msgid "Maximum redial tries"
+msgstr "Numero massimo di tentativi di ricomposizione"
+
+msgid "Require PAP"
+msgstr "Richiede PAP"
+
+msgid "Require CHAP"
+msgstr "Richiedi CHAP"
+
+msgid "Require authentication"
+msgstr "Richiedi l'autenticazione"
+
+msgid "Accept only these peers"
+msgstr "Accetta solo questi peer"
+
+msgid "Authentication file location"
+msgstr "Posizione del file di autenticazione"
+
+msgid "Listen address"
+msgstr "Ascolta l'indirizzo"
+
+msgid "Use IPSec SA"
+msgstr "Utilizzare IPSec SA"
+
+msgid "UDP Port"
+msgstr "Porta UDP"
+
+msgid "Dead peer check count"
+msgstr "Conteggio dei controlli peer inattivi"
+
+msgid "Dead peer check interval"
+msgstr "Intervallo di controllo dei peer inattivi"
+
+msgid "Debug level"
+msgstr "Livello di debug"
+
+msgid "Refuse EAP authentication"
+msgstr "Rifiuta l'autenticazione EAP"
+
+msgid "Refuse PAP authentication"
+msgstr "Rifiutare l'autenticazione PAP"
+
+msgid "Refuse CHAP authentication"
+msgstr "Rifiuta l'autenticazione CHAP"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Rifiuta l'autenticazione MSCHAP"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Rifiuta l'autenticazione MSCHAPv2"
+
+msgid "Disable BSD compression"
+msgstr "Disabilita la compressione BSD"
+
+msgid "Disable DEFLATE compression"
+msgstr "Disabilita la compressione DEFLATE"
+
+msgid "Require the use of MPPE"
+msgstr "Richiedere l'uso di MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Richiede l'uso di MPPE 40 bit"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Richiede l'uso di MPPE 128 bit"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Consenti a MPPE di utilizzare la modalità stateful"
+
+msgid "No Van Jacobson compression"
+msgstr "Nessuna compressione Van Jacobson"
+
+msgid "_Clear settings"
+msgstr "_Cancella impostazioni"
+
+msgid "Set all properties to defaults."
+msgstr "Imposta tutte le proprietà sui valori predefiniti."
+
+msgid "Remove this service."
+msgstr "Rimuovi questo servizio."
+
+msgid "IP version"
+msgstr "Versione IP"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Impossibile abilitare il tethering Ethernet."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Il tethering Ethernet deve essere consentito manualmente in /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Inattivo"
+
+msgid "Failure"
+msgstr "Fallimento"
+
+msgid "Association"
+msgstr "Associazione"
+
+msgid "Configuration"
+msgstr "Configurazione"
+
+msgid "Ready"
+msgstr "Pronto"
+
+msgid "PIN missing"
+msgstr "PIN mancante"
+
+msgid "DHCP failed"
+msgstr "DHCP non riuscito"
+
+msgid "Connecting failed"
+msgstr "Connessione non riuscita"
+
+msgid "Login failed"
+msgstr "Accesso non riuscito"
+
+msgid "Authentication failed"
+msgstr "Autenticazione non riuscita"
+
+msgid "Invalid key"
+msgstr "Chiave non valida"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Imposta l'SSID e la passphrase del punto di accesso"
+
+msgid "SSID"
+msgstr "SSID"

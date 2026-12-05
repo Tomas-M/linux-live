@@ -177,3 +177,399 @@ msgstr "Vypnuté"
 
 msgid "Out of range"
 msgstr "Mimo dosahu"
+
+msgid "Connman Settings"
+msgstr "Nastavenia siete"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Sieť;Nastavenia;Káblová sieť;Wi-Fi;Zdieľanie pripojenia"
+
+msgid "Use fsid with openconnect"
+msgstr "Používať fsid s OpenConnectom"
+
+msgid "Use status icon"
+msgstr "Zobraziť ikonu stavu"
+
+msgid "Launch to tray by default"
+msgstr "Predvolene spúšťať v oblasti oznámení"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Káblová s_ieť"
+
+msgid "_Wireless"
+msgstr "_Wi-Fi"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Mobilná sieť (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Neznáme (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Nepodarilo sa pripojiť k ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Nepodarilo sa pripojiť k systémovej DBus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Overenie certifikátu zo servera VPN zlyhalo. dôvod:"
+
+msgid "Continue connecting?"
+msgstr "Pokračovať v pripájaní?"
+
+msgid "Certificate failure"
+msgstr "Zlyhanie certifikátu"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Zadajte poverenia AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "Pripojenie k sieti VPN zlyhalo."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Zabezpečené služby IEEE8021x je potrebné nakonfigurovať manuálne."
+
+msgid "Failed to toggle connection state."
+msgstr "Nepodarilo sa prepnúť stav pripojenia."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Skrytá zabezpečená sieť ieee8021x"
+
+msgid "Hidden WPA secured network"
+msgstr "Skrytá sieť zabezpečená WPA"
+
+msgid "Hidden WPS secured network"
+msgstr "Skrytá zabezpečená sieť WPS"
+
+msgid "Hidden unsecured network"
+msgstr "Skrytá nezabezpečená sieť"
+
+msgid "Direct"
+msgstr "Priame"
+
+msgid "On"
+msgstr "Zapnuté"
+
+msgid "Off"
+msgstr "Vypnuté"
+
+msgid "_Info"
+msgstr "_Info"
+
+msgid "IPv4 method"
+msgstr "metóda IPv4"
+
+msgid "IPv6 method"
+msgstr "metóda IPv6"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Ochrana osobných údajov"
+
+msgid "Preferred"
+msgstr "Preferované"
+
+msgid "_Servers"
+msgstr "_Servery"
+
+msgid "Timeservers"
+msgstr "Časové servery"
+
+msgid "Domains"
+msgstr "domény"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Servery"
+
+msgid "Excludes"
+msgstr "Nezahŕňa"
+
+msgid "_Timeservers"
+msgstr "Časové servery (_T)"
+
+msgid "Custom Timeservers"
+msgstr "Vlastné časové servery"
+
+msgid "_Domains"
+msgstr "_domény"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Host"
+msgstr "Hostiteľ"
+
+msgid "Server fingerprint"
+msgstr "Odtlačok servera"
+
+msgid "Certificate Authority file"
+msgstr "Súbor certifikačnej autority"
+
+msgid "Client certificate file"
+msgstr "Súbor certifikátu klienta"
+
+msgid "VPN host"
+msgstr "Hostiteľ VPN"
+
+msgid "Client private key file"
+msgstr "Súbor súkromného kľúča klienta"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maximálna prenosová jednotka (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Typ partnerského certifikátu"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Authenticate using username/password"
+msgstr "Overte sa pomocou používateľského mena/hesla"
+
+msgid "Private key password file"
+msgstr "Súbor hesla súkromného kľúča"
+
+msgid "Do not cache password"
+msgstr "Neukladať heslo do vyrovnávacej pamäte"
+
+msgid "Cipher"
+msgstr "Šifrovací algoritmus"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Algoritmus Message Digest na overenie paketov"
+
+msgid "Use fast LZO compression"
+msgstr "Použite rýchlu kompresiu LZO"
+
+msgid "External configuration file"
+msgstr "Externý konfiguračný súbor"
+
+msgid "Group username"
+msgstr "Používateľské meno skupiny"
+
+msgid "Username"
+msgstr "Používateľské meno"
+
+msgid "IKE Authentication mode"
+msgstr "Režim overenia IKE"
+
+msgid "Diffie-Hellman group"
+msgstr "Skupina Diffie-Hellman"
+
+msgid "Domain"
+msgstr "doména"
+
+msgid "Vendor"
+msgstr "Predajca"
+
+msgid "Local port"
+msgstr "Miestny prístav"
+
+msgid "Cisco port"
+msgstr "Cisco port"
+
+msgid "Application version"
+msgstr "Verzia aplikácie"
+
+msgid "NAT traversal method"
+msgstr "Metóda NAT traversal"
+
+msgid "DPD idle timeout"
+msgstr "Časový limit nečinnosti DPD"
+
+msgid "Single DES encryption"
+msgstr "Jediné šifrovanie DES"
+
+msgid "No encryption"
+msgstr "Žiadne šifrovanie"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maximálna šírka pásma (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Maximálna prenosová šírka pásma (TX)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maximálna prijímacia šírka pásma (rx)"
+
+msgid "Use length bit"
+msgstr "Použite dĺžkový bit"
+
+msgid "Use challenge authentication"
+msgstr "Použite autentizáciu výzvou"
+
+msgid "Default route"
+msgstr "Predvolená trasa"
+
+msgid "Use seq numbers"
+msgstr "Použite nasledujúce čísla"
+
+msgid "Window size"
+msgstr "Veľkosť okna"
+
+msgid "Use only one control channel"
+msgstr "Používajte iba jeden riadiaci kanál"
+
+msgid "Redial if disconnected"
+msgstr "V prípade odpojenia zopakujte vytočenie"
+
+msgid "Redial timeout"
+msgstr "Časový limit opätovného vytáčania vypršal"
+
+msgid "Maximum redial tries"
+msgstr "Maximálny počet pokusov o opätovné vytočenie"
+
+msgid "Require PAP"
+msgstr "Vyžadovať PAP"
+
+msgid "Require CHAP"
+msgstr "Vyžadovať CHAP"
+
+msgid "Require authentication"
+msgstr "Vyžadovať overenie"
+
+msgid "Accept only these peers"
+msgstr "Povoliť iba tieto vzdialené uzly"
+
+msgid "Authentication file location"
+msgstr "Umiestnenie autentifikačného súboru"
+
+msgid "Listen address"
+msgstr "Počúvajte adresu"
+
+msgid "Use IPSec SA"
+msgstr "Použite IPSec SA"
+
+msgid "UDP Port"
+msgstr "UDP port"
+
+msgid "Dead peer check count"
+msgstr "Počet kontrol mŕtvych rovesníkov"
+
+msgid "Dead peer check interval"
+msgstr "Interval kontroly mŕtveho partnera"
+
+msgid "Debug level"
+msgstr "Úroveň ladenia"
+
+msgid "Refuse EAP authentication"
+msgstr "Odmietnuť overenie EAP"
+
+msgid "Refuse PAP authentication"
+msgstr "Odmietnuť overenie PAP"
+
+msgid "Refuse CHAP authentication"
+msgstr "Odmietnuť overenie CHAP"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Odmietnuť overenie MSCHAP"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Odmietnuť overenie MSCHAPv2"
+
+msgid "Disable BSD compression"
+msgstr "Zakázať kompresiu BSD"
+
+msgid "Disable DEFLATE compression"
+msgstr "Zakázať kompresiu DEFLATE"
+
+msgid "Require the use of MPPE"
+msgstr "Vyžadovať použitie MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Vyžadovať použitie MPPE 40 bit"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Vyžadovať použitie 128-bitového MPPE"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Povoliť MPPE používať stavový režim"
+
+msgid "No Van Jacobson compression"
+msgstr "Žiadna Van Jacobsonova kompresia"
+
+msgid "_Clear settings"
+msgstr "Vymazať nastavenia (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Nastavte všetky vlastnosti na predvolené hodnoty."
+
+msgid "Remove this service."
+msgstr "Odstráňte túto službu."
+
+msgid "IP version"
+msgstr "IP verzia"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Nepodarilo sa povoliť ethernetový tethering."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Ethernetový tethering musí byť manuálne povolený v /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Nečinný"
+
+msgid "Failure"
+msgstr "Neúspech"
+
+msgid "Association"
+msgstr "asociácie"
+
+msgid "Configuration"
+msgstr "Konfigurácia"
+
+msgid "Ready"
+msgstr "Pripravený"
+
+msgid "PIN missing"
+msgstr "Chýba PIN"
+
+msgid "DHCP failed"
+msgstr "DHCP zlyhal"
+
+msgid "Connecting failed"
+msgstr "Pripojenie zlyhalo"
+
+msgid "Login failed"
+msgstr "Prihlásenie zlyhalo"
+
+msgid "Authentication failed"
+msgstr "Autentifikácia zlyhala"
+
+msgid "Invalid key"
+msgstr "Neplatný kľúč"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Nastavte SSID prístupového bodu a prístupovú frázu"
+
+msgid "SSID"
+msgstr "SSID"

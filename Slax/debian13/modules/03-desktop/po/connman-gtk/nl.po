@@ -177,3 +177,399 @@ msgstr "Uitgeschakeld"
 
 msgid "Out of range"
 msgstr "Buiten bereik"
+
+msgid "Connman Settings"
+msgstr "Netwerkinstellingen"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Netwerk;Instellingen;Bedraad;Draadloos;Verbinding delen"
+
+msgid "Use fsid with openconnect"
+msgstr "fsid gebruiken met OpenConnect"
+
+msgid "Use status icon"
+msgstr "Statuspictogram tonen"
+
+msgid "Launch to tray by default"
+msgstr "Standaard starten in het systeemvak"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Bedraad (_I)"
+
+msgid "_Wireless"
+msgstr "Draadloos (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Mobiel netwerk (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Onbekend (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Kan geen verbinding maken met ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Kan geen verbinding maken met systeem DBus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Certificaat van VPN-server is niet geverifieerd. Reden:"
+
+msgid "Continue connecting?"
+msgstr "Doorgaan met verbinden?"
+
+msgid "Certificate failure"
+msgstr "Certificaat mislukt"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Voer AnyConnect-gegevens in"
+
+msgid "Connecting to VPN failed."
+msgstr "Verbinding maken met VPN is mislukt."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "IEEE8021x-beveiligde services moeten handmatig worden geconfigureerd."
+
+msgid "Failed to toggle connection state."
+msgstr "Kan de verbindingsstatus niet wijzigen."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Verborgen ieee8021x beveiligd netwerk"
+
+msgid "Hidden WPA secured network"
+msgstr "Verborgen WPA-beveiligd netwerk"
+
+msgid "Hidden WPS secured network"
+msgstr "Verborgen WPS-beveiligd netwerk"
+
+msgid "Hidden unsecured network"
+msgstr "Verborgen onbeveiligd netwerk"
+
+msgid "Direct"
+msgstr "Direct"
+
+msgid "On"
+msgstr "Aan"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "_Info"
+msgstr "_Info"
+
+msgid "IPv4 method"
+msgstr "IPv4-methode"
+
+msgid "IPv6 method"
+msgstr "IPv6-methode"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Privacy"
+
+msgid "Preferred"
+msgstr "Voorkeur"
+
+msgid "_Servers"
+msgstr "_Servers"
+
+msgid "Timeservers"
+msgstr "Tijdservers"
+
+msgid "Domains"
+msgstr "Domeinen"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Servers"
+
+msgid "Excludes"
+msgstr "Exclusief"
+
+msgid "_Timeservers"
+msgstr "_Tijdservers"
+
+msgid "Custom Timeservers"
+msgstr "Aangepaste tijdservers"
+
+msgid "_Domains"
+msgstr "_Domeinen"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Host"
+msgstr "Gastheer"
+
+msgid "Server fingerprint"
+msgstr "Servervingerafdruk"
+
+msgid "Certificate Authority file"
+msgstr "Certificaatautoriteit-bestand"
+
+msgid "Client certificate file"
+msgstr "Clientcertificaatbestand"
+
+msgid "VPN host"
+msgstr "VPN-host"
+
+msgid "Client private key file"
+msgstr "Privésleutelbestand van client"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maximale transmissie-eenheid (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Type peer-certificaat"
+
+msgid "Protocol"
+msgstr "Protocol"
+
+msgid "Port"
+msgstr "Haven"
+
+msgid "Authenticate using username/password"
+msgstr "Authenticeer met gebruikersnaam/wachtwoord"
+
+msgid "Private key password file"
+msgstr "Wachtwoordbestand met privésleutel"
+
+msgid "Do not cache password"
+msgstr "Wachtwoord niet in cache opslaan"
+
+msgid "Cipher"
+msgstr "Versleutelingsalgoritme"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Berichtsamenvattingalgoritme voor pakketauthenticatie"
+
+msgid "Use fast LZO compression"
+msgstr "Gebruik snelle LZO-compressie"
+
+msgid "External configuration file"
+msgstr "Extern configuratiebestand"
+
+msgid "Group username"
+msgstr "Groepsgebruikersnaam"
+
+msgid "Username"
+msgstr "Gebruikersnaam"
+
+msgid "IKE Authentication mode"
+msgstr "IKE-authenticatiemodus"
+
+msgid "Diffie-Hellman group"
+msgstr "Diffie-Hellman-groep"
+
+msgid "Domain"
+msgstr "Domein"
+
+msgid "Vendor"
+msgstr "Verkoper"
+
+msgid "Local port"
+msgstr "Lokale haven"
+
+msgid "Cisco port"
+msgstr "Cisco-poort"
+
+msgid "Application version"
+msgstr "Applicatieversie"
+
+msgid "NAT traversal method"
+msgstr "NAT-traversal-methode"
+
+msgid "DPD idle timeout"
+msgstr "Time-out voor inactiviteit van DPD"
+
+msgid "Single DES encryption"
+msgstr "Enkele DES-codering"
+
+msgid "No encryption"
+msgstr "Geen encryptie"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maximale bandbreedte (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Maximale zendbandbreedte (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maximale ontvangstbandbreedte (rx)"
+
+msgid "Use length bit"
+msgstr "Gebruik een lengtebit"
+
+msgid "Use challenge authentication"
+msgstr "Gebruik challenge-authenticatie"
+
+msgid "Default route"
+msgstr "Standaardroute"
+
+msgid "Use seq numbers"
+msgstr "Gebruik volgnummers"
+
+msgid "Window size"
+msgstr "Venstergrootte"
+
+msgid "Use only one control channel"
+msgstr "Gebruik slechts één besturingskanaal"
+
+msgid "Redial if disconnected"
+msgstr "Opnieuw bellen als de verbinding verbroken is"
+
+msgid "Redial timeout"
+msgstr "Time-out voor opnieuw kiezen"
+
+msgid "Maximum redial tries"
+msgstr "Maximaal aantal herkiespogingen"
+
+msgid "Require PAP"
+msgstr "PAP vereisen"
+
+msgid "Require CHAP"
+msgstr "CHAP vereisen"
+
+msgid "Require authentication"
+msgstr "Authenticatie vereisen"
+
+msgid "Accept only these peers"
+msgstr "Alleen deze externe peers toestaan"
+
+msgid "Authentication file location"
+msgstr "Locatie van authenticatiebestand"
+
+msgid "Listen address"
+msgstr "Luister adres"
+
+msgid "Use IPSec SA"
+msgstr "Gebruik IPSec SA"
+
+msgid "UDP Port"
+msgstr "UDP-poort"
+
+msgid "Dead peer check count"
+msgstr "Aantal dode peer-checks"
+
+msgid "Dead peer check interval"
+msgstr "Dead peer-check-interval"
+
+msgid "Debug level"
+msgstr "Foutopsporingsniveau"
+
+msgid "Refuse EAP authentication"
+msgstr "EAP-authenticatie weigeren"
+
+msgid "Refuse PAP authentication"
+msgstr "PAP-authenticatie weigeren"
+
+msgid "Refuse CHAP authentication"
+msgstr "CHAP-authenticatie weigeren"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "MSCHAP-authenticatie weigeren"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "MSCHAPv2-authenticatie weigeren"
+
+msgid "Disable BSD compression"
+msgstr "Schakel BSD-compressie uit"
+
+msgid "Disable DEFLATE compression"
+msgstr "Schakel DEFLATE-compressie uit"
+
+msgid "Require the use of MPPE"
+msgstr "Vereist het gebruik van MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Vereist het gebruik van MPPE 40 bit"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Vereist het gebruik van MPPE 128 bit"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Sta toe dat MPPE de stateful modus gebruikt"
+
+msgid "No Van Jacobson compression"
+msgstr "Geen Van Jacobson-compressie"
+
+msgid "_Clear settings"
+msgstr "Instellingen wissen (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Zet alle eigenschappen op de standaardwaarden."
+
+msgid "Remove this service."
+msgstr "Verwijder deze dienst."
+
+msgid "IP version"
+msgstr "IP-versie"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Kan ethernet-tethering niet inschakelen."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Ethernet-tethering moet handmatig worden toegestaan ​​in /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Inactief"
+
+msgid "Failure"
+msgstr "Mislukking"
+
+msgid "Association"
+msgstr "Associatie"
+
+msgid "Configuration"
+msgstr "Configuratie"
+
+msgid "Ready"
+msgstr "Klaar"
+
+msgid "PIN missing"
+msgstr "Pincode ontbreekt"
+
+msgid "DHCP failed"
+msgstr "DHCP is mislukt"
+
+msgid "Connecting failed"
+msgstr "Verbinding maken is mislukt"
+
+msgid "Login failed"
+msgstr "Inloggen mislukt"
+
+msgid "Authentication failed"
+msgstr "Authenticatie mislukt"
+
+msgid "Invalid key"
+msgstr "Ongeldige sleutel"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Stel de SSID en wachtwoordzin van het toegangspunt in"
+
+msgid "SSID"
+msgstr "SSID"

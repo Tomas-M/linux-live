@@ -177,3 +177,399 @@ msgstr "無効"
 
 msgid "Out of range"
 msgstr "圏外"
+
+msgid "Connman Settings"
+msgstr "ネットワーク設定"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;ネットワーク;設定;有線;無線;テザリング"
+
+msgid "Use fsid with openconnect"
+msgstr "OpenConnect で fsid を使用する"
+
+msgid "Use status icon"
+msgstr "ステータスアイコンを表示する"
+
+msgid "Launch to tray by default"
+msgstr "既定で通知領域に起動する"
+
+msgid "Bluetooth"
+msgstr "ブルートゥース"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "有線 (_I)"
+
+msgid "_Wireless"
+msgstr "無線 (_W)"
+
+msgid "_Bluetooth"
+msgstr "ブルートゥース (_B)"
+
+msgid "_Cellular"
+msgstr "モバイル通信 (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "不明 (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "ConnMan への接続に失敗しました。"
+
+msgid "Failed to connect to system DBus."
+msgstr "システム DBus への接続に失敗しました。"
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "VPN サーバーからの証明書の検証に失敗しました。理由:"
+
+msgid "Continue connecting?"
+msgstr "接続を続けますか?"
+
+msgid "Certificate failure"
+msgstr "証明書の失敗"
+
+msgid "Enter AnyConnect credentials"
+msgstr "AnyConnect クレデンシャルを入力します"
+
+msgid "Connecting to VPN failed."
+msgstr "VPN への接続に失敗しました。"
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "IEEE8021x で保護されたサービスは手動で設定する必要があります。"
+
+msgid "Failed to toggle connection state."
+msgstr "接続状態の切り替えに失敗しました。"
+
+msgid "Hidden ieee8021x secured network"
+msgstr "隠されたieee8021xの安全なネットワーク"
+
+msgid "Hidden WPA secured network"
+msgstr "隠された WPA で保護されたネットワーク"
+
+msgid "Hidden WPS secured network"
+msgstr "隠された WPS で保護されたネットワーク"
+
+msgid "Hidden unsecured network"
+msgstr "隠された安全でないネットワーク"
+
+msgid "Direct"
+msgstr "直接接続"
+
+msgid "On"
+msgstr "オン"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "_Info"
+msgstr "情報 (_I)"
+
+msgid "IPv4 method"
+msgstr "IPv4方式"
+
+msgid "IPv6 method"
+msgstr "IPv6方式"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "プライバシー"
+
+msgid "Preferred"
+msgstr "好ましい"
+
+msgid "_Servers"
+msgstr "サーバー (_S)"
+
+msgid "Timeservers"
+msgstr "タイムサーバー"
+
+msgid "Domains"
+msgstr "ドメイン"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "サーバー"
+
+msgid "Excludes"
+msgstr "除外するホスト"
+
+msgid "_Timeservers"
+msgstr "タイムサーバー (_T)"
+
+msgid "Custom Timeservers"
+msgstr "カスタムタイムサーバー"
+
+msgid "_Domains"
+msgstr "ドメイン (_D)"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "Host"
+msgstr "ホスト"
+
+msgid "Server fingerprint"
+msgstr "サーバーのフィンガープリント"
+
+msgid "Certificate Authority file"
+msgstr "認証局ファイル"
+
+msgid "Client certificate file"
+msgstr "クライアント証明書ファイル"
+
+msgid "VPN host"
+msgstr "VPNホスト"
+
+msgid "Client private key file"
+msgstr "クライアント秘密鍵ファイル"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "最大伝送単位 (MTU)"
+
+msgid "Peer certificate type"
+msgstr "ピア証明書の種類"
+
+msgid "Protocol"
+msgstr "プロトコル"
+
+msgid "Port"
+msgstr "港"
+
+msgid "Authenticate using username/password"
+msgstr "ユーザー名/パスワードを使用して認証する"
+
+msgid "Private key password file"
+msgstr "秘密鍵パスワードファイル"
+
+msgid "Do not cache password"
+msgstr "パスワードをキャッシュしない"
+
+msgid "Cipher"
+msgstr "暗号化アルゴリズム"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "パケット認証用のメッセージ ダイジェスト アルゴリズム"
+
+msgid "Use fast LZO compression"
+msgstr "高速 LZO 圧縮を使用する"
+
+msgid "External configuration file"
+msgstr "外部設定ファイル"
+
+msgid "Group username"
+msgstr "グループのユーザー名"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "IKE Authentication mode"
+msgstr "IKE認証モード"
+
+msgid "Diffie-Hellman group"
+msgstr "ディフィー・ヘルマン・グループ"
+
+msgid "Domain"
+msgstr "ドメイン"
+
+msgid "Vendor"
+msgstr "ベンダー"
+
+msgid "Local port"
+msgstr "ローカルポート"
+
+msgid "Cisco port"
+msgstr "Ciscoポート"
+
+msgid "Application version"
+msgstr "アプリケーションのバージョン"
+
+msgid "NAT traversal method"
+msgstr "NATトラバーサル方式"
+
+msgid "DPD idle timeout"
+msgstr "DPD アイドル タイムアウト"
+
+msgid "Single DES encryption"
+msgstr "単一 DES 暗号化"
+
+msgid "No encryption"
+msgstr "暗号化なし"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "最大帯域幅 (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "最大送信帯域幅 (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "最大受信帯域幅 (rx)"
+
+msgid "Use length bit"
+msgstr "長さビットを使用する"
+
+msgid "Use challenge authentication"
+msgstr "チャレンジ認証を使用する"
+
+msgid "Default route"
+msgstr "デフォルトルート"
+
+msgid "Use seq numbers"
+msgstr "シーケンス番号を使用する"
+
+msgid "Window size"
+msgstr "ウィンドウサイズ"
+
+msgid "Use only one control channel"
+msgstr "制御チャネルを 1 つだけ使用する"
+
+msgid "Redial if disconnected"
+msgstr "切断されたら再接続する"
+
+msgid "Redial timeout"
+msgstr "リダイヤルタイムアウト"
+
+msgid "Maximum redial tries"
+msgstr "リダイヤルの最大試行回数"
+
+msgid "Require PAP"
+msgstr "PAP が必要"
+
+msgid "Require CHAP"
+msgstr "CHAPが必要"
+
+msgid "Require authentication"
+msgstr "認証を要求する"
+
+msgid "Accept only these peers"
+msgstr "指定したピアのみ許可する"
+
+msgid "Authentication file location"
+msgstr "認証ファイルの場所"
+
+msgid "Listen address"
+msgstr "リッスンアドレス"
+
+msgid "Use IPSec SA"
+msgstr "IPSec SAを使用する"
+
+msgid "UDP Port"
+msgstr "UDPポート"
+
+msgid "Dead peer check count"
+msgstr "デッドピアチェック数"
+
+msgid "Dead peer check interval"
+msgstr "デッドピアチェック間隔"
+
+msgid "Debug level"
+msgstr "デバッグレベル"
+
+msgid "Refuse EAP authentication"
+msgstr "EAP認証を拒否する"
+
+msgid "Refuse PAP authentication"
+msgstr "PAP認証を拒否する"
+
+msgid "Refuse CHAP authentication"
+msgstr "CHAP認証を拒否する"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "MSCHAP認証を拒否する"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "MSCHAPv2認証を拒否する"
+
+msgid "Disable BSD compression"
+msgstr "BSD圧縮を無効にする"
+
+msgid "Disable DEFLATE compression"
+msgstr "DEFLATE圧縮を無効にする"
+
+msgid "Require the use of MPPE"
+msgstr "MPPEの使用を必須にする"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "MPPE 40 ビットの使用が必要"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "MPPE 128 ビットの使用が必要"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "MPPE にステートフル モードの使用を許可する"
+
+msgid "No Van Jacobson compression"
+msgstr "Van Jacobson 圧縮なし"
+
+msgid "_Clear settings"
+msgstr "設定をクリアする (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "すべてのプロパティをデフォルトに設定します。"
+
+msgid "Remove this service."
+msgstr "このサービスを削除します。"
+
+msgid "IP version"
+msgstr "IPバージョン"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "イーサネット テザリングを有効にできませんでした。"
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "イーサネット テザリングは、/etc/connman/main.conf で手動で許可する必要があります。"
+
+msgid "Idle"
+msgstr "アイドル状態"
+
+msgid "Failure"
+msgstr "失敗"
+
+msgid "Association"
+msgstr "協会"
+
+msgid "Configuration"
+msgstr "構成"
+
+msgid "Ready"
+msgstr "準備完了"
+
+msgid "PIN missing"
+msgstr "PIN がありません"
+
+msgid "DHCP failed"
+msgstr "DHCP が失敗しました"
+
+msgid "Connecting failed"
+msgstr "接続に失敗しました"
+
+msgid "Login failed"
+msgstr "ログインに失敗しました"
+
+msgid "Authentication failed"
+msgstr "認証に失敗しました"
+
+msgid "Invalid key"
+msgstr "無効なキー"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "アクセスポイントの SSID とパスワードを設定する"
+
+msgid "SSID"
+msgstr "SSID"

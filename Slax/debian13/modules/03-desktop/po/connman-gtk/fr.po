@@ -177,3 +177,36 @@ msgstr "Désactivé"
 
 msgid "Out of range"
 msgstr "Hors de portée"
+
+msgid "Connman Settings"
+msgstr "Réglages réseau"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Réseau;Réglages;Filaire;Sans fil;Partage de connexion"
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "La vérification du certificat du serveur VPN a échoué. Raison :"
+
+msgid "Continue connecting?"
+msgstr "Continuer la connexion ?"
+
+msgid "Certificate failure"
+msgstr "Échec du certificat"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Entrez les informations d'identification AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "La connexion au VPN a échoué."
+
+msgid "Use challenge authentication"
+msgstr "Utiliser l'authentification par défi"
+
+msgid "Use seq numbers"
+msgstr "Utiliser des numéros séquentiels"
+
+msgid "Dead peer check count"
+msgstr "Nombre de contrôles par les pairs morts"
+
+msgid "Dead peer check interval"
+msgstr "Intervalle de vérification par les pairs morts"

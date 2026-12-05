@@ -177,3 +177,399 @@ msgstr "Keelatud"
 
 msgid "Out of range"
 msgstr "Levialast väljas"
+
+msgid "Connman Settings"
+msgstr "Võrguseaded"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Võrk;Seaded;Juhtmega;Juhtmeta;Ühenduse jagamine"
+
+msgid "Use fsid with openconnect"
+msgstr "Kasuta OpenConnectiga fsid-d"
+
+msgid "Use status icon"
+msgstr "Kuva olekuikoon"
+
+msgid "Launch to tray by default"
+msgstr "Käivita vaikimisi teavitusalal"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Juhtmega (_I)"
+
+msgid "_Wireless"
+msgstr "Juhtmeta (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Mobiilsidevõrk (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "T_undmatu"
+
+msgid "Failed to connect to ConnMan."
+msgstr "ConnManiga ühenduse loomine ebaõnnestus."
+
+msgid "Failed to connect to system DBus."
+msgstr "Süsteemi DBusiga ühenduse loomine ebaõnnestus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "VPN-serveri sertifikaadi kinnitamine ebaõnnestus. Põhjus:"
+
+msgid "Continue connecting?"
+msgstr "Kas jätkata ühendamist?"
+
+msgid "Certificate failure"
+msgstr "Sertifikaadi rike"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Sisestage AnyConnecti mandaadid"
+
+msgid "Connecting to VPN failed."
+msgstr "VPN-iga ühenduse loomine ebaõnnestus."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "IEEE8021x turvatud teenused tuleb käsitsi konfigureerida."
+
+msgid "Failed to toggle connection state."
+msgstr "Ühenduse oleku sisse- ja väljalülitamine ebaõnnestus."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Varjatud ieee8021x turvaline võrk"
+
+msgid "Hidden WPA secured network"
+msgstr "Varjatud WPA-turvaline võrk"
+
+msgid "Hidden WPS secured network"
+msgstr "Varjatud WPS-turvaline võrk"
+
+msgid "Hidden unsecured network"
+msgstr "Varjatud turvamata võrk"
+
+msgid "Direct"
+msgstr "Otsene"
+
+msgid "On"
+msgstr "Sees"
+
+msgid "Off"
+msgstr "Väljas"
+
+msgid "_Info"
+msgstr "_Info"
+
+msgid "IPv4 method"
+msgstr "IPv4 meetod"
+
+msgid "IPv6 method"
+msgstr "IPv6 meetod"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Privaatsus"
+
+msgid "Preferred"
+msgstr "Eelistatud"
+
+msgid "_Servers"
+msgstr "_Serverid"
+
+msgid "Timeservers"
+msgstr "Ajaserverid"
+
+msgid "Domains"
+msgstr "Domeenid"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Serverid"
+
+msgid "Excludes"
+msgstr "Välja arvatud"
+
+msgid "_Timeservers"
+msgstr "Ajaserverid (_T)"
+
+msgid "Custom Timeservers"
+msgstr "Kohandatud ajaserverid"
+
+msgid "_Domains"
+msgstr "_Domeenid"
+
+msgid "Type"
+msgstr "Tüüp"
+
+msgid "Host"
+msgstr "Host"
+
+msgid "Server fingerprint"
+msgstr "Serveri sõrmejälg"
+
+msgid "Certificate Authority file"
+msgstr "Sertifitseerija fail"
+
+msgid "Client certificate file"
+msgstr "Kliendi sertifikaadi fail"
+
+msgid "VPN host"
+msgstr "VPN-i host"
+
+msgid "Client private key file"
+msgstr "Kliendi privaatvõtme fail"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maksimaalne ülekandeühik (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Partnersertifikaadi tüüp"
+
+msgid "Protocol"
+msgstr "Protokoll"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Authenticate using username/password"
+msgstr "Autentige kasutajanime/parooliga"
+
+msgid "Private key password file"
+msgstr "Privaatvõtme paroolifail"
+
+msgid "Do not cache password"
+msgstr "Ärge hoidke parooli vahemällu"
+
+msgid "Cipher"
+msgstr "Krüptimisalgoritm"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Sõnumi kokkuvõtte algoritm pakettide autentimiseks"
+
+msgid "Use fast LZO compression"
+msgstr "Kasutage kiiret LZO tihendamist"
+
+msgid "External configuration file"
+msgstr "Väline konfiguratsioonifail"
+
+msgid "Group username"
+msgstr "Grupi kasutajanimi"
+
+msgid "Username"
+msgstr "Kasutajanimi"
+
+msgid "IKE Authentication mode"
+msgstr "IKE autentimisrežiim"
+
+msgid "Diffie-Hellman group"
+msgstr "Diffie-Hellmani rühm"
+
+msgid "Domain"
+msgstr "Domeen"
+
+msgid "Vendor"
+msgstr "Müüja"
+
+msgid "Local port"
+msgstr "Kohalik sadam"
+
+msgid "Cisco port"
+msgstr "Cisco port"
+
+msgid "Application version"
+msgstr "Rakenduse versioon"
+
+msgid "NAT traversal method"
+msgstr "NAT-i läbimise meetod"
+
+msgid "DPD idle timeout"
+msgstr "DPD tühikäigu ajalõpp"
+
+msgid "Single DES encryption"
+msgstr "Ühekordne DES-krüptimine"
+
+msgid "No encryption"
+msgstr "Krüptimist pole"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maksimaalne ribalaius (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Maksimaalne edastuse ribalaius (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maksimaalne vastuvõtu ribalaius (rx)"
+
+msgid "Use length bit"
+msgstr "Kasutage pikkusega bitti"
+
+msgid "Use challenge authentication"
+msgstr "Kasutage väljakutse autentimist"
+
+msgid "Default route"
+msgstr "Vaikimisi marsruut"
+
+msgid "Use seq numbers"
+msgstr "Kasutage järjenumbreid"
+
+msgid "Window size"
+msgstr "Akna suurus"
+
+msgid "Use only one control channel"
+msgstr "Kasutage ainult ühte juhtimiskanalit"
+
+msgid "Redial if disconnected"
+msgstr "Ühenduse katkestamise korral vali uuesti"
+
+msgid "Redial timeout"
+msgstr "Kordusvalimise ajalõpp"
+
+msgid "Maximum redial tries"
+msgstr "Maksimaalne kordusvalimise katse"
+
+msgid "Require PAP"
+msgstr "Nõua PAP-i"
+
+msgid "Require CHAP"
+msgstr "Nõua CHAP-i"
+
+msgid "Require authentication"
+msgstr "Nõua autentimist"
+
+msgid "Accept only these peers"
+msgstr "Luba ainult need kaugosapooled"
+
+msgid "Authentication file location"
+msgstr "Autentimisfaili asukoht"
+
+msgid "Listen address"
+msgstr "Kuula aadressi"
+
+msgid "Use IPSec SA"
+msgstr "Kasutage IPSec SA-d"
+
+msgid "UDP Port"
+msgstr "UDP port"
+
+msgid "Dead peer check count"
+msgstr "Surnud kolleegide kontrollide arv"
+
+msgid "Dead peer check interval"
+msgstr "Surnud kolleegide kontrolli intervall"
+
+msgid "Debug level"
+msgstr "Silumise tase"
+
+msgid "Refuse EAP authentication"
+msgstr "Keelduge EAP autentimisest"
+
+msgid "Refuse PAP authentication"
+msgstr "PAP-autentimisest keeldumine"
+
+msgid "Refuse CHAP authentication"
+msgstr "Keeldu CHAP-autentimisest"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "MSCHAP-i autentimisest keeldumine"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "MSCHAPv2 autentimisest keeldumine"
+
+msgid "Disable BSD compression"
+msgstr "Keela BSD tihendamine"
+
+msgid "Disable DEFLATE compression"
+msgstr "Keela DEFLATE tihendamine"
+
+msgid "Require the use of MPPE"
+msgstr "Nõua MPPE kasutamist"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Nõuab MPPE 40 biti kasutamist"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Nõuab MPPE 128 biti kasutamist"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Luba MPPE-l kasutada olekurežiimi"
+
+msgid "No Van Jacobson compression"
+msgstr "Van Jacobsoni tihendus puudub"
+
+msgid "_Clear settings"
+msgstr "Tühjenda seaded (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Seadke kõik atribuudid vaikeväärtustele."
+
+msgid "Remove this service."
+msgstr "Eemalda see teenus."
+
+msgid "IP version"
+msgstr "IP versioon"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Etherneti jagamise lubamine ebaõnnestus."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Etherneti jagamine peab olema failis /etc/connman/main.conf käsitsi lubatud."
+
+msgid "Idle"
+msgstr "Tühikäik"
+
+msgid "Failure"
+msgstr "Ebaõnnestumine"
+
+msgid "Association"
+msgstr "Ühing"
+
+msgid "Configuration"
+msgstr "Seadistamine"
+
+msgid "Ready"
+msgstr "Valmis"
+
+msgid "PIN missing"
+msgstr "PIN puudub"
+
+msgid "DHCP failed"
+msgstr "DHCP ebaõnnestus"
+
+msgid "Connecting failed"
+msgstr "Ühendamine ebaõnnestus"
+
+msgid "Login failed"
+msgstr "Sisselogimine ebaõnnestus"
+
+msgid "Authentication failed"
+msgstr "Autentimine ebaõnnestus"
+
+msgid "Invalid key"
+msgstr "Kehtetu võti"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Määrake pääsupunkti SSID ja parool"
+
+msgid "SSID"
+msgstr "SSID"

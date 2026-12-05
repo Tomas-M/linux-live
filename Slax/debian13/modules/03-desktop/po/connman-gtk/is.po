@@ -177,3 +177,399 @@ msgstr "Óvirkt"
 
 msgid "Out of range"
 msgstr "Utan drægis"
+
+msgid "Connman Settings"
+msgstr "Netstillingar"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Net;Stillingar;Tengt með snúru;Þráðlaust;Deiling tengingar"
+
+msgid "Use fsid with openconnect"
+msgstr "Nota fsid með OpenConnect"
+
+msgid "Use status icon"
+msgstr "Birta stöðutákn"
+
+msgid "Launch to tray by default"
+msgstr "Ræsa sjálfgefið á tilkynningasvæðinu"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Tengt með snúru (_I)"
+
+msgid "_Wireless"
+msgstr "Þráðlaust (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Farsímanet (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Óþekkt (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Tókst ekki að tengjast ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Mistókst að tengjast kerfi DBus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Vottorð frá VPN netþjóni mistókst að staðfesta. Ástæða:"
+
+msgid "Continue connecting?"
+msgstr "Halda áfram að tengjast?"
+
+msgid "Certificate failure"
+msgstr "Vottorð bilun"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Sláðu inn AnyConnect skilríki"
+
+msgid "Connecting to VPN failed."
+msgstr "Mistókst að tengjast VPN."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "IEEE8021x örugga þjónustu verður að stilla handvirkt."
+
+msgid "Failed to toggle connection state."
+msgstr "Mistókst að skipta um tengingarstöðu."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Falið ieee8021x öruggt net"
+
+msgid "Hidden WPA secured network"
+msgstr "Falið WPA öruggt net"
+
+msgid "Hidden WPS secured network"
+msgstr "Falið WPS öruggt net"
+
+msgid "Hidden unsecured network"
+msgstr "Falið ótryggt net"
+
+msgid "Direct"
+msgstr "Beint"
+
+msgid "On"
+msgstr "Á"
+
+msgid "Off"
+msgstr "Slökkt"
+
+msgid "_Info"
+msgstr "Upplýs_ingar"
+
+msgid "IPv4 method"
+msgstr "IPv4 aðferð"
+
+msgid "IPv6 method"
+msgstr "IPv6 aðferð"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Persónuvernd"
+
+msgid "Preferred"
+msgstr "Æskilegt"
+
+msgid "_Servers"
+msgstr "Netþjónar (_S)"
+
+msgid "Timeservers"
+msgstr "Tímaþjónar"
+
+msgid "Domains"
+msgstr "Lén"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Netþjónar"
+
+msgid "Excludes"
+msgstr "Útilokar"
+
+msgid "_Timeservers"
+msgstr "_Tímaþjónar"
+
+msgid "Custom Timeservers"
+msgstr "Sérsniðnir tímaþjónar"
+
+msgid "_Domains"
+msgstr "Lén (_D)"
+
+msgid "Type"
+msgstr "Tegund"
+
+msgid "Host"
+msgstr "Gestgjafi"
+
+msgid "Server fingerprint"
+msgstr "Fingrafar þjóns"
+
+msgid "Certificate Authority file"
+msgstr "Skrá vottunaryfirvalda"
+
+msgid "Client certificate file"
+msgstr "Viðskiptavinavottorðsskrá"
+
+msgid "VPN host"
+msgstr "VPN gestgjafi"
+
+msgid "Client private key file"
+msgstr "Einkalyklaskrá viðskiptavinar"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Hámarkssendingareining (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Tegund jafningjavottorðs"
+
+msgid "Protocol"
+msgstr "Bókun"
+
+msgid "Port"
+msgstr "Höfn"
+
+msgid "Authenticate using username/password"
+msgstr "Staðfestu með notendanafni/lykilorði"
+
+msgid "Private key password file"
+msgstr "Einkalykill lykilorð skrá"
+
+msgid "Do not cache password"
+msgstr "Ekki vista lykilorð"
+
+msgid "Cipher"
+msgstr "Dulkóðunarreiknirit"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Skilaboðasamþykkt reiknirit fyrir pakkavottun"
+
+msgid "Use fast LZO compression"
+msgstr "Notaðu hraðvirka LZO þjöppun"
+
+msgid "External configuration file"
+msgstr "Ytri stillingarskrá"
+
+msgid "Group username"
+msgstr "Notandanafn hóps"
+
+msgid "Username"
+msgstr "Notendanafn"
+
+msgid "IKE Authentication mode"
+msgstr "Auðkenningarhamur IKE"
+
+msgid "Diffie-Hellman group"
+msgstr "Diffie-Hellman hópur"
+
+msgid "Domain"
+msgstr "Lén"
+
+msgid "Vendor"
+msgstr "Seljandi"
+
+msgid "Local port"
+msgstr "Staðbundin höfn"
+
+msgid "Cisco port"
+msgstr "Cisco höfn"
+
+msgid "Application version"
+msgstr "Forritsútgáfa"
+
+msgid "NAT traversal method"
+msgstr "NAT yfirferðaraðferð"
+
+msgid "DPD idle timeout"
+msgstr "DPD aðgerðalaus tímamörk"
+
+msgid "Single DES encryption"
+msgstr "Ein DES dulkóðun"
+
+msgid "No encryption"
+msgstr "Engin dulkóðun"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Hámarksbandbreidd (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Hámarks sendingarbandbreidd (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Hámarks móttökubandbreidd (rx)"
+
+msgid "Use length bit"
+msgstr "Notaðu lengdarbita"
+
+msgid "Use challenge authentication"
+msgstr "Notaðu sannvottun áskorunar"
+
+msgid "Default route"
+msgstr "Sjálfgefin leið"
+
+msgid "Use seq numbers"
+msgstr "Notaðu framhaldsnúmer"
+
+msgid "Window size"
+msgstr "Gluggastærð"
+
+msgid "Use only one control channel"
+msgstr "Notaðu aðeins eina stjórnrás"
+
+msgid "Redial if disconnected"
+msgstr "Endurvalið ef það er aftengt"
+
+msgid "Redial timeout"
+msgstr "Tímamörk endurvals"
+
+msgid "Maximum redial tries"
+msgstr "Hámarks endurvaltilraunir"
+
+msgid "Require PAP"
+msgstr "Krefjast PAP"
+
+msgid "Require CHAP"
+msgstr "Krefjast CHAP"
+
+msgid "Require authentication"
+msgstr "Krefjast auðkenningar"
+
+msgid "Accept only these peers"
+msgstr "Leyfa aðeins þessa fjartengdu jafningja"
+
+msgid "Authentication file location"
+msgstr "Staðsetning auðkenningarskráar"
+
+msgid "Listen address"
+msgstr "Hlustaðu heimilisfang"
+
+msgid "Use IPSec SA"
+msgstr "Notaðu IPSec SA"
+
+msgid "UDP Port"
+msgstr "UDP höfn"
+
+msgid "Dead peer check count"
+msgstr "Tala dauðra jafningjaávísana"
+
+msgid "Dead peer check interval"
+msgstr "Dautt jafningjaskoðunarbil"
+
+msgid "Debug level"
+msgstr "Villuleitarstig"
+
+msgid "Refuse EAP authentication"
+msgstr "Neita EAP auðkenningu"
+
+msgid "Refuse PAP authentication"
+msgstr "Neita PAP auðkenningu"
+
+msgid "Refuse CHAP authentication"
+msgstr "Neita CHAP auðkenningu"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Neita MSCHAP auðkenningu"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Neita MSCHAPv2 auðkenningu"
+
+msgid "Disable BSD compression"
+msgstr "Slökktu á BSD þjöppun"
+
+msgid "Disable DEFLATE compression"
+msgstr "Slökktu á DEFLATE þjöppun"
+
+msgid "Require the use of MPPE"
+msgstr "Krefjast notkunar á MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Krefjast notkunar á MPPE 40 bita"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Krefjast notkunar á MPPE 128 bita"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Leyfa MPPE að nota yfirlitsham"
+
+msgid "No Van Jacobson compression"
+msgstr "Engin Van Jacobson þjöppun"
+
+msgid "_Clear settings"
+msgstr "Hreinsaðu stillingar (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Stilltu allar eignir á sjálfgefnar stillingar."
+
+msgid "Remove this service."
+msgstr "Fjarlægðu þessa þjónustu."
+
+msgid "IP version"
+msgstr "IP útgáfa"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Mistókst að virkja Ethernet-tjóðrun."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Ethernet-tjóðrun verður að vera leyfð handvirkt í /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Aðgerðarlaus"
+
+msgid "Failure"
+msgstr "Bilun"
+
+msgid "Association"
+msgstr "Félag"
+
+msgid "Configuration"
+msgstr "Stillingar"
+
+msgid "Ready"
+msgstr "Tilbúið"
+
+msgid "PIN missing"
+msgstr "PIN-númer vantar"
+
+msgid "DHCP failed"
+msgstr "DHCP mistókst"
+
+msgid "Connecting failed"
+msgstr "Ekki tókst að tengjast"
+
+msgid "Login failed"
+msgstr "Innskráning mistókst"
+
+msgid "Authentication failed"
+msgstr "Auðkenning mistókst"
+
+msgid "Invalid key"
+msgstr "Ógildur lykill"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Stilltu aðgangsstað SSID og lykilorð"
+
+msgid "SSID"
+msgstr "SSID"

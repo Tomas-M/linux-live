@@ -177,3 +177,399 @@ msgstr "Deaktiveret"
 
 msgid "Out of range"
 msgstr "Uden for rækkevidde"
+
+msgid "Connman Settings"
+msgstr "Netværksindstillinger"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Netværk;Indstillinger;Kabelforbundet;Trådløst;Forbindelsesdeling"
+
+msgid "Use fsid with openconnect"
+msgstr "Brug fsid med OpenConnect"
+
+msgid "Use status icon"
+msgstr "Vis statusikon"
+
+msgid "Launch to tray by default"
+msgstr "Start som standard i meddelelsesområdet"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Kabelforbundet (_I)"
+
+msgid "_Wireless"
+msgstr "Trådløst (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Mobilnetværk (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "_Ukendt"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Kunne ikke oprette forbindelse til ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Kunne ikke oprette forbindelse til system DBus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Certifikat fra VPN-server mislykkedes bekræftelse. Årsag:"
+
+msgid "Continue connecting?"
+msgstr "Vil du fortsætte med at oprette forbindelse?"
+
+msgid "Certificate failure"
+msgstr "Certifikatfejl"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Indtast AnyConnect-legitimationsoplysninger"
+
+msgid "Connecting to VPN failed."
+msgstr "Forbindelse til VPN mislykkedes."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "IEEE8021x sikrede tjenester skal konfigureres manuelt."
+
+msgid "Failed to toggle connection state."
+msgstr "Kunne ikke skifte forbindelsestilstand."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Skjult ieee8021x sikret netværk"
+
+msgid "Hidden WPA secured network"
+msgstr "Skjult WPA-sikret netværk"
+
+msgid "Hidden WPS secured network"
+msgstr "Skjult WPS-sikret netværk"
+
+msgid "Hidden unsecured network"
+msgstr "Skjult usikret netværk"
+
+msgid "Direct"
+msgstr "Direkte"
+
+msgid "On"
+msgstr "På"
+
+msgid "Off"
+msgstr "Fra"
+
+msgid "_Info"
+msgstr "_Info"
+
+msgid "IPv4 method"
+msgstr "IPv4 metode"
+
+msgid "IPv6 method"
+msgstr "IPv6 metode"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Privatliv"
+
+msgid "Preferred"
+msgstr "Foretrukken"
+
+msgid "_Servers"
+msgstr "_Servere"
+
+msgid "Timeservers"
+msgstr "Tidsservere"
+
+msgid "Domains"
+msgstr "Domæner"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Servere"
+
+msgid "Excludes"
+msgstr "Udelukker"
+
+msgid "_Timeservers"
+msgstr "_Tidsservere"
+
+msgid "Custom Timeservers"
+msgstr "Brugerdefinerede tidsservere"
+
+msgid "_Domains"
+msgstr "_Domæner"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Host"
+msgstr "vært"
+
+msgid "Server fingerprint"
+msgstr "Server fingeraftryk"
+
+msgid "Certificate Authority file"
+msgstr "Certificate Authority fil"
+
+msgid "Client certificate file"
+msgstr "Klientcertifikatfil"
+
+msgid "VPN host"
+msgstr "VPN vært"
+
+msgid "Client private key file"
+msgstr "Klientens private nøglefil"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maksimal transmissionsenhed (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Peer certifikat type"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Port"
+msgstr "Havn"
+
+msgid "Authenticate using username/password"
+msgstr "Godkend med brugernavn/adgangskode"
+
+msgid "Private key password file"
+msgstr "Privat nøgle adgangskode fil"
+
+msgid "Do not cache password"
+msgstr "Gem ikke adgangskoden i cache"
+
+msgid "Cipher"
+msgstr "Krypteringsalgoritme"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Message digest-algoritme til pakkegodkendelse"
+
+msgid "Use fast LZO compression"
+msgstr "Brug hurtig LZO-komprimering"
+
+msgid "External configuration file"
+msgstr "Ekstern konfigurationsfil"
+
+msgid "Group username"
+msgstr "Gruppens brugernavn"
+
+msgid "Username"
+msgstr "Brugernavn"
+
+msgid "IKE Authentication mode"
+msgstr "IKE-godkendelsestilstand"
+
+msgid "Diffie-Hellman group"
+msgstr "Diffie-Hellman gruppe"
+
+msgid "Domain"
+msgstr "Domæne"
+
+msgid "Vendor"
+msgstr "Sælger"
+
+msgid "Local port"
+msgstr "Lokal havn"
+
+msgid "Cisco port"
+msgstr "Cisco port"
+
+msgid "Application version"
+msgstr "Applikationsversion"
+
+msgid "NAT traversal method"
+msgstr "NAT-traverseringsmetode"
+
+msgid "DPD idle timeout"
+msgstr "DPD inaktiv timeout"
+
+msgid "Single DES encryption"
+msgstr "Enkelt DES-kryptering"
+
+msgid "No encryption"
+msgstr "Ingen kryptering"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maksimal båndbredde (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Maksimal transmissionsbåndbredde (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maksimal modtagebåndbredde (rx)"
+
+msgid "Use length bit"
+msgstr "Brug længdebit"
+
+msgid "Use challenge authentication"
+msgstr "Brug udfordringsgodkendelse"
+
+msgid "Default route"
+msgstr "Standard rute"
+
+msgid "Use seq numbers"
+msgstr "Brug følgenumre"
+
+msgid "Window size"
+msgstr "Vindues størrelse"
+
+msgid "Use only one control channel"
+msgstr "Brug kun én kontrolkanal"
+
+msgid "Redial if disconnected"
+msgstr "Ring igen, hvis forbindelsen er afbrudt"
+
+msgid "Redial timeout"
+msgstr "Timeout for genopkald"
+
+msgid "Maximum redial tries"
+msgstr "Maksimalt antal genopkaldsforsøg"
+
+msgid "Require PAP"
+msgstr "Kræv PAP"
+
+msgid "Require CHAP"
+msgstr "Kræv CHAP"
+
+msgid "Require authentication"
+msgstr "Kræv godkendelse"
+
+msgid "Accept only these peers"
+msgstr "Tillad kun disse eksterne modparter"
+
+msgid "Authentication file location"
+msgstr "Placering af godkendelsesfil"
+
+msgid "Listen address"
+msgstr "Lyt adresse"
+
+msgid "Use IPSec SA"
+msgstr "Brug IPSec SA"
+
+msgid "UDP Port"
+msgstr "UDP-port"
+
+msgid "Dead peer check count"
+msgstr "Antal døde peer-tjek"
+
+msgid "Dead peer check interval"
+msgstr "Interval for dødt peer-tjek"
+
+msgid "Debug level"
+msgstr "Debug niveau"
+
+msgid "Refuse EAP authentication"
+msgstr "Afvis EAP-godkendelse"
+
+msgid "Refuse PAP authentication"
+msgstr "Afvis PAP-godkendelse"
+
+msgid "Refuse CHAP authentication"
+msgstr "Afvis CHAP-godkendelse"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Afvis MSCHAP-godkendelse"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Afvis MSCHAPv2-godkendelse"
+
+msgid "Disable BSD compression"
+msgstr "Deaktiver BSD-komprimering"
+
+msgid "Disable DEFLATE compression"
+msgstr "Deaktiver DEFLATE-komprimering"
+
+msgid "Require the use of MPPE"
+msgstr "Kræv brug af MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Kræv brug af MPPE 40 bit"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Kræv brug af MPPE 128 bit"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Tillad MPPE at bruge tilstandstilstand"
+
+msgid "No Van Jacobson compression"
+msgstr "Ingen Van Jacobson-kompression"
+
+msgid "_Clear settings"
+msgstr "Ryd indstillinger (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Indstil alle egenskaber til standardindstillinger."
+
+msgid "Remove this service."
+msgstr "Fjern denne tjeneste."
+
+msgid "IP version"
+msgstr "IP version"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Kunne ikke aktivere Ethernet-tethering."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Ethernet-tethering skal tillades manuelt i /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Inaktiv"
+
+msgid "Failure"
+msgstr "Fejl"
+
+msgid "Association"
+msgstr "Foreningen"
+
+msgid "Configuration"
+msgstr "Konfiguration"
+
+msgid "Ready"
+msgstr "Klar"
+
+msgid "PIN missing"
+msgstr "PIN-kode mangler"
+
+msgid "DHCP failed"
+msgstr "DHCP mislykkedes"
+
+msgid "Connecting failed"
+msgstr "Tilslutning mislykkedes"
+
+msgid "Login failed"
+msgstr "Login mislykkedes"
+
+msgid "Authentication failed"
+msgstr "Godkendelse mislykkedes"
+
+msgid "Invalid key"
+msgstr "Ugyldig nøgle"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Indstil Access Point SSID og adgangskode"
+
+msgid "SSID"
+msgstr "SSID"

@@ -177,3 +177,24 @@ msgstr "Выключено"
 
 msgid "Out of range"
 msgstr "Вне зоны действия"
+
+msgid "Connman Settings"
+msgstr "Настройки сети"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Сеть;Настройки;Проводная сеть;Беспроводная сеть;Раздача интернета"
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Сертификат от VPN-сервера не прошел проверку. Причина:"
+
+msgid "Continue connecting?"
+msgstr "Продолжить подключение?"
+
+msgid "Certificate failure"
+msgstr "Ошибка сертификата"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Введите учетные данные AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "Не удалось подключиться к VPN."

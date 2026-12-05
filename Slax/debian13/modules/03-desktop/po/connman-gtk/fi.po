@@ -177,3 +177,24 @@ msgstr "Pois käytöstä"
 
 msgid "Out of range"
 msgstr "Kantaman ulkopuolella"
+
+msgid "Connman Settings"
+msgstr "Verkkoasetukset"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Verkko;Asetukset;Kiinteä;Langaton;Yhteyden jako"
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "VPN-palvelimen varmenne epäonnistui. Syy:"
+
+msgid "Continue connecting?"
+msgstr "Jatketaanko yhdistämistä?"
+
+msgid "Certificate failure"
+msgstr "Varmenne epäonnistui"
+
+msgid "Cipher"
+msgstr "Salaus"
+
+msgid "Vendor"
+msgstr "Myyjä"

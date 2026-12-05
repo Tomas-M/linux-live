@@ -1,0 +1,200 @@
+Description: Use Fontconfig fallback for missing Xft glyphs
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/src/FbTk/XftFontImp.hh
++++ b/src/FbTk/XftFontImp.hh
+@@ -25,6 +25,8 @@
+ #include "FontImp.hh"
+ 
+ #include <X11/Xft/Xft.h>
++#include <map>
++#include <vector>
+ 
+ namespace FbTk {
+ 
+@@ -44,6 +46,18 @@
+     bool validOrientation(FbTk::Orientation orient);
+ 
+ private:
++    struct FallbackFont {
++        XftFont *orientations[4];
++    };
++
++    void clearFallbacks();
++    unsigned int fontForChar(Display *display, FcChar32 character) const;
++    XftFont *fontForRun(Display *display, unsigned int font, FbTk::Orientation orient) const;
++    int utf8Text(const char *text, size_t len, XftDraw *draw, const XftColor *color,
++                 int x, int y, FbTk::Orientation orient) const;
++    mutable std::vector<FallbackFont> m_fallbacks;
++    mutable std::map<FcChar32, unsigned int> m_glyph_fonts;
++
+     XftFont *m_xftfonts[4]; // 4 possible orientations
+     bool m_xftfonts_loaded[4]; // whether we've tried loading the orientation
+     // rotated xft fonts don't give proper extents info, so we keep the "real"
+--- a/src/FbTk/XftFontImp.cc
++++ b/src/FbTk/XftFontImp.cc
+@@ -42,6 +42,7 @@
+ }
+ 
+ XftFontImp::~XftFontImp() {
++    clearFallbacks();
+     for (int r = ROT0; r <= ROT270; r++) 
+         if (m_xftfonts[r] != 0)
+             XftFontClose(App::instance()->display(), m_xftfonts[r]);
+@@ -60,6 +61,7 @@
+     }
+ 
+     // destroy all old fonts and set new
++    clearFallbacks();
+     for (int r = ROT0; r <= ROT270; r++) {
+         m_xftfonts_loaded[r] = false;
+         if (m_xftfonts[r] != 0) {
+@@ -83,6 +85,106 @@
+ 
+     return true;
+ }
++
++// Drop cached matches whenever the theme changes its primary font.
++void XftFontImp::clearFallbacks() {
++    Display *display = App::instance()->display();
++    for (size_t i = 0; i < m_fallbacks.size(); ++i)
++        for (int orient = ROT0; orient <= ROT270; ++orient)
++            if (m_fallbacks[i].orientations[orient])
++                XftFontClose(display, m_fallbacks[i].orientations[orient]);
++    m_fallbacks.clear();
++    m_glyph_fonts.clear();
++}
++
++// Keep the primary font whenever it covers the character.
++unsigned int XftFontImp::fontForChar(Display *display, FcChar32 character) const {
++    if (FcCharSetHasChar(m_xftfonts[ROT0]->charset, character))
++        return 0;
++    std::map<FcChar32, unsigned int>::const_iterator cached = m_glyph_fonts.find(character);
++    if (cached != m_glyph_fonts.end())
++        return cached->second;
++    for (size_t i = 0; i < m_fallbacks.size(); ++i)
++        if (FcCharSetHasChar(m_fallbacks[i].orientations[ROT0]->charset, character))
++            return m_glyph_fonts[character] = i + 1;
++
++    // Match the theme's size and style while requiring the missing character.
++    FcPattern *request = XftNameParse(m_name.c_str());
++    FcCharSet *required = FcCharSetCreate();
++    FcCharSetAddChar(required, character);
++    FcPatternDel(request, FC_CHARSET);
++    FcPatternAddCharSet(request, FC_CHARSET, required);
++    FcResult result;
++    FcPattern *match = XftFontMatch(display, 0, request, &result);
++    FcPatternDestroy(request);
++    FcCharSetDestroy(required);
++    if (match) {
++        XftFont *font = XftFontOpenPattern(display, match);
++        if (!font)
++            FcPatternDestroy(match);
++        else if (FcCharSetHasChar(font->charset, character)) {
++            FallbackFont fallback = {{font, 0, 0, 0}};
++            m_fallbacks.push_back(fallback);
++            return m_glyph_fonts[character] = m_fallbacks.size();
++        } else
++            XftFontClose(display, font);
++    }
++    return m_glyph_fonts[character] = 0;
++}
++
++// Rotate the same resolved face used to measure a fallback run.
++XftFont *XftFontImp::fontForRun(Display *display, unsigned int index, FbTk::Orientation orient) const {
++    if (!index)
++        return m_xftfonts[orient];
++    FallbackFont &fallback = m_fallbacks[index - 1];
++    XftFont *&font = fallback.orientations[orient];
++    if (!font) {
++        FcPattern *pattern = FcPatternDuplicate(fallback.orientations[ROT0]->pattern);
++        FcMatrix matrix;
++        FcMatrixInit(&matrix);
++        double radians = -orient * M_PI / 2;
++        FcMatrixRotate(&matrix, cos(radians), sin(radians));
++        FcPatternDel(pattern, FC_MATRIX);
++        FcPatternAddMatrix(pattern, FC_MATRIX, &matrix);
++        font = XftFontOpenPattern(display, pattern);
++        if (!font) {
++            FcPatternDestroy(pattern);
++            return m_xftfonts[orient];
++        }
++    }
++    return font;
++}
++
++#ifdef HAVE_XFT_UTF8_STRING
++// Use the same font runs to measure and draw UTF-8 so clipping stays correct.
++int XftFontImp::utf8Text(const char *text, size_t len, XftDraw *draw, const XftColor *color,
++                        int x, int y, FbTk::Orientation orient) const {
++    Display *display = App::instance()->display();
++    const FcChar8 *start = reinterpret_cast<const FcChar8 *>(text);
++    const FcChar8 *end = start + std::min(len, static_cast<size_t>(m_maxlength));
++    const int dx[] = {1, 0, -1, 0}, dy[] = {0, 1, 0, -1};
++    int width = 0;
++    unsigned int run = 0;
++    for (const FcChar8 *p = start; ; ) {
++        FcChar32 character;
++        int bytes = p < end ? FcUtf8ToUcs4(p, &character, end - p) : 0;
++        unsigned int next = bytes > 0 ? fontForChar(display, character) : 0;
++        if ((run != next || p == end) && p != start) {
++            XGlyphInfo extents;
++            XftTextExtentsUtf8(display, fontForRun(display, run, ROT0), start, p - start, &extents);
++            if (draw && (extents.xOff || width))
++                XftDrawStringUtf8(draw, color, fontForRun(display, run, orient),
++                                  x + dx[orient] * width, y + dy[orient] * width, start, p - start);
++            width += extents.xOff;
++            start = p;
++        }
++        if (p == end)
++            return width;
++        run = next;
++        p += bytes > 0 ? bytes : 1;
++    }
++}
++#endif
+ 
+ void XftFontImp::drawText(const FbDrawable &w, int screen, GC gc, const char* text, size_t len, int x, int y, FbTk::Orientation orient) {
+ 
+@@ -136,21 +238,9 @@
+ 
+     // draw string
+ #ifdef HAVE_XFT_UTF8_STRING
+-    if (m_utf8mode) {
+-        // check the string size,
+-        // if the size is zero we use the XftDrawString8 function instead.
+-        XGlyphInfo ginfo;
+-        XftTextExtentsUtf8(w.display(), m_xftfonts[ROT0], (XftChar8 *)text, len, &ginfo);
+-        if (ginfo.xOff != 0) {
+-            XftDrawStringUtf8(draw, &xftcolor, font, x, y, (XftChar8 *)text, len);
+-            XftColorFree(w.display(), def_visual, def_colmap, &xftcolor);
+-            XftDrawDestroy(draw);
+-            return;
+-        }
+-    }
++    if (!m_utf8mode || !utf8Text(text, len, draw, &xftcolor, x, y, orient))
+ #endif // HAVE_XFT_UTF8_STRING
+-
+-    XftDrawString8(draw, &xftcolor, font, x, y, (XftChar8 *)text, len);
++        XftDrawString8(draw, &xftcolor, font, x, y, (XftChar8 *)text, len);
+ 
+ 
+     XftColorFree(w.display(), def_visual, def_colmap, &xftcolor);
+@@ -172,12 +262,11 @@
+ 
+ #ifdef HAVE_XFT_UTF8_STRING
+     if (m_utf8mode) {
+-        XftTextExtentsUtf8(disp, font, (XftChar8 *)text, len, &ginfo);
+-        if (ginfo.xOff != 0) {
+-            return ginfo.xOff;
+-        }
+-
+-        // the utf8 failed, try normal extents
++        int width = utf8Text(text, len, 0, 0, 0, 0, ROT0);
++        if (width)
++            return width;
++
++        // The UTF-8 path produced no advance. Try normal extents.
+     }
+ #endif  //HAVE_XFT_UTF8_STRING
+ 

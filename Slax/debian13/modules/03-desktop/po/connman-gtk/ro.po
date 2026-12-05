@@ -177,3 +177,399 @@ msgstr "Dezactivat"
 
 msgid "Out of range"
 msgstr "În afara razei"
+
+msgid "Connman Settings"
+msgstr "Configurare rețea"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Rețea;Configurare;Prin cablu;Fără fir;Partajarea conexiunii"
+
+msgid "Use fsid with openconnect"
+msgstr "Folosește fsid cu OpenConnect"
+
+msgid "Use status icon"
+msgstr "Afișează pictograma de stare"
+
+msgid "Launch to tray by default"
+msgstr "Pornește implicit în zona de notificare"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Pr_in cablu"
+
+msgid "_Wireless"
+msgstr "Fără fir (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Rețea mobilă (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Nec_unoscut"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Nu s-a putut conecta la ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Nu s-a putut conecta la sistemul DBus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Verificarea certificatului de la serverul VPN nu a reușit. Motiv:"
+
+msgid "Continue connecting?"
+msgstr "Continuați conectarea?"
+
+msgid "Certificate failure"
+msgstr "Eșecul certificatului"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Introduceți acreditările AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "Conectarea la VPN a eșuat."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Serviciile securizate IEEE8021x trebuie configurate manual."
+
+msgid "Failed to toggle connection state."
+msgstr "Nu s-a putut comuta starea conexiunii."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Rețea securizată ieee8021x ascunsă"
+
+msgid "Hidden WPA secured network"
+msgstr "Rețea ascunsă securizată WPA"
+
+msgid "Hidden WPS secured network"
+msgstr "Rețea securizată WPS ascunsă"
+
+msgid "Hidden unsecured network"
+msgstr "Rețea ascunsă nesecurizată"
+
+msgid "Direct"
+msgstr "Direct"
+
+msgid "On"
+msgstr "Pornit"
+
+msgid "Off"
+msgstr "Oprit"
+
+msgid "_Info"
+msgstr "_Info"
+
+msgid "IPv4 method"
+msgstr "Metoda IPv4"
+
+msgid "IPv6 method"
+msgstr "Metoda IPv6"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Confidențialitate"
+
+msgid "Preferred"
+msgstr "De preferat"
+
+msgid "_Servers"
+msgstr "_Servere"
+
+msgid "Timeservers"
+msgstr "Timeservere"
+
+msgid "Domains"
+msgstr "Domenii"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Servere"
+
+msgid "Excludes"
+msgstr "Exclude"
+
+msgid "_Timeservers"
+msgstr "_Timeservere"
+
+msgid "Custom Timeservers"
+msgstr "Timeservere personalizate"
+
+msgid "_Domains"
+msgstr "_Domenii"
+
+msgid "Type"
+msgstr "Tip"
+
+msgid "Host"
+msgstr "Gazdă"
+
+msgid "Server fingerprint"
+msgstr "Amprenta serverului"
+
+msgid "Certificate Authority file"
+msgstr "Fișierul Autorității de Certificare"
+
+msgid "Client certificate file"
+msgstr "Fișier certificat client"
+
+msgid "VPN host"
+msgstr "gazdă VPN"
+
+msgid "Client private key file"
+msgstr "Fișierul cu cheia privată a clientului"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Unitate maximă de transmisie (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Tip de certificat peer"
+
+msgid "Protocol"
+msgstr "Protocol"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Authenticate using username/password"
+msgstr "Autentificați-vă folosind numele de utilizator/parola"
+
+msgid "Private key password file"
+msgstr "Fișierul parolei cu cheie privată"
+
+msgid "Do not cache password"
+msgstr "Nu păstrați parola în cache"
+
+msgid "Cipher"
+msgstr "Algoritm de criptare"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Algoritm de rezumat al mesajelor pentru autentificarea pachetelor"
+
+msgid "Use fast LZO compression"
+msgstr "Utilizați compresie LZO rapidă"
+
+msgid "External configuration file"
+msgstr "Fișier de configurare extern"
+
+msgid "Group username"
+msgstr "Nume de utilizator al grupului"
+
+msgid "Username"
+msgstr "Nume de utilizator"
+
+msgid "IKE Authentication mode"
+msgstr "Modul de autentificare IKE"
+
+msgid "Diffie-Hellman group"
+msgstr "Grupul Diffie-Hellman"
+
+msgid "Domain"
+msgstr "Domeniul"
+
+msgid "Vendor"
+msgstr "Furnizor"
+
+msgid "Local port"
+msgstr "Port local"
+
+msgid "Cisco port"
+msgstr "Port Cisco"
+
+msgid "Application version"
+msgstr "Versiunea aplicației"
+
+msgid "NAT traversal method"
+msgstr "Metoda traversării NAT"
+
+msgid "DPD idle timeout"
+msgstr "Timp de inactivitate DPD"
+
+msgid "Single DES encryption"
+msgstr "Criptare DES unică"
+
+msgid "No encryption"
+msgstr "Fără criptare"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Lățimea de bandă maximă (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Lățimea de bandă de transmisie maximă (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Lățimea de bandă maximă de recepție (rx)"
+
+msgid "Use length bit"
+msgstr "Utilizați bit de lungime"
+
+msgid "Use challenge authentication"
+msgstr "Utilizați autentificarea prin provocare"
+
+msgid "Default route"
+msgstr "Ruta implicită"
+
+msgid "Use seq numbers"
+msgstr "Folosiți numere secv"
+
+msgid "Window size"
+msgstr "Dimensiunea ferestrei"
+
+msgid "Use only one control channel"
+msgstr "Utilizați un singur canal de control"
+
+msgid "Redial if disconnected"
+msgstr "Reapelați dacă este deconectat"
+
+msgid "Redial timeout"
+msgstr "Timeout pentru reapelare"
+
+msgid "Maximum redial tries"
+msgstr "Numărul maxim de încercări de reapelare"
+
+msgid "Require PAP"
+msgstr "Solicitați PAP"
+
+msgid "Require CHAP"
+msgstr "Solicitați CHAP"
+
+msgid "Require authentication"
+msgstr "Necesită autentificare"
+
+msgid "Accept only these peers"
+msgstr "Permite doar acești parteneri de conexiune"
+
+msgid "Authentication file location"
+msgstr "Locația fișierului de autentificare"
+
+msgid "Listen address"
+msgstr "Ascultă adresa"
+
+msgid "Use IPSec SA"
+msgstr "Utilizați IPSec SA"
+
+msgid "UDP Port"
+msgstr "Port UDP"
+
+msgid "Dead peer check count"
+msgstr "Număr de verificări de la egal la egal"
+
+msgid "Dead peer check interval"
+msgstr "Interval de verificare peer mort"
+
+msgid "Debug level"
+msgstr "Nivel de depanare"
+
+msgid "Refuse EAP authentication"
+msgstr "Refuzați autentificarea EAP"
+
+msgid "Refuse PAP authentication"
+msgstr "Refuzați autentificarea PAP"
+
+msgid "Refuse CHAP authentication"
+msgstr "Refuzați autentificarea CHAP"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Refuzați autentificarea MSCHAP"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Refuzați autentificarea MSCHAPv2"
+
+msgid "Disable BSD compression"
+msgstr "Dezactivați compresia BSD"
+
+msgid "Disable DEFLATE compression"
+msgstr "Dezactivați compresia DEFLATE"
+
+msgid "Require the use of MPPE"
+msgstr "Necesită utilizarea MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Necesită utilizarea MPPE pe 40 de biți"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Necesită utilizarea MPPE pe 128 de biți"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Permiteți MPPE să utilizeze modul stateful"
+
+msgid "No Van Jacobson compression"
+msgstr "Fără compresie Van Jacobson"
+
+msgid "_Clear settings"
+msgstr "Ștergeți setările (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Setați toate proprietățile la valorile implicite."
+
+msgid "Remove this service."
+msgstr "Eliminați acest serviciu."
+
+msgid "IP version"
+msgstr "versiunea IP"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Nu s-a activat tethernetul Ethernet."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Tetheringul Ethernet trebuie să fie permis manual în /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Inactiv"
+
+msgid "Failure"
+msgstr "Eșec"
+
+msgid "Association"
+msgstr "Asociația"
+
+msgid "Configuration"
+msgstr "Configurare"
+
+msgid "Ready"
+msgstr "Gata"
+
+msgid "PIN missing"
+msgstr "PIN-ul lipsește"
+
+msgid "DHCP failed"
+msgstr "DHCP a eșuat"
+
+msgid "Connecting failed"
+msgstr "Conectarea a eșuat"
+
+msgid "Login failed"
+msgstr "Autentificarea în cont a eșuat"
+
+msgid "Authentication failed"
+msgstr "Autentificarea eșuată"
+
+msgid "Invalid key"
+msgstr "Cheie nevalidă"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Setați punctul de acces SSID și fraza de acces"
+
+msgid "SSID"
+msgstr "SSID"

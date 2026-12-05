@@ -177,3 +177,399 @@ msgstr "Letiltva"
 
 msgid "Out of range"
 msgstr "Hatótávon kívül"
+
+msgid "Connman Settings"
+msgstr "Hálózati beállítások"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Hálózat;Beállítások;Vezetékes;Vezeték nélküli;Kapcsolatmegosztás"
+
+msgid "Use fsid with openconnect"
+msgstr "Az fsid használata az OpenConnecttel"
+
+msgid "Use status icon"
+msgstr "Állapotikon megjelenítése"
+
+msgid "Launch to tray by default"
+msgstr "Indítás alapértelmezés szerint az értesítési területen"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Vezetékes (_I)"
+
+msgid "_Wireless"
+msgstr "Vezeték nélküli (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Mobilhálózat (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Ismeretlen (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Nem sikerült csatlakozni a ConnMan-hez."
+
+msgid "Failed to connect to system DBus."
+msgstr "Nem sikerült csatlakozni a rendszer DBus-hoz."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "A VPN-kiszolgálótól származó tanúsítvány ellenőrzése sikertelen. Ok:"
+
+msgid "Continue connecting?"
+msgstr "Folytatja a csatlakozást?"
+
+msgid "Certificate failure"
+msgstr "Tanúsítványhiba"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Adja meg az AnyConnect hitelesítő adatait"
+
+msgid "Connecting to VPN failed."
+msgstr "Nem sikerült csatlakozni a VPN-hez."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Az IEEE8021x védett szolgáltatásokat manuálisan kell konfigurálni."
+
+msgid "Failed to toggle connection state."
+msgstr "Nem sikerült átkapcsolni a kapcsolat állapotát."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Rejtett ieee8021x biztonságos hálózat"
+
+msgid "Hidden WPA secured network"
+msgstr "Rejtett WPA védett hálózat"
+
+msgid "Hidden WPS secured network"
+msgstr "Rejtett WPS biztonságos hálózat"
+
+msgid "Hidden unsecured network"
+msgstr "Rejtett, nem biztonságos hálózat"
+
+msgid "Direct"
+msgstr "Közvetlen"
+
+msgid "On"
+msgstr "Be"
+
+msgid "Off"
+msgstr "Ki"
+
+msgid "_Info"
+msgstr "_Info"
+
+msgid "IPv4 method"
+msgstr "IPv4 módszer"
+
+msgid "IPv6 method"
+msgstr "IPv6 módszer"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Adatvédelem"
+
+msgid "Preferred"
+msgstr "Előnyben részesített"
+
+msgid "_Servers"
+msgstr "_Szerverek"
+
+msgid "Timeservers"
+msgstr "Időszerverek"
+
+msgid "Domains"
+msgstr "Tartományok"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Szerverek"
+
+msgid "Excludes"
+msgstr "Kizár"
+
+msgid "_Timeservers"
+msgstr "Időszerverek (_T)"
+
+msgid "Custom Timeservers"
+msgstr "Egyedi időszerverek"
+
+msgid "_Domains"
+msgstr "Tartományok (_D)"
+
+msgid "Type"
+msgstr "Írja be"
+
+msgid "Host"
+msgstr "Házigazda"
+
+msgid "Server fingerprint"
+msgstr "Szerver ujjlenyomata"
+
+msgid "Certificate Authority file"
+msgstr "Tanúsító hatóság fájl"
+
+msgid "Client certificate file"
+msgstr "Ügyféltanúsítvány fájl"
+
+msgid "VPN host"
+msgstr "VPN gazdagép"
+
+msgid "Client private key file"
+msgstr "Ügyfél privát kulcsának fájlja"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maximális átviteli egység (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Peer tanúsítvány típusa"
+
+msgid "Protocol"
+msgstr "Protokoll"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Authenticate using username/password"
+msgstr "Hitelesítés felhasználónév/jelszó használatával"
+
+msgid "Private key password file"
+msgstr "Privát kulcs jelszófájl"
+
+msgid "Do not cache password"
+msgstr "Ne tárolja a jelszót a gyorsítótárban"
+
+msgid "Cipher"
+msgstr "Titkosítási algoritmus"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Üzenetkivonat-algoritmus csomaghitelesítéshez"
+
+msgid "Use fast LZO compression"
+msgstr "Használjon gyors LZO tömörítést"
+
+msgid "External configuration file"
+msgstr "Külső konfigurációs fájl"
+
+msgid "Group username"
+msgstr "Csoport felhasználónév"
+
+msgid "Username"
+msgstr "Felhasználónév"
+
+msgid "IKE Authentication mode"
+msgstr "IKE hitelesítési mód"
+
+msgid "Diffie-Hellman group"
+msgstr "Diffie-Hellman csoport"
+
+msgid "Domain"
+msgstr "Tartomány"
+
+msgid "Vendor"
+msgstr "Eladó"
+
+msgid "Local port"
+msgstr "Helyi kikötő"
+
+msgid "Cisco port"
+msgstr "Cisco port"
+
+msgid "Application version"
+msgstr "Alkalmazás verzió"
+
+msgid "NAT traversal method"
+msgstr "NAT bejárási módszer"
+
+msgid "DPD idle timeout"
+msgstr "DPD tétlenségi időtúllépés"
+
+msgid "Single DES encryption"
+msgstr "Egyetlen DES titkosítás"
+
+msgid "No encryption"
+msgstr "Nincs titkosítás"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maximális sávszélesség (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Maximális átviteli sávszélesség (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maximális vételi sávszélesség (rx)"
+
+msgid "Use length bit"
+msgstr "Használjon hosszúságú bitet"
+
+msgid "Use challenge authentication"
+msgstr "Kihívás hitelesítés használata"
+
+msgid "Default route"
+msgstr "Alapértelmezett útvonal"
+
+msgid "Use seq numbers"
+msgstr "Használjon szekvenciális számokat"
+
+msgid "Window size"
+msgstr "Ablak mérete"
+
+msgid "Use only one control channel"
+msgstr "Csak egy vezérlőcsatornát használjon"
+
+msgid "Redial if disconnected"
+msgstr "Újratárcsázás, ha nincs kapcsolat"
+
+msgid "Redial timeout"
+msgstr "Újratárcsázási időtúllépés"
+
+msgid "Maximum redial tries"
+msgstr "Maximum újratárcsázási próbálkozások száma"
+
+msgid "Require PAP"
+msgstr "PAP szükséges"
+
+msgid "Require CHAP"
+msgstr "CHAP szükséges"
+
+msgid "Require authentication"
+msgstr "Hitelesítést igényel"
+
+msgid "Accept only these peers"
+msgstr "Csak ezeknek a távoli csomópontoknak az engedélyezése"
+
+msgid "Authentication file location"
+msgstr "A hitelesítési fájl helye"
+
+msgid "Listen address"
+msgstr "Hallgassa meg a címet"
+
+msgid "Use IPSec SA"
+msgstr "Használja az IPSec SA-t"
+
+msgid "UDP Port"
+msgstr "UDP port"
+
+msgid "Dead peer check count"
+msgstr "Halott peer check count"
+
+msgid "Dead peer check interval"
+msgstr "Halott peer check intervallum"
+
+msgid "Debug level"
+msgstr "Hibakeresési szint"
+
+msgid "Refuse EAP authentication"
+msgstr "Az EAP hitelesítés elutasítása"
+
+msgid "Refuse PAP authentication"
+msgstr "A PAP hitelesítés elutasítása"
+
+msgid "Refuse CHAP authentication"
+msgstr "A CHAP hitelesítés elutasítása"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "MSCHAP hitelesítés elutasítása"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "MSCHAPv2 hitelesítés elutasítása"
+
+msgid "Disable BSD compression"
+msgstr "A BSD tömörítés letiltása"
+
+msgid "Disable DEFLATE compression"
+msgstr "A DEFLATE tömörítés letiltása"
+
+msgid "Require the use of MPPE"
+msgstr "MPPE használata kötelező"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "MPPE 40 bites használata szükséges"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "MPPE 128 bites használata szükséges"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Az MPPE állapotjelző mód használatának engedélyezése"
+
+msgid "No Van Jacobson compression"
+msgstr "Nincs Van Jacobson tömörítés"
+
+msgid "_Clear settings"
+msgstr "Törölje a beállításokat (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Állítsa az összes tulajdonságot alapértelmezettre."
+
+msgid "Remove this service."
+msgstr "Távolítsa el ezt a szolgáltatást."
+
+msgid "IP version"
+msgstr "IP verzió"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Nem sikerült engedélyezni az Ethernet-megosztást."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Az Ethernet-megosztást manuálisan kell engedélyezni az /etc/connman/main.conf fájlban."
+
+msgid "Idle"
+msgstr "Tétlen"
+
+msgid "Failure"
+msgstr "Kudarc"
+
+msgid "Association"
+msgstr "Egyesület"
+
+msgid "Configuration"
+msgstr "Konfiguráció"
+
+msgid "Ready"
+msgstr "Kész"
+
+msgid "PIN missing"
+msgstr "PIN hiányzik"
+
+msgid "DHCP failed"
+msgstr "DHCP nem sikerült"
+
+msgid "Connecting failed"
+msgstr "A csatlakozás sikertelen"
+
+msgid "Login failed"
+msgstr "Sikertelen bejelentkezés"
+
+msgid "Authentication failed"
+msgstr "A hitelesítés nem sikerült"
+
+msgid "Invalid key"
+msgstr "Érvénytelen kulcs"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Állítsa be a hozzáférési pont SSID azonosítóját és jelszavát"
+
+msgid "SSID"
+msgstr "SSID"

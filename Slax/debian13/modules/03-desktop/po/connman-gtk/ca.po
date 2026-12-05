@@ -177,3 +177,399 @@ msgstr "Desactivat"
 
 msgid "Out of range"
 msgstr "Fora de l’abast"
+
+msgid "Connman Settings"
+msgstr "Configuració de xarxa"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Xarxa;Configuració;Amb fil;Sense fil;Compartició de connexió"
+
+msgid "Use fsid with openconnect"
+msgstr "Utilitza fsid amb l’OpenConnect"
+
+msgid "Use status icon"
+msgstr "Mostra la icona d’estat"
+
+msgid "Launch to tray by default"
+msgstr "Inicia a l’àrea de notificació per defecte"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Amb f_il"
+
+msgid "_Wireless"
+msgstr "Sense fil (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Xarxa mòbil (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Desconeg_ut"
+
+msgid "Failed to connect to ConnMan."
+msgstr "No s'ha pogut connectar a ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "No s'ha pogut connectar al DBus del sistema."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "La verificació del certificat del servidor VPN ha fallat. Motiu:"
+
+msgid "Continue connecting?"
+msgstr "Vols continuar connectant-te?"
+
+msgid "Certificate failure"
+msgstr "Error de certificat"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Introduïu les credencials d'AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "No s'ha pogut connectar a VPN."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Els serveis segurs IEEE8021x s'han de configurar manualment."
+
+msgid "Failed to toggle connection state."
+msgstr "No s'ha pogut canviar l'estat de connexió."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Xarxa segura ieee8021x oculta"
+
+msgid "Hidden WPA secured network"
+msgstr "Xarxa segura WPA oculta"
+
+msgid "Hidden WPS secured network"
+msgstr "Xarxa segura WPS oculta"
+
+msgid "Hidden unsecured network"
+msgstr "Xarxa no segura oculta"
+
+msgid "Direct"
+msgstr "Directe"
+
+msgid "On"
+msgstr "Encès"
+
+msgid "Off"
+msgstr "Apagat"
+
+msgid "_Info"
+msgstr "_Informació"
+
+msgid "IPv4 method"
+msgstr "Mètode IPv4"
+
+msgid "IPv6 method"
+msgstr "Mètode IPv6"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Privadesa"
+
+msgid "Preferred"
+msgstr "Preferent"
+
+msgid "_Servers"
+msgstr "_Servidors"
+
+msgid "Timeservers"
+msgstr "Servidors de temps"
+
+msgid "Domains"
+msgstr "Dominis"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Servidors"
+
+msgid "Excludes"
+msgstr "Exclou"
+
+msgid "_Timeservers"
+msgstr "Servidors de _temps"
+
+msgid "Custom Timeservers"
+msgstr "Servidors de temps personalitzats"
+
+msgid "_Domains"
+msgstr "_Dominis"
+
+msgid "Type"
+msgstr "Tipus"
+
+msgid "Host"
+msgstr "Amfitrió"
+
+msgid "Server fingerprint"
+msgstr "Empremta digital del servidor"
+
+msgid "Certificate Authority file"
+msgstr "Fitxer de l'autoritat de certificació"
+
+msgid "Client certificate file"
+msgstr "Fitxer de certificat de client"
+
+msgid "VPN host"
+msgstr "Amfitrió VPN"
+
+msgid "Client private key file"
+msgstr "Fitxer de clau privada del client"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Unitat de transmissió màxima (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Tipus de certificat d'igual"
+
+msgid "Protocol"
+msgstr "Protocol"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Authenticate using username/password"
+msgstr "Autentiqueu-vos amb el nom d'usuari/contrasenya"
+
+msgid "Private key password file"
+msgstr "Fitxer de contrasenyes de clau privada"
+
+msgid "Do not cache password"
+msgstr "No emmagatzemeu la contrasenya a la memòria cau"
+
+msgid "Cipher"
+msgstr "Algorisme de xifratge"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Algorisme de resum de missatges per a l'autenticació de paquets"
+
+msgid "Use fast LZO compression"
+msgstr "Utilitzeu una compressió LZO ràpida"
+
+msgid "External configuration file"
+msgstr "Fitxer de configuració extern"
+
+msgid "Group username"
+msgstr "Nom d'usuari del grup"
+
+msgid "Username"
+msgstr "Nom d'usuari"
+
+msgid "IKE Authentication mode"
+msgstr "Mode d'autenticació IKE"
+
+msgid "Diffie-Hellman group"
+msgstr "Grup Diffie-Hellman"
+
+msgid "Domain"
+msgstr "Domini"
+
+msgid "Vendor"
+msgstr "Venedor"
+
+msgid "Local port"
+msgstr "Port local"
+
+msgid "Cisco port"
+msgstr "Port de Cisco"
+
+msgid "Application version"
+msgstr "Versió de l'aplicació"
+
+msgid "NAT traversal method"
+msgstr "Mètode de travessa NAT"
+
+msgid "DPD idle timeout"
+msgstr "Temps d'espera d'inactivitat DPD"
+
+msgid "Single DES encryption"
+msgstr "Xifratge DES únic"
+
+msgid "No encryption"
+msgstr "Sense xifratge"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Ample de banda màxim (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Ample de banda màxim de transmissió (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Ample de banda de recepció màxim (rx)"
+
+msgid "Use length bit"
+msgstr "Utilitzeu el bit de longitud"
+
+msgid "Use challenge authentication"
+msgstr "Utilitzeu l'autenticació de desafiament"
+
+msgid "Default route"
+msgstr "Ruta per defecte"
+
+msgid "Use seq numbers"
+msgstr "Utilitzeu números seqüències"
+
+msgid "Window size"
+msgstr "Mida de la finestra"
+
+msgid "Use only one control channel"
+msgstr "Utilitzeu només un canal de control"
+
+msgid "Redial if disconnected"
+msgstr "Torna a marcar si estàs desconnectat"
+
+msgid "Redial timeout"
+msgstr "Temps d'espera de tornada a marcar"
+
+msgid "Maximum redial tries"
+msgstr "Màxims intents de tornar a marcar"
+
+msgid "Require PAP"
+msgstr "Requereix PAP"
+
+msgid "Require CHAP"
+msgstr "Requereix CHAP"
+
+msgid "Require authentication"
+msgstr "Requereix autenticació"
+
+msgid "Accept only these peers"
+msgstr "Accepta només aquests nodes remots"
+
+msgid "Authentication file location"
+msgstr "Ubicació del fitxer d'autenticació"
+
+msgid "Listen address"
+msgstr "Escolta l'adreça"
+
+msgid "Use IPSec SA"
+msgstr "Utilitzeu IPSec SA"
+
+msgid "UDP Port"
+msgstr "Port UDP"
+
+msgid "Dead peer check count"
+msgstr "Recompte de controls per iguals morts"
+
+msgid "Dead peer check interval"
+msgstr "Interval de comprovació per iguals morts"
+
+msgid "Debug level"
+msgstr "Nivell de depuració"
+
+msgid "Refuse EAP authentication"
+msgstr "Rebutja l'autenticació EAP"
+
+msgid "Refuse PAP authentication"
+msgstr "Rebutja l'autenticació PAP"
+
+msgid "Refuse CHAP authentication"
+msgstr "Rebutja l'autenticació CHAP"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Rebutja l'autenticació MSCHAP"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Rebutja l'autenticació MSCHAPv2"
+
+msgid "Disable BSD compression"
+msgstr "Desactiveu la compressió BSD"
+
+msgid "Disable DEFLATE compression"
+msgstr "Desactiva la compressió DEFLATE"
+
+msgid "Require the use of MPPE"
+msgstr "Requereix l'ús de MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Requereix l'ús de MPPE de 40 bits"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Requereix l'ús de MPPE de 128 bits"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Permet que MPPE utilitzi el mode d'estat"
+
+msgid "No Van Jacobson compression"
+msgstr "Sense compressió de Van Jacobson"
+
+msgid "_Clear settings"
+msgstr "Esborra la _configuració"
+
+msgid "Set all properties to defaults."
+msgstr "Estableix totes les propietats per defecte."
+
+msgid "Remove this service."
+msgstr "Elimina aquest servei."
+
+msgid "IP version"
+msgstr "versió IP"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "No s'ha pogut activar la connexió Ethernet."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "La connexió Ethernet s'ha de permetre manualment a /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Inactiu"
+
+msgid "Failure"
+msgstr "Fracàs"
+
+msgid "Association"
+msgstr "Associació"
+
+msgid "Configuration"
+msgstr "Configuració"
+
+msgid "Ready"
+msgstr "A punt"
+
+msgid "PIN missing"
+msgstr "Falta el PIN"
+
+msgid "DHCP failed"
+msgstr "DHCP ha fallat"
+
+msgid "Connecting failed"
+msgstr "No s'ha pogut connectar"
+
+msgid "Login failed"
+msgstr "No s'ha pogut iniciar la sessió"
+
+msgid "Authentication failed"
+msgstr "L'autenticació ha fallat"
+
+msgid "Invalid key"
+msgstr "Clau no vàlida"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Estableix l'SSID i la frase de contrasenya del punt d'accés"
+
+msgid "SSID"
+msgstr "SSID"

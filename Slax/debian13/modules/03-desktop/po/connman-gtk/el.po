@@ -177,3 +177,399 @@ msgstr "Ανενεργό"
 
 msgid "Out of range"
 msgstr "Εκτός εμβέλειας"
+
+msgid "Connman Settings"
+msgstr "Ρυθμίσεις δικτύου"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Δίκτυο;Ρυθμίσεις;Ενσύρματο;Ασύρματο;Κοινή χρήση σύνδεσης"
+
+msgid "Use fsid with openconnect"
+msgstr "Χρήση fsid με το OpenConnect"
+
+msgid "Use status icon"
+msgstr "Εμφάνιση εικονιδίου κατάστασης"
+
+msgid "Launch to tray by default"
+msgstr "Εκκίνηση στην περιοχή ειδοποιήσεων από προεπιλογή"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Ενσύρματο (_I)"
+
+msgid "_Wireless"
+msgstr "Ασύρματο (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Δίκτυο κινητής (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Άγνωστο (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Αποτυχία σύνδεσης στο ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Απέτυχε η σύνδεση στο DBus του συστήματος."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Αποτυχία επαλήθευσης πιστοποιητικού από διακομιστή VPN. Λόγος:"
+
+msgid "Continue connecting?"
+msgstr "Συνέχεια σύνδεσης;"
+
+msgid "Certificate failure"
+msgstr "Αποτυχία πιστοποιητικού"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Εισαγάγετε τα διαπιστευτήρια AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "Η σύνδεση στο VPN απέτυχε."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Οι ασφαλείς υπηρεσίες IEEE8021x πρέπει να ρυθμιστούν με μη αυτόματο τρόπο."
+
+msgid "Failed to toggle connection state."
+msgstr "Αποτυχία εναλλαγής κατάστασης σύνδεσης."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Κρυφό ασφαλές δίκτυο ieee8021x"
+
+msgid "Hidden WPA secured network"
+msgstr "Κρυφό δίκτυο με ασφάλεια WPA"
+
+msgid "Hidden WPS secured network"
+msgstr "Κρυφό ασφαλές δίκτυο WPS"
+
+msgid "Hidden unsecured network"
+msgstr "Κρυφό μη ασφαλές δίκτυο"
+
+msgid "Direct"
+msgstr "Άμεση"
+
+msgid "On"
+msgstr "Ενεργό"
+
+msgid "Off"
+msgstr "Απενεργοποίηση"
+
+msgid "_Info"
+msgstr "Πληροφορίες (_I)"
+
+msgid "IPv4 method"
+msgstr "Μέθοδος IPv4"
+
+msgid "IPv6 method"
+msgstr "Μέθοδος IPv6"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Απόρρητο"
+
+msgid "Preferred"
+msgstr "Προτιμώμενο"
+
+msgid "_Servers"
+msgstr "Διακομιστές (_S)"
+
+msgid "Timeservers"
+msgstr "Διακομιστές χρόνου"
+
+msgid "Domains"
+msgstr "Τομείς"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Διακομιστές"
+
+msgid "Excludes"
+msgstr "Αποκλείει"
+
+msgid "_Timeservers"
+msgstr "Διακομιστές χρόνου (_T)"
+
+msgid "Custom Timeservers"
+msgstr "Προσαρμοσμένοι Timeservers"
+
+msgid "_Domains"
+msgstr "Τομείς (_D)"
+
+msgid "Type"
+msgstr "Τύπος"
+
+msgid "Host"
+msgstr "οικοδεσπότης"
+
+msgid "Server fingerprint"
+msgstr "Δακτυλικό αποτύπωμα διακομιστή"
+
+msgid "Certificate Authority file"
+msgstr "Αρχείο Αρχής έκδοσης πιστοποιητικών"
+
+msgid "Client certificate file"
+msgstr "Αρχείο πιστοποιητικού πελάτη"
+
+msgid "VPN host"
+msgstr "οικοδεσπότης VPN"
+
+msgid "Client private key file"
+msgstr "Αρχείο ιδιωτικού κλειδιού πελάτη"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Μέγιστη μονάδα μετάδοσης (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Τύπος πιστοποιητικού ομοτίμου"
+
+msgid "Protocol"
+msgstr "Πρωτόκολλο"
+
+msgid "Port"
+msgstr "Λιμάνι"
+
+msgid "Authenticate using username/password"
+msgstr "Έλεγχος ταυτότητας χρησιμοποιώντας όνομα χρήστη/κωδικό πρόσβασης"
+
+msgid "Private key password file"
+msgstr "Αρχείο κωδικού πρόσβασης ιδιωτικού κλειδιού"
+
+msgid "Do not cache password"
+msgstr "Μην αποθηκεύετε τον κωδικό πρόσβασης στην κρυφή μνήμη"
+
+msgid "Cipher"
+msgstr "Αλγόριθμος κρυπτογράφησης"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Αλγόριθμος σύνοψης μηνυμάτων για έλεγχο ταυτότητας πακέτων"
+
+msgid "Use fast LZO compression"
+msgstr "Χρησιμοποιήστε γρήγορη συμπίεση LZO"
+
+msgid "External configuration file"
+msgstr "Εξωτερικό αρχείο ρυθμίσεων"
+
+msgid "Group username"
+msgstr "Όνομα χρήστη ομάδας"
+
+msgid "Username"
+msgstr "Όνομα χρήστη"
+
+msgid "IKE Authentication mode"
+msgstr "Λειτουργία ελέγχου ταυτότητας IKE"
+
+msgid "Diffie-Hellman group"
+msgstr "Ομάδα Diffie-Hellman"
+
+msgid "Domain"
+msgstr "Τομέας"
+
+msgid "Vendor"
+msgstr "Πωλητής"
+
+msgid "Local port"
+msgstr "Τοπικό λιμάνι"
+
+msgid "Cisco port"
+msgstr "Λιμάνι Cisco"
+
+msgid "Application version"
+msgstr "Έκδοση εφαρμογής"
+
+msgid "NAT traversal method"
+msgstr "Μέθοδος διέλευσης NAT"
+
+msgid "DPD idle timeout"
+msgstr "Χρονικό όριο αδράνειας DPD"
+
+msgid "Single DES encryption"
+msgstr "Ενιαία κρυπτογράφηση DES"
+
+msgid "No encryption"
+msgstr "Χωρίς κρυπτογράφηση"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Μέγιστο εύρος ζώνης (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Μέγιστο εύρος ζώνης μετάδοσης (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Μέγιστο εύρος ζώνης λήψης (rx)"
+
+msgid "Use length bit"
+msgstr "Χρησιμοποιήστε το bit μήκους"
+
+msgid "Use challenge authentication"
+msgstr "Χρησιμοποιήστε τον έλεγχο ταυτότητας πρόκλησης"
+
+msgid "Default route"
+msgstr "Προεπιλεγμένη διαδρομή"
+
+msgid "Use seq numbers"
+msgstr "Χρησιμοποιήστε αριθμούς ακολουθίας"
+
+msgid "Window size"
+msgstr "Μέγεθος παραθύρου"
+
+msgid "Use only one control channel"
+msgstr "Χρησιμοποιήστε μόνο ένα κανάλι ελέγχου"
+
+msgid "Redial if disconnected"
+msgstr "Επανάκληση εάν αποσυνδεθεί"
+
+msgid "Redial timeout"
+msgstr "Χρονικό όριο επανάκλησης"
+
+msgid "Maximum redial tries"
+msgstr "Μέγιστες προσπάθειες επανάκλησης"
+
+msgid "Require PAP"
+msgstr "Απαιτείται PAP"
+
+msgid "Require CHAP"
+msgstr "Απαιτείται CHAP"
+
+msgid "Require authentication"
+msgstr "Απαιτείται έλεγχος ταυτότητας"
+
+msgid "Accept only these peers"
+msgstr "Να επιτρέπονται μόνο αυτοί οι απομακρυσμένοι κόμβοι"
+
+msgid "Authentication file location"
+msgstr "Θέση αρχείου ελέγχου ταυτότητας"
+
+msgid "Listen address"
+msgstr "Ακούστε διεύθυνση"
+
+msgid "Use IPSec SA"
+msgstr "Χρησιμοποιήστε την IPSec SA"
+
+msgid "UDP Port"
+msgstr "Λιμάνι UDP"
+
+msgid "Dead peer check count"
+msgstr "Αριθμός νεκρών ομότιμων ελέγχων"
+
+msgid "Dead peer check interval"
+msgstr "Διάστημα νεκρού ομότιμου ελέγχου"
+
+msgid "Debug level"
+msgstr "Επίπεδο εντοπισμού σφαλμάτων"
+
+msgid "Refuse EAP authentication"
+msgstr "Απόρριψη ελέγχου ταυτότητας EAP"
+
+msgid "Refuse PAP authentication"
+msgstr "Απορρίψτε τον έλεγχο ταυτότητας PAP"
+
+msgid "Refuse CHAP authentication"
+msgstr "Απορρίψτε τον έλεγχο ταυτότητας CHAP"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Απορρίψτε τον έλεγχο ταυτότητας MSCHAP"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Απορρίψτε τον έλεγχο ταυτότητας MSCHAPv2"
+
+msgid "Disable BSD compression"
+msgstr "Απενεργοποιήστε τη συμπίεση BSD"
+
+msgid "Disable DEFLATE compression"
+msgstr "Απενεργοποιήστε τη συμπίεση DEFLATE"
+
+msgid "Require the use of MPPE"
+msgstr "Απαιτείται η χρήση MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Απαιτείται η χρήση MPPE 40 bit"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Απαιτείται η χρήση MPPE 128 bit"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Επιτρέψτε στο MPPE να χρησιμοποιεί κατάσταση κατάστασης"
+
+msgid "No Van Jacobson compression"
+msgstr "Χωρίς συμπίεση Van Jacobson"
+
+msgid "_Clear settings"
+msgstr "Εκκαθάριση ρυθμίσεων (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Ορίστε όλες τις ιδιότητες σε προεπιλογές."
+
+msgid "Remove this service."
+msgstr "Καταργήστε αυτήν την υπηρεσία."
+
+msgid "IP version"
+msgstr "έκδοση IP"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Απέτυχε η ενεργοποίηση της σύνδεσης ethernet."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Η σύνδεση Ethernet πρέπει να επιτρέπεται με μη αυτόματο τρόπο στο /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Σε αδράνεια"
+
+msgid "Failure"
+msgstr "Αποτυχία"
+
+msgid "Association"
+msgstr "Σύλλογος"
+
+msgid "Configuration"
+msgstr "Διαμόρφωση"
+
+msgid "Ready"
+msgstr "Έτοιμοι"
+
+msgid "PIN missing"
+msgstr "Λείπει το PIN"
+
+msgid "DHCP failed"
+msgstr "Το DHCP απέτυχε"
+
+msgid "Connecting failed"
+msgstr "Η σύνδεση απέτυχε"
+
+msgid "Login failed"
+msgstr "Η είσοδος απέτυχε"
+
+msgid "Authentication failed"
+msgstr "Ο έλεγχος ταυτότητας απέτυχε"
+
+msgid "Invalid key"
+msgstr "Μη έγκυρο κλειδί"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Ορίστε το SSID του σημείου πρόσβασης και τη φράση πρόσβασης"
+
+msgid "SSID"
+msgstr "SSID"

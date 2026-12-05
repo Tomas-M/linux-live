@@ -177,3 +177,399 @@ msgstr "Inaktiverad"
 
 msgid "Out of range"
 msgstr "Utom räckhåll"
+
+msgid "Connman Settings"
+msgstr "Nätverksinställningar"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Nätverk;Inställningar;Trådbundet;Trådlöst;Anslutningsdelning"
+
+msgid "Use fsid with openconnect"
+msgstr "Använd fsid med OpenConnect"
+
+msgid "Use status icon"
+msgstr "Visa statusikon"
+
+msgid "Launch to tray by default"
+msgstr "Starta i meddelandefältet som standard"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Trådbundet (_I)"
+
+msgid "_Wireless"
+msgstr "Trådlöst (_W)"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Mobilnät (_C)"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "Okänt (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Det gick inte att ansluta till ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Det gick inte att ansluta till systemets DBus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Certifikat från VPN-server misslyckades med verifiering. Orsak:"
+
+msgid "Continue connecting?"
+msgstr "Vill du fortsätta att ansluta?"
+
+msgid "Certificate failure"
+msgstr "Certifikatfel"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Ange AnyConnect-uppgifter"
+
+msgid "Connecting to VPN failed."
+msgstr "Det gick inte att ansluta till VPN."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "IEEE8021x säkra tjänster måste konfigureras manuellt."
+
+msgid "Failed to toggle connection state."
+msgstr "Det gick inte att växla anslutningstillstånd."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Dolt ieee8021x skyddat nätverk"
+
+msgid "Hidden WPA secured network"
+msgstr "Dolt WPA-säkrat nätverk"
+
+msgid "Hidden WPS secured network"
+msgstr "Dolt WPS-säkrat nätverk"
+
+msgid "Hidden unsecured network"
+msgstr "Dolt osäkrat nätverk"
+
+msgid "Direct"
+msgstr "Direkt"
+
+msgid "On"
+msgstr "På"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "_Info"
+msgstr "_Info"
+
+msgid "IPv4 method"
+msgstr "IPv4-metod"
+
+msgid "IPv6 method"
+msgstr "IPv6-metoden"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Sekretess"
+
+msgid "Preferred"
+msgstr "Föredraget"
+
+msgid "_Servers"
+msgstr "_Servrar"
+
+msgid "Timeservers"
+msgstr "Tidsservrar"
+
+msgid "Domains"
+msgstr "Domäner"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Servrar"
+
+msgid "Excludes"
+msgstr "Exkluderar"
+
+msgid "_Timeservers"
+msgstr "_Tidsservrar"
+
+msgid "Custom Timeservers"
+msgstr "Anpassade tidsservrar"
+
+msgid "_Domains"
+msgstr "_Domäner"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Host"
+msgstr "Värd"
+
+msgid "Server fingerprint"
+msgstr "Serverns fingeravtryck"
+
+msgid "Certificate Authority file"
+msgstr "Certifikatutfärdarens fil"
+
+msgid "Client certificate file"
+msgstr "Klientcertifikatfil"
+
+msgid "VPN host"
+msgstr "VPN-värd"
+
+msgid "Client private key file"
+msgstr "Klientens privata nyckelfil"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maximal transmissionsenhet (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Peer-certifikattyp"
+
+msgid "Protocol"
+msgstr "Protokoll"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Authenticate using username/password"
+msgstr "Autentisera med användarnamn/lösenord"
+
+msgid "Private key password file"
+msgstr "Privat nyckel lösenordsfil"
+
+msgid "Do not cache password"
+msgstr "Cachelagra inte lösenordet"
+
+msgid "Cipher"
+msgstr "Krypteringsalgoritm"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Algoritm för meddelandesammanfattning för paketautentisering"
+
+msgid "Use fast LZO compression"
+msgstr "Använd snabb LZO-komprimering"
+
+msgid "External configuration file"
+msgstr "Extern konfigurationsfil"
+
+msgid "Group username"
+msgstr "Gruppanvändarnamn"
+
+msgid "Username"
+msgstr "Användarnamn"
+
+msgid "IKE Authentication mode"
+msgstr "IKE-autentiseringsläge"
+
+msgid "Diffie-Hellman group"
+msgstr "Diffie-Hellman grupp"
+
+msgid "Domain"
+msgstr "Domän"
+
+msgid "Vendor"
+msgstr "Försäljare"
+
+msgid "Local port"
+msgstr "Lokal hamn"
+
+msgid "Cisco port"
+msgstr "Cisco port"
+
+msgid "Application version"
+msgstr "Applikationsversion"
+
+msgid "NAT traversal method"
+msgstr "NAT-traverseringsmetod"
+
+msgid "DPD idle timeout"
+msgstr "DPD vilotid"
+
+msgid "Single DES encryption"
+msgstr "Enkel DES-kryptering"
+
+msgid "No encryption"
+msgstr "Ingen kryptering"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maximal bandbredd (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Maximal sändningsbandbredd (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maximal mottagningsbandbredd (rx)"
+
+msgid "Use length bit"
+msgstr "Använd längdbit"
+
+msgid "Use challenge authentication"
+msgstr "Använd utmaningsautentisering"
+
+msgid "Default route"
+msgstr "Standardrutt"
+
+msgid "Use seq numbers"
+msgstr "Använd följdnummer"
+
+msgid "Window size"
+msgstr "Fönsterstorlek"
+
+msgid "Use only one control channel"
+msgstr "Använd endast en kontrollkanal"
+
+msgid "Redial if disconnected"
+msgstr "Ring igen om den är frånkopplad"
+
+msgid "Redial timeout"
+msgstr "Timeout för återuppringning"
+
+msgid "Maximum redial tries"
+msgstr "Maximalt antal återuppringningsförsök"
+
+msgid "Require PAP"
+msgstr "Kräver PAP"
+
+msgid "Require CHAP"
+msgstr "Kräv CHAP"
+
+msgid "Require authentication"
+msgstr "Kräv autentisering"
+
+msgid "Accept only these peers"
+msgstr "Tillåt endast dessa fjärrnoder"
+
+msgid "Authentication file location"
+msgstr "Plats för autentiseringsfil"
+
+msgid "Listen address"
+msgstr "Lyssna adress"
+
+msgid "Use IPSec SA"
+msgstr "Använd IPSec SA"
+
+msgid "UDP Port"
+msgstr "UDP-port"
+
+msgid "Dead peer check count"
+msgstr "Antal döda kamratkontroller"
+
+msgid "Dead peer check interval"
+msgstr "Död peer-kontrollintervall"
+
+msgid "Debug level"
+msgstr "Felsökningsnivå"
+
+msgid "Refuse EAP authentication"
+msgstr "Vägra EAP-autentisering"
+
+msgid "Refuse PAP authentication"
+msgstr "Vägra PAP-autentisering"
+
+msgid "Refuse CHAP authentication"
+msgstr "Avvisa CHAP-autentisering"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Avvisa MSCHAP-autentisering"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Avvisa MSCHAPv2-autentisering"
+
+msgid "Disable BSD compression"
+msgstr "Inaktivera BSD-komprimering"
+
+msgid "Disable DEFLATE compression"
+msgstr "Inaktivera DEFLATE-komprimering"
+
+msgid "Require the use of MPPE"
+msgstr "Kräv användning av MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Kräv användning av MPPE 40 bit"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Kräv användning av MPPE 128 bit"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Tillåt MPPE att använda tillståndsläge"
+
+msgid "No Van Jacobson compression"
+msgstr "Ingen Van Jacobson-kompression"
+
+msgid "_Clear settings"
+msgstr "Rensa inställningar (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "Ställ in alla egenskaper till standardvärden."
+
+msgid "Remove this service."
+msgstr "Ta bort den här tjänsten."
+
+msgid "IP version"
+msgstr "IP-version"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Det gick inte att aktivera internetdelning via Ethernet."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Ethernet-internetdelning måste tillåtas manuellt i /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Inaktiv"
+
+msgid "Failure"
+msgstr "Misslyckande"
+
+msgid "Association"
+msgstr "Föreningen"
+
+msgid "Configuration"
+msgstr "Konfiguration"
+
+msgid "Ready"
+msgstr "Klar"
+
+msgid "PIN missing"
+msgstr "PIN-kod saknas"
+
+msgid "DHCP failed"
+msgstr "DHCP misslyckades"
+
+msgid "Connecting failed"
+msgstr "Det gick inte att ansluta"
+
+msgid "Login failed"
+msgstr "Inloggningen misslyckades"
+
+msgid "Authentication failed"
+msgstr "Autentiseringen misslyckades"
+
+msgid "Invalid key"
+msgstr "Ogiltig nyckel"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Ställ in Access Point SSID och lösenordsfras"
+
+msgid "SSID"
+msgstr "SSID"

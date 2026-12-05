@@ -38,7 +38,8 @@ cp "$CWD/patches/fluxbox-close-frame.diff" debian/patches/
 cp "$CWD/patches/fluxbox-maximize-pair.diff" debian/patches/
 cp "$CWD/patches/fluxbox-workspace-overhang.diff" debian/patches/
 cp "$CWD/patches/fluxbox-pager-position.diff" debian/patches/
-printf 'fluxbox-slax.diff\nfluxbox-preview.diff\nfluxbox-panel-focus.diff\nfluxbox-assistant-title.diff\nfluxbox-desktop-dialogs.diff\nfluxbox-struts.diff\nfluxbox-head-menu.diff\nfluxbox-close-frame.diff\nfluxbox-maximize-pair.diff\nfluxbox-workspace-overhang.diff\nfluxbox-pager-position.diff\n' >> debian/patches/series
+cp "$CWD/patches/fluxbox-xft-fallback.diff" debian/patches/
+printf 'fluxbox-slax.diff\nfluxbox-preview.diff\nfluxbox-panel-focus.diff\nfluxbox-assistant-title.diff\nfluxbox-desktop-dialogs.diff\nfluxbox-struts.diff\nfluxbox-head-menu.diff\nfluxbox-close-frame.diff\nfluxbox-maximize-pair.diff\nfluxbox-workspace-overhang.diff\nfluxbox-pager-position.diff\nfluxbox-xft-fallback.diff\n' >> debian/patches/series
 quilt push -a
 cp "$CWD/patches/imlib2-config" /usr/bin/imlib2-config
 chmod 755 /usr/bin/imlib2-config
@@ -138,7 +139,7 @@ make -C "$PARTITION_MANAGER_BUILD/source" DESTDIR="$PACKAGE" install
 cc -Os -shared -fPIC -s -o "$OUTPUT/libslax-app-style.so" \
    "$CWD/gtk-app-style.c" $(pkg-config --cflags --libs gtk+-3.0)
 cd /tmp
-XLUNCH_VERSION=5.14.0
+XLUNCH_VERSION=5.14.1
 wget -O xlunch.tar.gz "https://github.com/Tomas-M/xlunch/archive/v$XLUNCH_VERSION.tar.gz"
 tar -xf xlunch.tar.gz
 cd "xlunch-$XLUNCH_VERSION"

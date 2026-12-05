@@ -63,6 +63,9 @@ reporting progress.
   matching Fontconfig's defaults without assuming a monitor's RGB subpixel order.
   GTK reads these shared X resources at startup; do not override font rendering
   separately in Partition Manager.
+- Fluxbox measures and draws UTF-8 text with the same Xft font runs. Keep the
+  theme font for covered glyphs and use Fontconfig fallback for missing glyphs,
+  including rotated text, without changing decoration geometry.
 - `03-desktop/fbkeyboard.c` supplies the Xfce panel's GTK 3 keyboard and input
   method selector, the LightDM greeter indicator, and `fbsetkb` selection.
   Display US English as white `EN` and other layouts as two-letter uppercase
@@ -883,7 +886,9 @@ must follow the general Slax repair rules above.
   opening Network Settings. The tray still opens the settings on demand.
   Rebuild ConnMan GTK with `build-connman-gtk` and hold its original Debian
   package version. Merge the Slax Network Settings catalogs into its upstream
-  domain before compiling the package. `connman-gtk-activation.diff` supplies the GTK application ID
+  domain and check every sign-in locale against the complete gettext input.
+  Translate known technology headings in the desktop session. Keep network
+  names supplied by the service as data. `connman-gtk-activation.diff` supplies the GTK application ID
   `net.connman.gtk` and presents its window on activation. The menu launcher
   calls `connman-gtk` directly with native startup notification. Subsequent
   launches reopen the session's tray
@@ -910,7 +915,7 @@ must follow the general Slax repair rules above.
   entry available for icon lookup and MIME handling with `NoDisplay=true`; xlunch
   must respect that field.
 - Maintain xlunch changes in the sibling `../xlunch` repository. Slax downloads
-  the tagged upstream release (currently `v5.14.0`) and builds it with
+  the tagged upstream release (currently `v5.14.1`) and builds it with
   `make PANGO=1` for Fontconfig fallback and shaping. Upstream's default build
   uses Imlib2. Use upstream's XIM support for the session input method and
   its Xlib fallback. Keep the xlunch implementation in its upstream repository.
@@ -949,7 +954,8 @@ must follow the general Slax repair rules above.
   Apply completed refreshes only after pointer buttons are released, with the
   worker pipe closed while waiting. For one second after a refresh, mouse presses
   and releases must match the same application ID at that point in the previous
-  visible grid. Unchanged tiles remain usable immediately; a blocked press cannot
+  visible grid when the grid uses the desktop catalog. Unchanged tiles and the
+  independent Session actions remain usable immediately. A blocked press cannot
   become valid merely by holding it past the deadline. Preserve keyboard activation.
   Its icon lookup preserves the configured theme first, then uses the desktop
   theme and inherited themes, with symbolic artwork as a final equivalent.

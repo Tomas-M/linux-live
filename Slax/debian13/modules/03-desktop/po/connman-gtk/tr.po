@@ -177,3 +177,24 @@ msgstr "Devre dışı"
 
 msgid "Out of range"
 msgstr "Kapsama alanı dışında"
+
+msgid "Connman Settings"
+msgstr "Ağ Ayarları"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;Ağ;Ayarlar;Kablolu;Kablosuz;Bağlantı paylaşımı"
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "VPN sunucusundan alınan sertifika doğrulamada başarısız oldu. Sebep:"
+
+msgid "Continue connecting?"
+msgstr "Bağlanmaya devam edilsin mi?"
+
+msgid "Certificate failure"
+msgstr "Sertifika hatası"
+
+msgid "Enter AnyConnect credentials"
+msgstr "AnyConnect kimlik bilgilerini girin"
+
+msgid "Connecting to VPN failed."
+msgstr "VPN'ye bağlanma başarısız oldu."

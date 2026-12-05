@@ -177,3 +177,399 @@ msgstr "已停用"
 
 msgid "Out of range"
 msgstr "超出收訊範圍"
+
+msgid "Connman Settings"
+msgstr "網路設定"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;wifi;wi-fi;bluetooth;vpn;網路;設定;有線網路;無線網路;網路共享"
+
+msgid "Use fsid with openconnect"
+msgstr "在 OpenConnect 中使用 fsid"
+
+msgid "Use status icon"
+msgstr "顯示狀態圖示"
+
+msgid "Launch to tray by default"
+msgstr "預設在通知區域啟動"
+
+msgid "Bluetooth"
+msgstr "藍牙"
+
+msgid "P2P"
+msgstr "對等"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "有線網路 (_I)"
+
+msgid "_Wireless"
+msgstr "無線網路 (_W)"
+
+msgid "_Bluetooth"
+msgstr "藍牙 (_B)"
+
+msgid "_Cellular"
+msgstr "行動網路 (_C)"
+
+msgid "_P2P"
+msgstr "對等 (_P)"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "不明 (_U)"
+
+msgid "Failed to connect to ConnMan."
+msgstr "無法連接到 ConnMan。"
+
+msgid "Failed to connect to system DBus."
+msgstr "無法連接到系統 DBus。"
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "VPN 伺服器的憑證驗證失敗。原因："
+
+msgid "Continue connecting?"
+msgstr "繼續連接嗎？"
+
+msgid "Certificate failure"
+msgstr "證書失敗"
+
+msgid "Enter AnyConnect credentials"
+msgstr "輸入 AnyConnect 憑證"
+
+msgid "Connecting to VPN failed."
+msgstr "連線 VPN 失敗。"
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "IEEE8021x 安全服務必須手動設定。"
+
+msgid "Failed to toggle connection state."
+msgstr "無法切換連線狀態。"
+
+msgid "Hidden ieee8021x secured network"
+msgstr "隱藏的 ieee8021x 安全網絡"
+
+msgid "Hidden WPA secured network"
+msgstr "隱藏的 WPA 安全網絡"
+
+msgid "Hidden WPS secured network"
+msgstr "隱藏的 WPS 安全網絡"
+
+msgid "Hidden unsecured network"
+msgstr "隱藏的不安全網絡"
+
+msgid "Direct"
+msgstr "直接"
+
+msgid "On"
+msgstr "開"
+
+msgid "Off"
+msgstr "關閉"
+
+msgid "_Info"
+msgstr "資訊 (_I)"
+
+msgid "IPv4 method"
+msgstr "IPv4方式"
+
+msgid "IPv6 method"
+msgstr "IPv6方式"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "隱私"
+
+msgid "Preferred"
+msgstr "首選"
+
+msgid "_Servers"
+msgstr "伺服器 (_S)"
+
+msgid "Timeservers"
+msgstr "時間伺服器"
+
+msgid "Domains"
+msgstr "網域"
+
+msgid "URL"
+msgstr "網址"
+
+msgid "Servers"
+msgstr "伺服器"
+
+msgid "Excludes"
+msgstr "不包括"
+
+msgid "_Timeservers"
+msgstr "時間伺服器 (_T)"
+
+msgid "Custom Timeservers"
+msgstr "自訂時間伺服器"
+
+msgid "_Domains"
+msgstr "網域 (_D)"
+
+msgid "Type"
+msgstr "類型"
+
+msgid "Host"
+msgstr "主持人"
+
+msgid "Server fingerprint"
+msgstr "伺服器指紋"
+
+msgid "Certificate Authority file"
+msgstr "證書頒發機構文件"
+
+msgid "Client certificate file"
+msgstr "客戶端證書文件"
+
+msgid "VPN host"
+msgstr "VPN主機"
+
+msgid "Client private key file"
+msgstr "客戶端私鑰文件"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "最大傳輸單元 (MTU)"
+
+msgid "Peer certificate type"
+msgstr "對等證書類型"
+
+msgid "Protocol"
+msgstr "協定"
+
+msgid "Port"
+msgstr "港口"
+
+msgid "Authenticate using username/password"
+msgstr "使用使用者名稱/密碼進行身份驗證"
+
+msgid "Private key password file"
+msgstr "私鑰密碼文件"
+
+msgid "Do not cache password"
+msgstr "不快取密碼"
+
+msgid "Cipher"
+msgstr "加密演算法"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "用於資料包認證的訊息摘要演算法"
+
+msgid "Use fast LZO compression"
+msgstr "使用快速 LZO 壓縮"
+
+msgid "External configuration file"
+msgstr "外部設定檔"
+
+msgid "Group username"
+msgstr "群組用戶名"
+
+msgid "Username"
+msgstr "使用者名稱"
+
+msgid "IKE Authentication mode"
+msgstr "IKE認證方式"
+
+msgid "Diffie-Hellman group"
+msgstr "迪菲-赫爾曼集團"
+
+msgid "Domain"
+msgstr "網域"
+
+msgid "Vendor"
+msgstr "供應商"
+
+msgid "Local port"
+msgstr "本地埠"
+
+msgid "Cisco port"
+msgstr "思科連接埠"
+
+msgid "Application version"
+msgstr "應用程式版本"
+
+msgid "NAT traversal method"
+msgstr "NAT穿越方式"
+
+msgid "DPD idle timeout"
+msgstr "DPD 空閒逾時"
+
+msgid "Single DES encryption"
+msgstr "單一 DES 加密"
+
+msgid "No encryption"
+msgstr "無加密"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "最大頻寬（bps）"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "最大傳輸頻寬 (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "最大接收頻寬 (rx)"
+
+msgid "Use length bit"
+msgstr "使用長度位"
+
+msgid "Use challenge authentication"
+msgstr "使用質詢身份驗證"
+
+msgid "Default route"
+msgstr "預設路由"
+
+msgid "Use seq numbers"
+msgstr "使用序號"
+
+msgid "Window size"
+msgstr "窗戶尺寸"
+
+msgid "Use only one control channel"
+msgstr "僅使用一個控制通道"
+
+msgid "Redial if disconnected"
+msgstr "如果斷開連線則重撥"
+
+msgid "Redial timeout"
+msgstr "重撥超時"
+
+msgid "Maximum redial tries"
+msgstr "最大重撥嘗試次數"
+
+msgid "Require PAP"
+msgstr "需要 PAP"
+
+msgid "Require CHAP"
+msgstr "需要 CHAP"
+
+msgid "Require authentication"
+msgstr "需要身份驗證"
+
+msgid "Accept only these peers"
+msgstr "僅允許這些對等節點"
+
+msgid "Authentication file location"
+msgstr "驗證文件位置"
+
+msgid "Listen address"
+msgstr "收聽地址"
+
+msgid "Use IPSec SA"
+msgstr "使用IPSec SA"
+
+msgid "UDP Port"
+msgstr "UDP埠"
+
+msgid "Dead peer check count"
+msgstr "死對等檢查計數"
+
+msgid "Dead peer check interval"
+msgstr "死對等檢查間隔"
+
+msgid "Debug level"
+msgstr "偵錯等級"
+
+msgid "Refuse EAP authentication"
+msgstr "拒絕EAP認證"
+
+msgid "Refuse PAP authentication"
+msgstr "拒絕 PAP 驗證"
+
+msgid "Refuse CHAP authentication"
+msgstr "拒絕CHAP認證"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "拒絕MSCHAP認證"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "拒絕 MSCHAPv2 身份驗證"
+
+msgid "Disable BSD compression"
+msgstr "禁用 BSD 壓縮"
+
+msgid "Disable DEFLATE compression"
+msgstr "禁用 DEFLATE 壓縮"
+
+msgid "Require the use of MPPE"
+msgstr "需要使用MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "需要使用 MPPE 40 位元"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "需要使用 MPPE 128 位元"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "允許 MPPE 使用有狀態模式"
+
+msgid "No Van Jacobson compression"
+msgstr "無 Van Jacobson 壓縮"
+
+msgid "_Clear settings"
+msgstr "清除設定 (_C)"
+
+msgid "Set all properties to defaults."
+msgstr "將所有屬性設為預設值。"
+
+msgid "Remove this service."
+msgstr "刪除該服務。"
+
+msgid "IP version"
+msgstr "IP版本"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "無法啟用乙太網路共用。"
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "必須在 /etc/connman/main.conf 中手動允許乙太網路共用。"
+
+msgid "Idle"
+msgstr "空閒"
+
+msgid "Failure"
+msgstr "失敗"
+
+msgid "Association"
+msgstr "協會"
+
+msgid "Configuration"
+msgstr "配置"
+
+msgid "Ready"
+msgstr "準備好"
+
+msgid "PIN missing"
+msgstr "PIN 碼遺失"
+
+msgid "DHCP failed"
+msgstr "DHCP 失敗"
+
+msgid "Connecting failed"
+msgstr "連線失敗"
+
+msgid "Login failed"
+msgstr "登入失敗"
+
+msgid "Authentication failed"
+msgstr "認證失敗"
+
+msgid "Invalid key"
+msgstr "密鑰無效"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "設定接入點 SSID 和密碼"
+
+msgid "SSID"
+msgstr "SSID"
