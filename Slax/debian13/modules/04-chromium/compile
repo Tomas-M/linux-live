@@ -2,7 +2,8 @@
 set -e
 
 OUTPUT=/artifacts/04-chromium
-apt-get install --yes --no-install-recommends python3
+apt-get install --yes --no-install-recommends python3 build-essential pkg-config libjson-glib-dev
+cc -Os -s -o "$OUTPUT/slax-chromium-proxy" slax-chromium-proxy.c $(pkg-config --cflags --libs gio-2.0 json-glib-1.0)
 python3 build-locales "$OUTPUT/chromium-l10n.deb"
 
 # Install the browser, sandbox and repacked resources together after this build layer is discarded.

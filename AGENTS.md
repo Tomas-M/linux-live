@@ -1789,6 +1789,11 @@ must follow the general Slax repair rules above.
   Set `PromotionsEnabled=false` in the same policy to suppress Chromium's
   first-run welcome flow without shipping a per-user `First Run` sentinel.
   Keep bookmarks, cookies, history and other normal profile data available.
+  The `04-chromium` proxy service follows ConnMan's default connected service
+  through D-Bus. Atomically replace its own regular managed-policy file and
+  repeat the notification after a short delay for Chromium's startup file-watch
+  race. Clear the generated policy when ConnMan has no applicable setting and
+  remove the file at service startup and shutdown.
 - Boot error audit: VMSVGA's `vmwgfx` hypervisor warning also occurs when resuming
   without duplication. Older VirtualBox firmware can supply an invalid SMBIOS
   Type 11 length; systemd ignores that optional credential source. VBoxService's

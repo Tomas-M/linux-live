@@ -5,6 +5,9 @@ cp -a rootcopy/. /
 mkdir -p /etc/chromium/policies/managed
 ln -sf /usr/share/slax/chromium/initial_preferences /etc/chromium/initial_preferences
 ln -sf /usr/share/slax/chromium/policies.json /etc/chromium/policies/managed/slax.json
+install -D -m 755 /artifacts/04-chromium/slax-chromium-proxy /usr/libexec/slax-chromium-proxy
+chmod 644 /usr/lib/systemd/system/slax-chromium-proxy.service
+systemctl enable slax-chromium-proxy.service
 # Refresh the final cache after cleanup and icons restored by earlier modules.
 gtk-update-icon-cache -f /usr/share/icons/Adwaita
 gtk-update-icon-cache -f /usr/share/icons/hicolor

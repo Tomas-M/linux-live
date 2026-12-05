@@ -146,6 +146,8 @@ NETWORK, AUDIO AND KEYBOARD
   connections and enter credentials. Use the gear beside a connection to edit
   its settings. ConnMan provides networking and time sync. Its command-line
   interface is connmanctl.
+- Chromium follows the proxy settings of the default connection in Network
+  Settings. Changes take effect while Chromium is running.
 - By default, the SSH server does not start automatically. To enable it for this run,
   use systemctl start ssh as root.
 - Moving the volume slider unmutes; mute remembers the selected level.

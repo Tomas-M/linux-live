@@ -1,0 +1,16 @@
+[Unit]
+Description=ConnMan proxy settings for Chromium
+After=dbus.service
+Before=display-manager.service
+
+[Service]
+ExecStartPre=/usr/bin/rm -f /etc/chromium/policies/managed/slax-connman-proxy.json
+ExecStart=/usr/libexec/slax-chromium-proxy
+ExecStopPost=/usr/bin/rm -f /etc/chromium/policies/managed/slax-connman-proxy.json
+Restart=on-failure
+RestartSec=2s
+UMask=0022
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

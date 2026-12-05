@@ -10,3 +10,4 @@ Slax
 - Complete the Network Settings translations for every sign-in language, including
   connection types, application preferences and VPN settings.
 - Render characters missing from the Fluxbox theme font with a suitable fallback.
+- Apply the default network connection's proxy settings in Chromium without restarting it.
