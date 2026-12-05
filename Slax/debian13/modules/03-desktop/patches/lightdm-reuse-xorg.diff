@@ -1,0 +1,338 @@
+Description: Reuse the local X server after the desktop session ends
+ Rotate the X authority cookie and wait for a new Xorg generation before
+ starting the greeter. Recover through ordinary startup when reset fails.
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/common/configuration.c
++++ b/common/configuration.c
+@@ -359,6 +359,7 @@
+     g_hash_table_insert (config->priv->seat_keys, "xserver-layout", GINT_TO_POINTER (KEY_SUPPORTED));
+     g_hash_table_insert (config->priv->seat_keys, "xserver-allow-tcp", GINT_TO_POINTER (KEY_SUPPORTED));
+     g_hash_table_insert (config->priv->seat_keys, "xserver-share", GINT_TO_POINTER (KEY_SUPPORTED));
++    g_hash_table_insert (config->priv->seat_keys, "xserver-reuse-on-logout", GINT_TO_POINTER (KEY_SUPPORTED));
+     g_hash_table_insert (config->priv->seat_keys, "xserver-hostname", GINT_TO_POINTER (KEY_SUPPORTED));
+     g_hash_table_insert (config->priv->seat_keys, "xserver-display-number", GINT_TO_POINTER (KEY_SUPPORTED));
+     g_hash_table_insert (config->priv->seat_keys, "xdmcp-manager", GINT_TO_POINTER (KEY_SUPPORTED));
+--- a/data/lightdm.conf
++++ b/data/lightdm.conf
+@@ -54,6 +54,7 @@
+ # xserver-layout = Layout to pass to X server
+ # xserver-allow-tcp = True if TCP/IP connections are allowed to this X server
+ # xserver-share = True if the X server is shared for both greeter and session
++# xserver-reuse-on-logout = Reset the local X server when the last desktop session logs out
+ # xserver-hostname = Hostname of X server (only for type=xremote)
+ # xserver-display-number = Display number of X server (only for type=xremote)
+ # xdmcp-manager = XDMCP manager to connect to (implies xserver-allow-tcp=true)
+@@ -94,6 +95,7 @@
+ #xserver-layout=
+ #xserver-allow-tcp=false
+ #xserver-share=true
++#xserver-reuse-on-logout=false
+ #xserver-hostname=
+ #xserver-display-number=
+ #xdmcp-manager=
+--- a/src/display-server.h
++++ b/src/display-server.h
+@@ -64,6 +64,7 @@
+ gboolean display_server_start (DisplayServer *server);
+ 
+ gboolean display_server_get_is_ready (DisplayServer *server);
++void display_server_set_is_ready (DisplayServer *server, gboolean is_ready);
+ 
+ void display_server_connect_session (DisplayServer *server, Session *session);
+ 
+--- a/src/display-server.c
++++ b/src/display-server.c
+@@ -96,6 +96,13 @@
+     DisplayServerPrivate *priv = display_server_get_instance_private (server);
+     g_return_val_if_fail (server != NULL, FALSE);
+     return priv->is_ready;
++}
++
++void
++display_server_set_is_ready (DisplayServer *server, gboolean is_ready)
++{
++    DisplayServerPrivate *priv = display_server_get_instance_private (server);
++    priv->is_ready = is_ready;
+ }
+ 
+ static gboolean
+--- a/src/x-server.c
++++ b/src/x-server.c
+@@ -127,7 +127,8 @@
+         auth = &a;
+     }
+ 
+-    /* Open connection */
++    /* Replace the connection to the previous X server generation. */
++    g_clear_pointer (&priv->connection, xcb_disconnect);
+     l_debug (server, "Connecting to XServer %s", x_server_get_address (server));
+     priv->connection = xcb_connect_to_display_with_auth_info (x_server_get_address (server), auth, NULL);
+     if (xcb_connection_has_error (priv->connection))
+--- a/src/x-authority.c
++++ b/src/x-authority.c
+@@ -16,6 +16,7 @@
+ #include <sys/stat.h>
+ #include <fcntl.h>
+ #include <glib/gstdio.h>
++#include <gcrypt.h>
+ 
+ #include "x-authority.h"
+ 
+@@ -59,8 +60,8 @@
+ x_authority_new_cookie (guint16 family, const guint8 *address, gsize address_length, const gchar *number)
+ {
+     guint8 cookie[16];
+-    for (gint i = 0; i < 16; i++)
+-        cookie[i] = g_random_int () & 0xFF;
++    gcry_check_version (NULL);
++    gcry_randomize (cookie, sizeof (cookie), GCRY_STRONG_RANDOM);
+ 
+     return x_authority_new (family, address, address_length, number, "MIT-MAGIC-COOKIE-1", cookie, 16);
+ }
+--- a/src/x-server-local.h
++++ b/src/x-server-local.h
+@@ -68,6 +68,8 @@
+ void x_server_local_set_background (XServerLocal *server, const gchar *background);
+ 
+ const gchar *x_server_local_get_authority_file_path (XServerLocal *server);
++void x_server_local_reset (XServerLocal *server);
++gboolean x_server_local_is_resetting (DisplayServer *server);
+ 
+ G_END_DECLS
+ 
+--- a/src/x-server-local.c
++++ b/src/x-server-local.c
+@@ -59,6 +59,7 @@
+ 
+     /* TRUE when received ready signal */
+     gboolean got_signal;
++    guint reset_timeout;
+ 
+     /* VT to run on */
+     gint vt;
+@@ -367,13 +368,14 @@
+ {
+     XServerLocalPrivate *priv = x_server_local_get_instance_private (server);
+ 
+-    if (signum == SIGUSR1 && !priv->got_signal)
++    if (signum == SIGUSR1 && !priv->got_signal && !display_server_get_is_stopping (DISPLAY_SERVER (server)))
+     {
+         priv->got_signal = TRUE;
+         l_debug (server, "Got signal from X server :%d", priv->display_number);
+ 
+-        // FIXME: Check return value
+-        DISPLAY_SERVER_CLASS (x_server_local_parent_class)->start (DISPLAY_SERVER (server));
++        if (!DISPLAY_SERVER_CLASS (x_server_local_parent_class)->start (DISPLAY_SERVER (server)))
++            display_server_stop (DISPLAY_SERVER (server));
++        g_clear_handle_id (&priv->reset_timeout, g_source_remove);
+     }
+ }
+ 
+@@ -382,6 +384,7 @@
+ {
+     XServerLocalPrivate *priv = x_server_local_get_instance_private (server);
+ 
++    g_clear_handle_id (&priv->reset_timeout, g_source_remove);
+     l_debug (server, "X server stopped");
+ 
+     /* Release VT and display number for re-use */
+@@ -405,14 +408,12 @@
+     DISPLAY_SERVER_CLASS (x_server_local_parent_class)->stop (DISPLAY_SERVER (server));
+ }
+ 
+-static void
+-write_authority_file (XServerLocal *server)
+-{
+-    XServerLocalPrivate *priv = x_server_local_get_instance_private (server);
+-
+-    XAuthority *authority = x_server_get_authority (X_SERVER (server));
++static gboolean
++write_authority_file (XServerLocal *server, XAuthority *authority)
++{
++    XServerLocalPrivate *priv = x_server_local_get_instance_private (server);
+     if (!authority)
+-        return;
++        return TRUE;
+ 
+     /* Get file to write to if have authority */
+     if (!priv->authority_file)
+@@ -423,17 +424,81 @@
+         run_dir = config_get_string (config_get_instance (), "LightDM", "run-directory");
+         dir = g_build_filename (run_dir, "root", NULL);
+         if (g_mkdir_with_parents (dir, S_IRWXU) < 0)
++        {
+             l_warning (server, "Failed to make authority directory %s: %s", dir, strerror (errno));
++            return FALSE;
++        }
+ 
+         priv->authority_file = g_build_filename (dir, x_server_get_address (X_SERVER (server)), NULL);
+     }
+ 
+     l_debug (server, "Writing X server authority to %s", priv->authority_file);
+ 
++    /* Publish a complete cookie before the live server can reload it. */
++    g_autofree gchar *temporary = g_strconcat (priv->authority_file, ".XXXXXX", NULL);
++    int fd = g_mkstemp (temporary);
++    if (fd < 0)
++    {
++        l_warning (server, "Failed to create temporary X server authority: %s", g_strerror (errno));
++        return FALSE;
++    }
++    close (fd);
++
+     g_autoptr(GError) error = NULL;
+-    x_authority_write (authority, XAUTH_WRITE_MODE_REPLACE, priv->authority_file, &error);
+-    if (error)
+-        l_warning (server, "Failed to write authority: %s", error->message);
++    if (x_authority_write (authority, XAUTH_WRITE_MODE_REPLACE, temporary, &error) &&
++        g_rename (temporary, priv->authority_file) == 0)
++        return TRUE;
++
++    l_warning (server, "Failed to write authority: %s", error ? error->message : g_strerror (errno));
++    g_unlink (temporary);
++    return FALSE;
++}
++
++gboolean
++x_server_local_is_resetting (DisplayServer *display_server)
++{
++    if (!IS_X_SERVER_LOCAL (display_server))
++        return FALSE;
++
++    XServerLocalPrivate *priv = x_server_local_get_instance_private (X_SERVER_LOCAL (display_server));
++    return priv->reset_timeout != 0;
++}
++
++/* Return to the ordinary display start path if the reset fails. */
++static gboolean
++reset_timed_out_cb (gpointer data)
++{
++    XServerLocal *server = X_SERVER_LOCAL (data);
++    XServerLocalPrivate *priv = x_server_local_get_instance_private (server);
++    priv->reset_timeout = 0;
++    l_warning (server, "X server did not finish its logout reset");
++    display_server_stop (DISPLAY_SERVER (server));
++    return G_SOURCE_REMOVE;
++}
++
++/* Rotate authorization before asking Xorg to disconnect its previous clients. */
++void
++x_server_local_reset (XServerLocal *server)
++{
++    XServerLocalPrivate *priv = x_server_local_get_instance_private (server);
++    DisplayServer *display_server = DISPLAY_SERVER (server);
++    if (G_OBJECT_TYPE (server) != X_SERVER_LOCAL_TYPE || priv->vt < 0 || priv->xdmcp_server)
++        return;
++    if (!priv->authority_file || !display_server_get_is_ready (display_server) ||
++        display_server_get_is_stopping (display_server))
++        return;
++
++    g_autofree gchar *number = g_strdup_printf ("%d", priv->display_number);
++    g_autoptr(XAuthority) authority = x_authority_new_local_cookie (number);
++    if (!write_authority_file (server, authority))
++        return;
++
++    x_server_set_authority (X_SERVER (server), authority);
++    priv->got_signal = FALSE;
++    display_server_set_is_ready (display_server, FALSE);
++    priv->reset_timeout = g_timeout_add_seconds (5, reset_timed_out_cb, server);
++    l_debug (server, "Resetting X server :%d for sign-in", priv->display_number);
++    process_signal (priv->x_server_process, SIGHUP);
+ }
+ 
+ static gboolean
+@@ -482,7 +547,11 @@
+     if (priv->xdg_seat)
+         g_string_append_printf (command, " -seat %s", priv->xdg_seat);
+ 
+-    write_authority_file (server);
++    if (!write_authority_file (server, x_server_get_authority (X_SERVER (server))))
++    {
++        stopped_cb (priv->x_server_process, server);
++        return FALSE;
++    }
+     if (priv->authority_file)
+         g_string_append_printf (command, " -auth %s", priv->authority_file);
+ 
+@@ -555,6 +624,7 @@
+ x_server_local_stop (DisplayServer *server)
+ {
+     XServerLocalPrivate *priv = x_server_local_get_instance_private (X_SERVER_LOCAL (server));
++    g_clear_handle_id (&priv->reset_timeout, g_source_remove);
+     process_stop (priv->x_server_process);
+ }
+ 
+@@ -582,6 +652,7 @@
+     g_clear_pointer (&priv->xdg_seat, g_free);
+     g_clear_pointer (&priv->xdmcp_server, g_free);
+     g_clear_pointer (&priv->xdmcp_key, g_free);
++    g_clear_handle_id (&priv->reset_timeout, g_source_remove);
+     g_clear_pointer (&priv->authority_file, g_free);
+     if (priv->have_vt_ref)
+         vt_unref (priv->vt);
+--- a/src/seat.c
++++ b/src/seat.c
+@@ -14,6 +14,7 @@
+ #include <sys/wait.h>
+ 
+ #include "seat.h"
++#include "x-server-local.h"
+ #include "configuration.h"
+ #include "guest-account.h"
+ #include "greeter-session.h"
+@@ -862,11 +863,20 @@
+         }
+     }
+ 
++    /* Recycle the local display when returning from its last desktop session. */
++    gboolean returning_to_greeter = !IS_GREETER_SESSION (session) && !priv->sessions && session_get_is_run (session);
++    if (returning_to_greeter && seat_get_boolean_property (seat, "xserver-reuse-on-logout"))
++    {
++        if (IS_X_SERVER_LOCAL (display_server) && can_share_display_server (seat, display_server))
++            x_server_local_reset (X_SERVER_LOCAL (display_server));
++    }
++
+     g_signal_emit (seat, signals[SESSION_REMOVED], 0, session);
+     g_object_unref (session);
+ 
+     /* Stop the display server if no-longer required */
+     if (display_server && !display_server_get_is_stopping (display_server) &&
++        !x_server_local_is_resetting (display_server) &&
+         !SEAT_GET_CLASS (seat)->display_server_is_used (seat, display_server))
+     {
+         l_debug (seat, "Stopping display server, no sessions require it");
+@@ -1342,8 +1352,20 @@
+ 
+     emit_upstart_signal ("login-session-start");
+ 
+-    /* Start the session waiting for this display server */
++    /* Create the replacement greeter only after the reset has succeeded. */
+     Session *session = find_session_for_display_server (seat, display_server);
++    if (!session && x_server_local_is_resetting (display_server))
++    {
++        GreeterSession *greeter = create_greeter_session (seat);
++        if (greeter)
++        {
++            SeatPrivate *priv = seat_get_instance_private (seat);
++            session = SESSION (greeter);
++            session_set_display_server (session, display_server);
++            g_set_object (&priv->session_to_activate, session);
++        }
++    }
++
+     if (session)
+     {
+         if (session_get_is_authenticated (session))
+@@ -1416,6 +1438,11 @@
+         seat_set_active_session (seat, SESSION (greeter_session));
+         return TRUE;
+     }
++
++    /* A reset in progress will open a fresh greeter when the display is ready. */
++    for (GList *link = priv->display_servers; link; link = link->next)
++        if (x_server_local_is_resetting (link->data))
++            return TRUE;
+ 
+     greeter_session = create_greeter_session (seat);
+     if (!greeter_session)

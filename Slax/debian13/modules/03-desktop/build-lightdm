@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+CWD=$(pwd)
+OUTPUT=$1
+VERSION=$(apt-cache policy lightdm | awk '$1=="Candidate:" {print $2; exit}')
+SOURCE=$(apt-cache show "lightdm=$VERSION" | sed -n 's/^Source: lightdm (\([^)]*\))$/\1/p')
+apt-get build-dep --yes --no-install-recommends "lightdm=${SOURCE:-$VERSION}"
+
+mkdir -p /tmp/lightdm-rebuild
+cd /tmp/lightdm-rebuild
+apt-get source "lightdm=${SOURCE:-$VERSION}"
+cd lightdm-*/
+# Keep the version of the binary package supplied by Debian.
+sed -i "1s/([^)]*)/($VERSION)/" debian/changelog
+cp "$CWD/patches/lightdm-reuse-xorg.diff" debian/patches/
+printf '%s\n' lightdm-reuse-xorg.diff >> debian/patches/series
+dpkg-buildpackage -b -us -uc
+cp ../lightdm_*.deb "$OUTPUT/"

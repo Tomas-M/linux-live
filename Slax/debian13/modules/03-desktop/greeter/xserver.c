@@ -100,7 +100,7 @@ static void run_xserver(int count, char **arguments, const char *config, int use
 }
 
 /* Relay Xorg's ready signal and distinguish startup failures from session exits. */
-static int wait_for_xserver(pid_t server, pid_t manager, const sigset_t *signals, int *retry)
+static int wait_for_xserver(pid_t server, pid_t manager, const sigset_t *signals, int allow_reset, int *retry)
 {
    int ready=0, stopping=0, status=0;
    *retry=0;
@@ -109,11 +109,13 @@ static int wait_for_xserver(pid_t server, pid_t manager, const sigset_t *signals
       int received=sigwaitinfo(signals,&info);
       if (received<0 && errno==EINTR) continue;
       if (received<0) return 1;
-      if (received==SIGUSR1 && info.si_pid==server && !ready && !stopping) {
+      if (received==SIGUSR1 && info.si_pid==server && !stopping && (!ready || allow_reset)) {
          ready=1;
          if (manager>1 && getppid()==manager) kill(manager,SIGUSR1);
       }
-      if (received==SIGTERM || received==SIGINT || received==SIGHUP) {
+      if (received==SIGHUP && allow_reset && info.si_pid==manager) {
+         if (ready && !stopping) kill(server,SIGHUP);
+      } else if (received==SIGTERM || received==SIGINT || received==SIGHUP) {
          stopping=1;
          kill(server,SIGTERM);
       }
@@ -175,7 +177,7 @@ int main(int argc, char **argv)
          run_xserver(argc,argv,attempts[i],use_layout);
       }
       int retry;
-      result=wait_for_xserver(server,manager,&signals,&retry);
+      result=wait_for_xserver(server,manager,&signals,use_layout && manager>1,&retry);
       if (!retry) break;
    }
    return result;

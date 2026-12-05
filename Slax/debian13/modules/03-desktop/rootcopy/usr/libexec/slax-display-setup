@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Record the enabled RandR outputs and their positions before LightDM closes Xorg.
+# Record the enabled RandR outputs and their positions before LightDM resets Xorg.
 capture_layout()
 {
    xrandr --current | awk '
@@ -80,7 +80,7 @@ if [ "${1:-}" = --save-virtualbox ] || [ "${1:-}" = --virtualbox-only ]; then
       exit 0
    fi
    if [ -s "$LAYOUT" ]; then restore_layout; fi
-   # A fresh X server needs the current pointer even when its layout already matches.
+   # A fresh X generation needs the current pointer even when its layout already matches.
    fbvboxpointer
    # LightDM shares this X server with the desktop session.
    flock -w 3 -o "$LAYOUT.resize-lock" /usr/libexec/slax-vbox-resize </dev/null >/dev/null 2>&1 &

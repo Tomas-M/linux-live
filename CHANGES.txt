@@ -73,6 +73,8 @@ Slax
 - Use the language picker text size for sign-in account names and dismiss the
   greeter's power menu on an outside click.
 - Preserve the VirtualBox monitor layout when returning to the sign-in screen.
+- Keep Xorg running on logout and reset its clients and authorization before
+  returning to the sign-in screen.
 - Share xlunch's prepared icons across languages to speed up the first launch.
 - Use the panel launcher artwork for xlunch's close button during desktop startup.
 - Wrap application names below their icons to at most two lines using Unicode line breaks.

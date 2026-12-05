@@ -397,11 +397,11 @@ reporting progress.
   Host clipboard and folder sharing still require the host owner's settings.
   Let Xorg select the initial mode and let the guest tools apply host requests.
   Save each VirtualBox display's active RandR layout in the LightDM session
-  cleanup hook and pass its preferred
-  modes and positions to the next Xorg before it starts. Restore any remaining
-  RandR settings in display setup. Preserve disabled outputs and let the driver
-  handle hardware changes. Use direct, per-output `xrandr` commands for layout
-  restoration. Run `fbvboxpointer` for every new VirtualBox X server after any
+  cleanup hook. Restore it in display setup after the Xorg reset and pass its
+  preferred modes and positions to a replacement Xorg before it starts.
+  Preserve disabled outputs and let the driver handle hardware changes.
+  Use direct, per-output `xrandr` commands for layout
+  restoration. Run `fbvboxpointer` for each VirtualBox display setup after any
   restoration, including when its layout already matches. Desktop Preferences
   owns manual resolution selection.
   Guest tools still handle later host resize requests.
@@ -1983,6 +1983,11 @@ must follow the general Slax repair rules above.
   window for the transition to the desktop. Restore the arrow when PCManFM
   maps its desktop window.
   Use logind for restart and shutdown, and return to the greeter on logout.
+  Build the Debian LightDM package with `03-desktop/build-lightdm` and hold it
+  with the other Slax packages. After the last local X11 desktop logs out,
+  rotate the display's authorization and reset the running Xorg to disconnect
+  its clients. Start a fresh greeter after Xorg reports readiness. Use the normal
+  display startup path if the reset fails.
 - Keep tty1's getty ordered after `display-manager.service`. Allow a bounded
   wait for LightDM to switch to its graphical VT so getty retains the splash
   during startup. LightDM and the system `xserverrc` for `startx` and `Xdetect`
