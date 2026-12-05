@@ -1,0 +1,126 @@
+--- a/src/desktop.c
++++ b/src/desktop.c
+@@ -3905,8 +3905,6 @@
+                                            FmDesktop *desktop)
+ #endif
+ {
+-    desktop->search_imcontext_changed = TRUE;
+-
+     /* re-register the search timeout */
+     desktop_search_update_timeout(desktop);
+ }
+@@ -4029,7 +4027,7 @@
+     gtk_widget_show(desktop->search_entry);
+ }
+ 
+-static gboolean desktop_search_start(FmDesktop *desktop, gboolean keybinding)
++static gboolean desktop_search_start(FmDesktop *desktop)
+ {
+     GTypeClass *klass;
+ 
+@@ -4039,9 +4037,7 @@
+ 
+     desktop_search_ensure_window(desktop);
+ 
+-    /* clear search entry if we were started by a keybinding */
+-    if (G_UNLIKELY(keybinding))
+-        gtk_entry_set_text(GTK_ENTRY(desktop->search_entry), "");
++    gtk_entry_set_text(GTK_ENTRY(desktop->search_entry), "");
+ 
+     /* determine the position for the search dialog */
+     desktop_search_position(desktop);
+@@ -4088,11 +4084,6 @@
+     GtkTreeModel* model;
+     GtkTreePath* tp = NULL;
+     GtkTreeIter it;
+-    char *old_text, *new_text;
+-    GdkScreen *screen;
+-    GdkEvent *new_event;
+-    guint popup_menu_id;
+-    gboolean retval;
+ 
+     switch (evt->keyval)
+     {
+@@ -4196,70 +4187,10 @@
+     case GDK_KEY_F:
+     case GDK_KEY_f:
+         if (modifier == GDK_CONTROL_MASK)
+-            return desktop_search_start(desktop, TRUE);
++            return desktop_search_start(desktop);
+         break;
+     }
+-    if (GTK_WIDGET_CLASS(fm_desktop_parent_class)->key_press_event(w, evt))
+-        return TRUE;
+-
+-    /* well, let try interactive search now */
+-    desktop_search_ensure_window(desktop);
+-
+-    /* make sure the search window is realized */
+-    gtk_widget_realize(desktop->search_window);
+-
+-    /* make a copy of the current text */
+-    old_text = gtk_editable_get_chars(GTK_EDITABLE(desktop->search_entry), 0, -1);
+-
+-    /* make sure we don't accidently popup the context menu */
+-    popup_menu_id = g_signal_connect(desktop->search_entry, "popup-menu", G_CALLBACK(gtk_true), NULL);
+-
+-    /* move the search window offscreen */
+-    screen = gtk_widget_get_screen(w);
+-    gtk_window_move(GTK_WINDOW(desktop->search_window),
+-                    gdk_screen_get_width(screen) + 1,
+-                    gdk_screen_get_height(screen) + 1);
+-    gtk_widget_show(desktop->search_window);
+-
+-    /* allocate a new event to forward */
+-    new_event = gdk_event_copy((GdkEvent *)evt);
+-    g_object_unref(new_event->key.window);
+-    new_event->key.window = g_object_ref(gtk_widget_get_window(desktop->search_entry));
+-
+-    /* send the event to the search entry. If the "preedit-changed" signal is
+-     * emitted during this event, priv->search_imcontext_changed will be set. */
+-    desktop->search_imcontext_changed = FALSE;
+-    retval = gtk_widget_event(desktop->search_entry, new_event);
+-    gtk_widget_hide(desktop->search_window);
+-
+-    /* release the temporary event */
+-    gdk_event_free(new_event);
+-
+-    /* disconnect the popup menu prevention */
+-    g_signal_handler_disconnect(desktop->search_entry, popup_menu_id);
+-
+-    /* we check to make sure that the entry tried to handle the,
+-     * and that the text has actually changed. */
+-    new_text = gtk_editable_get_chars(GTK_EDITABLE(desktop->search_entry), 0, -1);
+-    retval = retval && (strcmp(new_text, old_text) != 0);
+-    g_free(old_text);
+-    g_free(new_text);
+-
+-    /* if we're in a preedit or the text was modified */
+-    if (desktop->search_imcontext_changed || retval)
+-    {
+-        if (desktop_search_start(desktop, FALSE))
+-        {
+-            gtk_widget_grab_focus(w);
+-            return TRUE;
+-        }
+-        else
+-        {
+-            gtk_entry_set_text(GTK_ENTRY(desktop->search_entry), "");
+-            return FALSE;
+-        }
+-    }
+-    return FALSE;
++    return GTK_WIDGET_CLASS(fm_desktop_parent_class)->key_press_event(w, evt);
+ }
+ 
+ #if 0
+--- a/src/desktop.h
++++ b/src/desktop.h
+@@ -91,7 +91,6 @@
+     /* interactive search subwindow */
+     GtkWidget *search_window;
+     GtkWidget *search_entry;
+-    gboolean search_imcontext_changed : 1;
+     guint search_entry_changed_id;
+     guint search_timeout_id;
+     /* desktop settings for this monitor */

@@ -104,7 +104,7 @@ VERSION=$(apt-cache show --no-all-versions xfce4-docklike-plugin | sed -n 's/^Ve
 sed -i "1s/([^)]*)/($VERSION)/" debian/changelog
 mkdir -p debian/patches
 cp "$CWD"/patches/docklike-*.diff debian/patches/
-printf 'docklike-preview-sizing.diff\ndocklike-preview-peek.diff\ndocklike-preview-animation.diff\ndocklike-taskbar-click.diff\ndocklike-popup-motion.diff\ndocklike-preview-header.diff\ndocklike-preview-raise.diff\ndocklike-preview-delay.diff\ndocklike-panel-focus.diff\ndocklike-preview-capture.diff\ndocklike-window-activation.diff\ndocklike-window-removal.diff\ndocklike-multi-window-indicator.diff\ndocklike-drag-reorder.diff\ndocklike-icon-geometry.diff\n' >> debian/patches/series
+printf 'docklike-preview-sizing.diff\ndocklike-preview-peek.diff\ndocklike-preview-animation.diff\ndocklike-taskbar-click.diff\ndocklike-popup-motion.diff\ndocklike-preview-header.diff\ndocklike-preview-raise.diff\ndocklike-preview-delay.diff\ndocklike-panel-focus.diff\ndocklike-preview-capture.diff\ndocklike-window-activation.diff\ndocklike-window-removal.diff\ndocklike-multi-window-indicator.diff\ndocklike-drag-reorder.diff\ndocklike-icon-geometry.diff\ndocklike-number-row.diff\n' >> debian/patches/series
 quilt push -a
 dpkg-buildpackage -b -us -uc
 # Reject incomplete plugin packages before they enter the runtime branch.

@@ -1,0 +1,134 @@
+Description: Use the XKB number row for Docklike shortcuts
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/src/Hotkeys.cpp
++++ b/src/Hotkeys.cpp
+@@ -12,6 +12,7 @@
+ #include <X11/extensions/XInput2.h>
+ #include <gdk/gdkx.h>
+ 
++#include <cstring>
+ #include <iostream>
+ #include <string>
+ 
+@@ -26,7 +27,8 @@
+ 	int mXIOpcode;
+ 	pthread_t mThread;
+ 
+-	uint mSuperLKeycode, mSuperRKeycode, m1Keycode;
++	uint mSuperLKeycode, mSuperRKeycode;
++	static KeyCode mNumberKeycodes[NbHotkeys];
+ 
+ 	// =========================================================================
+ 
+@@ -43,8 +45,13 @@
+ 				Dock::hoverSupered(false);
+ 			break;
+ 		case KeyPress:
+-			if (xevent->xkey.keycode >= m1Keycode && xevent->xkey.keycode <= m1Keycode + NbHotkeys)
+-				Dock::activateGroup(xevent->xkey.keycode - m1Keycode, xevent->xkey.time);
++			if (!(xevent->xkey.state & GDK_MOD4_MASK)) break;
++			for (int index = 0; index < NbHotkeys; ++index)
++				if (mNumberKeycodes[index] == xevent->xkey.keycode)
++				{
++					Dock::activateGroup(index, xevent->xkey.time);
++					break;
++				}
+ 			break;
+ 		}
+ 		return GDK_FILTER_CONTINUE;
+@@ -69,13 +76,15 @@
+ 		GdkWindow* rootwin = gdk_get_default_root_window();
+ 		GdkDisplay* display = gdk_window_get_display(rootwin);
+ 
+-		if (grab)
+-			mGrabbedKeys = NbHotkeys;
+-		else
+-			mGrabbedKeys = startKey;
+-
+-		for (uint k = m1Keycode + startKey; k < m1Keycode + NbHotkeys; k++)
+-		{
++		if (startKey == 0)
++			mGrabbedKeys = 0;
++
++		for (uint index = startKey; index < NbHotkeys; ++index)
++		{
++			KeyCode keycode = mNumberKeycodes[index];
++			// Zero is X11's AnyKey and must never be used for a missing key.
++			if (!keycode) continue;
++
+ 			for (int ignoredModifiers : {0, (int)GDK_MOD2_MASK, (int)GDK_LOCK_MASK, (int)(GDK_MOD2_MASK | GDK_LOCK_MASK)})
+ 				if (grab)
+ 				{
+@@ -83,7 +92,7 @@
+ 
+ 					XGrabKey(
+ 						GDK_WINDOW_XDISPLAY(rootwin),
+-						k, GDK_MOD4_MASK | ignoredModifiers,
++						keycode, GDK_MOD4_MASK | ignoredModifiers,
+ 						GDK_WINDOW_XID(rootwin),
+ 						False,
+ 						GrabModeAsync,
+@@ -91,7 +100,7 @@
+ 
+ 					if (gdk_x11_display_error_trap_pop(display))
+ 					{
+-						grabUngrabHotkeys(false, k - m1Keycode);
++						grabUngrabHotkeys(false, index);
+ 						return;
+ 					}
+ 				}
+@@ -99,9 +108,10 @@
+ 				{
+ 					XUngrabKey(
+ 						GDK_WINDOW_XDISPLAY(rootwin),
+-						k, GDK_MOD4_MASK | ignoredModifiers,
++						keycode, GDK_MOD4_MASK | ignoredModifiers,
+ 						GDK_WINDOW_XID(rootwin));
+ 				}
++			if (grab) ++mGrabbedKeys;
+ 		}
+ 	}
+ 
+@@ -209,6 +219,32 @@
+ 		startStopHotkeysHandler(mGrabbedKeys > 0);
+ 	}
+ 
++	// The physical number row is stable across layouts, including those without digit symbols.
++	static void loadNumberRow(Display* display)
++	{
++		XkbDescPtr keyboard = XkbGetMap(display, 0, XkbUseCoreKbd);
++		const bool namesRead = keyboard && XkbGetNames(display, XkbKeyNamesMask, keyboard) == Success;
++		const bool hasNames = namesRead && keyboard->names && keyboard->names->keys;
++		for (int index = 0; index < NbHotkeys; ++index)
++		{
++			if (!hasNames)
++			{
++				mNumberKeycodes[index] = XKeysymToKeycode(display, index == NbHotkeys - 1 ? XK_0 : XK_1 + index);
++				continue;
++			}
++
++			char name[XkbKeyNameLength + 1];
++			g_snprintf(name, sizeof(name), "AE%02d", index + 1);
++			for (int keycode = keyboard->min_key_code; keycode <= keyboard->max_key_code; ++keycode)
++				if (std::memcmp(keyboard->names->keys[keycode].name, name, XkbKeyNameLength) == 0)
++				{
++					mNumberKeycodes[index] = keycode;
++					break;
++				}
++		}
++		if (keyboard) XkbFreeKeyboard(keyboard, XkbAllComponentsMask, True);
++	}
++
+ 	void init()
+ 	{
+ 		Display* display = XOpenDisplay(nullptr);
+@@ -217,7 +253,7 @@
+ 
+ 		mSuperLKeycode = XKeysymToKeycode(display, XK_Super_L);
+ 		mSuperRKeycode = XKeysymToKeycode(display, XK_Super_R);
+-		m1Keycode = XKeysymToKeycode(display, XK_1);
++		loadNumberRow(display);
+ 
+ 		XCloseDisplay(display);
+ 

@@ -11,6 +11,7 @@ DESKTOP
 - The power button in the bottom-right corner offers Restart and Shut down.
 - Fluxbox manages windows and four workspaces. PCManFM supplies desktop icons,
   wallpaper and File Manager. The bottom panel uses Xfce components.
+- Press Ctrl+F on the desktop to find a desktop icon by name.
 - Open the launcher: click the bottom-left Slax button, tap Super (Windows key),
   or press Alt+F2 / Ctrl+Esc. Type to search apps or run a command; browse categories
   with the sidebar. Esc dismisses it.

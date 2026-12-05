@@ -1251,6 +1251,7 @@ must follow the general Slax repair rules above.
   stale drop highlights. Do not show desktop icon tooltips. The GTK module still
   hides the root warning and its adjacent separator by identifying the stock
   icon; keep that logic out of the PCManFM patch.
+  `pcmanfm-desktop-search.diff` opens desktop search only with Ctrl+F.
   `pcmanfm-standalone.diff` adds a separate browser mode that bypasses desktop IPC
   and volume automation. It exits after its last browser/tool window closes;
   ordinary invocations retain the desktop's existing single-instance behavior.
@@ -1378,6 +1379,9 @@ must follow the general Slax repair rules above.
   Do not restore wallpaper with feh;
   PCManFM owns it and adapts it to resolution changes.
 - Use Docklike Taskbar for grouped application icons and hover previews.
+  `docklike-number-row.diff` binds its optional Super shortcuts to the physical
+  XKB number row across layouts, and skips unavailable keys instead of passing
+  an invalid keycode to X11.
   `docklike-drag-reorder.diff` reorders pinned and running groups with an ordinary
   primary-button drag. The source slides only along the panel; hide GTK's external
   drag visual, including on non-composited X11. Animate real button allocations on

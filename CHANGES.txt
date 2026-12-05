@@ -11,3 +11,7 @@ Slax
   connection types, application preferences and VPN settings.
 - Render characters missing from the Fluxbox theme font with a suitable fallback.
 - Apply the default network connection's proxy settings in Chromium without restarting it.
+- Keep the Docklike taskbar working on Vietnamese and other keyboard layouts
+  without digit symbols on the top row.
+- Keep XTerm's Latin text compact across languages and retain wide CJK glyphs.
+- Open desktop search with Ctrl+F and ignore ordinary typing on the desktop.
