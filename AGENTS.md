@@ -583,14 +583,14 @@ must follow the general Slax repair rules above.
   including MediaTek/Ralink and Atheros USB adapters. Do not add dedicated
   graphics or audio firmware packages to the base image; users can install
   those after connecting. Keep small legacy network packages for compatibility.
-  Its cleanup removes Qualcomm WCN3990 firmware when every bundled kernel lacks
-  `CONFIG_ATH10K_SNOC`, and WCN6750 and IPQ5018/6018/8074 firmware when every
-  bundled kernel lacks `CONFIG_ATH11K_AHB`. It also removes known MediaTek
-  MT81xx VPU, SCP and SOF payloads when every bundled kernel lacks the
-  corresponding driver.
-  Preserve supported network firmware and retain these payloads if their driver is enabled,
-  whether built in or modular. Do not infer unused firmware solely from modinfo:
-  some drivers construct firmware names dynamically.
+  Remove driver-specific firmware only when every bundled kernel lacks the
+  corresponding driver. Keep it when the driver is built in or modular.
+  WLAN and Bluetooth can use separate drivers and firmware for the same chip.
+  Check the matching Debian kernel sources for runtime filenames, version
+  ranges and aliases as well as modinfo. Apply exclusions based on runtime
+  names or versions only to the audited Debian kernel package version.
+  Recheck those exclusions against the source before applying them to a newer
+  kernel package.
 - Keep GRUB packages on the build host, not in the runtime core: Linux USB BIOS
   setup uses the source's packaged helpers and modules. UEFI USB setup copies
   the bundled loader, and ISO recreation builds a temporary FAT image with

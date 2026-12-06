@@ -7,7 +7,8 @@ Linux Live Kit
 Slax
 ----
 
-- Omit Qualcomm WCN3990 firmware when no bundled kernel enables its driver.
+- Omit firmware for disabled kernel drivers and firmware revisions outside
+  the supported ranges of the bundled Debian kernel.
 - Complete the Network Settings translations for every sign-in language, including
   connection types, application preferences and VPN settings.
 - Render characters missing from the Fluxbox theme font with a suitable fallback.
