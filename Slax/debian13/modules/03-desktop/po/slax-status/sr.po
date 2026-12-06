@@ -1,0 +1,996 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-status\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Serbian\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: slax-status.c:140
+msgid "Initial state"
+msgstr "Почетно стање"
+
+#: slax-status.c:141
+msgid "Saved on restart"
+msgstr "Сачувано при поновном покретању"
+
+#: slax-status.c:294 slax-status.c:328
+msgid "The storage service returned an invalid reply."
+msgstr "Услуга складиштења вратила је неисправан одговор."
+
+#: slax-status.c:322
+msgid "The storage service closed the connection."
+msgstr "Услуга складиштења затворила је везу."
+
+#: slax-status.c:376
+msgid "The restart request could not be cancelled. Do not restart until the storage problem is resolved."
+msgstr "Захтев за поновно покретање није могао да се откаже. Немојте поново покретати рачунар док се проблем са складиштем не реши."
+
+#: slax-status.c:376
+msgid "Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged."
+msgstr "Slax није поново покренут. Захтевано враћање је отказано. Подешавање „Задржи измене после поновног покретања” није промењено."
+
+#: slax-status.c:378 slax-status.c:1389
+msgid "Cannot restart Slax"
+msgstr "Slax не може поново да се покрене"
+
+#: slax-status.c:384
+msgid "Cannot check filesystem"
+msgstr "Систем датотека не може да се провери"
+
+#: slax-status.c:385
+msgid "The action could not be completed"
+msgstr "Радња није могла да се заврши"
+
+#: slax-status.c:543 slax-status.c:724 slax-status.c:1259
+msgid "Loading…"
+msgstr "Учитавање…"
+
+#: slax-status.c:571 slax-status.c:574
+msgid "Keep changes after restart"
+msgstr "Задржи измене после поновног покретања"
+
+#: slax-status.c:592
+msgid "Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup."
+msgstr "При следећем покретању Slax ће наставити тамо где сте стали, са изменама начињеним од почетка ове сесије."
+
+#: slax-status.c:593
+msgid "Next time Slax starts, it will return to the state it started from at the beginning of this session."
+msgstr "При следећем покретању Slax ће се вратити у стање с почетка ове сесије."
+
+#: slax-status.c:594
+msgid "Changes stay in RAM until shutdown."
+msgstr "Измене остају у RAM-у до искључивања."
+
+#: slax-status.c:595 slax-statusd.c:933
+msgid "This run cannot change its save setting."
+msgstr "Подешавање чувања није могуће променити у овој сесији."
+
+#: slax-status.c:688 slax-status.c:713 slax-status.c:1240 slax-status.c:1244
+#: slax-status.c:1611
+msgid "Slax Status"
+msgstr "Стање Slax-а"
+
+#: slax-status.c:714
+msgid "Close popup"
+msgstr "Затвори искачући прозор"
+
+#: slax-status.c:716 slax-status.c:1167
+msgid "Running from"
+msgstr "Покренут са"
+
+#: slax-status.c:717 slax-status.c:1167 slax-status.c:1242
+msgid "Changes on"
+msgstr "Измене на"
+
+#: slax-status.c:720 slax-status.c:745 slax-status.c:1254
+msgid "Check and repair…"
+msgstr "Провери и поправи…"
+
+#. TRANSLATORS: Label before the amount of available RAM or disk space.
+#: slax-status.c:724
+msgid "available"
+msgstr "доступно"
+
+#: slax-status.c:726
+msgid "Space used"
+msgstr "Заузети простор"
+
+#: slax-status.c:734 slax-status.c:1155 slax-status.c:1175
+#: slax-status-ram.h:120
+msgid "Saved states"
+msgstr "Сачувана стања"
+
+#: slax-status.c:740 slax-status.c:1298
+msgid "Space is running low"
+msgstr "Понестаје слободног простора"
+
+#: slax-status.c:740
+msgid "Dismiss notification"
+msgstr "Одбаци обавештење"
+
+#: slax-status.c:746
+msgid "Review storage"
+msgstr "Прегледај складиште"
+
+#: slax-status.c:747
+msgid "Remind in 15 min"
+msgstr "Подсети за 15 мин"
+
+#: slax-status.c:932 slax-status.c:1185
+msgid "Go to now ↑"
+msgstr "На тренутно стање ↑"
+
+#: slax-status.c:934
+msgid "Saved states are available when changes are saved on a drive."
+msgstr "Сачувана стања су доступна када се измене чувају на диску."
+
+#: slax-status.c:934 slax-status-ram.h:106 slax-status-ram.h:116
+msgid "Loading storage…"
+msgstr "Учитавање складишта…"
+
+#: slax-status.c:935
+msgid "Loading saved states…"
+msgstr "Учитавање сачуваних стања…"
+
+#: slax-status.c:968 slax-status.c:1021
+msgid "Current session"
+msgstr "Тренутна сесија"
+
+#: slax-status.c:969 slax-status.c:1039
+msgid "Removed"
+msgstr "Уклоњено"
+
+#: slax-status.c:969
+msgid "Latest saved state"
+msgstr "Најновије сачувано стање"
+
+#: slax-status.c:970 slax-status.c:1038
+msgid "You are here"
+msgstr "Налазите се овде"
+
+#: slax-status.c:1004
+msgid "This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from."
+msgstr "Из овог сачуваног стања више не можете да покренете Slax нити да прегледате сачуване датотеке. Остаје у стаблу да покаже порекло касније сачуваних стања."
+
+#: slax-status.c:1006
+msgid "Restore"
+msgstr "Врати"
+
+#: slax-status.c:1007 slax-status.c:1060
+msgid "Rename"
+msgstr "Преименуј"
+
+#: slax-status.c:1008 slax-status.c:1059
+msgid "Delete"
+msgstr "Обриши"
+
+#: slax-status.c:1009
+msgid "Open files"
+msgstr "Отвори датотеке"
+
+#: slax-status.c:1012
+msgid "Save a named state…"
+msgstr "Сачувај именовано стање…"
+
+#: slax-status.c:1013
+msgid "Return to this state later, even after making more changes."
+msgstr "Вратите се у ово стање касније, чак и после додатних измена."
+
+#: slax-status.c:1016
+msgid "Started from a removed saved state."
+msgstr "Покренуто из уклоњеног сачуваног стања."
+
+#: slax-status.c:1039
+msgid "Saved state"
+msgstr "Сачувано стање"
+
+#: slax-status.c:1042
+msgid "Current changes"
+msgstr "Тренутне измене"
+
+#: slax-status.c:1046
+msgid "Kept until you delete it"
+msgstr "Чува се док га не обришете"
+
+#: slax-status.c:1047
+msgid "Start with Slax’s original apps, settings and files. Other saved states stay available."
+msgstr "Започните са првобитним Slax програмима, подешавањима и датотекама. Остала сачувана стања остају доступна."
+
+#: slax-status.c:1048
+msgid "Saved automatically"
+msgstr "Аутоматски сачувано"
+
+#: slax-status.c:1059
+msgid "Deleting…"
+msgstr "Брисање…"
+
+#: slax-status.c:1060
+msgid "Renaming…"
+msgstr "Преименовање…"
+
+#: slax-status.c:1182
+msgid "Show removed states"
+msgstr "Прикажи уклоњена стања"
+
+#: slax-status.c:1240
+msgid "Temporary run"
+msgstr "Привремена сесија"
+
+#: slax-status.c:1241
+msgid "Saving changes"
+msgstr "Чување измена"
+
+#: slax-status.c:1241
+msgid "Changes will be discarded"
+msgstr "Измене ће бити одбачене"
+
+#: slax-status.c:1242
+msgid "Changes in"
+msgstr "Измене у"
+
+#: slax-status.c:1247
+msgid "The previous run ended unexpectedly"
+msgstr "Претходна сесија се неочекивано завршила"
+
+#: slax-status.c:1247
+msgid "Saved changes were not closed properly"
+msgstr "Сачуване измене нису правилно затворене"
+
+#: slax-status.c:1248
+msgid "A drive could not be mounted"
+msgstr "Диск није могао да се монтира"
+
+#: slax-status.c:1248
+msgid "Slax could not mount the filesystem"
+msgstr "Slax није могао да монтира систем датотека"
+
+#: slax-status.c:1249
+msgid "A filesystem needs checking"
+msgstr "Потребна је провера система датотека"
+
+#: slax-status.c:1249
+msgid "The filesystem reports pending recovery or errors"
+msgstr "Систем датотека пријављује грешке или незавршен опоравак"
+
+#: slax-status.c:1252 slax-status-repair-ui.h:160 slax-status-repair-ui.h:218
+msgid "Check and repair"
+msgstr "Провери и поправи"
+
+#: slax-status.c:1252
+msgid "How to check"
+msgstr "Упутство за проверу"
+
+#: slax-status.c:1254
+msgid "How to check…"
+msgstr "Упутство за проверу…"
+
+#: slax-status.c:1272
+#, c-format
+msgid "%s available"
+msgstr "Доступно %s"
+
+#: slax-status.c:1280 slax-status.c:1283
+msgid "Working…"
+msgstr "Обрада…"
+
+#: slax-status.c:1280
+msgid "Storage service unavailable"
+msgstr "Услуга складиштења није доступна"
+
+#: slax-status.c:1280
+msgid "Storage is read-only"
+msgstr "Складиште је само за читање"
+
+#: slax-status.c:1280 slax-status.c:1309
+msgid "Storage needs attention"
+msgstr "Складиште захтева пажњу"
+
+#: slax-status.c:1280
+msgid "Alerts snoozed · 15 min"
+msgstr "Обавештења одложена за 15 мин"
+
+#: slax-status.c:1281 slax-status.c:1283
+msgid "Checking filesystem…"
+msgstr "Провера система датотека…"
+
+#: slax-status.c:1284
+msgid "Preparing restart…"
+msgstr "Припрема поновног покретања…"
+
+#: slax-status.c:1284 slax-status-ram.h:104
+msgid "Restarting…"
+msgstr "Поновно покретање…"
+
+#: slax-status.c:1291
+#, c-format
+msgid "Slax Status · %s · %s available"
+msgstr "Стање Slax-а · %s · доступно %s"
+
+#: slax-status.c:1304
+#, c-format
+msgid "%s (%s%s%s). Changes are in RAM. %s"
+msgstr "%s (%s%s%s). Измене су у RAM-у. %s"
+
+#: slax-status.c:1304
+msgid "Check and repair the filesystem before restarting."
+msgstr "Проверите и поправите систем датотека пре поновног покретања."
+
+#: slax-status.c:1306
+msgid "Available memory is low"
+msgstr "Мало слободне меморије"
+
+#: slax-status.c:1306
+#, c-format
+msgid "About %s of RAM is available. Save important files to a drive and close unused applications."
+msgstr "Доступно је око %s RAM-а. Сачувајте важне датотеке на диску и затворите програме које не користите."
+
+#: slax-status.c:1307
+msgid "Changes cannot be saved"
+msgstr "Измене се не могу сачувати"
+
+#: slax-status.c:1307
+msgid "The changes drive became read-only. Save important files to another writable drive and check the storage device."
+msgstr "Диск за измене постао је доступан само за читање. Сачувајте важне датотеке на другом диску с могућношћу уписа и проверите уређај."
+
+#: slax-status.c:1308
+msgid "Storage status is unavailable"
+msgstr "Стање складишта није доступно"
+
+#: slax-status.c:1308
+msgid "The storage service could not be reached. Open Slax Status to review the error."
+msgstr "Услуга складиштења није доступна. Отворите „Стање Slax-а” да прегледате грешку."
+
+#: slax-status.c:1310
+#, c-format
+msgid "About %s is available for changes. Free drive space or remove unneeded saved states."
+msgstr "За измене је доступно око %s. Ослободите простор на диску или уклоните непотребна сачувана стања."
+
+#: slax-status.c:1337 slax-status.c:1368 slax-status.c:1438
+#: slax-status-ram.h:157 slax-status-repair-ui.h:108
+#: slax-status-repair-ui.h:161 slax-status-repair-ui.h:218
+msgid "Cancel"
+msgstr "Откажи"
+
+#: slax-status.c:1346
+msgid "Save this run’s changes as another saved state before restarting. You can restore them later."
+msgstr "Сачувајте измене из ове сесије као друго стање пре поновног покретања. Касније их можете вратити."
+
+#: slax-status.c:1347
+msgid "Discard this run’s changes when restarting. Previously saved states will remain available."
+msgstr "Одбаците измене из ове сесије при поновном покретању. Раније сачувана стања остају доступна."
+
+#: slax-status.c:1353
+msgid "Start fresh?"
+msgstr "Почети изнова?"
+
+#: slax-status.c:1353
+#, c-format
+msgid "Restore “%s”?"
+msgstr "Вратити „%s”?"
+
+#: slax-status.c:1355
+msgid "Start fresh"
+msgstr "Почни изнова"
+
+#: slax-status.c:1355
+msgid "Restore saved state"
+msgstr "Врати сачувано стање"
+
+#: slax-status.c:1356
+msgid "Slax will restart with its original programs, settings and files. Existing saved states will stay available."
+msgstr "Slax ће се поново покренути са првобитним програмима, подешавањима и датотекама. Постојећа сачувана стања остају доступна."
+
+#: slax-status.c:1357
+msgid "Slax will restart with the installed programs, settings and files from this saved state."
+msgstr "Slax ће се поново покренути са инсталираним програмима, подешавањима и датотекама из овог сачуваног стања."
+
+#: slax-status.c:1358
+#, c-format
+msgid "%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work."
+msgstr "%s\n\nНајпре сачувајте документе. Сачувана стања не памте отворене прозоре или несачувани рад."
+
+#: slax-status.c:1368
+msgid "Start fresh and restart"
+msgstr "Покрени изнова"
+
+#: slax-status.c:1368
+msgid "Restore and restart"
+msgstr "Врати и поново покрени"
+
+#: slax-status.c:1388
+#, c-format
+msgid "%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start."
+msgstr "%s\n\nОва сесија је још у RAM-у и неће бити пренета. Завршено подешавање диска ступа на снагу при следећем покретању."
+
+#: slax-status.c:1401
+msgid "Save your open documents and try Restart from the desktop menu."
+msgstr "Сачувајте отворене документе и покушајте са поновним покретањем из менија радне површи."
+
+#: slax-status.c:1417
+msgid "Enter a name for this saved state."
+msgstr "Унесите назив за ово сачувано стање."
+
+#: slax-status.c:1418
+msgid "Use a shorter name (at most 250 UTF-8 bytes)."
+msgstr "Употребите краћи назив (највише 250 UTF-8 бајтова)."
+
+#: slax-status.c:1419
+msgid "This prefix is reserved for Slax’s automatically saved states."
+msgstr "Овај префикс је резервисан за стања која Slax аутоматски чува."
+
+#: slax-status.c:1420
+msgid "Do not end the name with a dot or space."
+msgstr "Назив не сме да се завршава тачком или размаком."
+
+#: slax-status.c:1424
+msgid "Do not use control characters, path separators or < > : \" | ? *."
+msgstr "Не користите контролне знакове, раздвајаче путање ни < > : \" | ? *."
+
+#: slax-status.c:1427
+msgid "A saved state with this name already exists."
+msgstr "Сачувано стање са тим називом већ постоји."
+
+#: slax-status.c:1436
+msgid "Rename saved state"
+msgstr "Преименуј сачувано стање"
+
+#: slax-status.c:1436
+msgid "Save a named state"
+msgstr "Сачувај именовано стање"
+
+#: slax-status.c:1441
+msgid "Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included."
+msgstr "Сачувајте инсталиране програме, подешавања и сачуване датотеке да бисте их касније вратили. Отворени прозори и несачувани рад нису обухваћени."
+
+#: slax-status.c:1442
+msgid "Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off."
+msgstr "Сачувајте инсталиране програме, подешавања и сачуване датотеке. Отворени прозори и несачувани рад нису обухваћени. Именовано стање остаће сачувано и када је подешавање „Задржи измене после поновног покретања” искључено."
+
+#: slax-status.c:1443
+msgid "Give this saved state a name you will recognize."
+msgstr "Дајте сачуваном стању назив по ком ћете га препознати."
+
+#: slax-status.c:1444
+msgid "Give this automatically saved state a name to keep it until you choose to delete it."
+msgstr "Именујте ово аутоматски сачувано стање да би се чувало док не одлучите да га обришете."
+
+#: slax-status.c:1445
+msgid "Name"
+msgstr "Назив"
+
+#: slax-status.c:1446
+msgid "e.g. Before upgrade"
+msgstr "нпр. Пре надоградње"
+
+#: slax-status.c:1490
+#, c-format
+msgid "Cannot start the file manager: %s\n"
+msgstr "Управљач датотекама не може да се покрене: %s\n"
+
+#: slax-status.c:1501
+msgid "The file manager stopped unexpectedly."
+msgstr "Управљач датотекама неочекивано је престао са радом."
+
+#: slax-status.c:1503 slax-status.c:1570
+msgid "Cannot open saved state files"
+msgstr "Датотеке сачуваног стања не могу да се отворе"
+
+#: slax-status.c:1554
+#, c-format
+msgid "Delete “%s”?"
+msgstr "Обрисати „%s”?"
+
+#: slax-status.c:1555
+msgid "You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept."
+msgstr "Више нећете моћи да покренете Slax из овог стања нити да отворите датотеке сачуване у њему. Инсталирани програми, подешавања, сачуване датотеке и сва остала сачувана стања биће задржани."
+
+#: slax-status.c:1556
+msgid "Delete saved state"
+msgstr "Обриши сачувано стање"
+
+#: slax-status.c:1698
+msgid "Usage: slax-status [--manage | --check PLACE_ID]\n"
+msgstr "Употреба: slax-status [--manage | --check PLACE_ID]\n"
+
+#: slax-statusd.c:67 slax-statusd.c:1165
+msgid "The storage operation failed."
+msgstr "Радња над складиштем није успела."
+
+#: slax-statusd.c:88
+msgid "Expected a JSON object."
+msgstr "Очекиван је JSON објекат."
+
+#: slax-statusd.c:90
+msgid "The storage report is too large."
+msgstr "Извештај о складишту је превелик."
+
+#: slax-statusd.c:121
+msgid "Invalid storage metadata."
+msgstr "Неисправни метаподаци складишта."
+
+#: slax-statusd.c:131
+msgid "Could not read storage metadata."
+msgstr "Није могуће прочитати метаподатке складишта."
+
+#: slax-statusd.c:196
+msgid "Use a name of at most 250 UTF-8 bytes."
+msgstr "Употребите назив од највише 250 UTF-8 бајтова."
+
+#: slax-statusd.c:198
+msgid "Names cannot contain control characters."
+msgstr "Називи не смеју да садрже контролне знакове."
+
+#: slax-statusd.c:201
+msgid "Choose a saved state name without reserved prefixes, path punctuation or a final dot or space."
+msgstr "Изаберите назив без резервисаних префикса или знакова путање, који се не завршава тачком или размаком."
+
+#: slax-statusd.c:304
+msgid "The running changes storage is unavailable."
+msgstr "Складиште измена текуће сесије није доступно."
+
+#: slax-statusd.c:310
+msgid "The store drive changed or was disconnected."
+msgstr "Диск за складиштење је промењен или искључен."
+
+#: slax-statusd.c:317
+msgid "The store drive was replaced."
+msgstr "Диск за складиштење је замењен."
+
+#: slax-statusd.c:320
+msgid "The store drive is read-only."
+msgstr "Диск за складиштење је само за читање."
+
+#: slax-statusd.c:474
+msgid "The storage metadata is not a regular file."
+msgstr "Метаподаци складишта нису обична датотека."
+
+#: slax-statusd.c:524
+msgid "The running changes filesystem is no longer mounted."
+msgstr "Систем датотека текућих измена више није монтиран."
+
+#: slax-statusd.c:583
+msgid "Live system"
+msgstr "Активни систем"
+
+#: slax-statusd.c:615
+msgid "Check this filesystem before enabling saved changes"
+msgstr "Проверите овај систем датотека пре укључивања чувања измена"
+
+#: slax-statusd.c:617
+msgid "This filesystem has no stable UUID"
+msgstr "Овај систем датотека нема стални UUID"
+
+#: slax-statusd.c:621
+msgid "This filesystem is not supported for saved changes"
+msgstr "Овај систем датотека није подржан за чување измена"
+
+#: slax-statusd.c:622
+msgid "No space available"
+msgstr "Нема слободног простора"
+
+#: slax-statusd.c:640
+msgid "Mount the filesystem root to use this drive"
+msgstr "Монтирајте корен система датотека да бисте користили овај диск"
+
+#: slax-statusd.c:685 slax-statusd.c:954 slax-statusd.c:1018
+msgid "The current run save policy could not be read."
+msgstr "Није могуће прочитати подешавање чувања за текућу сесију."
+
+#: slax-statusd.c:697
+msgid "The changes storage cannot control automatically saved states."
+msgstr "Складиште измена не може да управља аутоматски сачуваним стањима."
+
+#: slax-statusd.c:787
+msgid "The Slax system modules for this saved-state view are unavailable."
+msgstr "Системски модули Slax-а за преглед овог сачуваног стања нису доступни."
+
+#: slax-statusd.c:806
+msgid "Invalid saved state identity."
+msgstr "Неисправан идентификатор сачуваног стања."
+
+#: slax-statusd.c:808
+msgid "The file browser is no longer running."
+msgstr "Прегледач датотека више не ради."
+
+#: slax-statusd.c:810 slax-statusd.c:969 slax-statusd.c:1014
+msgid "The saved state is no longer available."
+msgstr "Сачувано стање више није доступно."
+
+#: slax-statusd.c:811
+msgid "Files from this saved state are already open."
+msgstr "Датотеке из овог сачуваног стања већ су отворене."
+
+#: slax-statusd.c:880
+msgid "Close applications using saved-state files and try again. Slax has not restarted."
+msgstr "Затворите програме који користе датотеке из сачуваног стања и покушајте поново. Slax није поново покренут."
+
+#: slax-statusd.c:985 slax-statusd.c:1030
+msgid "The restore request could not be cancelled."
+msgstr "Захтев за враћање није могао да се откаже."
+
+#: slax-statusd.c:1009 slax-statusd.c:1061
+msgid "Invalid restore request."
+msgstr "Неисправан захтев за враћање."
+
+#: slax-statusd.c:1010
+msgid "Choose whether to save this run."
+msgstr "Изаберите да ли желите да сачувате ову сесију."
+
+#: slax-statusd.c:1037
+msgid "The previous save setting could not be restored."
+msgstr "Није могуће вратити претходно подешавање чувања."
+
+#: slax-statusd.c:1049
+msgid "Missing operation."
+msgstr "Недостаје радња."
+
+#: slax-statusd.c:1052
+msgid "Invalid filesystem identity."
+msgstr "Неисправан идентификатор система датотека."
+
+#: slax-statusd.c:1065
+msgid "Slax is preparing to restart."
+msgstr "Slax се припрема за поновно покретање."
+
+#: slax-statusd.c:1077
+msgid "Missing save setting."
+msgstr "Недостаје подешавање чувања."
+
+#: slax-statusd.c:1090
+msgid "This saved state cannot be renamed."
+msgstr "Ово сачувано стање не може се преименовати."
+
+#: slax-statusd.c:1107
+msgid "This saved state is unavailable, protected or still in use."
+msgstr "Ово сачувано стање није доступно, заштићено је или се још користи."
+
+#: slax-statusd.c:1121
+msgid "Unknown operation."
+msgstr "Непозната радња."
+
+#: slax-statusd.c:1149
+msgid "The request is too large."
+msgstr "Захтев је превелик."
+
+#: slax-status-check.h:31
+msgid "Slax Status is not running.\n"
+msgstr "„Стање Slax-а” није покренуто.\n"
+
+#: slax-status-check.h:46
+msgid "Slax Status closed before the filesystem check completed.\n"
+msgstr "„Стање Slax-а” затворило се пре завршетка провере система датотека.\n"
+
+#: slax-status-check.h:50
+#, c-format
+msgid "Cannot mount the checked filesystem: %s\n"
+msgstr "Није могуће монтирати проверени систем датотека: %s\n"
+
+#: slax-status-history.h:85
+msgid "The saved-state history is incomplete or inconsistent."
+msgstr "Историја сачуваних стања је непотпуна или недоследна."
+
+#: slax-status-ram.h:92
+#, c-format
+msgid "%s · %s · %s free"
+msgstr "%s · %s · слободно %s"
+
+#: slax-status-ram.h:99 slax-status-ram.h:146
+msgid "Loading mounted drives…"
+msgstr "Учитавање монтираних дискова…"
+
+#: slax-status-ram.h:99
+msgid "No mounted drives found. Mount a writable drive, then click Refresh."
+msgstr "Нема монтираних дискова. Монтирајте диск с могућношћу уписа, па кликните на „Освежи”."
+
+#: slax-status-ram.h:103 slax-status-ram.h:148
+msgid "Enable and restart…"
+msgstr "Укључи и поново покрени…"
+
+#: slax-status-ram.h:104
+msgid "Preparing…"
+msgstr "Припрема…"
+
+#: slax-status-ram.h:106
+msgid "This run keeps changes in RAM"
+msgstr "Ова сесија чува измене у RAM-у"
+
+#: slax-status-ram.h:120
+msgid "Saving starts with your next run"
+msgstr "Чување почиње са следећом сесијом"
+
+#: slax-status-ram.h:120
+msgid "Enable saving on a drive, then restart Slax. Your next run can keep apps, settings and files between restarts."
+msgstr "Укључите чување на диску, па поново покрените Slax. У следећој сесији програми, подешавања и датотеке могу се чувати између поновних покретања."
+
+#: slax-status-ram.h:120
+msgid "In those future runs, you can also save a working state and return to it later."
+msgstr "У будућим сесијама моћи ћете да сачувате и радно стање и вратите му се касније."
+
+#: slax-status-ram.h:120
+msgid "Open windows and unsaved work are not included."
+msgstr "Отворени прозори и несачувани рад нису обухваћени."
+
+#: slax-status-ram.h:132
+msgid "This RAM run cannot be saved."
+msgstr "Ова сесија у RAM-у не може се сачувати."
+
+#: slax-status-ram.h:133
+msgid "Its changes will not be transferred to the selected drive. Copy important files to a drive before restarting."
+msgstr "Њене измене неће се пренети на изабрани диск. Копирајте важне датотеке на диск пре поновног покретања."
+
+#: slax-status-ram.h:138
+msgid "Choose a drive"
+msgstr "Изаберите диск"
+
+#: slax-status-ram.h:139
+msgid "The selected drive will store changes from future Slax runs."
+msgstr "Изабрани диск ће чувати измене из будућих Slax сесија."
+
+#: slax-status-ram.h:140
+msgid "Mounted drives"
+msgstr "Монтирани дискови"
+
+#: slax-status-ram.h:141
+msgid "Refresh"
+msgstr "Освежи"
+
+#: slax-status-ram.h:157
+msgid "Enable saving"
+msgstr "Укључи чување"
+
+#: slax-status-ram.h:157
+msgid "Enable and restart"
+msgstr "Укључи и поново покрени"
+
+#: slax-status-ram.h:161
+msgid "Enable saving for future runs?"
+msgstr "Укључити чување за будуће сесије?"
+
+#: slax-status-ram.h:163
+#, c-format
+msgid "After restarting, Slax will save changes on <b>%s</b>."
+msgstr "После поновног покретања Slax ће чувати измене на <b>%s</b>."
+
+#: slax-status-ram.h:166
+msgid "This RAM run will be discarded."
+msgstr "Ова сесија из RAM-а биће одбачена."
+
+#: slax-status-ram.h:167
+msgid "It will not be saved or transferred. Copy important files to a drive before restarting."
+msgstr "Неће бити сачувана ни пренета. Копирајте важне датотеке на диск пре поновног покретања."
+
+#: slax-status-repair-ui.h:76
+msgid "Btrfs check found a problem"
+msgstr "Провера Btrfs-а открила је проблем"
+
+#: slax-status-repair-ui.h:77
+msgid "The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair."
+msgstr "Провера само за читање није успешно завршена. Систем датотека остаје блокиран. Прегледајте детаље пре покушаја поправке."
+
+#: slax-status-repair-ui.h:78
+msgid "Attempt Btrfs repair…"
+msgstr "Покушај поправке Btrfs-а…"
+
+#: slax-status-repair-ui.h:78 slax-status-repair-ui.h:251
+#: slax-status-repair-ui.h:270
+msgid "Close"
+msgstr "Затвори"
+
+#: slax-status-repair-ui.h:84
+msgid "Could not restart Slax"
+msgstr "Slax није могао поново да се покрене"
+
+#: slax-status-repair-ui.h:85
+#, c-format
+msgid "%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first."
+msgstr "%s%sДиск са сачуваним изменама (%s) поново је спреман за употребу. Поново покрените Slax да бисте наставили од промена већ сачуваних на диску.\n\nSlax је ову сесију покренуо у меморији (RAM) јер је диск захтевао проверу. Измене у овој привременој сесији биће изгубљене при поновном покретању или искључивању. Прво копирајте датотеке које желите да задржите на диск."
+
+#: slax-status-repair-ui.h:88
+msgid "Restart Slax"
+msgstr "Поново покрени Slax"
+
+#: slax-status-repair-ui.h:88
+msgid "Continue in RAM"
+msgstr "Настави у RAM-у"
+
+#: slax-status-repair-ui.h:106
+msgid "Attempt Btrfs repair?"
+msgstr "Покушати поправку Btrfs-а?"
+
+#: slax-status-repair-ui.h:107
+msgid "A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed."
+msgstr "Грешка алата или улаза/излаза не мора да значи да је систем датотека оштећен. Поправка Btrfs-а може довести до додатног оштећења и неповратног губитка података. Направите резервну копију важних података пре наставка. Препоручује се стручна помоћ. Систем датотека остаје блокиран док успешно не прођу и поправка и завршна провера само за читање."
+
+#: slax-status-repair-ui.h:108
+msgid "Attempt repair"
+msgstr "Покушај поправку"
+
+#: slax-status-repair-ui.h:113
+msgid "Restarting Slax…"
+msgstr "Поновно покретање Slax-а…"
+
+#: slax-status-repair-ui.h:129
+msgid "Hide details"
+msgstr "Сакриј детаље"
+
+#: slax-status-repair-ui.h:129 slax-status-repair-ui.h:148
+msgid "Show details"
+msgstr "Прикажи детаље"
+
+#: slax-status-repair-ui.h:137
+msgid "Filesystem check and repair"
+msgstr "Провера и поправка система датотека"
+
+#: slax-status-repair-ui.h:159
+msgid "Full report: /run/slax-status/fsck.log"
+msgstr "Цео извештај: /run/slax-status/fsck.log"
+
+#: slax-status-repair-ui.h:171
+msgid "Repairing"
+msgstr "Поправка"
+
+#: slax-status-repair-ui.h:171
+msgid "Checking"
+msgstr "Провера"
+
+#: slax-status-repair-ui.h:173
+msgid "Keep the drive connected until the check finishes."
+msgstr "Оставите диск прикључен док се провера не заврши."
+
+#: slax-status-repair-ui.h:201
+msgid "Filesystem check"
+msgstr "Провера система датотека"
+
+#: slax-status-repair-ui.h:206
+#, c-format
+msgid "Check and repair %s?"
+msgstr "Проверити и поправити %s?"
+
+#: slax-status-repair-ui.h:210
+msgid "Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair."
+msgstr "Slax ће покренути проверу Btrfs-а само за читање. Ако пријави грешке, прегледајте дневник пре одлуке о покушају поправке."
+
+#: slax-status-repair-ui.h:211
+msgid "Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files."
+msgstr "Slax ће проверити систем датотека и отклонити грешке које може безбедно да поправи. Поправка може да опорави или скрати оштећене датотеке."
+
+#: slax-status-repair-ui.h:213
+msgid "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
+msgstr "Затворите датотеке и терминале који користе овај диск да би Slax могао да га демонтира. Тренутна сесија остаје у RAM-у."
+
+#: slax-status-repair-ui.h:214
+msgid "The drive must remain unmounted during the check."
+msgstr "Диск мора остати демонтиран током провере."
+
+#: slax-status-repair-ui.h:249
+msgid "Filesystem check failed"
+msgstr "Провера система датотека није успела"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check succeeded"
+msgstr "Провера диска је успела"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check and repair succeeded"
+msgstr "Провера и поправка диска су успеле"
+
+#: slax-status-repair-ui.h:269
+msgid "The drive is ready to use again. You can open it in File Manager."
+msgstr "Диск је поново спреман за употребу. Можете га отворити у управљачу датотекама."
+
+#: slax-status-repair.h:18
+msgid "Slax could not identify the filesystem safely. Check the drive from another system."
+msgstr "Slax није могао поуздано да препозна систем датотека. Проверите диск из другог система."
+
+#: slax-status-repair.h:19
+msgid "Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it."
+msgstr "Повежите диск са Windows-ом и употребите Windows проверу грешака на диску или chkdsk пре монтирања."
+
+#: slax-status-repair.h:20
+msgid "Automatic repair is not available for this filesystem."
+msgstr "Аутоматска поправка овог система датотека није доступна."
+
+#: slax-status-repair.h:79
+msgid "This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again."
+msgstr "Овај систем датотека се променио, монтиран је или му провера више није потребна. Изаберите тренутни запис и покушајте поново."
+
+#: slax-status-repair.h:97
+msgid "The filesystem checker was interrupted. The drive remains blocked."
+msgstr "Провера система датотека је прекинута. Диск остаје блокиран."
+
+#: slax-status-repair.h:112
+msgid "The saved-changes directory is missing or linked. The drive remains blocked."
+msgstr "Директоријум сачуваних измена недостаје или је веза. Диск остаје блокиран."
+
+#: slax-status-repair.h:122 slax-status-setup.h:12
+msgid "The selected drive changed or was disconnected."
+msgstr "Изабрани диск је промењен или искључен."
+
+#: slax-status-repair.h:133
+msgid "The selected filesystem was replaced or cannot be identified."
+msgstr "Изабрани систем датотека је замењен или не може да се препозна."
+
+#: slax-status-repair.h:151
+msgid "Another disk operation is using this drive. Try again after it finishes."
+msgstr "Друга радња користи овај диск. Покушајте поново кад се заврши."
+
+#: slax-status-repair.h:201
+msgid "The filesystem reported a writeback error. The drive remains blocked."
+msgstr "Систем датотека пријавио је грешку при упису података из кеша. Диск остаје блокиран."
+
+#: slax-status-repair.h:215
+msgid "There is no recorded drive to check."
+msgstr "Нема забележеног диска за проверу."
+
+#: slax-status-repair.h:233
+msgid "Filesystem repair is available only while changes are in RAM."
+msgstr "Поправка система датотека доступна је само док су измене у RAM-у."
+
+#: slax-status-repair.h:246
+msgid "A filesystem device is unavailable."
+msgstr "Уређај система датотека није доступан."
+
+#: slax-status-repair.h:252
+msgid "The selected drive is missing from its filesystem."
+msgstr "Изабрани диск недостаје у свом систему датотека."
+
+#: slax-status-repair.h:268
+msgid "Btrfs members are missing or ambiguous. Connect every member before checking this filesystem."
+msgstr "Уређаји који припадају Btrfs-у недостају или се не могу једнозначно утврдити. Прикључите све његове уређаје пре провере система датотека."
+
+#: slax-status-repair.h:274
+msgid "The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."
+msgstr "Систем датотека је монтиран или у употреби. Демонтирајте га пре провере. Покрените Slax са другог диска ако на овом ради или чува измене."
+
+#: slax-status-repair.h:275
+msgid "The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."
+msgstr "Диск је још у употреби. Затворите датотеке и терминале који га користе и покушајте поново. Ако Slax ради са овог диска, прво га покрените из RAM-а или са другог медија."
+
+#: slax-status-repair.h:318
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report."
+msgstr "Провера система датотека није се успешно завршила. Систем датотека остаје блокиран. Извештај провере је у /run/slax-status/fsck.log."
+
+#: slax-status-repair.h:320
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report."
+msgstr "Провера система датотека није се успешно завршила. Систем датотека остаје блокиран. Отворите детаље да бисте прегледали извештај."
+
+#: slax-status-repair.h:328
+msgid "The checked filesystem could not be mounted. The drive remains blocked."
+msgstr "Проверени систем датотека није могао да се монтира. Диск остаје блокиран."
+
+#: slax-status-repair.h:350
+msgid "The repaired filesystem could not be closed. Restart only after resolving the storage error."
+msgstr "Поправљени систем датотека није могао да се затвори. Поново покрените систем тек кад отклоните грешку са складиштем."
+
+#: slax-status-repair.h:370
+msgid "Final check passed. You can mount the drive in File Manager."
+msgstr "Завршна провера је успела. Диск можете монтирати у управљачу датотекама."
+
+#: slax-status-repair.h:372
+msgid "The check failed. The filesystem remains blocked."
+msgstr "Провера није успела. Систем датотека остаје блокиран."
+
+#: slax-status-setup.h:6
+msgid "The selected drive is no longer available. Refresh the drive list."
+msgstr "Изабрани диск више није доступан. Освежите списак дискова."
+
+#: slax-status-setup.h:19
+msgid "The selected filesystem was replaced."
+msgstr "Изабрани систем датотека је замењен."
+
+#: slax-status-setup.h:35
+msgid "The slax/changes path is unavailable, linked or on another filesystem."
+msgstr "Путања slax/changes није доступна, веза је или се налази на другом систему датотека."
+
+#: slax-status-setup.h:54
+msgid "A saved-changes selection has an invalid timestamp."
+msgstr "Изабране сачуване измене имају неисправну временску ознаку."
+
+#: slax-status-setup.h:89
+msgid "Drive setup is available only while changes are in RAM."
+msgstr "Подешавање диска доступно је само док се измене чувају у RAM-у."

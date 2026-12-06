@@ -7,6 +7,7 @@ Linux Live Kit
 Slax
 ----
 
+- Omit Qualcomm WCN3990 firmware when no bundled kernel enables its driver.
 - Complete the Network Settings translations for every sign-in language, including
   connection types, application preferences and VPN settings.
 - Render characters missing from the Fluxbox theme font with a suitable fallback.
@@ -17,3 +18,5 @@ Slax
 - Open desktop search with Ctrl+F and ignore ordinary typing on the desktop.
 - Offer Vietnamese sign-in, keyboard and Slax interface translations. Remove
   the Thai sign-in locale, bundled translations and Garuda font.
+- Add Latvian, Bulgarian, Cyrillic Serbian and Albanian sign-in, keyboards and
+  translations for the Slax desktop, installers and Partition Manager.

@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-games\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Serbian\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: games/arcade.c:6
+msgid "Games"
+msgstr "Игре"
+
+#: games/arcade.c:177
+msgid "Paused"
+msgstr "Паузирано"
+
+#: games/arcade.c:177
+msgid "Resume with Space or Esc."
+msgstr "Наставите размакницом или тастером Esc."
+
+#: games/arcade.c:177 games/arcade.c:254
+msgid "Resume"
+msgstr "Настави"
+
+#: games/arcade.c:180
+msgid "Stage cleared"
+msgstr "Етапа је завршена"
+
+#: games/arcade.c:181
+msgid "Your score carries forward to the next stage."
+msgstr "Поени се преносе у следећу етапу."
+
+#: games/arcade.c:182
+msgid "Continue"
+msgstr "Настави"
+
+#: games/arcade.c:186
+msgid "Game over"
+msgstr "Крај игре"
+
+#: games/arcade.c:187
+msgid "Start a new run to beat your best score."
+msgstr "Покрените нову игру да бисте оборили свој рекорд."
+
+#: games/arcade.c:188
+msgid "Play again"
+msgstr "Играј поново"
+
+#: games/arcade.c:225
+msgid "Unmute (M)"
+msgstr "Укључи звук (M)"
+
+#: games/arcade.c:225
+msgid "Mute (M)"
+msgstr "Утишај (M)"
+
+#: games/arcade.c:226
+msgid "Games (G)"
+msgstr "Игре (G)"
+
+#: games/arcade.c:239
+msgid "Score"
+msgstr "Поени"
+
+#: games/arcade.c:241
+msgid "Best"
+msgstr "Рекорд"
+
+#: games/arcade.c:251
+msgid "Controls"
+msgstr "Управљање"
+
+#: games/arcade.c:253
+msgid "Esc: pause  ·  R: new game"
+msgstr "Esc: пауза  ·  R: нова игра"
+
+#: games/arcade.c:254
+msgid "Pause"
+msgstr "Паузирај"
+
+#: games/arcade.c:256
+msgid "New game"
+msgstr "Нова игра"
+
+#: games/arcade.c:603
+msgid "Choose a game"
+msgstr "Изаберите игру"
+
+#: games/arcade.c:712
+msgid "Usage: slax-games [GAME]\n"
+msgstr "Употреба: slax-games [GAME]\n"
+
+#: games/breaker.c:340 games/relay.c:521
+msgid "Lives"
+msgstr "Животи"
+
+#: games/breaker.c:342
+msgid "Column pulse"
+msgstr "Импулс колоне"
+
+#: games/breaker.c:343
+msgid "Ready"
+msgstr "Спремно"
+
+#: games/breaker.c:345
+msgid "Floor shield active"
+msgstr "Доњи штит је активан"
+
+#: games/breaker.c:345
+msgid "Wide paddle active"
+msgstr "Широка плочица је активна"
+
+#: games/breaker.c:345
+msgid "Chain"
+msgstr "Низ"
+
+#: games/breaker.c:368
+msgid "Pulse Breaker"
+msgstr "Импулсни разбијач"
+
+#: games/breaker.c:368
+msgid "Wave"
+msgstr "Талас"
+
+#: games/breaker.c:369
+msgid "Break blocks, catch boosts and fire a charged pulse."
+msgstr "Разбијајте блокове, хватајте појачања и испалите напуњени импулс."
+
+#: games/breaker.c:370
+msgid "Mouse / ← →   Move paddle\nSpace / click   Serve\nX   Fire charged pulse\n+  Wide    2  Split    S  Shield"
+msgstr "Миш / ← →   Помери плочицу\nРазмак / клик   Пусти лоптицу\nX   Испали напуњени импулс\n+  Широка    2  Дељење    S  Штит"
+
+#: games/circuit.c:367
+msgid "Held piece"
+msgstr "Задржана фигура"
+
+#: games/circuit.c:370
+msgid "Used this turn"
+msgstr "Искоришћена у овом потезу"
+
+#: games/circuit.c:370
+msgid "Click or press C"
+msgstr "Кликните или притисните C"
+
+#: games/circuit.c:373
+msgid "Next pieces"
+msgstr "Следеће фигуре"
+
+#: games/circuit.c:386
+msgid "Rows cleared"
+msgstr "Очишћени редови"
+
+#: games/circuit.c:391
+msgid "Overload"
+msgstr "Преоптерећење"
+
+#: games/circuit.c:392
+msgid "Click / X"
+msgstr "Клик / X"
+
+#: games/circuit.c:394
+msgid "Clear streak"
+msgstr "Низ очишћених редова"
+
+#: games/circuit.c:443
+msgid "Stack Circuit"
+msgstr "Коло фигура"
+
+#: games/circuit.c:443
+msgid "Level"
+msgstr "Ниво"
+
+#: games/circuit.c:444
+msgid "Fit falling pieces together and overload crowded rows."
+msgstr "Уклапајте падајуће фигуре и преоптеретите попуњене редове."
+
+#: games/circuit.c:445
+msgid "Mouse / ← →   Move\nRight click / ↑ / Z   Rotate\nLeft click / Space   Drop\nWheel down / ↓   Lower\nHeld piece / C   Hold\nOverload / X   Clear row"
+msgstr "Миш / ← →   Помери\nДесни клик / ↑ / Z   Окрени\nЛеви клик / размак   Спусти одмах\nТочкић надоле / ↓   Спусти\nЗадржана фигура / C   Задржи\nПреоптерећење / X   Очисти ред"
+
+#: games/prism.c:391
+msgid "Moves left"
+msgstr "Преостали потези"
+
+#: games/prism.c:393
+msgid "Targets"
+msgstr "Циљеви"
+
+#: games/prism.c:400
+#, c-format
+msgid "Cascade ×%u"
+msgstr "Каскада ×%u"
+
+#: games/prism.c:401
+msgid "Board reshuffled"
+msgstr "Табла је промешана"
+
+#: games/prism.c:401
+msgid "H to show a hint"
+msgstr "H — прикажи савет"
+
+#: games/prism.c:474
+msgid "Prism Shift"
+msgstr "Замена призми"
+
+#: games/prism.c:474
+msgid "Stage"
+msgstr "Етапа"
+
+#: games/prism.c:475
+msgid "Swap colorful prisms, build cascades and meet both targets."
+msgstr "Мењајте места шареним призмама, правите каскаде и испуните оба циља."
+
+#: games/prism.c:476
+msgid "Click / drag   Swap prisms\nArrows   Move selection\nEnter   Select or swap\nH   Hint\n4 in a line   Beam\n5 in a line   Burst"
+msgstr "Клик / превлачење   Замени призме\nСтрелице   Помери избор\nEnter   Изабери или замени\nH   Савет\n4 у низу   Зрак\n5 у низу   Експлозија"
+
+#: games/relay.c:514
+msgid "Relays found"
+msgstr "Пронађени релеји"
+
+#: games/relay.c:514
+msgid "Exit unlocked"
+msgstr "Излаз је откључан"
+
+#: games/relay.c:516
+msgid "Dash charge"
+msgstr "Пуњење за јуриш"
+
+#: games/relay.c:518
+#, c-format
+msgid "Surge %us"
+msgstr "Налет %u с"
+
+#: games/relay.c:519
+msgid "Surge"
+msgstr "Налет"
+
+#: games/relay.c:521
+msgid "Shield active"
+msgstr "Штит је активан"
+
+#: games/relay.c:593
+msgid "Maze Relay"
+msgstr "Релеји у лавиринту"
+
+#: games/relay.c:593
+msgid "Maze"
+msgstr "Лавиринт"
+
+#: games/relay.c:594
+msgid "Find relays to unlock the exit. Use a surge to catch drones."
+msgstr "Нађите релеје да откључате излаз. Искористите налет да ухватите дронове."
+
+#: games/relay.c:595
+msgid "Click   Move to target\nArrows / WASD   Steer\nSpace / right click   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones"
+msgstr "Клик   Иди до циља\nСтрелице / WASD   Управљај\nРазмак / десни клик   Јуриш\nЗлатно   Релеј\nПлаво   Допуна\nЗелено   Штит\nЉубичасто   Поједи дронове"

@@ -1,0 +1,163 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Serbian\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax користи овај систем датотека, па демонтирање није могуће"
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Потребна је провера система датотека"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Радња над системом датотека није успела."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Подешено место монтирања садржи неисправну путању."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Место монтирања мора бити директоријум у власништву система, без симболичких веза."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Овај систем датотека више није доступан."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Овај систем датотека је промењен или искључен. Покушајте поново."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Овај систем датотека не може се мењати овде."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Систем датотека се променио. Сачекајте нови запис и покушајте поново."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Није могуће запамтити ручно демонтирање: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Није могуће закључати овај систем датотека: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Није могуће монтирати дељену фасциклу: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Неисправан захтев за систем датотека.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Систем датотека (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Потребна провера"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Монтирано"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Није монтирано"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Провера…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Монтирање…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Демонтирање…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Места"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Уређаји"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Складиште у облаку"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Обележивачи"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Друге локације"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Дељене фасцикле"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Слике дискова"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Систем датотека не може се демонтирати"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Систем датотека не може се монтирати"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Приступ систему датотека није могућ"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Демонтирај"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Монтирај"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Назад"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Напред"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Историја"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Иди у надређену фасциклу"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Иди на ову локацију"

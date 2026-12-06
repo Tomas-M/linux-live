@@ -1,0 +1,996 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-status\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Latvian\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+
+#: slax-status.c:140
+msgid "Initial state"
+msgstr "Sākotnējais stāvoklis"
+
+#: slax-status.c:141
+msgid "Saved on restart"
+msgstr "Saglabāts pēc pārstartēšanas"
+
+#: slax-status.c:294 slax-status.c:328
+msgid "The storage service returned an invalid reply."
+msgstr "Krātuves pakalpojums atbildēja nederīgi."
+
+#: slax-status.c:322
+msgid "The storage service closed the connection."
+msgstr "Krātuves pakalpojums aizvēra savienojumu."
+
+#: slax-status.c:376
+msgid "The restart request could not be cancelled. Do not restart until the storage problem is resolved."
+msgstr "Neizdevās atcelt pārstartēšanas pieprasījumu. Nepārstartējiet, kamēr krātuves problēma nav novērsta."
+
+#: slax-status.c:376
+msgid "Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged."
+msgstr "Slax nav pārstartēts. Pieprasītā atjaunošana ir atcelta. Iestatījums «Saglabāt izmaiņas pēc pārstartēšanas» nav mainīts."
+
+#: slax-status.c:378 slax-status.c:1389
+msgid "Cannot restart Slax"
+msgstr "Neizdevās pārstartēt Slax"
+
+#: slax-status.c:384
+msgid "Cannot check filesystem"
+msgstr "Neizdevās pārbaudīt failu sistēmu"
+
+#: slax-status.c:385
+msgid "The action could not be completed"
+msgstr "Darbību neizdevās pabeigt"
+
+#: slax-status.c:543 slax-status.c:724 slax-status.c:1259
+msgid "Loading…"
+msgstr "Notiek ielāde…"
+
+#: slax-status.c:571 slax-status.c:574
+msgid "Keep changes after restart"
+msgstr "Saglabāt izmaiņas pēc pārstartēšanas"
+
+#: slax-status.c:592
+msgid "Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup."
+msgstr "Nākamreiz Slax turpinās no vietas, kur beidzāt, ar kopš šīs palaišanas veiktajām izmaiņām."
+
+#: slax-status.c:593
+msgid "Next time Slax starts, it will return to the state it started from at the beginning of this session."
+msgstr "Nākamreiz Slax atgriezīsies stāvoklī, ar kuru sākās šī sesija."
+
+#: slax-status.c:594
+msgid "Changes stay in RAM until shutdown."
+msgstr "Izmaiņas paliek RAM līdz izslēgšanai."
+
+#: slax-status.c:595 slax-statusd.c:933
+msgid "This run cannot change its save setting."
+msgstr "Šajā sesijā saglabāšanas iestatījumu nevar mainīt."
+
+#: slax-status.c:688 slax-status.c:713 slax-status.c:1240 slax-status.c:1244
+#: slax-status.c:1611
+msgid "Slax Status"
+msgstr "Slax statuss"
+
+#: slax-status.c:714
+msgid "Close popup"
+msgstr "Aizvērt uznirstošo logu"
+
+#: slax-status.c:716 slax-status.c:1167
+msgid "Running from"
+msgstr "Palaists no"
+
+#: slax-status.c:717 slax-status.c:1167 slax-status.c:1242
+msgid "Changes on"
+msgstr "Izmaiņas uz"
+
+#: slax-status.c:720 slax-status.c:745 slax-status.c:1254
+msgid "Check and repair…"
+msgstr "Pārbaudīt un labot…"
+
+#. TRANSLATORS: Label before the amount of available RAM or disk space.
+#: slax-status.c:724
+msgid "available"
+msgstr "pieejams"
+
+#: slax-status.c:726
+msgid "Space used"
+msgstr "Izmantotā vieta"
+
+#: slax-status.c:734 slax-status.c:1155 slax-status.c:1175
+#: slax-status-ram.h:120
+msgid "Saved states"
+msgstr "Saglabātie stāvokļi"
+
+#: slax-status.c:740 slax-status.c:1298
+msgid "Space is running low"
+msgstr "Krātuvē drīz beigsies vieta"
+
+#: slax-status.c:740
+msgid "Dismiss notification"
+msgstr "Aizvērt paziņojumu"
+
+#: slax-status.c:746
+msgid "Review storage"
+msgstr "Pārskatīt krātuvi"
+
+#: slax-status.c:747
+msgid "Remind in 15 min"
+msgstr "Atgādināt pēc 15 min"
+
+#: slax-status.c:932 slax-status.c:1185
+msgid "Go to now ↑"
+msgstr "Uz pašreizējo stāvokli ↑"
+
+#: slax-status.c:934
+msgid "Saved states are available when changes are saved on a drive."
+msgstr "Saglabātie stāvokļi ir pieejami, kad izmaiņas tiek saglabātas diskā."
+
+#: slax-status.c:934 slax-status-ram.h:106 slax-status-ram.h:116
+msgid "Loading storage…"
+msgstr "Notiek krātuves datu ielāde…"
+
+#: slax-status.c:935
+msgid "Loading saved states…"
+msgstr "Notiek saglabāto stāvokļu ielāde…"
+
+#: slax-status.c:968 slax-status.c:1021
+msgid "Current session"
+msgstr "Pašreizējā sesija"
+
+#: slax-status.c:969 slax-status.c:1039
+msgid "Removed"
+msgstr "Noņemts"
+
+#: slax-status.c:969
+msgid "Latest saved state"
+msgstr "Jaunākais saglabātais stāvoklis"
+
+#: slax-status.c:970 slax-status.c:1038
+msgid "You are here"
+msgstr "Jūs atrodaties šeit"
+
+#: slax-status.c:1004
+msgid "This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from."
+msgstr "Šo stāvokli vairs nevar izmantot Slax palaišanai vai saglabāto failu pārlūkošanai. Tas paliek kokā, lai parādītu vēlāko saglabāto stāvokļu izcelsmi."
+
+#: slax-status.c:1006
+msgid "Restore"
+msgstr "Atjaunot"
+
+#: slax-status.c:1007 slax-status.c:1060
+msgid "Rename"
+msgstr "Pārdēvēt"
+
+#: slax-status.c:1008 slax-status.c:1059
+msgid "Delete"
+msgstr "Dzēst"
+
+#: slax-status.c:1009
+msgid "Open files"
+msgstr "Atvērt failus"
+
+#: slax-status.c:1012
+msgid "Save a named state…"
+msgstr "Saglabāt stāvokli ar nosaukumu…"
+
+#: slax-status.c:1013
+msgid "Return to this state later, even after making more changes."
+msgstr "Atgriezieties šajā stāvoklī vēlāk, arī pēc papildu izmaiņām."
+
+#: slax-status.c:1016
+msgid "Started from a removed saved state."
+msgstr "Palaists no noņemta stāvokļa."
+
+#: slax-status.c:1039
+msgid "Saved state"
+msgstr "Saglabāts stāvoklis"
+
+#: slax-status.c:1042
+msgid "Current changes"
+msgstr "Pašreizējās izmaiņas"
+
+#: slax-status.c:1046
+msgid "Kept until you delete it"
+msgstr "Saglabāts līdz dzēšanai"
+
+#: slax-status.c:1047
+msgid "Start with Slax’s original apps, settings and files. Other saved states stay available."
+msgstr "Sāciet ar sākotnējām Slax lietotnēm, iestatījumiem un failiem. Pārējie saglabātie stāvokļi joprojām būs pieejami."
+
+#: slax-status.c:1048
+msgid "Saved automatically"
+msgstr "Saglabāts automātiski"
+
+#: slax-status.c:1059
+msgid "Deleting…"
+msgstr "Notiek dzēšana…"
+
+#: slax-status.c:1060
+msgid "Renaming…"
+msgstr "Notiek pārdēvēšana…"
+
+#: slax-status.c:1182
+msgid "Show removed states"
+msgstr "Rādīt noņemtos stāvokļus"
+
+#: slax-status.c:1240
+msgid "Temporary run"
+msgstr "Pagaidu sesija"
+
+#: slax-status.c:1241
+msgid "Saving changes"
+msgstr "Notiek izmaiņu saglabāšana"
+
+#: slax-status.c:1241
+msgid "Changes will be discarded"
+msgstr "Izmaiņas tiks atmestas"
+
+#: slax-status.c:1242
+msgid "Changes in"
+msgstr "Izmaiņas iekš"
+
+#: slax-status.c:1247
+msgid "The previous run ended unexpectedly"
+msgstr "Iepriekšējā sesija beidzās neparedzēti"
+
+#: slax-status.c:1247
+msgid "Saved changes were not closed properly"
+msgstr "Saglabātās izmaiņas netika aizvērtas pareizi"
+
+#: slax-status.c:1248
+msgid "A drive could not be mounted"
+msgstr "Disku neizdevās piemontēt"
+
+#: slax-status.c:1248
+msgid "Slax could not mount the filesystem"
+msgstr "Slax neizdevās piemontēt failu sistēmu"
+
+#: slax-status.c:1249
+msgid "A filesystem needs checking"
+msgstr "Jāpārbauda failu sistēma"
+
+#: slax-status.c:1249
+msgid "The filesystem reports pending recovery or errors"
+msgstr "Failu sistēma ziņo par kļūdām vai nepieciešamu atkopšanu"
+
+#: slax-status.c:1252 slax-status-repair-ui.h:160 slax-status-repair-ui.h:218
+msgid "Check and repair"
+msgstr "Pārbaudīt un labot"
+
+#: slax-status.c:1252
+msgid "How to check"
+msgstr "Kā pārbaudīt"
+
+#: slax-status.c:1254
+msgid "How to check…"
+msgstr "Kā pārbaudīt…"
+
+#: slax-status.c:1272
+#, c-format
+msgid "%s available"
+msgstr "Pieejami %s"
+
+#: slax-status.c:1280 slax-status.c:1283
+msgid "Working…"
+msgstr "Notiek apstrāde…"
+
+#: slax-status.c:1280
+msgid "Storage service unavailable"
+msgstr "Krātuves pakalpojums nav pieejams"
+
+#: slax-status.c:1280
+msgid "Storage is read-only"
+msgstr "Krātuve ir tikai lasāma"
+
+#: slax-status.c:1280 slax-status.c:1309
+msgid "Storage needs attention"
+msgstr "Jāpārbauda krātuve"
+
+#: slax-status.c:1280
+msgid "Alerts snoozed · 15 min"
+msgstr "Paziņojumi atlikti uz 15 min"
+
+#: slax-status.c:1281 slax-status.c:1283
+msgid "Checking filesystem…"
+msgstr "Notiek failu sistēmas pārbaude…"
+
+#: slax-status.c:1284
+msgid "Preparing restart…"
+msgstr "Notiek sagatavošanās pārstartēšanai…"
+
+#: slax-status.c:1284 slax-status-ram.h:104
+msgid "Restarting…"
+msgstr "Notiek pārstartēšana…"
+
+#: slax-status.c:1291
+#, c-format
+msgid "Slax Status · %s · %s available"
+msgstr "Slax statuss · %s · pieejami %s"
+
+#: slax-status.c:1304
+#, c-format
+msgid "%s (%s%s%s). Changes are in RAM. %s"
+msgstr "%s (%s%s%s). Izmaiņas ir RAM. %s"
+
+#: slax-status.c:1304
+msgid "Check and repair the filesystem before restarting."
+msgstr "Pirms pārstartēšanas pārbaudiet un salabojiet failu sistēmu."
+
+#: slax-status.c:1306
+msgid "Available memory is low"
+msgstr "Maz brīvas atmiņas"
+
+#: slax-status.c:1306
+#, c-format
+msgid "About %s of RAM is available. Save important files to a drive and close unused applications."
+msgstr "Pieejami aptuveni %s RAM. Saglabājiet svarīgos failus diskā un aizveriet neizmantotās lietotnes."
+
+#: slax-status.c:1307
+msgid "Changes cannot be saved"
+msgstr "Izmaiņas nevar saglabāt"
+
+#: slax-status.c:1307
+msgid "The changes drive became read-only. Save important files to another writable drive and check the storage device."
+msgstr "Izmaiņu disks ir kļuvis tikai lasāms. Saglabājiet svarīgos failus citā rakstāmā diskā un pārbaudiet krātuvi."
+
+#: slax-status.c:1308
+msgid "Storage status is unavailable"
+msgstr "Krātuves statuss nav pieejams"
+
+#: slax-status.c:1308
+msgid "The storage service could not be reached. Open Slax Status to review the error."
+msgstr "Neizdevās sazināties ar krātuves pakalpojumu. Lai skatītu kļūdu, atveriet Slax statusu."
+
+#: slax-status.c:1310
+#, c-format
+msgid "About %s is available for changes. Free drive space or remove unneeded saved states."
+msgstr "Izmaiņām pieejami aptuveni %s. Atbrīvojiet vietu diskā vai noņemiet nevajadzīgos saglabātos stāvokļus."
+
+#: slax-status.c:1337 slax-status.c:1368 slax-status.c:1438
+#: slax-status-ram.h:157 slax-status-repair-ui.h:108
+#: slax-status-repair-ui.h:161 slax-status-repair-ui.h:218
+msgid "Cancel"
+msgstr "Atcelt"
+
+#: slax-status.c:1346
+msgid "Save this run’s changes as another saved state before restarting. You can restore them later."
+msgstr "Pirms pārstartēšanas saglabājiet šīs sesijas izmaiņas kā atsevišķu stāvokli. Vēlāk varēsiet tās atjaunot."
+
+#: slax-status.c:1347
+msgid "Discard this run’s changes when restarting. Previously saved states will remain available."
+msgstr "Pārstartējot atmetiet šīs sesijas izmaiņas. Iepriekš saglabātie stāvokļi paliks pieejami."
+
+#: slax-status.c:1353
+msgid "Start fresh?"
+msgstr "Sākt no jauna?"
+
+#: slax-status.c:1353
+#, c-format
+msgid "Restore “%s”?"
+msgstr "Atjaunot «%s»?"
+
+#: slax-status.c:1355
+msgid "Start fresh"
+msgstr "Sākt no jauna"
+
+#: slax-status.c:1355
+msgid "Restore saved state"
+msgstr "Atjaunot saglabāto stāvokli"
+
+#: slax-status.c:1356
+msgid "Slax will restart with its original programs, settings and files. Existing saved states will stay available."
+msgstr "Slax pārstartēsies ar sākotnējām programmām, iestatījumiem un failiem. Esošie saglabātie stāvokļi būs pieejami."
+
+#: slax-status.c:1357
+msgid "Slax will restart with the installed programs, settings and files from this saved state."
+msgstr "Slax pārstartēsies ar šajā stāvoklī saglabātajām programmām, iestatījumiem un failiem."
+
+#: slax-status.c:1358
+#, c-format
+msgid "%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work."
+msgstr "%s\n\nVispirms saglabājiet dokumentus. Saglabātie stāvokļi neietver atvērtos logus vai nesaglabāto darbu."
+
+#: slax-status.c:1368
+msgid "Start fresh and restart"
+msgstr "Pārstartēt un sākt no jauna"
+
+#: slax-status.c:1368
+msgid "Restore and restart"
+msgstr "Atjaunot un pārstartēt"
+
+#: slax-status.c:1388
+#, c-format
+msgid "%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start."
+msgstr "%s\n\nŠī sesija vēl atrodas RAM un netiks pārsūtīta. Pabeigtā diska konfigurācija stāsies spēkā nākamajā palaišanas reizē."
+
+#: slax-status.c:1401
+msgid "Save your open documents and try Restart from the desktop menu."
+msgstr "Saglabājiet atvērtos dokumentus un mēģiniet pārstartēt no darbvirsmas izvēlnes."
+
+#: slax-status.c:1417
+msgid "Enter a name for this saved state."
+msgstr "Ievadiet saglabātā stāvokļa nosaukumu."
+
+#: slax-status.c:1418
+msgid "Use a shorter name (at most 250 UTF-8 bytes)."
+msgstr "Izmantojiet īsāku nosaukumu (ne vairāk par 250 UTF-8 baitiem)."
+
+#: slax-status.c:1419
+msgid "This prefix is reserved for Slax’s automatically saved states."
+msgstr "Šis prefikss ir rezervēts automātiski saglabātiem Slax stāvokļiem."
+
+#: slax-status.c:1420
+msgid "Do not end the name with a dot or space."
+msgstr "Nosaukums nedrīkst beigties ar punktu vai atstarpi."
+
+#: slax-status.c:1424
+msgid "Do not use control characters, path separators or < > : \" | ? *."
+msgstr "Neizmantojiet vadības rakstzīmes, ceļa atdalītājus vai < > : \" | ? *."
+
+#: slax-status.c:1427
+msgid "A saved state with this name already exists."
+msgstr "Šāds saglabātā stāvokļa nosaukums jau pastāv."
+
+#: slax-status.c:1436
+msgid "Rename saved state"
+msgstr "Pārdēvēt saglabāto stāvokli"
+
+#: slax-status.c:1436
+msgid "Save a named state"
+msgstr "Saglabāt stāvokli ar nosaukumu"
+
+#: slax-status.c:1441
+msgid "Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included."
+msgstr "Saglabājiet instalētās programmas, iestatījumus un saglabātos failus, lai tos varētu atjaunot vēlāk. Atvērtie logi un nesaglabātais darbs netiek iekļauti."
+
+#: slax-status.c:1442
+msgid "Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off."
+msgstr "Saglabājiet instalētās programmas, iestatījumus un saglabātos failus. Atvērtie logi un nesaglabātais darbs netiek iekļauti. Nosauktais stāvoklis tiks saglabāts arī tad, ja iestatījums «Saglabāt izmaiņas pēc pārstartēšanas» ir izslēgts."
+
+#: slax-status.c:1443
+msgid "Give this saved state a name you will recognize."
+msgstr "Izvēlieties saglabātajam stāvoklim atpazīstamu nosaukumu."
+
+#: slax-status.c:1444
+msgid "Give this automatically saved state a name to keep it until you choose to delete it."
+msgstr "Piešķiriet šim automātiski saglabātajam stāvoklim nosaukumu, lai to paturētu, līdz izvēlēsieties to dzēst."
+
+#: slax-status.c:1445
+msgid "Name"
+msgstr "Nosaukums"
+
+#: slax-status.c:1446
+msgid "e.g. Before upgrade"
+msgstr "piem., Pirms atjaunināšanas"
+
+#: slax-status.c:1490
+#, c-format
+msgid "Cannot start the file manager: %s\n"
+msgstr "Neizdevās palaist failu pārvaldnieku: %s\n"
+
+#: slax-status.c:1501
+msgid "The file manager stopped unexpectedly."
+msgstr "Failu pārvaldnieks negaidīti pārtrauca darbu."
+
+#: slax-status.c:1503 slax-status.c:1570
+msgid "Cannot open saved state files"
+msgstr "Neizdevās atvērt saglabātā stāvokļa failus"
+
+#: slax-status.c:1554
+#, c-format
+msgid "Delete “%s”?"
+msgstr "Dzēst «%s»?"
+
+#: slax-status.c:1555
+msgid "You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept."
+msgstr "Jūs vairs nevarēsiet palaist Slax no šī stāvokļa vai atvērt tajā saglabātos failus. Instalētās programmas, iestatījumi, saglabātie faili un pārējie saglabātie stāvokļi paliks."
+
+#: slax-status.c:1556
+msgid "Delete saved state"
+msgstr "Dzēst saglabāto stāvokli"
+
+#: slax-status.c:1698
+msgid "Usage: slax-status [--manage | --check PLACE_ID]\n"
+msgstr "Lietošana: slax-status [--manage | --check PLACE_ID]\n"
+
+#: slax-statusd.c:67 slax-statusd.c:1165
+msgid "The storage operation failed."
+msgstr "Krātuves darbība neizdevās."
+
+#: slax-statusd.c:88
+msgid "Expected a JSON object."
+msgstr "Tika gaidīts JSON objekts."
+
+#: slax-statusd.c:90
+msgid "The storage report is too large."
+msgstr "Krātuves ziņojums ir pārāk liels."
+
+#: slax-statusd.c:121
+msgid "Invalid storage metadata."
+msgstr "Nederīgi krātuves metadati."
+
+#: slax-statusd.c:131
+msgid "Could not read storage metadata."
+msgstr "Neizdevās nolasīt krātuves metadatus."
+
+#: slax-statusd.c:196
+msgid "Use a name of at most 250 UTF-8 bytes."
+msgstr "Izmantojiet nosaukumu, kas nepārsniedz 250 UTF-8 baitus."
+
+#: slax-statusd.c:198
+msgid "Names cannot contain control characters."
+msgstr "Nosaukumos nedrīkst būt vadības rakstzīmju."
+
+#: slax-statusd.c:201
+msgid "Choose a saved state name without reserved prefixes, path punctuation or a final dot or space."
+msgstr "Izvēlieties saglabātā stāvokļa nosaukumu bez rezervētiem prefiksiem vai ceļu atdalītājiem, kas nebeidzas ar punktu vai atstarpi."
+
+#: slax-statusd.c:304
+msgid "The running changes storage is unavailable."
+msgstr "Pašreizējās sesijas izmaiņu krātuve nav pieejama."
+
+#: slax-statusd.c:310
+msgid "The store drive changed or was disconnected."
+msgstr "Krātuves disks ir mainījies vai ir atvienots."
+
+#: slax-statusd.c:317
+msgid "The store drive was replaced."
+msgstr "Krātuves disks ir nomainīts."
+
+#: slax-statusd.c:320
+msgid "The store drive is read-only."
+msgstr "Krātuves disks ir tikai lasāms."
+
+#: slax-statusd.c:474
+msgid "The storage metadata is not a regular file."
+msgstr "Krātuves metadati nav parasts fails."
+
+#: slax-statusd.c:524
+msgid "The running changes filesystem is no longer mounted."
+msgstr "Pašreizējo izmaiņu failu sistēma vairs nav piemontēta."
+
+#: slax-statusd.c:583
+msgid "Live system"
+msgstr "Darbojošā sistēma"
+
+#: slax-statusd.c:615
+msgid "Check this filesystem before enabling saved changes"
+msgstr "Pirms izmaiņu saglabāšanas ieslēgšanas pārbaudiet failu sistēmu"
+
+#: slax-statusd.c:617
+msgid "This filesystem has no stable UUID"
+msgstr "Failu sistēmai nav pastāvīga UUID"
+
+#: slax-statusd.c:621
+msgid "This filesystem is not supported for saved changes"
+msgstr "Šī failu sistēma neatbalsta izmaiņu saglabāšanu"
+
+#: slax-statusd.c:622
+msgid "No space available"
+msgstr "Nav brīvas vietas"
+
+#: slax-statusd.c:640
+msgid "Mount the filesystem root to use this drive"
+msgstr "Piemontējiet failu sistēmas sakni, lai izmantotu šo disku"
+
+#: slax-statusd.c:685 slax-statusd.c:954 slax-statusd.c:1018
+msgid "The current run save policy could not be read."
+msgstr "Neizdevās nolasīt šīs sesijas saglabāšanas iestatījumu."
+
+#: slax-statusd.c:697
+msgid "The changes storage cannot control automatically saved states."
+msgstr "Izmaiņu krātuve nevar pārvaldīt automātiski saglabātos stāvokļus."
+
+#: slax-statusd.c:787
+msgid "The Slax system modules for this saved-state view are unavailable."
+msgstr "Skatam uz šo saglabāto stāvokli nav pieejami Slax sistēmas moduļi."
+
+#: slax-statusd.c:806
+msgid "Invalid saved state identity."
+msgstr "Nederīgs saglabātā stāvokļa identifikators."
+
+#: slax-statusd.c:808
+msgid "The file browser is no longer running."
+msgstr "Failu pārlūks vairs nedarbojas."
+
+#: slax-statusd.c:810 slax-statusd.c:969 slax-statusd.c:1014
+msgid "The saved state is no longer available."
+msgstr "Saglabātais stāvoklis vairs nav pieejams."
+
+#: slax-statusd.c:811
+msgid "Files from this saved state are already open."
+msgstr "Šajā stāvoklī saglabātie faili jau ir atvērti."
+
+#: slax-statusd.c:880
+msgid "Close applications using saved-state files and try again. Slax has not restarted."
+msgstr "Aizveriet lietotnes, kurās izmanto saglabātā stāvokļa failus, un mēģiniet vēlreiz. Slax nav pārstartēts."
+
+#: slax-statusd.c:985 slax-statusd.c:1030
+msgid "The restore request could not be cancelled."
+msgstr "Neizdevās atcelt atjaunošanas pieprasījumu."
+
+#: slax-statusd.c:1009 slax-statusd.c:1061
+msgid "Invalid restore request."
+msgstr "Nederīgs atjaunošanas pieprasījums."
+
+#: slax-statusd.c:1010
+msgid "Choose whether to save this run."
+msgstr "Izvēlieties, vai saglabāt šo sesiju."
+
+#: slax-statusd.c:1037
+msgid "The previous save setting could not be restored."
+msgstr "Neizdevās atjaunot iepriekšējo saglabāšanas iestatījumu."
+
+#: slax-statusd.c:1049
+msgid "Missing operation."
+msgstr "Nav norādīta darbība."
+
+#: slax-statusd.c:1052
+msgid "Invalid filesystem identity."
+msgstr "Nederīgs failu sistēmas identifikators."
+
+#: slax-statusd.c:1065
+msgid "Slax is preparing to restart."
+msgstr "Slax gatavojas pārstartēšanai."
+
+#: slax-statusd.c:1077
+msgid "Missing save setting."
+msgstr "Trūkst saglabāšanas iestatījuma."
+
+#: slax-statusd.c:1090
+msgid "This saved state cannot be renamed."
+msgstr "Šo saglabāto stāvokli nevar pārdēvēt."
+
+#: slax-statusd.c:1107
+msgid "This saved state is unavailable, protected or still in use."
+msgstr "Šis saglabātais stāvoklis nav pieejams, ir aizsargāts vai vēl tiek izmantots."
+
+#: slax-statusd.c:1121
+msgid "Unknown operation."
+msgstr "Nezināma darbība."
+
+#: slax-statusd.c:1149
+msgid "The request is too large."
+msgstr "Pieprasījums ir pārāk liels."
+
+#: slax-status-check.h:31
+msgid "Slax Status is not running.\n"
+msgstr "Slax statuss nedarbojas.\n"
+
+#: slax-status-check.h:46
+msgid "Slax Status closed before the filesystem check completed.\n"
+msgstr "Slax statuss aizvērās pirms failu sistēmas pārbaudes beigām.\n"
+
+#: slax-status-check.h:50
+#, c-format
+msgid "Cannot mount the checked filesystem: %s\n"
+msgstr "Neizdevās piemontēt pārbaudīto failu sistēmu: %s\n"
+
+#: slax-status-history.h:85
+msgid "The saved-state history is incomplete or inconsistent."
+msgstr "Saglabāto stāvokļu vēsture ir nepilnīga vai nekonsekventa."
+
+#: slax-status-ram.h:92
+#, c-format
+msgid "%s · %s · %s free"
+msgstr "%s · %s · brīvi %s"
+
+#: slax-status-ram.h:99 slax-status-ram.h:146
+msgid "Loading mounted drives…"
+msgstr "Notiek piemontēto disku saraksta ielāde…"
+
+#: slax-status-ram.h:99
+msgid "No mounted drives found. Mount a writable drive, then click Refresh."
+msgstr "Nav atrasts neviens piemontēts disks. Piemontējiet rakstāmu disku un noklikšķiniet uz «Atsvaidzināt»."
+
+#: slax-status-ram.h:103 slax-status-ram.h:148
+msgid "Enable and restart…"
+msgstr "Ieslēgt un pārstartēt…"
+
+#: slax-status-ram.h:104
+msgid "Preparing…"
+msgstr "Notiek sagatavošana…"
+
+#: slax-status-ram.h:106
+msgid "This run keeps changes in RAM"
+msgstr "Šajā sesijā izmaiņas paliek RAM"
+
+#: slax-status-ram.h:120
+msgid "Saving starts with your next run"
+msgstr "Saglabāšana sāksies nākamajā sesijā"
+
+#: slax-status-ram.h:120
+msgid "Enable saving on a drive, then restart Slax. Your next run can keep apps, settings and files between restarts."
+msgstr "Ieslēdziet saglabāšanu diskā un pēc tam pārstartējiet Slax. Nākamajā sesijā lietotnes, iestatījumus un failus varēs saglabāt starp pārstartēšanas reizēm."
+
+#: slax-status-ram.h:120
+msgid "In those future runs, you can also save a working state and return to it later."
+msgstr "Nākamajās sesijās varēsiet arī saglabāt darbības stāvokli un pie tā atgriezties vēlāk."
+
+#: slax-status-ram.h:120
+msgid "Open windows and unsaved work are not included."
+msgstr "Atvērtie logi un nesaglabātais darbs netiek iekļauti."
+
+#: slax-status-ram.h:132
+msgid "This RAM run cannot be saved."
+msgstr "Šo RAM sesiju nevar saglabāt."
+
+#: slax-status-ram.h:133
+msgid "Its changes will not be transferred to the selected drive. Copy important files to a drive before restarting."
+msgstr "Tās izmaiņas netiks pārsūtītas uz izvēlēto disku. Pirms pārstartēšanas nokopējiet svarīgos failus diskā."
+
+#: slax-status-ram.h:138
+msgid "Choose a drive"
+msgstr "Izvēlieties disku"
+
+#: slax-status-ram.h:139
+msgid "The selected drive will store changes from future Slax runs."
+msgstr "Izvēlētajā diskā tiks glabātas turpmāko Slax sesiju izmaiņas."
+
+#: slax-status-ram.h:140
+msgid "Mounted drives"
+msgstr "Piemontētie diski"
+
+#: slax-status-ram.h:141
+msgid "Refresh"
+msgstr "Atsvaidzināt"
+
+#: slax-status-ram.h:157
+msgid "Enable saving"
+msgstr "Ieslēgt saglabāšanu"
+
+#: slax-status-ram.h:157
+msgid "Enable and restart"
+msgstr "Ieslēgt un pārstartēt"
+
+#: slax-status-ram.h:161
+msgid "Enable saving for future runs?"
+msgstr "Ieslēgt saglabāšanu nākamajām sesijām?"
+
+#: slax-status-ram.h:163
+#, c-format
+msgid "After restarting, Slax will save changes on <b>%s</b>."
+msgstr "Pēc pārstartēšanas Slax saglabās izmaiņas diskā <b>%s</b>."
+
+#: slax-status-ram.h:166
+msgid "This RAM run will be discarded."
+msgstr "Šī RAM sesija tiks atmesta."
+
+#: slax-status-ram.h:167
+msgid "It will not be saved or transferred. Copy important files to a drive before restarting."
+msgstr "Tā netiks saglabāta vai pārsūtīta. Pirms pārstartēšanas nokopējiet svarīgos failus diskā."
+
+#: slax-status-repair-ui.h:76
+msgid "Btrfs check found a problem"
+msgstr "Btrfs pārbaudē atrasta problēma"
+
+#: slax-status-repair-ui.h:77
+msgid "The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair."
+msgstr "Tikai lasīšanas pārbaude nebeidzās sekmīgi. Failu sistēma joprojām ir bloķēta. Pirms labošanas mēģinājuma pārskatiet informāciju."
+
+#: slax-status-repair-ui.h:78
+msgid "Attempt Btrfs repair…"
+msgstr "Mēģināt labot Btrfs…"
+
+#: slax-status-repair-ui.h:78 slax-status-repair-ui.h:251
+#: slax-status-repair-ui.h:270
+msgid "Close"
+msgstr "Aizvērt"
+
+#: slax-status-repair-ui.h:84
+msgid "Could not restart Slax"
+msgstr "Neizdevās pārstartēt Slax"
+
+#: slax-status-repair-ui.h:85
+#, c-format
+msgid "%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first."
+msgstr "%s%sDisks ar saglabātajām izmaiņām (%s) atkal ir gatavs lietošanai. Pārstartējiet Slax, lai turpinātu no tur saglabātajām izmaiņām.\n\nSlax sāka šo sesiju atmiņā (RAM), jo disks bija jāpārbauda. Šīs pagaidu sesijas izmaiņas zudīs, pārstartējot vai izslēdzot datoru. Vispirms nokopējiet diskā failus, kurus vēlaties saglabāt."
+
+#: slax-status-repair-ui.h:88
+msgid "Restart Slax"
+msgstr "Pārstartēt Slax"
+
+#: slax-status-repair-ui.h:88
+msgid "Continue in RAM"
+msgstr "Turpināt darbu RAM"
+
+#: slax-status-repair-ui.h:106
+msgid "Attempt Btrfs repair?"
+msgstr "Mēģināt labot Btrfs?"
+
+#: slax-status-repair-ui.h:107
+msgid "A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed."
+msgstr "Rīka vai ievades/izvades kļūme ne vienmēr nozīmē failu sistēmas bojājumu. Btrfs labošana var radīt papildu bojājumus un neatgriezenisku datu zudumu. Pirms turpināt, dublējiet svarīgos datus. Ieteicama speciālista palīdzība. Failu sistēma paliek bloķēta, ja labošanas un noslēdzošās tikai lasīšanas pārbaudes rezultāti nav sekmīgi."
+
+#: slax-status-repair-ui.h:108
+msgid "Attempt repair"
+msgstr "Mēģināt labot"
+
+#: slax-status-repair-ui.h:113
+msgid "Restarting Slax…"
+msgstr "Notiek Slax pārstartēšana…"
+
+#: slax-status-repair-ui.h:129
+msgid "Hide details"
+msgstr "Paslēpt informāciju"
+
+#: slax-status-repair-ui.h:129 slax-status-repair-ui.h:148
+msgid "Show details"
+msgstr "Rādīt informāciju"
+
+#: slax-status-repair-ui.h:137
+msgid "Filesystem check and repair"
+msgstr "Failu sistēmas pārbaude un labošana"
+
+#: slax-status-repair-ui.h:159
+msgid "Full report: /run/slax-status/fsck.log"
+msgstr "Pilns ziņojums: /run/slax-status/fsck.log"
+
+#: slax-status-repair-ui.h:171
+msgid "Repairing"
+msgstr "Notiek labošana"
+
+#: slax-status-repair-ui.h:171
+msgid "Checking"
+msgstr "Notiek pārbaude"
+
+#: slax-status-repair-ui.h:173
+msgid "Keep the drive connected until the check finishes."
+msgstr "Neatvienojiet disku, līdz pārbaude ir pabeigta."
+
+#: slax-status-repair-ui.h:201
+msgid "Filesystem check"
+msgstr "Failu sistēmas pārbaude"
+
+#: slax-status-repair-ui.h:206
+#, c-format
+msgid "Check and repair %s?"
+msgstr "Pārbaudīt un labot %s?"
+
+#: slax-status-repair-ui.h:210
+msgid "Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair."
+msgstr "Slax palaidīs Btrfs pārbaudi tikai lasīšanas režīmā. Ja tā ziņo par kļūdām, pirms labošanas mēģinājuma izskatiet žurnālu."
+
+#: slax-status-repair-ui.h:211
+msgid "Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files."
+msgstr "Slax pārbaudīs failu sistēmu un izlabos kļūdas, ko var droši labot. Labošanas laikā bojātie faili var tikt atgūti vai saīsināti."
+
+#: slax-status-repair-ui.h:213
+msgid "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
+msgstr "Aizveriet failus un termināļus, kuri izmanto šo disku, lai Slax varētu to atmontēt. Pašreizējā sesija paliks RAM."
+
+#: slax-status-repair-ui.h:214
+msgid "The drive must remain unmounted during the check."
+msgstr "Pārbaudes laikā diskam jāpaliek atmontētam."
+
+#: slax-status-repair-ui.h:249
+msgid "Filesystem check failed"
+msgstr "Failu sistēmas pārbaude neizdevās"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check succeeded"
+msgstr "Diska pārbaude pabeigta sekmīgi"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check and repair succeeded"
+msgstr "Diska pārbaude un labošana pabeigta sekmīgi"
+
+#: slax-status-repair-ui.h:269
+msgid "The drive is ready to use again. You can open it in File Manager."
+msgstr "Disks atkal ir gatavs lietošanai. To var atvērt failu pārvaldniekā."
+
+#: slax-status-repair.h:18
+msgid "Slax could not identify the filesystem safely. Check the drive from another system."
+msgstr "Slax nevarēja droši noteikt failu sistēmu. Pārbaudiet disku citā sistēmā."
+
+#: slax-status-repair.h:19
+msgid "Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it."
+msgstr "Pievienojiet šo disku Windows datoram un pirms piemontēšanas izmantojiet Windows diska kļūdu pārbaudi vai chkdsk."
+
+#: slax-status-repair.h:20
+msgid "Automatic repair is not available for this filesystem."
+msgstr "Šai failu sistēmai nav pieejama automātiska labošana."
+
+#: slax-status-repair.h:79
+msgid "This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again."
+msgstr "Failu sistēma ir mainījusies, ir piemontēta vai vairs nav jāpārbauda. Izvēlieties tās pašreizējo ierakstu un mēģiniet vēlreiz."
+
+#: slax-status-repair.h:97
+msgid "The filesystem checker was interrupted. The drive remains blocked."
+msgstr "Failu sistēmas pārbaude tika pārtraukta. Disks joprojām ir bloķēts."
+
+#: slax-status-repair.h:112
+msgid "The saved-changes directory is missing or linked. The drive remains blocked."
+msgstr "Saglabāto izmaiņu mapes nav vai tā ir saite. Disks joprojām ir bloķēts."
+
+#: slax-status-repair.h:122 slax-status-setup.h:12
+msgid "The selected drive changed or was disconnected."
+msgstr "Izvēlētais disks ir mainījies vai atvienots."
+
+#: slax-status-repair.h:133
+msgid "The selected filesystem was replaced or cannot be identified."
+msgstr "Izvēlētā failu sistēma ir nomainīta vai nav identificējama."
+
+#: slax-status-repair.h:151
+msgid "Another disk operation is using this drive. Try again after it finishes."
+msgstr "Šo disku izmanto cita diska darbība. Mēģiniet vēlreiz pēc tās pabeigšanas."
+
+#: slax-status-repair.h:201
+msgid "The filesystem reported a writeback error. The drive remains blocked."
+msgstr "Failu sistēma ziņoja par atliktās rakstīšanas kļūdu. Disks joprojām ir bloķēts."
+
+#: slax-status-repair.h:215
+msgid "There is no recorded drive to check."
+msgstr "Nav reģistrēta diska, ko pārbaudīt."
+
+#: slax-status-repair.h:233
+msgid "Filesystem repair is available only while changes are in RAM."
+msgstr "Failu sistēmu var labot tikai tad, ja izmaiņas tiek glabātas RAM."
+
+#: slax-status-repair.h:246
+msgid "A filesystem device is unavailable."
+msgstr "Failu sistēmas ierīce nav pieejama."
+
+#: slax-status-repair.h:252
+msgid "The selected drive is missing from its filesystem."
+msgstr "Izvēlētais disks neatrodas savā failu sistēmā."
+
+#: slax-status-repair.h:268
+msgid "Btrfs members are missing or ambiguous. Connect every member before checking this filesystem."
+msgstr "Btrfs dalībierīču trūkst vai tās nevar viennozīmīgi noteikt. Pirms failu sistēmas pārbaudes pievienojiet visas dalībierīces."
+
+#: slax-status-repair.h:274
+msgid "The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."
+msgstr "Failu sistēma ir piemontēta vai tiek izmantota. Pirms pārbaudes to atmontējiet. Ja Slax izmanto šo disku sistēmai vai izmaiņu glabāšanai, palaidiet Slax no cita diska."
+
+#: slax-status-repair.h:275
+msgid "The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."
+msgstr "Disks vēl tiek izmantots. Aizveriet failus un termināļus, kas to izmanto, un mēģiniet vēlreiz. Ja Slax darbojas no šī diska, vispirms palaidiet Slax no RAM vai cita datu nesēja."
+
+#: slax-status-repair.h:318
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report."
+msgstr "Failu sistēmas pārbaude nebeidzās sekmīgi. Failu sistēma joprojām ir bloķēta. Pārbaudes ziņojums ir /run/slax-status/fsck.log."
+
+#: slax-status-repair.h:320
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report."
+msgstr "Failu sistēmas pārbaude nebeidzās sekmīgi. Failu sistēma joprojām ir bloķēta. Atveriet detalizēto skatu, lai pārskatītu ziņojumu."
+
+#: slax-status-repair.h:328
+msgid "The checked filesystem could not be mounted. The drive remains blocked."
+msgstr "Pārbaudīto failu sistēmu neizdevās piemontēt. Disks joprojām ir bloķēts."
+
+#: slax-status-repair.h:350
+msgid "The repaired filesystem could not be closed. Restart only after resolving the storage error."
+msgstr "Salaboto failu sistēmu neizdevās aizvērt. Pārstartējiet tikai pēc krātuves kļūdas novēršanas."
+
+#: slax-status-repair.h:370
+msgid "Final check passed. You can mount the drive in File Manager."
+msgstr "Noslēdzošā pārbaude ir sekmīga. Disku var piemontēt failu pārvaldniekā."
+
+#: slax-status-repair.h:372
+msgid "The check failed. The filesystem remains blocked."
+msgstr "Pārbaude neizdevās. Failu sistēma joprojām ir bloķēta."
+
+#: slax-status-setup.h:6
+msgid "The selected drive is no longer available. Refresh the drive list."
+msgstr "Izvēlētais disks vairs nav pieejams. Atsvaidziniet disku sarakstu."
+
+#: slax-status-setup.h:19
+msgid "The selected filesystem was replaced."
+msgstr "Izvēlētā failu sistēma tika nomainīta."
+
+#: slax-status-setup.h:35
+msgid "The slax/changes path is unavailable, linked or on another filesystem."
+msgstr "Ceļš slax/changes nav pieejams, ir saite vai atrodas citā failu sistēmā."
+
+#: slax-status-setup.h:54
+msgid "A saved-changes selection has an invalid timestamp."
+msgstr "Izvēlēto saglabāto izmaiņu laikspiedols nav derīgs."
+
+#: slax-status-setup.h:89
+msgid "Drive setup is available only while changes are in RAM."
+msgstr "Disku var konfigurēt tikai tad, ja izmaiņas tiek glabātas RAM."

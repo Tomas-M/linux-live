@@ -1,0 +1,163 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Bulgarian\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Използва се от Slax и не може да се демонтира"
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Файловата система се нуждае от проверка"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Операцията с файловата система е неуспешна."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Настроената точка на монтиране съдържа невалиден път."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Точката на монтиране трябва да е системна директория без символни връзки."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Тази файлова система вече не е налична."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Файловата система е променена или разкачена. Опитайте отново."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Тази файлова система не може да се променя тук."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Файловата система е променена. Изчакайте текущия запис и опитайте отново."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Ръчното демонтиране не може да се запомни: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Файловата система не може да се заключи: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Споделената папка не може да се монтира: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Невалидна заявка към файловата система.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Файлова система (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Нужна е проверка"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Монтирана"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Не е монтирана"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Проверява се…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Монтира се…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Демонтира се…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Места"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Устройства"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Облачно хранилище"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Отметки"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Други местоположения"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Споделени папки"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Дискови образи"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Файловата система не може да се демонтира"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Файловата система не може да се монтира"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Неуспешен достъп до файловата система"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Демонтиране"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Монтиране"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Назад"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Напред"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "История"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Към родителската папка"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Към това местоположение"

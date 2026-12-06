@@ -1,0 +1,578 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Latvian\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+
+msgid "Network Settings"
+msgstr "Tīkla iestatījumi"
+
+msgid "Settings"
+msgstr "Iestatījumi"
+
+msgid "Wired"
+msgstr "Vadu tīkls"
+
+msgid "Wireless"
+msgstr "Bezvadu tīkls"
+
+msgid "Cellular"
+msgstr "Mobilais tīkls"
+
+msgid "Connected"
+msgstr "Savienots"
+
+msgid "Not connected"
+msgstr "Nav savienots"
+
+msgid "Online"
+msgstr "Tiešsaistē"
+
+msgid "Disconnected"
+msgstr "Atvienots"
+
+msgid "Connecting"
+msgstr "Notiek savienošanās"
+
+msgid "Unknown"
+msgstr "Nezināms"
+
+msgid "Network"
+msgstr "Tīkls"
+
+msgid "Tethering"
+msgstr "Savienojuma kopīgošana"
+
+msgid "Security"
+msgstr "Drošība"
+
+msgid "_Settings"
+msgstr "_Iestatījumi"
+
+msgid "_Connect"
+msgstr "_Savienot"
+
+msgid "Re_connect"
+msgstr "Sa_vienot vēlreiz"
+
+msgid "Dis_connect"
+msgstr "_Atvienot"
+
+msgid "Enable _tethering"
+msgstr "Ieslēgt _kopīgošanu"
+
+msgid "Disable _tethering"
+msgstr "Izslēgt _kopīgošanu"
+
+msgid "_Apply"
+msgstr "_Lietot"
+
+msgid "_Cancel"
+msgstr "_Atcelt"
+
+msgid "_OK"
+msgstr "_Labi"
+
+msgid "_Forget"
+msgstr "_Aizmirst"
+
+msgid "_Reset"
+msgstr "_Atiestatīt"
+
+msgid "IPv4 address"
+msgstr "IPv4 adrese"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 vārteja"
+
+msgid "IPv6 address"
+msgstr "IPv6 adrese"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 vārteja"
+
+msgid "MAC address"
+msgstr "MAC adrese"
+
+msgid "Address"
+msgstr "Adrese"
+
+msgid "Gateway"
+msgstr "Vārteja"
+
+msgid "Netmask"
+msgstr "Tīkla maska"
+
+msgid "Prefix length"
+msgstr "Prefiksa garums"
+
+msgid "Nameservers"
+msgstr "DNS serveri"
+
+msgid "Proxy method"
+msgstr "Starpniekservera metode"
+
+msgid "Authentication required"
+msgstr "Nepieciešama autentifikācija"
+
+msgid "Passphrase"
+msgstr "Ieejas frāze"
+
+msgid "_Show passphrase"
+msgstr "_Rādīt ieejas frāzi"
+
+msgid "Automatic"
+msgstr "Automātiski"
+
+msgid "Manual"
+msgstr "Manuāli"
+
+msgid "None"
+msgstr "Nav"
+
+msgid "Open app"
+msgstr "Atvērt lietotni"
+
+msgid "Exit"
+msgstr "Iziet"
+
+msgid "Autoconnect"
+msgstr "Savienoties automātiski"
+
+msgid "Error"
+msgstr "Kļūda"
+
+msgid "Operation failed"
+msgstr "Darbība neizdevās"
+
+msgid "Name"
+msgstr "Nosaukums"
+
+msgid "State"
+msgstr "Stāvoklis"
+
+msgid "Interface"
+msgstr "Saskarne"
+
+msgid "IP _details"
+msgstr "IP _informācija"
+
+msgid "_Nameservers"
+msgstr "D_NS serveri"
+
+msgid "_Proxy"
+msgstr "_Starpniekserveris"
+
+msgid "Method"
+msgstr "Metode"
+
+msgid "Enabled"
+msgstr "Ieslēgts"
+
+msgid "Disabled"
+msgstr "Izslēgts"
+
+msgid "Out of range"
+msgstr "Ārpus uztveršanas zonas"
+
+msgid "Connman Settings"
+msgstr "ConnMan iestatījumi"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;tīkls;iestatījumi;vadu;wifi;wi-fi;bluetooth;vpn;kopīgošana"
+
+msgid "Use fsid with openconnect"
+msgstr "Izmantot fsid ar OpenConnect"
+
+msgid "Use status icon"
+msgstr "Rādīt statusa ikonu"
+
+msgid "Launch to tray by default"
+msgstr "Pēc noklusējuma palaist sistēmas teknē"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "_Vadu tīkls"
+
+msgid "_Wireless"
+msgstr "_Bezvadu tīkls"
+
+msgid "_Bluetooth"
+msgstr "B_luetooth"
+
+msgid "_Cellular"
+msgstr "_Mobilais tīkls"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "_Nezināms"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Neizdevās izveidot savienojumu ar ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Neizdevās izveidot savienojumu ar sistēmas D-Bus."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "VPN servera sertifikātu neizdevās pārbaudīt. Iemesls:"
+
+msgid "Continue connecting?"
+msgstr "Turpināt savienošanos?"
+
+msgid "Certificate failure"
+msgstr "Sertifikāta kļūda"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Ievadiet AnyConnect pieteikšanās datus"
+
+msgid "Connecting to VPN failed."
+msgstr "Savienošanās ar VPN neizdevās."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Ar IEEE 802.1X aizsargātie pakalpojumi jākonfigurē manuāli."
+
+msgid "Failed to toggle connection state."
+msgstr "Neizdevās pārslēgt savienojuma stāvokli."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Slēpts tīkls ar IEEE 802.1X aizsardzību"
+
+msgid "Hidden WPA secured network"
+msgstr "Slēpts tīkls ar WPA aizsardzību"
+
+msgid "Hidden WPS secured network"
+msgstr "Slēpts tīkls ar WPS aizsardzību"
+
+msgid "Hidden unsecured network"
+msgstr "Slēpts neaizsargāts tīkls"
+
+msgid "Direct"
+msgstr "Tiešs"
+
+msgid "On"
+msgstr "Ieslēgts"
+
+msgid "Off"
+msgstr "Izslēgts"
+
+msgid "_Info"
+msgstr "_Informācija"
+
+msgid "IPv4 method"
+msgstr "IPv4 metode"
+
+msgid "IPv6 method"
+msgstr "IPv6 metode"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Privātums"
+
+msgid "Preferred"
+msgstr "Vēlamais"
+
+msgid "_Servers"
+msgstr "_Serveri"
+
+msgid "Timeservers"
+msgstr "Laika serveri"
+
+msgid "Domains"
+msgstr "Domēni"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Serveri"
+
+msgid "Excludes"
+msgstr "Izņēmumi"
+
+msgid "_Timeservers"
+msgstr "_Laika serveri"
+
+msgid "Custom Timeservers"
+msgstr "Pielāgoti laika serveri"
+
+msgid "_Domains"
+msgstr "_Domēni"
+
+msgid "Type"
+msgstr "Tips"
+
+msgid "Host"
+msgstr "Resursdators"
+
+msgid "Server fingerprint"
+msgstr "Servera ciparnospiedums"
+
+msgid "Certificate Authority file"
+msgstr "Sertifikācijas iestādes fails"
+
+msgid "Client certificate file"
+msgstr "Klienta sertifikāta fails"
+
+msgid "VPN host"
+msgstr "VPN resursdators"
+
+msgid "Client private key file"
+msgstr "Klienta privātās atslēgas fails"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Maksimālā pārraides vienība (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Partnera sertifikāta veids"
+
+msgid "Protocol"
+msgstr "Protokols"
+
+msgid "Port"
+msgstr "Ports"
+
+msgid "Authenticate using username/password"
+msgstr "Autentificēties ar lietotājvārdu un paroli"
+
+msgid "Private key password file"
+msgstr "Privātās atslēgas paroles fails"
+
+msgid "Do not cache password"
+msgstr "Nesaglabāt paroli kešatmiņā"
+
+msgid "Cipher"
+msgstr "Šifrs"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Ziņojuma jaucējalgoritms pakešu autentifikācijai"
+
+msgid "Use fast LZO compression"
+msgstr "Lietot ātro LZO saspiešanu"
+
+msgid "External configuration file"
+msgstr "Ārējais konfigurācijas fails"
+
+msgid "Group username"
+msgstr "Grupas lietotājvārds"
+
+msgid "Username"
+msgstr "Lietotājvārds"
+
+msgid "IKE Authentication mode"
+msgstr "IKE autentifikācijas režīms"
+
+msgid "Diffie-Hellman group"
+msgstr "Diffie–Hellman grupa"
+
+msgid "Domain"
+msgstr "Domēns"
+
+msgid "Vendor"
+msgstr "Piegādātājs"
+
+msgid "Local port"
+msgstr "Lokālais ports"
+
+msgid "Cisco port"
+msgstr "Cisco ports"
+
+msgid "Application version"
+msgstr "Lietotnes versija"
+
+msgid "NAT traversal method"
+msgstr "NAT šķērsošanas metode"
+
+msgid "DPD idle timeout"
+msgstr "DPD dīkstāves noildze"
+
+msgid "Single DES encryption"
+msgstr "Vienkāršā DES šifrēšana"
+
+msgid "No encryption"
+msgstr "Bez šifrēšanas"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Maksimālā joslas platība (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Maksimālā sūtīšanas josla (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Maksimālā saņemšanas josla (rx)"
+
+msgid "Use length bit"
+msgstr "Izmantot garuma bitu"
+
+msgid "Use challenge authentication"
+msgstr "Izmantot autentifikāciju ar izaicinājumu"
+
+msgid "Default route"
+msgstr "Noklusējuma maršruts"
+
+msgid "Use seq numbers"
+msgstr "Izmantot secības numurus"
+
+msgid "Window size"
+msgstr "Loga izmērs"
+
+msgid "Use only one control channel"
+msgstr "Izmantot tikai vienu vadības kanālu"
+
+msgid "Redial if disconnected"
+msgstr "Atkārtoti savienoties, ja savienojums pārtrūkst"
+
+msgid "Redial timeout"
+msgstr "Atkārtotas savienojuma izveides noildze"
+
+msgid "Maximum redial tries"
+msgstr "Maksimālais atkārtoto savienojumu mēģinājumu skaits"
+
+msgid "Require PAP"
+msgstr "Pieprasīt PAP"
+
+msgid "Require CHAP"
+msgstr "Pieprasīt CHAP"
+
+msgid "Require authentication"
+msgstr "Pieprasīt autentifikāciju"
+
+msgid "Accept only these peers"
+msgstr "Atļaut tikai šos partnerus"
+
+msgid "Authentication file location"
+msgstr "Autentifikācijas faila atrašanās vieta"
+
+msgid "Listen address"
+msgstr "Klausīšanās adrese"
+
+msgid "Use IPSec SA"
+msgstr "Izmantot IPsec SA"
+
+msgid "UDP Port"
+msgstr "UDP ports"
+
+msgid "Dead peer check count"
+msgstr "Neatbildoša partnera pārbaužu skaits"
+
+msgid "Dead peer check interval"
+msgstr "Neatbildoša partnera pārbaužu intervāls"
+
+msgid "Debug level"
+msgstr "Atkļūdošanas līmenis"
+
+msgid "Refuse EAP authentication"
+msgstr "Noraidīt EAP autentifikāciju"
+
+msgid "Refuse PAP authentication"
+msgstr "Noraidīt PAP autentifikāciju"
+
+msgid "Refuse CHAP authentication"
+msgstr "Noraidīt CHAP autentifikāciju"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Noraidīt MSCHAP autentifikāciju"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Noraidīt MSCHAPv2 autentifikāciju"
+
+msgid "Disable BSD compression"
+msgstr "Atspējot BSD saspiešanu"
+
+msgid "Disable DEFLATE compression"
+msgstr "Atspējot DEFLATE saspiešanu"
+
+msgid "Require the use of MPPE"
+msgstr "Pieprasīt MPPE izmantošanu"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Pieprasīt 40 bitu MPPE"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Pieprasīt 128 bitu MPPE"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Atļaut MPPE režīmu ar stāvokļa saglabāšanu"
+
+msgid "No Van Jacobson compression"
+msgstr "Bez Van Jacobson saspiešanas"
+
+msgid "_Clear settings"
+msgstr "_Notīrīt iestatījumus"
+
+msgid "Set all properties to defaults."
+msgstr "Atiestatīt visas īpašības uz noklusējuma vērtībām."
+
+msgid "Remove this service."
+msgstr "Noņemt šo pakalpojumu."
+
+msgid "IP version"
+msgstr "IP versija"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Neizdevās ieslēgt savienojuma kopīgošanu ar Ethernet."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Savienojuma kopīgošana ar Ethernet manuāli jāatļauj failā /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Dīkstāvē"
+
+msgid "Failure"
+msgstr "Kļūme"
+
+msgid "Association"
+msgstr "Asociācija"
+
+msgid "Configuration"
+msgstr "Konfigurēšana"
+
+msgid "Ready"
+msgstr "Gatavs"
+
+msgid "PIN missing"
+msgstr "Nav PIN koda"
+
+msgid "DHCP failed"
+msgstr "DHCP neizdevās"
+
+msgid "Connecting failed"
+msgstr "Neizdevās savienoties"
+
+msgid "Login failed"
+msgstr "Neizdevās pierakstīties"
+
+msgid "Authentication failed"
+msgstr "Autentifikācija neizdevās"
+
+msgid "Invalid key"
+msgstr "Nederīga atslēga"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Iestatīt piekļuves punkta SSID un ieejas frāzi"
+
+msgid "SSID"
+msgstr "SSID"

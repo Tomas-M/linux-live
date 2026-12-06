@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-games\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Latvian\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+
+#: games/arcade.c:6
+msgid "Games"
+msgstr "Spēles"
+
+#: games/arcade.c:177
+msgid "Paused"
+msgstr "Pauze"
+
+#: games/arcade.c:177
+msgid "Resume with Space or Esc."
+msgstr "Lai turpinātu, nospiediet atstarpes taustiņu vai Esc."
+
+#: games/arcade.c:177 games/arcade.c:254
+msgid "Resume"
+msgstr "Turpināt"
+
+#: games/arcade.c:180
+msgid "Stage cleared"
+msgstr "Posms pabeigts"
+
+#: games/arcade.c:181
+msgid "Your score carries forward to the next stage."
+msgstr "Punkti tiek pārnesti uz nākamo posmu."
+
+#: games/arcade.c:182
+msgid "Continue"
+msgstr "Turpināt"
+
+#: games/arcade.c:186
+msgid "Game over"
+msgstr "Spēle beigusies"
+
+#: games/arcade.c:187
+msgid "Start a new run to beat your best score."
+msgstr "Sāciet jaunu spēli, lai pārspētu savu rekordu."
+
+#: games/arcade.c:188
+msgid "Play again"
+msgstr "Spēlēt vēlreiz"
+
+#: games/arcade.c:225
+msgid "Unmute (M)"
+msgstr "Ieslēgt skaņu (M)"
+
+#: games/arcade.c:225
+msgid "Mute (M)"
+msgstr "Izslēgt skaņu (M)"
+
+#: games/arcade.c:226
+msgid "Games (G)"
+msgstr "Spēles (G)"
+
+#: games/arcade.c:239
+msgid "Score"
+msgstr "Punkti"
+
+#: games/arcade.c:241
+msgid "Best"
+msgstr "Rekords"
+
+#: games/arcade.c:251
+msgid "Controls"
+msgstr "Vadība"
+
+#: games/arcade.c:253
+msgid "Esc: pause  ·  R: new game"
+msgstr "Esc: pauze  ·  R: jauna spēle"
+
+#: games/arcade.c:254
+msgid "Pause"
+msgstr "Apturēt"
+
+#: games/arcade.c:256
+msgid "New game"
+msgstr "Jauna spēle"
+
+#: games/arcade.c:603
+msgid "Choose a game"
+msgstr "Izvēlieties spēli"
+
+#: games/arcade.c:712
+msgid "Usage: slax-games [GAME]\n"
+msgstr "Lietošana: slax-games [GAME]\n"
+
+#: games/breaker.c:340 games/relay.c:521
+msgid "Lives"
+msgstr "Dzīvības"
+
+#: games/breaker.c:342
+msgid "Column pulse"
+msgstr "Kolonnas impulss"
+
+#: games/breaker.c:343
+msgid "Ready"
+msgstr "Gatavs"
+
+#: games/breaker.c:345
+msgid "Floor shield active"
+msgstr "Apakšējais vairogs aktīvs"
+
+#: games/breaker.c:345
+msgid "Wide paddle active"
+msgstr "Platā lāpstiņa aktīva"
+
+#: games/breaker.c:345
+msgid "Chain"
+msgstr "Virkne"
+
+#: games/breaker.c:368
+msgid "Pulse Breaker"
+msgstr "Impulsu drupinātājs"
+
+#: games/breaker.c:368
+msgid "Wave"
+msgstr "Vilnis"
+
+#: games/breaker.c:369
+msgid "Break blocks, catch boosts and fire a charged pulse."
+msgstr "Sasitiet blokus, ķeriet papildspējas un raidiet uzlādētu impulsu."
+
+#: games/breaker.c:370
+msgid "Mouse / ← →   Move paddle\nSpace / click   Serve\nX   Fire charged pulse\n+  Wide    2  Split    S  Shield"
+msgstr "Pele / ← →   Kustināt lāpstiņu\nAtstarpe / klikšķis   Palaist bumbiņu\nX   Raidīt uzlādētu impulsu\n+  Platums    2  Dalīšana    S  Vairogs"
+
+#: games/circuit.c:367
+msgid "Held piece"
+msgstr "Paturētā figūra"
+
+#: games/circuit.c:370
+msgid "Used this turn"
+msgstr "Izmantota šajā gājienā"
+
+#: games/circuit.c:370
+msgid "Click or press C"
+msgstr "Noklikšķiniet vai spiediet C"
+
+#: games/circuit.c:373
+msgid "Next pieces"
+msgstr "Nākamās figūras"
+
+#: games/circuit.c:386
+msgid "Rows cleared"
+msgstr "Notīrītās rindas"
+
+#: games/circuit.c:391
+msgid "Overload"
+msgstr "Pārslodze"
+
+#: games/circuit.c:392
+msgid "Click / X"
+msgstr "Klikšķis / X"
+
+#: games/circuit.c:394
+msgid "Clear streak"
+msgstr "Notīrīšanas virkne"
+
+#: games/circuit.c:443
+msgid "Stack Circuit"
+msgstr "Figūru ķēde"
+
+#: games/circuit.c:443
+msgid "Level"
+msgstr "Līmenis"
+
+#: games/circuit.c:444
+msgid "Fit falling pieces together and overload crowded rows."
+msgstr "Salieciet krītošās figūras kopā un pārslogojiet piepildītās rindas."
+
+#: games/circuit.c:445
+msgid "Mouse / ← →   Move\nRight click / ↑ / Z   Rotate\nLeft click / Space   Drop\nWheel down / ↓   Lower\nHeld piece / C   Hold\nOverload / X   Clear row"
+msgstr "Pele / ← →   Pārvietot\nLabais klikšķis / ↑ / Z   Pagriezt\nKreisais klikšķis / atstarpe   Nomest\nRitenītis lejup / ↓   Nolaist\nPaturētā figūra / C   Paturēt\nPārslodze / X   Notīrīt rindu"
+
+#: games/prism.c:391
+msgid "Moves left"
+msgstr "Atlikušie gājieni"
+
+#: games/prism.c:393
+msgid "Targets"
+msgstr "Mērķi"
+
+#: games/prism.c:400
+#, c-format
+msgid "Cascade ×%u"
+msgstr "Kaskāde ×%u"
+
+#: games/prism.c:401
+msgid "Board reshuffled"
+msgstr "Laukums pārjaukts"
+
+#: games/prism.c:401
+msgid "H to show a hint"
+msgstr "H — parādīt padomu"
+
+#: games/prism.c:474
+msgid "Prism Shift"
+msgstr "Prizmu maiņa"
+
+#: games/prism.c:474
+msgid "Stage"
+msgstr "Posms"
+
+#: games/prism.c:475
+msgid "Swap colorful prisms, build cascades and meet both targets."
+msgstr "Mainiet vietām krāsainās prizmas, veidojiet kaskādes un sasniedziet abus mērķus."
+
+#: games/prism.c:476
+msgid "Click / drag   Swap prisms\nArrows   Move selection\nEnter   Select or swap\nH   Hint\n4 in a line   Beam\n5 in a line   Burst"
+msgstr "Klikšķis / vilkšana   Mainīt prizmas\nBultas   Pārvietot atlasi\nEnter   Atlasīt vai mainīt\nH   Padoms\n4 rindā   Stars\n5 rindā   Sprādziens"
+
+#: games/relay.c:514
+msgid "Relays found"
+msgstr "Atrasti releji"
+
+#: games/relay.c:514
+msgid "Exit unlocked"
+msgstr "Izeja atslēgta"
+
+#: games/relay.c:516
+msgid "Dash charge"
+msgstr "Paātrinājuma lādiņš"
+
+#: games/relay.c:518
+#, c-format
+msgid "Surge %us"
+msgstr "Pastiprinājums %u s"
+
+#: games/relay.c:519
+msgid "Surge"
+msgstr "Pastiprinājums"
+
+#: games/relay.c:521
+msgid "Shield active"
+msgstr "Vairogs aktīvs"
+
+#: games/relay.c:593
+msgid "Maze Relay"
+msgstr "Labirinta releji"
+
+#: games/relay.c:593
+msgid "Maze"
+msgstr "Labirints"
+
+#: games/relay.c:594
+msgid "Find relays to unlock the exit. Use a surge to catch drones."
+msgstr "Atrodiet relejus, lai atslēgtu izeju. Izmantojiet pastiprinājumu, lai noķertu dronus."
+
+#: games/relay.c:595
+msgid "Click   Move to target\nArrows / WASD   Steer\nSpace / right click   Dash\nGold   Relay\nBlue   Recharge\nGreen   Shield\nViolet   Eat drones"
+msgstr "Klikšķis   Doties uz mērķi\nBultas / WASD   Vadīt\nAtstarpe / labais klikšķis   Paātrinājums\nZelts   Relejs\nZils   Uzlāde\nZaļš   Vairogs\nViolets   Apēst dronus"

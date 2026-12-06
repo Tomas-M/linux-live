@@ -15,6 +15,8 @@ remove_unused_firmware()
 }
 
 cd /usr/lib/firmware
+# The integrated WCN3990 uses the ath10k SNOC transport.
+remove_unused_firmware CONFIG_ATH10K_SNOC ath10k/WCN3990
 # These Qualcomm SoCs use ath11k's AHB driver, not its PCI transport.
 remove_unused_firmware CONFIG_ATH11K_AHB ath11k/WCN6750 ath11k/IPQ5018 ath11k/IPQ6018 ath11k/IPQ8074
 remove_unused_firmware CONFIG_VIDEO_MEDIATEK_VPU mediatek/mt8173 vpu_d.bin vpu_p.bin

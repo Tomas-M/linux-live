@@ -1,0 +1,996 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-status\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Albanian\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: slax-status.c:140
+msgid "Initial state"
+msgstr "Gjendja fillestare"
+
+#: slax-status.c:141
+msgid "Saved on restart"
+msgstr "U ruajt gjatë rinisjes"
+
+#: slax-status.c:294 slax-status.c:328
+msgid "The storage service returned an invalid reply."
+msgstr "Shërbimi i ruajtjes ktheu një përgjigje të pavlefshme."
+
+#: slax-status.c:322
+msgid "The storage service closed the connection."
+msgstr "Shërbimi i ruajtjes mbylli lidhjen."
+
+#: slax-status.c:376
+msgid "The restart request could not be cancelled. Do not restart until the storage problem is resolved."
+msgstr "Kërkesa për rinisje nuk u anulua dot. Mos e rinisni kompjuterin derisa të zgjidhet problemi i ruajtjes."
+
+#: slax-status.c:376
+msgid "Slax has not restarted. The requested restore was cancelled. Your Keep changes after restart setting is unchanged."
+msgstr "Slax nuk është rinisur. Rikthimi i kërkuar u anulua. Cilësimi «Ruaj ndryshimet pas rinisjes» nuk ka ndryshuar."
+
+#: slax-status.c:378 slax-status.c:1389
+msgid "Cannot restart Slax"
+msgstr "Slax nuk mund të riniset"
+
+#: slax-status.c:384
+msgid "Cannot check filesystem"
+msgstr "Sistemi i skedarëve nuk mund të kontrollohet"
+
+#: slax-status.c:385
+msgid "The action could not be completed"
+msgstr "Veprimi nuk përfundoi dot"
+
+#: slax-status.c:543 slax-status.c:724 slax-status.c:1259
+msgid "Loading…"
+msgstr "Po ngarkohet…"
+
+#: slax-status.c:571 slax-status.c:574
+msgid "Keep changes after restart"
+msgstr "Ruaj ndryshimet pas rinisjes"
+
+#: slax-status.c:592
+msgid "Next time Slax starts, it will pick up where you left off, with the changes made in Slax since this startup."
+msgstr "Herën tjetër Slax do të vazhdojë aty ku e latë, me ndryshimet që keni bërë që prej kësaj nisjeje."
+
+#: slax-status.c:593
+msgid "Next time Slax starts, it will return to the state it started from at the beginning of this session."
+msgstr "Herën tjetër Slax do të kthehet në gjendjen e fillimit të kësaj seance."
+
+#: slax-status.c:594
+msgid "Changes stay in RAM until shutdown."
+msgstr "Ndryshimet qëndrojnë në RAM deri në fikje."
+
+#: slax-status.c:595 slax-statusd.c:933
+msgid "This run cannot change its save setting."
+msgstr "Cilësimi i ruajtjes nuk mund të ndryshohet në këtë seancë."
+
+#: slax-status.c:688 slax-status.c:713 slax-status.c:1240 slax-status.c:1244
+#: slax-status.c:1611
+msgid "Slax Status"
+msgstr "Gjendja e Slax"
+
+#: slax-status.c:714
+msgid "Close popup"
+msgstr "Mbyll dritaren kërcyese"
+
+#: slax-status.c:716 slax-status.c:1167
+msgid "Running from"
+msgstr "Nisur nga"
+
+#: slax-status.c:717 slax-status.c:1167 slax-status.c:1242
+msgid "Changes on"
+msgstr "Ndryshimet në"
+
+#: slax-status.c:720 slax-status.c:745 slax-status.c:1254
+msgid "Check and repair…"
+msgstr "Kontrollo dhe riparo…"
+
+#. TRANSLATORS: Label before the amount of available RAM or disk space.
+#: slax-status.c:724
+msgid "available"
+msgstr "në dispozicion"
+
+#: slax-status.c:726
+msgid "Space used"
+msgstr "Hapësira e përdorur"
+
+#: slax-status.c:734 slax-status.c:1155 slax-status.c:1175
+#: slax-status-ram.h:120
+msgid "Saved states"
+msgstr "Gjendjet e ruajtura"
+
+#: slax-status.c:740 slax-status.c:1298
+msgid "Space is running low"
+msgstr "Po mbaron hapësira e ruajtjes"
+
+#: slax-status.c:740
+msgid "Dismiss notification"
+msgstr "Hiq njoftimin"
+
+#: slax-status.c:746
+msgid "Review storage"
+msgstr "Shqyrto hapësirën e ruajtjes"
+
+#: slax-status.c:747
+msgid "Remind in 15 min"
+msgstr "Kujto pas 15 min"
+
+#: slax-status.c:932 slax-status.c:1185
+msgid "Go to now ↑"
+msgstr "Te gjendja e tanishme ↑"
+
+#: slax-status.c:934
+msgid "Saved states are available when changes are saved on a drive."
+msgstr "Gjendjet e ruajtura ofrohen kur ndryshimet ruhen në një disk."
+
+#: slax-status.c:934 slax-status-ram.h:106 slax-status-ram.h:116
+msgid "Loading storage…"
+msgstr "Po ngarkohen të dhënat e ruajtjes…"
+
+#: slax-status.c:935
+msgid "Loading saved states…"
+msgstr "Po ngarkohen gjendjet e ruajtura…"
+
+#: slax-status.c:968 slax-status.c:1021
+msgid "Current session"
+msgstr "Seanca e tanishme"
+
+#: slax-status.c:969 slax-status.c:1039
+msgid "Removed"
+msgstr "E hequr"
+
+#: slax-status.c:969
+msgid "Latest saved state"
+msgstr "Gjendja e ruajtur më e fundit"
+
+#: slax-status.c:970 slax-status.c:1038
+msgid "You are here"
+msgstr "Jeni këtu"
+
+#: slax-status.c:1004
+msgid "This saved state can no longer be used to start Slax or browse saved files. It stays in the tree to show where later saved states came from."
+msgstr "Kjo gjendje nuk mund të përdoret më për të nisur Slax apo për të shfletuar skedarët e ruajtur. Ajo mbetet në pemë për të treguar prejardhjen e gjendjeve të ruajtura më vonë."
+
+#: slax-status.c:1006
+msgid "Restore"
+msgstr "Rikthe"
+
+#: slax-status.c:1007 slax-status.c:1060
+msgid "Rename"
+msgstr "Riemërto"
+
+#: slax-status.c:1008 slax-status.c:1059
+msgid "Delete"
+msgstr "Fshi"
+
+#: slax-status.c:1009
+msgid "Open files"
+msgstr "Hap skedarët"
+
+#: slax-status.c:1012
+msgid "Save a named state…"
+msgstr "Ruaj një gjendje me emër…"
+
+#: slax-status.c:1013
+msgid "Return to this state later, even after making more changes."
+msgstr "Kthehuni te kjo gjendje më vonë, edhe pasi të bëni ndryshime të tjera."
+
+#: slax-status.c:1016
+msgid "Started from a removed saved state."
+msgstr "Nisur nga një gjendje e ruajtur që është hequr."
+
+#: slax-status.c:1039
+msgid "Saved state"
+msgstr "Gjendje e ruajtur"
+
+#: slax-status.c:1042
+msgid "Current changes"
+msgstr "Ndryshimet e tanishme"
+
+#: slax-status.c:1046
+msgid "Kept until you delete it"
+msgstr "Ruhet derisa ta fshini"
+
+#: slax-status.c:1047
+msgid "Start with Slax’s original apps, settings and files. Other saved states stay available."
+msgstr "Nisni me aplikacionet, cilësimet dhe skedarët fillestarë të Slax. Gjendjet e tjera të ruajtura mbeten të disponueshme."
+
+#: slax-status.c:1048
+msgid "Saved automatically"
+msgstr "Ruajtur automatikisht"
+
+#: slax-status.c:1059
+msgid "Deleting…"
+msgstr "Po fshihet…"
+
+#: slax-status.c:1060
+msgid "Renaming…"
+msgstr "Po riemërtohet…"
+
+#: slax-status.c:1182
+msgid "Show removed states"
+msgstr "Shfaq gjendjet e hequra"
+
+#: slax-status.c:1240
+msgid "Temporary run"
+msgstr "Seancë e përkohshme"
+
+#: slax-status.c:1241
+msgid "Saving changes"
+msgstr "Po ruhen ndryshimet"
+
+#: slax-status.c:1241
+msgid "Changes will be discarded"
+msgstr "Ndryshimet do të hidhen tej"
+
+#: slax-status.c:1242
+msgid "Changes in"
+msgstr "Ndryshimet në"
+
+#: slax-status.c:1247
+msgid "The previous run ended unexpectedly"
+msgstr "Seanca e mëparshme mbaroi papritur"
+
+#: slax-status.c:1247
+msgid "Saved changes were not closed properly"
+msgstr "Ndryshimet e ruajtura nuk u mbyllën siç duhet"
+
+#: slax-status.c:1248
+msgid "A drive could not be mounted"
+msgstr "Një disk nuk u montua dot"
+
+#: slax-status.c:1248
+msgid "Slax could not mount the filesystem"
+msgstr "Slax nuk e montoi dot sistemin e skedarëve"
+
+#: slax-status.c:1249
+msgid "A filesystem needs checking"
+msgstr "Një sistem skedarësh duhet kontrolluar"
+
+#: slax-status.c:1249
+msgid "The filesystem reports pending recovery or errors"
+msgstr "Sistemi i skedarëve raporton gabime ose rikuperim pezull"
+
+#: slax-status.c:1252 slax-status-repair-ui.h:160 slax-status-repair-ui.h:218
+msgid "Check and repair"
+msgstr "Kontrollo dhe riparo"
+
+#: slax-status.c:1252
+msgid "How to check"
+msgstr "Si ta kontrolloni"
+
+#: slax-status.c:1254
+msgid "How to check…"
+msgstr "Si ta kontrolloni…"
+
+#: slax-status.c:1272
+#, c-format
+msgid "%s available"
+msgstr "Në dispozicion: %s"
+
+#: slax-status.c:1280 slax-status.c:1283
+msgid "Working…"
+msgstr "Po punohet…"
+
+#: slax-status.c:1280
+msgid "Storage service unavailable"
+msgstr "Shërbimi i ruajtjes nuk është i disponueshëm"
+
+#: slax-status.c:1280
+msgid "Storage is read-only"
+msgstr "Hapësira e ruajtjes është vetëm për lexim"
+
+#: slax-status.c:1280 slax-status.c:1309
+msgid "Storage needs attention"
+msgstr "Hapësira e ruajtjes kërkon vëmendje"
+
+#: slax-status.c:1280
+msgid "Alerts snoozed · 15 min"
+msgstr "Njoftimet u shtynë për 15 min"
+
+#: slax-status.c:1281 slax-status.c:1283
+msgid "Checking filesystem…"
+msgstr "Po kontrollohet sistemi i skedarëve…"
+
+#: slax-status.c:1284
+msgid "Preparing restart…"
+msgstr "Po përgatitet rinisja…"
+
+#: slax-status.c:1284 slax-status-ram.h:104
+msgid "Restarting…"
+msgstr "Po riniset…"
+
+#: slax-status.c:1291
+#, c-format
+msgid "Slax Status · %s · %s available"
+msgstr "Gjendja e Slax · %s · në dispozicion: %s"
+
+#: slax-status.c:1304
+#, c-format
+msgid "%s (%s%s%s). Changes are in RAM. %s"
+msgstr "%s (%s%s%s). Ndryshimet janë në RAM. %s"
+
+#: slax-status.c:1304
+msgid "Check and repair the filesystem before restarting."
+msgstr "Kontrolloni dhe riparoni sistemin e skedarëve para rinisjes."
+
+#: slax-status.c:1306
+msgid "Available memory is low"
+msgstr "Ka pak kujtesë të lirë"
+
+#: slax-status.c:1306
+#, c-format
+msgid "About %s of RAM is available. Save important files to a drive and close unused applications."
+msgstr "Ka rreth %s RAM të lirë. Ruani skedarët e rëndësishëm në një disk dhe mbyllni aplikacionet që nuk përdorni."
+
+#: slax-status.c:1307
+msgid "Changes cannot be saved"
+msgstr "Ndryshimet nuk mund të ruhen"
+
+#: slax-status.c:1307
+msgid "The changes drive became read-only. Save important files to another writable drive and check the storage device."
+msgstr "Disku i ndryshimeve u bë vetëm për lexim. Ruani skedarët e rëndësishëm në një disk tjetër ku mund të shkruani dhe kontrolloni pajisjen e ruajtjes."
+
+#: slax-status.c:1308
+msgid "Storage status is unavailable"
+msgstr "Gjendja e hapësirës së ruajtjes nuk është e disponueshme"
+
+#: slax-status.c:1308
+msgid "The storage service could not be reached. Open Slax Status to review the error."
+msgstr "Nuk u arrit lidhja me shërbimin e ruajtjes. Hapni «Gjendja e Slax» për të parë gabimin."
+
+#: slax-status.c:1310
+#, c-format
+msgid "About %s is available for changes. Free drive space or remove unneeded saved states."
+msgstr "Për ndryshimet ka rreth %s në dispozicion. Lironi hapësirë në disk ose hiqni gjendjet e ruajtura që nuk ju duhen."
+
+#: slax-status.c:1337 slax-status.c:1368 slax-status.c:1438
+#: slax-status-ram.h:157 slax-status-repair-ui.h:108
+#: slax-status-repair-ui.h:161 slax-status-repair-ui.h:218
+msgid "Cancel"
+msgstr "Anulo"
+
+#: slax-status.c:1346
+msgid "Save this run’s changes as another saved state before restarting. You can restore them later."
+msgstr "Ruajini ndryshimet e kësaj seance si një gjendje tjetër para rinisjes. Mund t'i riktheni më vonë."
+
+#: slax-status.c:1347
+msgid "Discard this run’s changes when restarting. Previously saved states will remain available."
+msgstr "Hidhini tej ndryshimet e kësaj seance gjatë rinisjes. Gjendjet e ruajtura më parë mbeten të disponueshme."
+
+#: slax-status.c:1353
+msgid "Start fresh?"
+msgstr "Të fillohet nga e para?"
+
+#: slax-status.c:1353
+#, c-format
+msgid "Restore “%s”?"
+msgstr "Të rikthehet «%s»?"
+
+#: slax-status.c:1355
+msgid "Start fresh"
+msgstr "Fillo nga e para"
+
+#: slax-status.c:1355
+msgid "Restore saved state"
+msgstr "Rikthe gjendjen e ruajtur"
+
+#: slax-status.c:1356
+msgid "Slax will restart with its original programs, settings and files. Existing saved states will stay available."
+msgstr "Slax do të riniset me programet, cilësimet dhe skedarët fillestarë. Gjendjet ekzistuese të ruajtura mbeten në dispozicion."
+
+#: slax-status.c:1357
+msgid "Slax will restart with the installed programs, settings and files from this saved state."
+msgstr "Slax do të riniset me programet e instaluara, cilësimet dhe skedarët e kësaj gjendjeje të ruajtur."
+
+#: slax-status.c:1358
+#, c-format
+msgid "%s\n\nSave your documents first. Saved states do not remember open windows or unsaved work."
+msgstr "%s\n\nRuani më parë dokumentet. Gjendjet e ruajtura nuk përfshijnë dritaret e hapura ose punën e paruajtur."
+
+#: slax-status.c:1368
+msgid "Start fresh and restart"
+msgstr "Rinis nga e para"
+
+#: slax-status.c:1368
+msgid "Restore and restart"
+msgstr "Rikthe dhe rinis"
+
+#: slax-status.c:1388
+#, c-format
+msgid "%s\n\nThis run is still in RAM and will not be transferred. Any completed drive setup will take effect at the next start."
+msgstr "%s\n\nKjo seancë është ende në RAM dhe nuk do të transferohet. Konfigurimi i përfunduar i diskut do të hyjë në fuqi në nisjen tjetër."
+
+#: slax-status.c:1401
+msgid "Save your open documents and try Restart from the desktop menu."
+msgstr "Ruani dokumentet e hapura dhe provoni «Rinis» nga menuja e tryezës."
+
+#: slax-status.c:1417
+msgid "Enter a name for this saved state."
+msgstr "Shkruani një emër për këtë gjendje të ruajtur."
+
+#: slax-status.c:1418
+msgid "Use a shorter name (at most 250 UTF-8 bytes)."
+msgstr "Përdorni emër më të shkurtër (deri në 250 bajte UTF-8)."
+
+#: slax-status.c:1419
+msgid "This prefix is reserved for Slax’s automatically saved states."
+msgstr "Kjo parashtesë është rezervuar për gjendjet që Slax ruan automatikisht."
+
+#: slax-status.c:1420
+msgid "Do not end the name with a dot or space."
+msgstr "Mos e përfundoni emrin me pikë ose hapësirë."
+
+#: slax-status.c:1424
+msgid "Do not use control characters, path separators or < > : \" | ? *."
+msgstr "Mos përdorni shenja kontrolli, ndarës shtigjesh apo < > : \" | ? *."
+
+#: slax-status.c:1427
+msgid "A saved state with this name already exists."
+msgstr "Ka tashmë një gjendje të ruajtur me këtë emër."
+
+#: slax-status.c:1436
+msgid "Rename saved state"
+msgstr "Riemërto gjendjen e ruajtur"
+
+#: slax-status.c:1436
+msgid "Save a named state"
+msgstr "Ruaj një gjendje me emër"
+
+#: slax-status.c:1441
+msgid "Save your installed programs, settings and saved files so you can restore them later. Open windows and unsaved work are not included."
+msgstr "Ruani programet e instaluara, cilësimet dhe skedarët e ruajtur që t'i riktheni më vonë. Dritaret e hapura dhe puna e paruajtur nuk përfshihen."
+
+#: slax-status.c:1442
+msgid "Save your installed programs, settings and saved files. Open windows and unsaved work are not included. This named state will be kept even though Keep changes after restart is off."
+msgstr "Ruani programet e instaluara, cilësimet dhe skedarët e ruajtur. Dritaret e hapura dhe puna e paruajtur nuk përfshihen. Kjo gjendje me emër do të mbahet edhe kur «Ruaj ndryshimet pas rinisjes» është çaktivizuar."
+
+#: slax-status.c:1443
+msgid "Give this saved state a name you will recognize."
+msgstr "Jepini kësaj gjendjeje një emër që do ta njihni më vonë."
+
+#: slax-status.c:1444
+msgid "Give this automatically saved state a name to keep it until you choose to delete it."
+msgstr "Jepini emër kësaj gjendjeje të ruajtur automatikisht për ta mbajtur derisa të zgjidhni ta fshini."
+
+#: slax-status.c:1445
+msgid "Name"
+msgstr "Emri"
+
+#: slax-status.c:1446
+msgid "e.g. Before upgrade"
+msgstr "p.sh. Para përditësimit"
+
+#: slax-status.c:1490
+#, c-format
+msgid "Cannot start the file manager: %s\n"
+msgstr "Nuk u nis dot menaxheri i skedarëve: %s\n"
+
+#: slax-status.c:1501
+msgid "The file manager stopped unexpectedly."
+msgstr "Menaxheri i skedarëve u ndal papritur."
+
+#: slax-status.c:1503 slax-status.c:1570
+msgid "Cannot open saved state files"
+msgstr "Skedarët e gjendjes së ruajtur nuk hapen dot"
+
+#: slax-status.c:1554
+#, c-format
+msgid "Delete “%s”?"
+msgstr "Të fshihet «%s»?"
+
+#: slax-status.c:1555
+msgid "You will no longer be able to start Slax from this saved state or open files saved in this saved state. Your installed programs, settings, saved files and all other saved states will be kept."
+msgstr "Nuk do të mund ta nisni më Slax nga kjo gjendje ose të hapni skedarët e ruajtur në të. Programet e instaluara, cilësimet, skedarët e ruajtur dhe të gjitha gjendjet e tjera do të mbahen."
+
+#: slax-status.c:1556
+msgid "Delete saved state"
+msgstr "Fshi gjendjen e ruajtur"
+
+#: slax-status.c:1698
+msgid "Usage: slax-status [--manage | --check PLACE_ID]\n"
+msgstr "Përdorimi: slax-status [--manage | --check PLACE_ID]\n"
+
+#: slax-statusd.c:67 slax-statusd.c:1165
+msgid "The storage operation failed."
+msgstr "Veprimi i ruajtjes dështoi."
+
+#: slax-statusd.c:88
+msgid "Expected a JSON object."
+msgstr "Pritej një objekt JSON."
+
+#: slax-statusd.c:90
+msgid "The storage report is too large."
+msgstr "Raporti i ruajtjes është shumë i madh."
+
+#: slax-statusd.c:121
+msgid "Invalid storage metadata."
+msgstr "Metatëdhëna të pavlefshme të ruajtjes."
+
+#: slax-statusd.c:131
+msgid "Could not read storage metadata."
+msgstr "Metatëdhënat e ruajtjes nuk u lexuan dot."
+
+#: slax-statusd.c:196
+msgid "Use a name of at most 250 UTF-8 bytes."
+msgstr "Përdorni emër me jo më shumë se 250 bajte UTF-8."
+
+#: slax-statusd.c:198
+msgid "Names cannot contain control characters."
+msgstr "Emrat nuk mund të përmbajnë shenja kontrolli."
+
+#: slax-statusd.c:201
+msgid "Choose a saved state name without reserved prefixes, path punctuation or a final dot or space."
+msgstr "Zgjidhni një emër pa parashtesa të rezervuara ose shenja të shtigjeve, që nuk mbaron me pikë ose hapësirë."
+
+#: slax-statusd.c:304
+msgid "The running changes storage is unavailable."
+msgstr "Hapësira e ruajtjes për ndryshimet e kësaj seance nuk gjendet."
+
+#: slax-statusd.c:310
+msgid "The store drive changed or was disconnected."
+msgstr "Disku i ruajtjes ndryshoi ose u shkëput."
+
+#: slax-statusd.c:317
+msgid "The store drive was replaced."
+msgstr "Disku i ruajtjes është zëvendësuar."
+
+#: slax-statusd.c:320
+msgid "The store drive is read-only."
+msgstr "Disku i ruajtjes është vetëm për lexim."
+
+#: slax-statusd.c:474
+msgid "The storage metadata is not a regular file."
+msgstr "Metatëdhënat e ruajtjes nuk janë një skedar i zakonshëm."
+
+#: slax-statusd.c:524
+msgid "The running changes filesystem is no longer mounted."
+msgstr "Sistemi i skedarëve për ndryshimet e kësaj seance nuk është më i montuar."
+
+#: slax-statusd.c:583
+msgid "Live system"
+msgstr "Sistemi aktiv"
+
+#: slax-statusd.c:615
+msgid "Check this filesystem before enabling saved changes"
+msgstr "Kontrollojeni këtë sistem skedarësh para se të aktivizoni ruajtjen e ndryshimeve"
+
+#: slax-statusd.c:617
+msgid "This filesystem has no stable UUID"
+msgstr "Ky sistem skedarësh nuk ka UUID të qëndrueshëm"
+
+#: slax-statusd.c:621
+msgid "This filesystem is not supported for saved changes"
+msgstr "Ky sistem skedarësh nuk mbështetet për ruajtjen e ndryshimeve"
+
+#: slax-statusd.c:622
+msgid "No space available"
+msgstr "Nuk ka hapësirë të lirë"
+
+#: slax-statusd.c:640
+msgid "Mount the filesystem root to use this drive"
+msgstr "Montoni rrënjën e sistemit të skedarëve për të përdorur këtë disk"
+
+#: slax-statusd.c:685 slax-statusd.c:954 slax-statusd.c:1018
+msgid "The current run save policy could not be read."
+msgstr "Cilësimi i ruajtjes për këtë seancë nuk u lexua dot."
+
+#: slax-statusd.c:697
+msgid "The changes storage cannot control automatically saved states."
+msgstr "Hapësira e ndryshimeve nuk mund të menaxhojë gjendjet e ruajtura automatikisht."
+
+#: slax-statusd.c:787
+msgid "The Slax system modules for this saved-state view are unavailable."
+msgstr "Modulet e sistemit Slax për të parë këtë gjendje të ruajtur nuk gjenden."
+
+#: slax-statusd.c:806
+msgid "Invalid saved state identity."
+msgstr "Identifikues i pavlefshëm i gjendjes së ruajtur."
+
+#: slax-statusd.c:808
+msgid "The file browser is no longer running."
+msgstr "Shfletuesi i skedarëve nuk është më aktiv."
+
+#: slax-statusd.c:810 slax-statusd.c:969 slax-statusd.c:1014
+msgid "The saved state is no longer available."
+msgstr "Gjendja e ruajtur nuk gjendet më."
+
+#: slax-statusd.c:811
+msgid "Files from this saved state are already open."
+msgstr "Skedarët nga kjo gjendje e ruajtur janë tashmë të hapur."
+
+#: slax-statusd.c:880
+msgid "Close applications using saved-state files and try again. Slax has not restarted."
+msgstr "Mbyllni aplikacionet që përdorin skedarë nga gjendja e ruajtur dhe provoni përsëri. Slax nuk është rinisur."
+
+#: slax-statusd.c:985 slax-statusd.c:1030
+msgid "The restore request could not be cancelled."
+msgstr "Kërkesa për rikthim nuk u anulua dot."
+
+#: slax-statusd.c:1009 slax-statusd.c:1061
+msgid "Invalid restore request."
+msgstr "Kërkesë e pavlefshme për rikthim."
+
+#: slax-statusd.c:1010
+msgid "Choose whether to save this run."
+msgstr "Zgjidhni nëse doni ta ruani këtë seancë."
+
+#: slax-statusd.c:1037
+msgid "The previous save setting could not be restored."
+msgstr "Cilësimi i mëparshëm i ruajtjes nuk u rikthye dot."
+
+#: slax-statusd.c:1049
+msgid "Missing operation."
+msgstr "Mungon veprimi."
+
+#: slax-statusd.c:1052
+msgid "Invalid filesystem identity."
+msgstr "Identifikues i pavlefshëm i sistemit të skedarëve."
+
+#: slax-statusd.c:1065
+msgid "Slax is preparing to restart."
+msgstr "Slax po përgatitet të riniset."
+
+#: slax-statusd.c:1077
+msgid "Missing save setting."
+msgstr "Mungon cilësimi i ruajtjes."
+
+#: slax-statusd.c:1090
+msgid "This saved state cannot be renamed."
+msgstr "Kjo gjendje e ruajtur nuk mund të riemërtohet."
+
+#: slax-statusd.c:1107
+msgid "This saved state is unavailable, protected or still in use."
+msgstr "Kjo gjendje e ruajtur është e padisponueshme, e mbrojtur ose ende në përdorim."
+
+#: slax-statusd.c:1121
+msgid "Unknown operation."
+msgstr "Veprim i panjohur."
+
+#: slax-statusd.c:1149
+msgid "The request is too large."
+msgstr "Kërkesa është shumë e madhe."
+
+#: slax-status-check.h:31
+msgid "Slax Status is not running.\n"
+msgstr "«Gjendja e Slax» nuk është aktive.\n"
+
+#: slax-status-check.h:46
+msgid "Slax Status closed before the filesystem check completed.\n"
+msgstr "«Gjendja e Slax» u mbyll para se të përfundonte kontrolli i sistemit të skedarëve.\n"
+
+#: slax-status-check.h:50
+#, c-format
+msgid "Cannot mount the checked filesystem: %s\n"
+msgstr "Sistemi i kontrolluar i skedarëve nuk montohet: %s\n"
+
+#: slax-status-history.h:85
+msgid "The saved-state history is incomplete or inconsistent."
+msgstr "Historiku i gjendjeve të ruajtura është i paplotë ose jo i njëtrajtshëm."
+
+#: slax-status-ram.h:92
+#, c-format
+msgid "%s · %s · %s free"
+msgstr "%s · %s · të lira: %s"
+
+#: slax-status-ram.h:99 slax-status-ram.h:146
+msgid "Loading mounted drives…"
+msgstr "Po ngarkohen disqet e montuara…"
+
+#: slax-status-ram.h:99
+msgid "No mounted drives found. Mount a writable drive, then click Refresh."
+msgstr "Nuk u gjet asnjë disk i montuar. Montoni një disk ku mund të shkruani, pastaj klikoni «Rifresko»."
+
+#: slax-status-ram.h:103 slax-status-ram.h:148
+msgid "Enable and restart…"
+msgstr "Aktivizo dhe rinis…"
+
+#: slax-status-ram.h:104
+msgid "Preparing…"
+msgstr "Po përgatitet…"
+
+#: slax-status-ram.h:106
+msgid "This run keeps changes in RAM"
+msgstr "Kjo seancë i mban ndryshimet në RAM"
+
+#: slax-status-ram.h:120
+msgid "Saving starts with your next run"
+msgstr "Ruajtja fillon në seancën tjetër"
+
+#: slax-status-ram.h:120
+msgid "Enable saving on a drive, then restart Slax. Your next run can keep apps, settings and files between restarts."
+msgstr "Aktivizoni ruajtjen në një disk, pastaj rinisni Slax. Në seancën tjetër mund të mbani aplikacionet, cilësimet dhe skedarët mes rinisjeve."
+
+#: slax-status-ram.h:120
+msgid "In those future runs, you can also save a working state and return to it later."
+msgstr "Në seancat e ardhshme mund të ruani edhe një gjendje pune dhe t'i ktheheni më vonë."
+
+#: slax-status-ram.h:120
+msgid "Open windows and unsaved work are not included."
+msgstr "Dritaret e hapura dhe puna e paruajtur nuk përfshihen."
+
+#: slax-status-ram.h:132
+msgid "This RAM run cannot be saved."
+msgstr "Kjo seancë në RAM nuk mund të ruhet."
+
+#: slax-status-ram.h:133
+msgid "Its changes will not be transferred to the selected drive. Copy important files to a drive before restarting."
+msgstr "Ndryshimet nuk do të kalojnë në diskun e zgjedhur. Kopjoni skedarët e rëndësishëm në një disk para rinisjes."
+
+#: slax-status-ram.h:138
+msgid "Choose a drive"
+msgstr "Zgjidhni një disk"
+
+#: slax-status-ram.h:139
+msgid "The selected drive will store changes from future Slax runs."
+msgstr "Disku i zgjedhur do të ruajë ndryshimet nga seancat e ardhshme të Slax."
+
+#: slax-status-ram.h:140
+msgid "Mounted drives"
+msgstr "Disqet e montuara"
+
+#: slax-status-ram.h:141
+msgid "Refresh"
+msgstr "Rifresko"
+
+#: slax-status-ram.h:157
+msgid "Enable saving"
+msgstr "Aktivizo ruajtjen"
+
+#: slax-status-ram.h:157
+msgid "Enable and restart"
+msgstr "Aktivizo dhe rinis"
+
+#: slax-status-ram.h:161
+msgid "Enable saving for future runs?"
+msgstr "Të aktivizohet ruajtja për seancat e ardhshme?"
+
+#: slax-status-ram.h:163
+#, c-format
+msgid "After restarting, Slax will save changes on <b>%s</b>."
+msgstr "Pas rinisjes Slax do t'i ruajë ndryshimet në <b>%s</b>."
+
+#: slax-status-ram.h:166
+msgid "This RAM run will be discarded."
+msgstr "Kjo seancë në RAM do të hidhet tej."
+
+#: slax-status-ram.h:167
+msgid "It will not be saved or transferred. Copy important files to a drive before restarting."
+msgstr "Ajo nuk do të ruhet apo transferohet. Kopjoni skedarët e rëndësishëm në një disk para rinisjes."
+
+#: slax-status-repair-ui.h:76
+msgid "Btrfs check found a problem"
+msgstr "Kontrolli i Btrfs gjeti një problem"
+
+#: slax-status-repair-ui.h:77
+msgid "The read-only check did not finish cleanly. The filesystem remains blocked. Review the details before attempting repair."
+msgstr "Kontrolli vetëm për lexim nuk përfundoi siç duhet. Sistemi i skedarëve mbetet i bllokuar. Shqyrtoni hollësitë para se të provoni riparimin."
+
+#: slax-status-repair-ui.h:78
+msgid "Attempt Btrfs repair…"
+msgstr "Provo riparimin e Btrfs…"
+
+#: slax-status-repair-ui.h:78 slax-status-repair-ui.h:251
+#: slax-status-repair-ui.h:270
+msgid "Close"
+msgstr "Mbyll"
+
+#: slax-status-repair-ui.h:84
+msgid "Could not restart Slax"
+msgstr "Slax nuk u rinis dot"
+
+#: slax-status-repair-ui.h:85
+#, c-format
+msgid "%s%sThe drive with your saved changes (%s) is ready to use again. Restart Slax to continue from the changes already saved there.\n\nSlax started this session in memory (RAM) because the drive needed checking. Changes made in this temporary session will be lost when you restart or shut down. Copy any files you want to keep to a drive first."
+msgstr "%s%sDisku me ndryshimet e ruajtura (%s) është gati të përdoret përsëri. Rinisni Slax për të vazhduar nga ndryshimet e ruajtura atje.\n\nSlax nisi këtë seancë në kujtesë (RAM) sepse disku kërkonte kontroll. Ndryshimet e kësaj seance të përkohshme do të humbin gjatë rinisjes ose fikjes. Kopjoni më parë në një disk skedarët që doni të mbani."
+
+#: slax-status-repair-ui.h:88
+msgid "Restart Slax"
+msgstr "Rinis Slax"
+
+#: slax-status-repair-ui.h:88
+msgid "Continue in RAM"
+msgstr "Vazhdo në RAM"
+
+#: slax-status-repair-ui.h:106
+msgid "Attempt Btrfs repair?"
+msgstr "Të provohet riparimi i Btrfs?"
+
+#: slax-status-repair-ui.h:107
+msgid "A tool or I/O failure does not necessarily mean filesystem corruption. Btrfs repair can cause further damage and unrecoverable data loss. Back up important data before continuing. Expert guidance is recommended. The filesystem stays blocked unless repair and a final read-only check both succeed."
+msgstr "Një problem i mjetit ose i hyrje-daljes nuk nënkupton domosdoshmërisht dëmtim të sistemit të skedarëve. Riparimi i Btrfs mund të shkaktojë dëme shtesë dhe humbje të parikuperueshme të të dhënave. Bëni kopje rezervë të të dhënave të rëndësishme para se të vazhdoni. Këshillohet ndihma e një specialisti. Sistemi i skedarëve mbetet i bllokuar nëse nuk përfundojnë me sukses si riparimi, ashtu edhe kontrolli përfundimtar vetëm për lexim."
+
+#: slax-status-repair-ui.h:108
+msgid "Attempt repair"
+msgstr "Provo riparimin"
+
+#: slax-status-repair-ui.h:113
+msgid "Restarting Slax…"
+msgstr "Slax po riniset…"
+
+#: slax-status-repair-ui.h:129
+msgid "Hide details"
+msgstr "Fshih hollësitë"
+
+#: slax-status-repair-ui.h:129 slax-status-repair-ui.h:148
+msgid "Show details"
+msgstr "Shfaq hollësitë"
+
+#: slax-status-repair-ui.h:137
+msgid "Filesystem check and repair"
+msgstr "Kontrolli dhe riparimi i sistemit të skedarëve"
+
+#: slax-status-repair-ui.h:159
+msgid "Full report: /run/slax-status/fsck.log"
+msgstr "Raporti i plotë: /run/slax-status/fsck.log"
+
+#: slax-status-repair-ui.h:171
+msgid "Repairing"
+msgstr "Po riparohet"
+
+#: slax-status-repair-ui.h:171
+msgid "Checking"
+msgstr "Po kontrollohet"
+
+#: slax-status-repair-ui.h:173
+msgid "Keep the drive connected until the check finishes."
+msgstr "Mbajeni diskun të lidhur derisa të përfundojë kontrolli."
+
+#: slax-status-repair-ui.h:201
+msgid "Filesystem check"
+msgstr "Kontrolli i sistemit të skedarëve"
+
+#: slax-status-repair-ui.h:206
+#, c-format
+msgid "Check and repair %s?"
+msgstr "Të kontrollohet dhe riparohet %s?"
+
+#: slax-status-repair-ui.h:210
+msgid "Slax will run a read-only Btrfs check. If it reports errors, review the log before deciding whether to attempt repair."
+msgstr "Slax do të kryejë një kontroll të Btrfs vetëm për lexim. Nëse raporton gabime, shqyrtoni regjistrin para se të vendosni nëse do të provoni riparimin."
+
+#: slax-status-repair-ui.h:211
+msgid "Slax will check the filesystem and repair errors it can fix safely. Repairs may recover or truncate damaged files."
+msgstr "Slax do të kontrollojë sistemin e skedarëve dhe do të ndreqë gabimet që mund të riparojë pa rrezik. Riparimi mund të rikuperojë ose të shkurtojë skedarë të dëmtuar."
+
+#: slax-status-repair-ui.h:213
+msgid "Close files and terminals using this drive so Slax can unmount it. Your current session stays in RAM."
+msgstr "Mbyllni skedarët dhe terminalet që përdorin këtë disk në mënyrë që Slax ta çmontojë. Seanca e tanishme mbetet në RAM."
+
+#: slax-status-repair-ui.h:214
+msgid "The drive must remain unmounted during the check."
+msgstr "Disku duhet të mbetet i çmontuar gjatë kontrollit."
+
+#: slax-status-repair-ui.h:249
+msgid "Filesystem check failed"
+msgstr "Kontrolli i sistemit të skedarëve dështoi"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check succeeded"
+msgstr "Kontrolli i diskut pati sukses"
+
+#: slax-status-repair-ui.h:260
+msgid "Disk check and repair succeeded"
+msgstr "Kontrolli dhe riparimi i diskut patën sukses"
+
+#: slax-status-repair-ui.h:269
+msgid "The drive is ready to use again. You can open it in File Manager."
+msgstr "Disku është gati për t'u përdorur përsëri. Mund ta hapni në Menaxherin e skedarëve."
+
+#: slax-status-repair.h:18
+msgid "Slax could not identify the filesystem safely. Check the drive from another system."
+msgstr "Slax nuk e identifikoi dot me siguri sistemin e skedarëve. Kontrolloni diskun nga një sistem tjetër."
+
+#: slax-status-repair.h:19
+msgid "Connect this drive to Windows and use Windows drive error checking or chkdsk before mounting it."
+msgstr "Lidheni diskun me Windows dhe përdorni kontrollin e gabimeve të diskut në Windows ose chkdsk para se ta montoni."
+
+#: slax-status-repair.h:20
+msgid "Automatic repair is not available for this filesystem."
+msgstr "Riparimi automatik nuk është i disponueshëm për këtë sistem skedarësh."
+
+#: slax-status-repair.h:79
+msgid "This filesystem changed, is mounted or no longer needs checking. Select its current entry and try again."
+msgstr "Ky sistem skedarësh ndryshoi, është montuar ose nuk ka më nevojë për kontroll. Zgjidhni zërin e tanishëm dhe provoni përsëri."
+
+#: slax-status-repair.h:97
+msgid "The filesystem checker was interrupted. The drive remains blocked."
+msgstr "Kontrolli i sistemit të skedarëve u ndërpre. Disku mbetet i bllokuar."
+
+#: slax-status-repair.h:112
+msgid "The saved-changes directory is missing or linked. The drive remains blocked."
+msgstr "Dosja e ndryshimeve të ruajtura mungon ose është lidhje. Disku mbetet i bllokuar."
+
+#: slax-status-repair.h:122 slax-status-setup.h:12
+msgid "The selected drive changed or was disconnected."
+msgstr "Disku i zgjedhur ndryshoi ose u shkëput."
+
+#: slax-status-repair.h:133
+msgid "The selected filesystem was replaced or cannot be identified."
+msgstr "Sistemi i zgjedhur i skedarëve është zëvendësuar ose nuk identifikohet dot."
+
+#: slax-status-repair.h:151
+msgid "Another disk operation is using this drive. Try again after it finishes."
+msgstr "Një veprim tjetër po përdor këtë disk. Provoni përsëri pasi të përfundojë."
+
+#: slax-status-repair.h:201
+msgid "The filesystem reported a writeback error. The drive remains blocked."
+msgstr "Sistemi i skedarëve raportoi një gabim gjatë shkrimit të të dhënave nga kujtesa e përkohshme. Disku mbetet i bllokuar."
+
+#: slax-status-repair.h:215
+msgid "There is no recorded drive to check."
+msgstr "Nuk është regjistruar asnjë disk për kontroll."
+
+#: slax-status-repair.h:233
+msgid "Filesystem repair is available only while changes are in RAM."
+msgstr "Riparimi i sistemit të skedarëve ofrohet vetëm kur ndryshimet janë në RAM."
+
+#: slax-status-repair.h:246
+msgid "A filesystem device is unavailable."
+msgstr "Një pajisje e sistemit të skedarëve nuk gjendet."
+
+#: slax-status-repair.h:252
+msgid "The selected drive is missing from its filesystem."
+msgstr "Disku i zgjedhur mungon në sistemin e vet të skedarëve."
+
+#: slax-status-repair.h:268
+msgid "Btrfs members are missing or ambiguous. Connect every member before checking this filesystem."
+msgstr "Disa pajisje pjesëtare të Btrfs mungojnë ose nuk përcaktohen qartë. Lidhini të gjitha para se të kontrolloni sistemin e skedarëve."
+
+#: slax-status-repair.h:274
+msgid "The filesystem is mounted or in use. Unmount it before checking it. Start Slax from another drive if this is its running system or saved changes."
+msgstr "Sistemi i skedarëve është montuar ose është në përdorim. Çmontojeni para kontrollit. Niseni Slax nga një disk tjetër nëse në këtë disk është sistemi aktiv ose ndryshimet e ruajtura."
+
+#: slax-status-repair.h:275
+msgid "The drive is still in use. Close its files and terminals, then try again. If Slax is running from this drive, start Slax from RAM or another medium first."
+msgstr "Disku është ende në përdorim. Mbyllni skedarët dhe terminalet që e përdorin, pastaj provoni përsëri. Nëse Slax po punon nga ky disk, niseni më parë nga RAM-i ose nga një bartës tjetër."
+
+#: slax-status-repair.h:318
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. See /run/slax-status/fsck.log for the checker report."
+msgstr "Kontrolli i sistemit të skedarëve nuk përfundoi siç duhet. Sistemi mbetet i bllokuar. Raporti i kontrollit gjendet te /run/slax-status/fsck.log."
+
+#: slax-status-repair.h:320
+msgid "The filesystem check did not finish cleanly. The filesystem remains blocked. Open the details to review the checker report."
+msgstr "Kontrolli i sistemit të skedarëve nuk përfundoi siç duhet. Sistemi mbetet i bllokuar. Hapni hollësitë për të parë raportin."
+
+#: slax-status-repair.h:328
+msgid "The checked filesystem could not be mounted. The drive remains blocked."
+msgstr "Sistemi i kontrolluar i skedarëve nuk u montua dot. Disku mbetet i bllokuar."
+
+#: slax-status-repair.h:350
+msgid "The repaired filesystem could not be closed. Restart only after resolving the storage error."
+msgstr "Sistemi i riparuar i skedarëve nuk u mbyll dot. Rinisni kompjuterin vetëm pasi të zgjidhni gabimin e ruajtjes."
+
+#: slax-status-repair.h:370
+msgid "Final check passed. You can mount the drive in File Manager."
+msgstr "Kontrolli përfundimtar pati sukses. Mund ta montoni diskun në Menaxherin e skedarëve."
+
+#: slax-status-repair.h:372
+msgid "The check failed. The filesystem remains blocked."
+msgstr "Kontrolli dështoi. Sistemi i skedarëve mbetet i bllokuar."
+
+#: slax-status-setup.h:6
+msgid "The selected drive is no longer available. Refresh the drive list."
+msgstr "Disku i zgjedhur nuk gjendet më. Rifreskoni listën e disqeve."
+
+#: slax-status-setup.h:19
+msgid "The selected filesystem was replaced."
+msgstr "Sistemi i zgjedhur i skedarëve është zëvendësuar."
+
+#: slax-status-setup.h:35
+msgid "The slax/changes path is unavailable, linked or on another filesystem."
+msgstr "Shtegu slax/changes nuk gjendet, është lidhje ose ndodhet në një sistem tjetër skedarësh."
+
+#: slax-status-setup.h:54
+msgid "A saved-changes selection has an invalid timestamp."
+msgstr "Zgjedhja e ndryshimeve të ruajtura ka një vulë kohore të pavlefshme."
+
+#: slax-status-setup.h:89
+msgid "Drive setup is available only while changes are in RAM."
+msgstr "Konfigurimi i diskut ofrohet vetëm kur ndryshimet janë në RAM."

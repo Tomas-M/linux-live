@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Albanian\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "Mbyllje pas veprimit të tanishëm"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "Kjo dritare do të mbyllet kur të përfundojë veprimi i tanishëm me paketat."
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "Gabim instalimi"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%s: %.0f%%"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "Po instalohet"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "Po shkarkohet"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "Listat e paketave nuk u përditësuan dot."
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "Instalimi i paketës dështoi."
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "Nuk u nis dot %s: %s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "Po përditësohen listat e paketave…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "Po përgatitet instalimi…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "Ju lutemi, prisni…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "Përdorimi: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "Instalimi i paketave kërkon privilegje administratori."
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "Po instalohet programi"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "Po shkarkohet dhe instalohet %s…"

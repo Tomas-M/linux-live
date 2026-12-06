@@ -583,9 +583,11 @@ must follow the general Slax repair rules above.
   including MediaTek/Ralink and Atheros USB adapters. Do not add dedicated
   graphics or audio firmware packages to the base image; users can install
   those after connecting. Keep small legacy network packages for compatibility.
-  Its cleanup removes Qualcomm WCN6750 and IPQ5018/6018/8074 firmware when
-  every bundled kernel lacks `CONFIG_ATH11K_AHB`, plus known MediaTek MT81xx VPU, SCP and SOF payloads
-  when every bundled kernel configuration lacks the corresponding driver.
+  Its cleanup removes Qualcomm WCN3990 firmware when every bundled kernel lacks
+  `CONFIG_ATH10K_SNOC`, and WCN6750 and IPQ5018/6018/8074 firmware when every
+  bundled kernel lacks `CONFIG_ATH11K_AHB`. It also removes known MediaTek
+  MT81xx VPU, SCP and SOF payloads when every bundled kernel lacks the
+  corresponding driver.
   Preserve supported network firmware and retain these payloads if their driver is enabled,
   whether built in or modular. Do not infer unused firmware solely from modinfo:
   some drivers construct firmware names dynamically.

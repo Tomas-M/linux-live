@@ -1,0 +1,163 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Albanian\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Po përdoret nga Slax dhe nuk mund të çmontohet"
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Sistemi i skedarëve duhet kontrolluar"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Veprimi në sistemin e skedarëve dështoi."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Pika e caktuar e montimit ka një shteg të pavlefshëm."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Pika e montimit duhet të jetë një dosje në pronësi të sistemit, pa lidhje simbolike."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Ky sistem skedarësh nuk gjendet më."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Ky sistem skedarësh ndryshoi ose u shkëput. Provoni përsëri."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Ky sistem skedarësh nuk mund të ndryshohet këtu."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Sistemi i skedarëve ndryshoi. Prisni zërin e tanishëm dhe provoni përsëri."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Nuk mbahet mend çmontimi manual: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Nuk kyçet ky sistem skedarësh: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Dosja e ndarë nuk montohet: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Kërkesë e pavlefshme për sistemin e skedarëve.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Sistemi i skedarëve (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Duhet kontrolluar"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "E montuar"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "E pamontuar"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Po kontrollohet…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Po montohet…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Po çmontohet…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Vende"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Pajisje"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Hapësirë në re"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Faqeshënues"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Vende të tjera"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Dosje të ndara"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Imazhe disqesh"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Sistemi i skedarëve nuk u çmontua dot"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Sistemi i skedarëve nuk u montua dot"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Nuk u arrit qasja te sistemi i skedarëve"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Çmonto"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Monto"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Mbrapa"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Para"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Historiku"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Kalo te dosja më sipër"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Kalo te ky vend"

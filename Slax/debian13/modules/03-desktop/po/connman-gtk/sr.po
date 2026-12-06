@@ -1,0 +1,578 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Serbian\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Network Settings"
+msgstr "Подешавања мреже"
+
+msgid "Settings"
+msgstr "Подешавања"
+
+msgid "Wired"
+msgstr "Жична мрежа"
+
+msgid "Wireless"
+msgstr "Бежична мрежа"
+
+msgid "Cellular"
+msgstr "Мобилна мрежа"
+
+msgid "Connected"
+msgstr "Повезано"
+
+msgid "Not connected"
+msgstr "Није повезано"
+
+msgid "Online"
+msgstr "На мрежи"
+
+msgid "Disconnected"
+msgstr "Прекинута веза"
+
+msgid "Connecting"
+msgstr "Повезивање"
+
+msgid "Unknown"
+msgstr "Непознато"
+
+msgid "Network"
+msgstr "Мрежа"
+
+msgid "Tethering"
+msgstr "Дељење везе"
+
+msgid "Security"
+msgstr "Безбедност"
+
+msgid "_Settings"
+msgstr "_Подешавања"
+
+msgid "_Connect"
+msgstr "_Повежи се"
+
+msgid "Re_connect"
+msgstr "П_оново се повежи"
+
+msgid "Dis_connect"
+msgstr "П_рекини везу"
+
+msgid "Enable _tethering"
+msgstr "Укључи д_ељење"
+
+msgid "Disable _tethering"
+msgstr "Искључи д_ељење"
+
+msgid "_Apply"
+msgstr "П_римени"
+
+msgid "_Cancel"
+msgstr "_Откажи"
+
+msgid "_OK"
+msgstr "_У реду"
+
+msgid "_Forget"
+msgstr "_Заборави"
+
+msgid "_Reset"
+msgstr "_Врати почетно"
+
+msgid "IPv4 address"
+msgstr "IPv4 адреса"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 мрежни пролаз"
+
+msgid "IPv6 address"
+msgstr "IPv6 адреса"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 мрежни пролаз"
+
+msgid "MAC address"
+msgstr "MAC адреса"
+
+msgid "Address"
+msgstr "Адреса"
+
+msgid "Gateway"
+msgstr "Мрежни пролаз"
+
+msgid "Netmask"
+msgstr "Мрежна маска"
+
+msgid "Prefix length"
+msgstr "Дужина префикса"
+
+msgid "Nameservers"
+msgstr "DNS сервери"
+
+msgid "Proxy method"
+msgstr "Начин подешавања посредника"
+
+msgid "Authentication required"
+msgstr "Потребна је аутентификација"
+
+msgid "Passphrase"
+msgstr "Приступна фраза"
+
+msgid "_Show passphrase"
+msgstr "_Прикажи приступну фразу"
+
+msgid "Automatic"
+msgstr "Аутоматски"
+
+msgid "Manual"
+msgstr "Ручно"
+
+msgid "None"
+msgstr "Ништа"
+
+msgid "Open app"
+msgstr "Отвори програм"
+
+msgid "Exit"
+msgstr "Изађи"
+
+msgid "Autoconnect"
+msgstr "Аутоматско повезивање"
+
+msgid "Error"
+msgstr "Грешка"
+
+msgid "Operation failed"
+msgstr "Радња није успела"
+
+msgid "Name"
+msgstr "Назив"
+
+msgid "State"
+msgstr "Стање"
+
+msgid "Interface"
+msgstr "Сучеље"
+
+msgid "IP _details"
+msgstr "IP _детаљи"
+
+msgid "_Nameservers"
+msgstr "_DNS сервери"
+
+msgid "_Proxy"
+msgstr "_Посредник"
+
+msgid "Method"
+msgstr "Начин"
+
+msgid "Enabled"
+msgstr "Укључено"
+
+msgid "Disabled"
+msgstr "Искључено"
+
+msgid "Out of range"
+msgstr "Ван домета"
+
+msgid "Connman Settings"
+msgstr "Подешавања ConnMan-а"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;мрежа;подешавања;жична;wifi;wi-fi;bluetooth;vpn;дељење"
+
+msgid "Use fsid with openconnect"
+msgstr "Користи fsid са OpenConnect-ом"
+
+msgid "Use status icon"
+msgstr "Прикажи икону стања"
+
+msgid "Launch to tray by default"
+msgstr "Подразумевано покрени у системској касети"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "_Жична мрежа"
+
+msgid "_Wireless"
+msgstr "_Бежична мрежа"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "_Мобилна мрежа"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "_Непознато"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Повезивање са ConnMan-ом није успело."
+
+msgid "Failed to connect to system DBus."
+msgstr "Повезивање са системским D-Bus-ом није успело."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Провера сертификата VPN сервера није успела. Разлог:"
+
+msgid "Continue connecting?"
+msgstr "Наставити повезивање?"
+
+msgid "Certificate failure"
+msgstr "Грешка сертификата"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Унесите податке за пријаву на AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "Повезивање са VPN-ом није успело."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Услуге заштићене стандардом IEEE 802.1X морају се подесити ручно."
+
+msgid "Failed to toggle connection state."
+msgstr "Промена стања везе није успела."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Скривена мрежа заштићена стандардом IEEE 802.1X"
+
+msgid "Hidden WPA secured network"
+msgstr "Скривена мрежа заштићена WPA-ом"
+
+msgid "Hidden WPS secured network"
+msgstr "Скривена мрежа заштићена WPS-ом"
+
+msgid "Hidden unsecured network"
+msgstr "Скривена незаштићена мрежа"
+
+msgid "Direct"
+msgstr "Директно"
+
+msgid "On"
+msgstr "Укључено"
+
+msgid "Off"
+msgstr "Искључено"
+
+msgid "_Info"
+msgstr "_Подаци"
+
+msgid "IPv4 method"
+msgstr "Начин подешавања IPv4"
+
+msgid "IPv6 method"
+msgstr "Начин подешавања IPv6"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Приватност"
+
+msgid "Preferred"
+msgstr "Пожељно"
+
+msgid "_Servers"
+msgstr "_Сервери"
+
+msgid "Timeservers"
+msgstr "Временски сервери"
+
+msgid "Domains"
+msgstr "Домени"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Сервери"
+
+msgid "Excludes"
+msgstr "Изузеци"
+
+msgid "_Timeservers"
+msgstr "_Временски сервери"
+
+msgid "Custom Timeservers"
+msgstr "Прилагођени временски сервери"
+
+msgid "_Domains"
+msgstr "Д_омени"
+
+msgid "Type"
+msgstr "Врста"
+
+msgid "Host"
+msgstr "Домаћин"
+
+msgid "Server fingerprint"
+msgstr "Отисак сервера"
+
+msgid "Certificate Authority file"
+msgstr "Датотека сертификационог тела"
+
+msgid "Client certificate file"
+msgstr "Датотека сертификата клијента"
+
+msgid "VPN host"
+msgstr "VPN домаћин"
+
+msgid "Client private key file"
+msgstr "Датотека приватног кључа клијента"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Највећа јединица преноса (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Врста сертификата друге стране"
+
+msgid "Protocol"
+msgstr "Протокол"
+
+msgid "Port"
+msgstr "Порт"
+
+msgid "Authenticate using username/password"
+msgstr "Потврди идентитет корисничким именом и лозинком"
+
+msgid "Private key password file"
+msgstr "Датотека лозинке приватног кључа"
+
+msgid "Do not cache password"
+msgstr "Без кеширања лозинке"
+
+msgid "Cipher"
+msgstr "Шифра"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Алгоритам сажетка поруке за аутентификацију пакета"
+
+msgid "Use fast LZO compression"
+msgstr "Користи брзо LZO сажимање"
+
+msgid "External configuration file"
+msgstr "Спољна датотека подешавања"
+
+msgid "Group username"
+msgstr "Корисничко име групе"
+
+msgid "Username"
+msgstr "Корисничко име"
+
+msgid "IKE Authentication mode"
+msgstr "Режим IKE аутентификације"
+
+msgid "Diffie-Hellman group"
+msgstr "Група Diffie–Hellman"
+
+msgid "Domain"
+msgstr "Домен"
+
+msgid "Vendor"
+msgstr "Добављач"
+
+msgid "Local port"
+msgstr "Локални порт"
+
+msgid "Cisco port"
+msgstr "Cisco порт"
+
+msgid "Application version"
+msgstr "Верзија програма"
+
+msgid "NAT traversal method"
+msgstr "Начин проласка кроз NAT"
+
+msgid "DPD idle timeout"
+msgstr "DPD временско ограничење неактивности"
+
+msgid "Single DES encryption"
+msgstr "Једноструко DES шифровање"
+
+msgid "No encryption"
+msgstr "Без шифровања"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Највећи пропусни опсег (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Највећи пропусни опсег слања (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Највећи пропусни опсег пријема (rx)"
+
+msgid "Use length bit"
+msgstr "Користи бит за дужину"
+
+msgid "Use challenge authentication"
+msgstr "Користи аутентификацију изазовом"
+
+msgid "Default route"
+msgstr "Подразумевана рута"
+
+msgid "Use seq numbers"
+msgstr "Користи бројеве редоследа"
+
+msgid "Window size"
+msgstr "Величина прозора"
+
+msgid "Use only one control channel"
+msgstr "Користи само један контролни канал"
+
+msgid "Redial if disconnected"
+msgstr "Поново се повежи ако се веза прекине"
+
+msgid "Redial timeout"
+msgstr "Временско ограничење поновног повезивања"
+
+msgid "Maximum redial tries"
+msgstr "Највећи број покушаја поновног повезивања"
+
+msgid "Require PAP"
+msgstr "Захтевај PAP"
+
+msgid "Require CHAP"
+msgstr "Захтевај CHAP"
+
+msgid "Require authentication"
+msgstr "Захтевај аутентификацију"
+
+msgid "Accept only these peers"
+msgstr "Прихвати само ове учеснике"
+
+msgid "Authentication file location"
+msgstr "Локација датотеке за аутентификацију"
+
+msgid "Listen address"
+msgstr "Адреса за ослушкивање"
+
+msgid "Use IPSec SA"
+msgstr "Користи IPsec SA"
+
+msgid "UDP Port"
+msgstr "UDP порт"
+
+msgid "Dead peer check count"
+msgstr "Број провера неодзивне стране"
+
+msgid "Dead peer check interval"
+msgstr "Размак између провера неодзивне стране"
+
+msgid "Debug level"
+msgstr "Ниво отклањања грешака"
+
+msgid "Refuse EAP authentication"
+msgstr "Одбиј EAP аутентификацију"
+
+msgid "Refuse PAP authentication"
+msgstr "Одбиј PAP аутентификацију"
+
+msgid "Refuse CHAP authentication"
+msgstr "Одбиј CHAP аутентификацију"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Одбиј MSCHAP аутентификацију"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Одбиј MSCHAPv2 аутентификацију"
+
+msgid "Disable BSD compression"
+msgstr "Искључи BSD сажимање"
+
+msgid "Disable DEFLATE compression"
+msgstr "Искључи DEFLATE сажимање"
+
+msgid "Require the use of MPPE"
+msgstr "Захтевај MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Захтевај 40-битни MPPE"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Захтевај 128-битни MPPE"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Дозволи MPPE режим са памћењем стања"
+
+msgid "No Van Jacobson compression"
+msgstr "Без Van Jacobson сажимања"
+
+msgid "_Clear settings"
+msgstr "_Очисти подешавања"
+
+msgid "Set all properties to defaults."
+msgstr "Врати сва својства на подразумеване вредности."
+
+msgid "Remove this service."
+msgstr "Уклони ову услугу."
+
+msgid "IP version"
+msgstr "Верзија IP-а"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Није успело укључивање дељења везе преко етернета."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Дељење везе преко етернета мора се ручно дозволити у /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Мирује"
+
+msgid "Failure"
+msgstr "Неуспех"
+
+msgid "Association"
+msgstr "Придруживање"
+
+msgid "Configuration"
+msgstr "Подешавање"
+
+msgid "Ready"
+msgstr "Спремно"
+
+msgid "PIN missing"
+msgstr "Недостаје PIN"
+
+msgid "DHCP failed"
+msgstr "DHCP није успео"
+
+msgid "Connecting failed"
+msgstr "Повезивање није успело"
+
+msgid "Login failed"
+msgstr "Пријава није успела"
+
+msgid "Authentication failed"
+msgstr "Аутентификација није успела"
+
+msgid "Invalid key"
+msgstr "Неисправан кључ"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Подеси SSID и приступну фразу приступне тачке"
+
+msgid "SSID"
+msgstr "SSID"

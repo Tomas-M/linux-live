@@ -1,0 +1,578 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Albanian\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Network Settings"
+msgstr "Cilësimet e rrjetit"
+
+msgid "Settings"
+msgstr "Cilësime"
+
+msgid "Wired"
+msgstr "Rrjet kabllor"
+
+msgid "Wireless"
+msgstr "Rrjet pa tela"
+
+msgid "Cellular"
+msgstr "Rrjet celular"
+
+msgid "Connected"
+msgstr "I lidhur"
+
+msgid "Not connected"
+msgstr "I palidhur"
+
+msgid "Online"
+msgstr "Në linjë"
+
+msgid "Disconnected"
+msgstr "I shkëputur"
+
+msgid "Connecting"
+msgstr "Po lidhet"
+
+msgid "Unknown"
+msgstr "I panjohur"
+
+msgid "Network"
+msgstr "Rrjeti"
+
+msgid "Tethering"
+msgstr "Ndarja e lidhjes"
+
+msgid "Security"
+msgstr "Siguria"
+
+msgid "_Settings"
+msgstr "_Cilësime"
+
+msgid "_Connect"
+msgstr "_Lidhu"
+
+msgid "Re_connect"
+msgstr "Ri_lidhu"
+
+msgid "Dis_connect"
+msgstr "_Shkëputu"
+
+msgid "Enable _tethering"
+msgstr "Aktivizo _ndarjen e lidhjes"
+
+msgid "Disable _tethering"
+msgstr "Çaktivizo _ndarjen e lidhjes"
+
+msgid "_Apply"
+msgstr "_Zbato"
+
+msgid "_Cancel"
+msgstr "_Anulo"
+
+msgid "_OK"
+msgstr "_Në rregull"
+
+msgid "_Forget"
+msgstr "_Harro"
+
+msgid "_Reset"
+msgstr "_Rivendos"
+
+msgid "IPv4 address"
+msgstr "Adresa IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Porta IPv4"
+
+msgid "IPv6 address"
+msgstr "Adresa IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Porta IPv6"
+
+msgid "MAC address"
+msgstr "Adresa MAC"
+
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Gateway"
+msgstr "Porta e rrjetit"
+
+msgid "Netmask"
+msgstr "Maska e rrjetit"
+
+msgid "Prefix length"
+msgstr "Gjatësia e parashtesës"
+
+msgid "Nameservers"
+msgstr "Serverët DNS"
+
+msgid "Proxy method"
+msgstr "Metoda e ndërmjetësit"
+
+msgid "Authentication required"
+msgstr "Kërkohet mirëfilltësim"
+
+msgid "Passphrase"
+msgstr "Frazëkalimi"
+
+msgid "_Show passphrase"
+msgstr "_Shfaq frazëkalimin"
+
+msgid "Automatic"
+msgstr "Automatike"
+
+msgid "Manual"
+msgstr "Manuale"
+
+msgid "None"
+msgstr "Asnjë"
+
+msgid "Open app"
+msgstr "Hap aplikacionin"
+
+msgid "Exit"
+msgstr "Dil"
+
+msgid "Autoconnect"
+msgstr "Lidhje automatike"
+
+msgid "Error"
+msgstr "Gabim"
+
+msgid "Operation failed"
+msgstr "Veprimi dështoi"
+
+msgid "Name"
+msgstr "Emri"
+
+msgid "State"
+msgstr "Gjendja"
+
+msgid "Interface"
+msgstr "Ndërfaqja"
+
+msgid "IP _details"
+msgstr "_Hollësitë IP"
+
+msgid "_Nameservers"
+msgstr "_Serverët DNS"
+
+msgid "_Proxy"
+msgstr "_Ndërmjetësi"
+
+msgid "Method"
+msgstr "Metoda"
+
+msgid "Enabled"
+msgstr "Aktivizuar"
+
+msgid "Disabled"
+msgstr "Çaktivizuar"
+
+msgid "Out of range"
+msgstr "Jashtë rrezes"
+
+msgid "Connman Settings"
+msgstr "Cilësimet e ConnMan"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;rrjet;cilësime;kabllor;wifi;wi-fi;bluetooth;vpn;ndarje"
+
+msgid "Use fsid with openconnect"
+msgstr "Përdor fsid me OpenConnect"
+
+msgid "Use status icon"
+msgstr "Shfaq ikonën e gjendjes"
+
+msgid "Launch to tray by default"
+msgstr "Nise në zonën e njoftimeve si parazgjedhje"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Rrjet _kabllor"
+
+msgid "_Wireless"
+msgstr "Rrjet pa _tela"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Rrjet _celular"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "I _panjohur"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Lidhja me ConnMan dështoi."
+
+msgid "Failed to connect to system DBus."
+msgstr "Lidhja me D-Bus të sistemit dështoi."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Certifikata e serverit VPN nuk kaloi verifikimin. Arsyeja:"
+
+msgid "Continue connecting?"
+msgstr "Të vazhdohet lidhja?"
+
+msgid "Certificate failure"
+msgstr "Gabim certifikate"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Shkruani të dhënat e hyrjes në AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "Lidhja me VPN dështoi."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Shërbimet e mbrojtura me IEEE 802.1X duhet të konfigurohen me dorë."
+
+msgid "Failed to toggle connection state."
+msgstr "Gjendja e lidhjes nuk u ndryshua dot."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Rrjet i fshehur i mbrojtur me IEEE 802.1X"
+
+msgid "Hidden WPA secured network"
+msgstr "Rrjet i fshehur i mbrojtur me WPA"
+
+msgid "Hidden WPS secured network"
+msgstr "Rrjet i fshehur i mbrojtur me WPS"
+
+msgid "Hidden unsecured network"
+msgstr "Rrjet i fshehur i pambrojtur"
+
+msgid "Direct"
+msgstr "Drejtpërdrejt"
+
+msgid "On"
+msgstr "Aktiv"
+
+msgid "Off"
+msgstr "Joaktiv"
+
+msgid "_Info"
+msgstr "_Informacion"
+
+msgid "IPv4 method"
+msgstr "Metoda IPv4"
+
+msgid "IPv6 method"
+msgstr "Metoda IPv6"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Privatësia"
+
+msgid "Preferred"
+msgstr "I parapëlqyer"
+
+msgid "_Servers"
+msgstr "_Serverët"
+
+msgid "Timeservers"
+msgstr "Serverët e kohës"
+
+msgid "Domains"
+msgstr "Domenet"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Serverët"
+
+msgid "Excludes"
+msgstr "Përjashtimet"
+
+msgid "_Timeservers"
+msgstr "Serverët e _kohës"
+
+msgid "Custom Timeservers"
+msgstr "Serverë kohe të personalizuar"
+
+msgid "_Domains"
+msgstr "_Domenet"
+
+msgid "Type"
+msgstr "Lloji"
+
+msgid "Host"
+msgstr "Strehuesi"
+
+msgid "Server fingerprint"
+msgstr "Gjurma e serverit"
+
+msgid "Certificate Authority file"
+msgstr "Skedari i autoritetit të certifikimit"
+
+msgid "Client certificate file"
+msgstr "Skedari i certifikatës së klientit"
+
+msgid "VPN host"
+msgstr "Strehuesi VPN"
+
+msgid "Client private key file"
+msgstr "Skedari i çelësit privat të klientit"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Njësia maksimale e transmetimit (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Lloji i certifikatës së palës tjetër"
+
+msgid "Protocol"
+msgstr "Protokolli"
+
+msgid "Port"
+msgstr "Porta"
+
+msgid "Authenticate using username/password"
+msgstr "Mirëfilltëso me emrin e përdoruesit dhe fjalëkalimin"
+
+msgid "Private key password file"
+msgstr "Skedari i fjalëkalimit të çelësit privat"
+
+msgid "Do not cache password"
+msgstr "Mos e mbaj fjalëkalimin në kujtesën e përkohshme"
+
+msgid "Cipher"
+msgstr "Shifra"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Algoritmi i përmbledhjes së mesazhit për mirëfilltësimin e paketave"
+
+msgid "Use fast LZO compression"
+msgstr "Përdor ngjeshjen e shpejtë LZO"
+
+msgid "External configuration file"
+msgstr "Skedar i jashtëm konfigurimi"
+
+msgid "Group username"
+msgstr "Emri i përdoruesit të grupit"
+
+msgid "Username"
+msgstr "Emri i përdoruesit"
+
+msgid "IKE Authentication mode"
+msgstr "Mënyra e mirëfilltësimit IKE"
+
+msgid "Diffie-Hellman group"
+msgstr "Grupi Diffie–Hellman"
+
+msgid "Domain"
+msgstr "Domeni"
+
+msgid "Vendor"
+msgstr "Furnizuesi"
+
+msgid "Local port"
+msgstr "Porta lokale"
+
+msgid "Cisco port"
+msgstr "Porta Cisco"
+
+msgid "Application version"
+msgstr "Versioni i aplikacionit"
+
+msgid "NAT traversal method"
+msgstr "Metoda e kalimit përmes NAT"
+
+msgid "DPD idle timeout"
+msgstr "Koha e pritjes pa veprim për DPD"
+
+msgid "Single DES encryption"
+msgstr "Shifrim i thjeshtë DES"
+
+msgid "No encryption"
+msgstr "Pa shifrim"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Gjerësia maksimale e brezit (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Gjerësia maksimale e brezit të dërgimit (tx)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Gjerësia maksimale e brezit të marrjes (rx)"
+
+msgid "Use length bit"
+msgstr "Përdor bitin e gjatësisë"
+
+msgid "Use challenge authentication"
+msgstr "Përdor mirëfilltësim me sfidë"
+
+msgid "Default route"
+msgstr "Rruga e parazgjedhur"
+
+msgid "Use seq numbers"
+msgstr "Përdor numra rendorë"
+
+msgid "Window size"
+msgstr "Madhësia e dritares"
+
+msgid "Use only one control channel"
+msgstr "Përdor vetëm një kanal kontrolli"
+
+msgid "Redial if disconnected"
+msgstr "Rilidhu nëse lidhja ndërpritet"
+
+msgid "Redial timeout"
+msgstr "Koha e pritjes për rilidhje"
+
+msgid "Maximum redial tries"
+msgstr "Numri maksimal i provave për rilidhje"
+
+msgid "Require PAP"
+msgstr "Kërko PAP"
+
+msgid "Require CHAP"
+msgstr "Kërko CHAP"
+
+msgid "Require authentication"
+msgstr "Kërko mirëfilltësim"
+
+msgid "Accept only these peers"
+msgstr "Prano vetëm këto palë"
+
+msgid "Authentication file location"
+msgstr "Vendndodhja e skedarit të mirëfilltësimit"
+
+msgid "Listen address"
+msgstr "Adresa e dëgjimit"
+
+msgid "Use IPSec SA"
+msgstr "Përdor IPsec SA"
+
+msgid "UDP Port"
+msgstr "Porta UDP"
+
+msgid "Dead peer check count"
+msgstr "Numri i kontrolleve të palës që nuk përgjigjet"
+
+msgid "Dead peer check interval"
+msgstr "Intervali mes kontrolleve të palës që nuk përgjigjet"
+
+msgid "Debug level"
+msgstr "Niveli i diagnostikimit"
+
+msgid "Refuse EAP authentication"
+msgstr "Refuzo mirëfilltësimin EAP"
+
+msgid "Refuse PAP authentication"
+msgstr "Refuzo mirëfilltësimin PAP"
+
+msgid "Refuse CHAP authentication"
+msgstr "Refuzo mirëfilltësimin CHAP"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Refuzo mirëfilltësimin MSCHAP"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Refuzo mirëfilltësimin MSCHAPv2"
+
+msgid "Disable BSD compression"
+msgstr "Çaktivizo ngjeshjen BSD"
+
+msgid "Disable DEFLATE compression"
+msgstr "Çaktivizo ngjeshjen DEFLATE"
+
+msgid "Require the use of MPPE"
+msgstr "Kërko përdorimin e MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Kërko MPPE 40-bitësh"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Kërko MPPE 128-bitësh"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Lejo MPPE të përdorë mënyrën që mban gjendjen"
+
+msgid "No Van Jacobson compression"
+msgstr "Pa ngjeshje Van Jacobson"
+
+msgid "_Clear settings"
+msgstr "_Pastro cilësimet"
+
+msgid "Set all properties to defaults."
+msgstr "Rivendos vlerat e parazgjedhura për të gjitha vetitë."
+
+msgid "Remove this service."
+msgstr "Hiqe këtë shërbim."
+
+msgid "IP version"
+msgstr "Versioni IP"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Ndarja e lidhjes Ethernet nuk u aktivizua dot."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Ndarja e lidhjes Ethernet duhet lejuar me dorë në /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Në pritje"
+
+msgid "Failure"
+msgstr "Dështim"
+
+msgid "Association"
+msgstr "Bashkëlidhje"
+
+msgid "Configuration"
+msgstr "Konfigurim"
+
+msgid "Ready"
+msgstr "Gati"
+
+msgid "PIN missing"
+msgstr "Mungon PIN-i"
+
+msgid "DHCP failed"
+msgstr "DHCP dështoi"
+
+msgid "Connecting failed"
+msgstr "Lidhja dështoi"
+
+msgid "Login failed"
+msgstr "Hyrja dështoi"
+
+msgid "Authentication failed"
+msgstr "Mirëfilltësimi dështoi"
+
+msgid "Invalid key"
+msgstr "Çelës i pavlefshëm"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Cakto SSID-në dhe frazëkalimin e pikës së qasjes"
+
+msgid "SSID"
+msgstr "SSID"

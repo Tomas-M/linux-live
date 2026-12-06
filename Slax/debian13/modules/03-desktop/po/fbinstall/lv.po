@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Latvian\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "Aizvērsies pēc pašreizējās darbības"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "Šis logs aizvērsies, kad beigsies pašreizējā pakotņu darbība."
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "Instalēšanas kļūda"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%s: %.0f%%"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "Instalēšana"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "Lejupielāde"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "Neizdevās atjaunināt pakotņu sarakstus."
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "Pakotņu instalēšana neizdevās."
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "Neizdevās palaist %s: %s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "Notiek pakotņu sarakstu atjaunināšana…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "Notiek sagatavošanās instalēšanai…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "Lūdzu, uzgaidiet…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "Lietošana: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "Pakotņu instalēšanai vajadzīgas root tiesības."
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "Notiek programmatūras instalēšana"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "Notiek %s lejupielāde un instalēšana…"

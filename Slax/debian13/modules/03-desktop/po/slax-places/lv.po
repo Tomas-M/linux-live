@@ -1,0 +1,163 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: slax-places\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Latvian\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+
+#: slax-places.c:312
+msgid "In use by Slax; cannot unmount"
+msgstr "Slax to izmanto, tāpēc nevar atmontēt"
+
+#: slax-places.c:411
+msgid "Needs filesystem check"
+msgstr "Jāpārbauda failu sistēma"
+
+#: slax-places.c:450
+msgid "The filesystem operation failed."
+msgstr "Failu sistēmas darbība neizdevās."
+
+#: slax-places.c:463
+msgid "The configured mount location contains an invalid path."
+msgstr "Konfigurētajā montēšanas vietā norādīts nederīgs ceļš."
+
+#: slax-places.c:476
+msgid "The mount location must be a system-owned directory without symbolic links."
+msgstr "Montēšanas vietai jābūt sistēmai piederošai mapei bez simboliskām saitēm."
+
+#: slax-places.c:494
+msgid "This filesystem is no longer available."
+msgstr "Šī failu sistēma vairs nav pieejama."
+
+#: slax-places.c:514
+msgid "This filesystem changed or was disconnected. Try again."
+msgstr "Šī failu sistēma ir mainījusies vai ir atvienota. Mēģiniet vēlreiz."
+
+#: slax-places.c:515
+#, c-format
+msgid "%s. This filesystem cannot be changed here."
+msgstr "%s. Šeit nevar mainīt šo failu sistēmu."
+
+#: slax-places.c:516
+msgid "The filesystem changed. Wait for its current entry and try again."
+msgstr "Failu sistēma ir mainījusies. Gaidiet, līdz parādās pašreizējais ieraksts, un mēģiniet vēlreiz."
+
+#: slax-places.c:526
+#, c-format
+msgid "Cannot remember the manual unmount: %s"
+msgstr "Nevar saglabāt informāciju par manuālo atmontēšanu: %s"
+
+#: slax-places.c:575
+#, c-format
+msgid "Cannot lock this filesystem: %s"
+msgstr "Nevar bloķēt šo failu sistēmu: %s"
+
+#: slax-places.c:599
+#, c-format
+msgid "Cannot mount shared folder: %s"
+msgstr "Nevar piemontēt koplietoto mapi: %s"
+
+#: slax-places.c:679
+msgid "Invalid filesystem request.\n"
+msgstr "Nederīgs failu sistēmas pieprasījums.\n"
+
+#: places-labels.h:10
+msgid "File System (/)"
+msgstr "Failu sistēma (/)"
+
+#: places-labels.h:18
+msgid "Check required"
+msgstr "Jāpārbauda"
+
+#: places-labels.h:19
+msgid "Mounted"
+msgstr "Piemontēta"
+
+#: places-labels.h:19
+msgid "Not mounted"
+msgstr "Nav piemontēta"
+
+#: places-labels.h:23
+msgid "Checking…"
+msgstr "Pārbauda…"
+
+#: places-labels.h:24
+msgid "Mounting…"
+msgstr "Piemontē…"
+
+#: places-labels.h:24
+msgid "Unmounting…"
+msgstr "Atmontē…"
+
+#: gtk-places.h:9
+msgid "Places"
+msgstr "Vietas"
+
+#: gtk-places.h:9
+msgid "Devices"
+msgstr "Ierīces"
+
+#: gtk-places.h:9
+msgid "Cloud storage"
+msgstr "Mākoņkrātuve"
+
+#: gtk-places.h:10
+msgid "Bookmarks"
+msgstr "Grāmatzīmes"
+
+#: gtk-places.h:10
+msgid "Other locations"
+msgstr "Citas vietas"
+
+#: gtk-places.h:11
+msgid "Shared folders"
+msgstr "Koplietotās mapes"
+
+#: gtk-places.h:11
+msgid "Disk images"
+msgstr "Disku attēli"
+
+#: gtk-places.h:183
+msgid "Unable to unmount the filesystem"
+msgstr "Neizdevās atmontēt failu sistēmu"
+
+#: gtk-places.h:183
+msgid "Unable to mount the filesystem"
+msgstr "Neizdevās piemontēt failu sistēmu"
+
+#: gtk-places.h:232
+msgid "Unable to access the filesystem"
+msgstr "Neizdevās piekļūt failu sistēmai"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Unmount"
+msgstr "Atmontēt"
+
+#: gtk-places-row.h:84 libfm-places-view.h:236
+msgid "Mount"
+msgstr "Piemontēt"
+
+#: gtk-chooser-navigation.h:242
+msgid "Back"
+msgstr "Atpakaļ"
+
+#: gtk-chooser-navigation.h:242
+msgid "Forward"
+msgstr "Uz priekšu"
+
+#: gtk-chooser-navigation.h:242
+msgid "History"
+msgstr "Vēsture"
+
+#: gtk-chooser-navigation.h:242
+msgid "Go to the parent folder"
+msgstr "Doties uz augstāka līmeņa mapi"
+
+#: gtk-chooser-navigation.h:265
+msgid "Go to this location"
+msgstr "Doties uz šo vietu"

@@ -65,6 +65,7 @@ DESKTOP
   messages. Slax stores the system language as LANG in /etc/locale.conf.
   Choose Brasileiro for Brazilian Portuguese or Português for European
   Portuguese. Partition Manager follows this selection. Norsk uses Bokmål.
+  Choose Српски for Serbian in Cyrillic.
   Run locale -a to list installed locales.
   Chromium's startup controls, menus, settings pages and dialogs follow the
   desktop language where translated. The remaining browser text uses English.

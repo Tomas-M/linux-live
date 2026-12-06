@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fbinstall\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Bulgarian\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: fbinstall.c:45
+msgid "Closing after current operation"
+msgstr "Затваряне след текущата операция"
+
+#: fbinstall.c:46
+msgid "This window will close when the current package operation finishes."
+msgstr "Прозорецът ще се затвори след приключване на текущата операция с пакетите."
+
+#: fbinstall.c:78
+msgid "Installation error"
+msgstr "Грешка при инсталиране"
+
+#: fbinstall.c:130
+#, c-format
+msgid "%s: %.0f%%"
+msgstr "%s: %.0f%%"
+
+#: fbinstall.c:130
+msgid "Installing"
+msgstr "Инсталиране"
+
+#: fbinstall.c:130
+msgid "Downloading"
+msgstr "Изтегляне"
+
+#: fbinstall.c:194
+msgid "Could not update package lists."
+msgstr "Списъците с пакети не можаха да се обновят."
+
+#: fbinstall.c:194
+msgid "Package installation failed."
+msgstr "Инсталирането на пакета е неуспешно."
+
+#: fbinstall.c:208 fbinstall.c:325
+#, c-format
+msgid "Could not start %s: %s"
+msgstr "Неуспешно стартиране на %s: %s"
+
+#: fbinstall.c:252
+msgid "Updating package lists…"
+msgstr "Списъците с пакети се обновяват…"
+
+#: fbinstall.c:252
+msgid "Preparing installation…"
+msgstr "Подготвя се инсталирането…"
+
+#: fbinstall.c:253
+msgid "Please wait…"
+msgstr "Моля, изчакайте…"
+
+#: fbinstall.c:306
+msgid "Usage: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+msgstr "Употреба: fbinstall [--user guest] APP_ID ICON NAME \"PACKAGE...\" \"COMMAND [ARGUMENT...]\" [ARGUMENT...]\n"
+
+#: fbinstall.c:333
+msgid "Package installation requires root privileges."
+msgstr "За инсталиране на пакети са нужни администраторски права."
+
+#: fbinstall.c:352
+msgid "Installing software"
+msgstr "Инсталиране на софтуер"
+
+#: fbinstall.c:368
+#, c-format
+msgid "Downloading and installing %s…"
+msgstr "%s се изтегля и инсталира…"
