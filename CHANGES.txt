@@ -15,3 +15,5 @@ Slax
   without digit symbols on the top row.
 - Keep XTerm's Latin text compact across languages and retain wide CJK glyphs.
 - Open desktop search with Ctrl+F and ignore ordinary typing on the desktop.
+- Offer Vietnamese sign-in, keyboard and Slax interface translations. Remove
+  the Thai sign-in locale, bundled translations and Garuda font.

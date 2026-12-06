@@ -4,7 +4,7 @@ The contributed catalogs come from the SciTE translation collection at
 https://github.com/moltenform/scite-files/tree/e4edf0489ed69318b705ade77a73d5fef1c83c07/files/files/translations
 and retain their translator credits and license notices.
 
-Slax adds Croatian, Icelandic and Lithuanian catalogs, completes the Czech
-catalog and fills gaps in the other catalogs' editor menus. The catalogs use
-the SciTE 5.5.6 translation template.
+Slax adds Croatian, Icelandic, Lithuanian and Vietnamese catalogs, completes
+the Czech catalog and fills gaps in the other catalogs' editor menus. The
+catalogs use the SciTE 5.5.6 translation template.
 See LICENSE for the SciTE license terms.

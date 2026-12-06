@@ -858,8 +858,6 @@ must follow the general Slax repair rules above.
   packaged copyright as `/usr/share/fonts/truetype/wqy/LICENSE` before cleanup,
   disable its generic family preference in `copy` so Latin defaults stay intact,
   and include it in the existing final Fontconfig refresh.
-- Install Debian's `fonts-tlwg-garuda-ttf` for Thai fallback. Preserve its
-  copyright as `/usr/share/fonts/truetype/tlwg/Garuda.LICENSE` before cleanup.
 - Keep Slax application desktop overrides in their module's
   `rootcopy/usr/local/share/applications`, with the exact Debian desktop filename
   (including case). Preserve the package's `/usr/share/applications` original:
@@ -1978,7 +1976,7 @@ must follow the general Slax repair rules above.
   the ordinary sign-in form with the selected username and an empty feedback row.
   Show shortcut sign-in progress in place of the other-account link. Keep text
   boots on getty.
-  The greeter uses the bundled DejaVu Sans, Garuda and Micro Hei families and
+  The greeter uses the bundled DejaVu Sans and Micro Hei families and
   the exact same wallpaper file PCManFM uses. Follow the language picker,
   account chooser and credentials form in `VM/mockups/slax-login.html`.
   Keep the initial picker heading in English until 500 ms after its first

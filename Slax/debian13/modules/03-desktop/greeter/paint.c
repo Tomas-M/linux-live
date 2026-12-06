@@ -111,7 +111,7 @@ static PangoLayout *shape(Scene *scene, const char *string, const char *tag, dou
    pango_context_set_language(context, pango_language_from_string(tag ? tag : "en"));
    pango_layout_context_changed(layout);
    PangoFontDescription *font=pango_font_description_new();
-   pango_font_description_set_family(font, "DejaVu Sans, Garuda, WenQuanYi Micro Hei");
+   pango_font_description_set_family(font, "DejaVu Sans, WenQuanYi Micro Hei");
    pango_font_description_set_weight(font, bold ? PANGO_WEIGHT_BOLD : PANGO_WEIGHT_NORMAL);
    pango_font_description_set_absolute_size(font, size*PANGO_SCALE);
    pango_layout_set_font_description(layout, font);

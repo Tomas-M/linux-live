@@ -1,0 +1,578 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: connman-gtk\n"
+"PO-Revision-Date: 2026-12-05 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Network Settings"
+msgstr "Cài đặt mạng"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Wired"
+msgstr "Có dây"
+
+msgid "Wireless"
+msgstr "Không dây"
+
+msgid "Cellular"
+msgstr "Mạng di động"
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Not connected"
+msgstr "Chưa kết nối"
+
+msgid "Online"
+msgstr "Trực tuyến"
+
+msgid "Disconnected"
+msgstr "Đã ngắt kết nối"
+
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "Network"
+msgstr "Mạng"
+
+msgid "Tethering"
+msgstr "Chia sẻ kết nối"
+
+msgid "Security"
+msgstr "Bảo mật"
+
+msgid "_Settings"
+msgstr "_Cài đặt"
+
+msgid "_Connect"
+msgstr "_Kết nối"
+
+msgid "Re_connect"
+msgstr "Kết nối _lại"
+
+msgid "Dis_connect"
+msgstr "_Ngắt kết nối"
+
+msgid "Enable _tethering"
+msgstr "_Bật chia sẻ kết nối"
+
+msgid "Disable _tethering"
+msgstr "_Tắt chia sẻ kết nối"
+
+msgid "_Apply"
+msgstr "Áp _dụng"
+
+msgid "_Cancel"
+msgstr "_Hủy"
+
+msgid "_OK"
+msgstr "_OK"
+
+msgid "_Forget"
+msgstr "_Quên mạng"
+
+msgid "_Reset"
+msgstr "Đặt _lại"
+
+msgid "IPv4 address"
+msgstr "Địa chỉ IPv4"
+
+msgid "IPv4 gateway"
+msgstr "Cổng mặc định IPv4"
+
+msgid "IPv6 address"
+msgstr "Địa chỉ IPv6"
+
+msgid "IPv6 gateway"
+msgstr "Cổng mặc định IPv6"
+
+msgid "MAC address"
+msgstr "Địa chỉ MAC"
+
+msgid "Address"
+msgstr "Địa chỉ"
+
+msgid "Gateway"
+msgstr "Cổng mặc định"
+
+msgid "Netmask"
+msgstr "Mặt nạ mạng"
+
+msgid "Prefix length"
+msgstr "Độ dài tiền tố"
+
+msgid "Nameservers"
+msgstr "Máy chủ DNS"
+
+msgid "Proxy method"
+msgstr "Chế độ proxy"
+
+msgid "Authentication required"
+msgstr "Cần xác thực"
+
+msgid "Passphrase"
+msgstr "Mật khẩu"
+
+msgid "_Show passphrase"
+msgstr "_Hiện mật khẩu"
+
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Manual"
+msgstr "Thủ công"
+
+msgid "None"
+msgstr "Không"
+
+msgid "Open app"
+msgstr "Mở ứng dụng"
+
+msgid "Exit"
+msgstr "Thoát"
+
+msgid "Autoconnect"
+msgstr "Tự động kết nối"
+
+msgid "Error"
+msgstr "Lỗi"
+
+msgid "Operation failed"
+msgstr "Thao tác thất bại"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "State"
+msgstr "Trạng thái"
+
+msgid "Interface"
+msgstr "Giao diện mạng"
+
+msgid "IP _details"
+msgstr "Chi _tiết IP"
+
+msgid "_Nameservers"
+msgstr "Máy chủ _DNS"
+
+msgid "_Proxy"
+msgstr "_Proxy"
+
+msgid "Method"
+msgstr "Phương thức"
+
+msgid "Enabled"
+msgstr "Đã bật"
+
+msgid "Disabled"
+msgstr "Đã tắt"
+
+msgid "Out of range"
+msgstr "Ngoài vùng phủ sóng"
+
+msgid "Connman Settings"
+msgstr "Cài đặt ConnMan"
+
+msgid "connman;network;settings;wired;wifi;wi-fi;bluetooth;vpn;tethering"
+msgstr "connman;mạng;cài đặt;có dây;wifi;wi-fi;bluetooth;vpn;chia sẻ kết nối"
+
+msgid "Use fsid with openconnect"
+msgstr "Dùng fsid với OpenConnect"
+
+msgid "Use status icon"
+msgstr "Dùng biểu tượng trạng thái"
+
+msgid "Launch to tray by default"
+msgstr "Mặc định khởi chạy trong khay hệ thống"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "W_ired"
+msgstr "Có _dây"
+
+msgid "_Wireless"
+msgstr "_Không dây"
+
+msgid "_Bluetooth"
+msgstr "_Bluetooth"
+
+msgid "_Cellular"
+msgstr "Mạng _di động"
+
+msgid "_P2P"
+msgstr "_P2P"
+
+msgid "_VPN"
+msgstr "_VPN"
+
+msgid "_Unknown"
+msgstr "K_hông rõ"
+
+msgid "Failed to connect to ConnMan."
+msgstr "Không thể kết nối với ConnMan."
+
+msgid "Failed to connect to system DBus."
+msgstr "Không thể kết nối với D-Bus hệ thống."
+
+msgid "Certificate from VPN server failed verification. Reason:"
+msgstr "Không thể xác minh chứng chỉ của máy chủ VPN. Lý do:"
+
+msgid "Continue connecting?"
+msgstr "Tiếp tục kết nối?"
+
+msgid "Certificate failure"
+msgstr "Lỗi chứng chỉ"
+
+msgid "Enter AnyConnect credentials"
+msgstr "Nhập thông tin đăng nhập AnyConnect"
+
+msgid "Connecting to VPN failed."
+msgstr "Kết nối VPN thất bại."
+
+msgid "IEEE8021x secured services have to be manually configured."
+msgstr "Cần cấu hình thủ công các dịch vụ được bảo mật bằng IEEE 802.1X."
+
+msgid "Failed to toggle connection state."
+msgstr "Không thể đổi trạng thái kết nối."
+
+msgid "Hidden ieee8021x secured network"
+msgstr "Mạng ẩn bảo mật bằng IEEE 802.1X"
+
+msgid "Hidden WPA secured network"
+msgstr "Mạng ẩn bảo mật bằng WPA"
+
+msgid "Hidden WPS secured network"
+msgstr "Mạng ẩn bảo mật bằng WPS"
+
+msgid "Hidden unsecured network"
+msgstr "Mạng ẩn không có bảo mật"
+
+msgid "Direct"
+msgstr "Trực tiếp"
+
+msgid "On"
+msgstr "Bật"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "_Info"
+msgstr "_Thông tin"
+
+msgid "IPv4 method"
+msgstr "Phương thức IPv4"
+
+msgid "IPv6 method"
+msgstr "Phương thức IPv6"
+
+msgid "IPv_4"
+msgstr "IPv_4"
+
+msgid "IPv_6"
+msgstr "IPv_6"
+
+msgid "Privacy"
+msgstr "Quyền riêng tư"
+
+msgid "Preferred"
+msgstr "Ưu tiên"
+
+msgid "_Servers"
+msgstr "Máy _chủ"
+
+msgid "Timeservers"
+msgstr "Máy chủ thời gian"
+
+msgid "Domains"
+msgstr "Tên miền"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Servers"
+msgstr "Máy chủ"
+
+msgid "Excludes"
+msgstr "Ngoại lệ"
+
+msgid "_Timeservers"
+msgstr "Máy chủ _thời gian"
+
+msgid "Custom Timeservers"
+msgstr "Máy chủ thời gian tùy chỉnh"
+
+msgid "_Domains"
+msgstr "Tên _miền"
+
+msgid "Type"
+msgstr "Loại"
+
+msgid "Host"
+msgstr "Máy chủ"
+
+msgid "Server fingerprint"
+msgstr "Dấu vân tay máy chủ"
+
+msgid "Certificate Authority file"
+msgstr "Tệp chứng chỉ CA"
+
+msgid "Client certificate file"
+msgstr "Tệp chứng chỉ máy khách"
+
+msgid "VPN host"
+msgstr "Máy chủ VPN"
+
+msgid "Client private key file"
+msgstr "Tệp khóa riêng của máy khách"
+
+msgid "Maximum transmission unit (MTU)"
+msgstr "Đơn vị truyền tối đa (MTU)"
+
+msgid "Peer certificate type"
+msgstr "Loại chứng chỉ của đầu bên kia"
+
+msgid "Protocol"
+msgstr "Giao thức"
+
+msgid "Port"
+msgstr "Cổng"
+
+msgid "Authenticate using username/password"
+msgstr "Xác thực bằng tên người dùng và mật khẩu"
+
+msgid "Private key password file"
+msgstr "Tệp chứa mật khẩu khóa riêng"
+
+msgid "Do not cache password"
+msgstr "Không lưu mật khẩu vào bộ đệm"
+
+msgid "Cipher"
+msgstr "Thuật toán mã hóa"
+
+msgid "Message digest algorithm for packet authentication"
+msgstr "Thuật toán băm để xác thực gói tin"
+
+msgid "Use fast LZO compression"
+msgstr "Dùng nén LZO nhanh"
+
+msgid "External configuration file"
+msgstr "Tệp cấu hình bên ngoài"
+
+msgid "Group username"
+msgstr "Tên người dùng của nhóm"
+
+msgid "Username"
+msgstr "Tên người dùng"
+
+msgid "IKE Authentication mode"
+msgstr "Chế độ xác thực IKE"
+
+msgid "Diffie-Hellman group"
+msgstr "Nhóm Diffie–Hellman"
+
+msgid "Domain"
+msgstr "Tên miền"
+
+msgid "Vendor"
+msgstr "Nhà cung cấp"
+
+msgid "Local port"
+msgstr "Cổng cục bộ"
+
+msgid "Cisco port"
+msgstr "Cổng Cisco"
+
+msgid "Application version"
+msgstr "Phiên bản ứng dụng"
+
+msgid "NAT traversal method"
+msgstr "Phương thức vượt NAT"
+
+msgid "DPD idle timeout"
+msgstr "Thời gian chờ DPD khi rảnh"
+
+msgid "Single DES encryption"
+msgstr "Mã hóa DES đơn"
+
+msgid "No encryption"
+msgstr "Không mã hóa"
+
+msgid "Maximum bandwidth (bps)"
+msgstr "Băng thông tối đa (bps)"
+
+msgid "Maximum transmit bandwidth (tx)"
+msgstr "Băng thông gửi tối đa (TX)"
+
+msgid "Maximum receive bandwidth (rx)"
+msgstr "Băng thông nhận tối đa (RX)"
+
+msgid "Use length bit"
+msgstr "Dùng bit độ dài"
+
+msgid "Use challenge authentication"
+msgstr "Dùng xác thực thử thách"
+
+msgid "Default route"
+msgstr "Tuyến mặc định"
+
+msgid "Use seq numbers"
+msgstr "Dùng số thứ tự"
+
+msgid "Window size"
+msgstr "Kích thước cửa sổ"
+
+msgid "Use only one control channel"
+msgstr "Chỉ dùng một kênh điều khiển"
+
+msgid "Redial if disconnected"
+msgstr "Kết nối lại khi bị ngắt"
+
+msgid "Redial timeout"
+msgstr "Thời gian chờ kết nối lại"
+
+msgid "Maximum redial tries"
+msgstr "Số lần kết nối lại tối đa"
+
+msgid "Require PAP"
+msgstr "Yêu cầu PAP"
+
+msgid "Require CHAP"
+msgstr "Yêu cầu CHAP"
+
+msgid "Require authentication"
+msgstr "Yêu cầu xác thực"
+
+msgid "Accept only these peers"
+msgstr "Chỉ chấp nhận các đầu bên kia sau"
+
+msgid "Authentication file location"
+msgstr "Vị trí tệp xác thực"
+
+msgid "Listen address"
+msgstr "Địa chỉ lắng nghe"
+
+msgid "Use IPSec SA"
+msgstr "Dùng liên kết bảo mật IPsec (SA)"
+
+msgid "UDP Port"
+msgstr "Cổng UDP"
+
+msgid "Dead peer check count"
+msgstr "Số lần kiểm tra đầu bên kia mất kết nối"
+
+msgid "Dead peer check interval"
+msgstr "Khoảng thời gian giữa các lần kiểm tra đầu bên kia"
+
+msgid "Debug level"
+msgstr "Mức gỡ lỗi"
+
+msgid "Refuse EAP authentication"
+msgstr "Từ chối xác thực EAP"
+
+msgid "Refuse PAP authentication"
+msgstr "Từ chối xác thực PAP"
+
+msgid "Refuse CHAP authentication"
+msgstr "Từ chối xác thực CHAP"
+
+msgid "Refuse MSCHAP authentication"
+msgstr "Từ chối xác thực MSCHAP"
+
+msgid "Refuse MSCHAPv2 authentication"
+msgstr "Từ chối xác thực MSCHAPv2"
+
+msgid "Disable BSD compression"
+msgstr "Tắt nén BSD"
+
+msgid "Disable DEFLATE compression"
+msgstr "Tắt nén DEFLATE"
+
+msgid "Require the use of MPPE"
+msgstr "Yêu cầu dùng MPPE"
+
+msgid "Require the use of MPPE 40 bit"
+msgstr "Yêu cầu dùng MPPE 40 bit"
+
+msgid "Require the use of MPPE 128 bit"
+msgstr "Yêu cầu dùng MPPE 128 bit"
+
+msgid "Allow MPPE to use stateful mode"
+msgstr "Cho phép MPPE dùng chế độ có trạng thái"
+
+msgid "No Van Jacobson compression"
+msgstr "Không dùng nén Van Jacobson"
+
+msgid "_Clear settings"
+msgstr "_Xóa cài đặt"
+
+msgid "Set all properties to defaults."
+msgstr "Đặt lại tất cả thuộc tính về mặc định."
+
+msgid "Remove this service."
+msgstr "Xóa dịch vụ này."
+
+msgid "IP version"
+msgstr "Phiên bản IP"
+
+msgid "Failed to enable ethernet tethering."
+msgstr "Không thể bật chia sẻ kết nối qua Ethernet."
+
+msgid "Ethernet tethering has to be manually allowed in /etc/connman/main.conf."
+msgstr "Cần cho phép chia sẻ kết nối qua Ethernet trong /etc/connman/main.conf."
+
+msgid "Idle"
+msgstr "Đang rảnh"
+
+msgid "Failure"
+msgstr "Thất bại"
+
+msgid "Association"
+msgstr "Đang liên kết"
+
+msgid "Configuration"
+msgstr "Đang cấu hình"
+
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+msgid "PIN missing"
+msgstr "Thiếu mã PIN"
+
+msgid "DHCP failed"
+msgstr "DHCP thất bại"
+
+msgid "Connecting failed"
+msgstr "Kết nối thất bại"
+
+msgid "Login failed"
+msgstr "Đăng nhập thất bại"
+
+msgid "Authentication failed"
+msgstr "Xác thực thất bại"
+
+msgid "Invalid key"
+msgstr "Khóa không hợp lệ"
+
+msgid "Set Access Point SSID and passphrase"
+msgstr "Đặt SSID và mật khẩu cho điểm truy cập"
+
+msgid "SSID"
+msgstr "SSID"

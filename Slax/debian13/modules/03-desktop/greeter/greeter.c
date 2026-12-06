@@ -689,7 +689,7 @@ static void apply_css(void)
       "#slax-greeter { background:#283b25; }"
       ".slax-greeter-control { padding:0; margin:0; min-height:0; min-width:0;"
       "background:none; border:none; box-shadow:none; text-shadow:none; outline:none; color:#f4f9ef;"
-      "caret-color:#f4f9ef; font-family:'DejaVu Sans', Garuda, 'WenQuanYi Micro Hei'; font-size:%dpx; }"
+      "caret-color:#f4f9ef; font-family:'DejaVu Sans', 'WenQuanYi Micro Hei'; font-size:%dpx; }"
       "#slax-greeter entry { padding-left:%dpx; padding-right:%dpx; }"
       "#slax-greeter entry.password { padding-right:%dpx; }"
       "#slax-greeter entry selection { background:#d7edb5; color:#193224; }"

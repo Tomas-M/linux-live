@@ -54,8 +54,7 @@ DESKTOP
   In an English desktop they toggle the selected alternate keyboard and English.
 - Games, Slax Status, software installation prompts and the Slax additions to
   the file manager and file chooser use the desktop language.
-- The desktop and application launcher use bundled fallback fonts for Thai and
-  CJK text.
+- The desktop and application launcher use bundled fallback fonts for CJK text.
 - The first sign-in screen sets the system language. Its prompt starts in
   English. Move the pointer or press a key to enable translated previews.
   On later starts, Slax opens the localized account chooser directly. Use its
