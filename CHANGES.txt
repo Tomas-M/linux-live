@@ -21,3 +21,4 @@ Slax
   the Thai sign-in locale, bundled translations and Garuda font.
 - Add Latvian, Bulgarian, Cyrillic Serbian and Albanian sign-in, keyboards and
   translations for the Slax desktop, installers and Partition Manager.
+- Offer the fullwidth tilde in the Japanese input candidate list.

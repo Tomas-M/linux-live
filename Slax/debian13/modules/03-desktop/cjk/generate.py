@@ -185,7 +185,9 @@ def japanese(sources, output):
         if line.startswith(';') or ' /' not in line:
             continue
         reading, values = line.split(' /', 1)
-        candidates = [value.split(';')[0] for value in values.rstrip('/').split('/')
+        # Use the fullwidth tilde covered by the bundled CJK fonts.
+        candidates = [value.split(';')[0].replace('\u301c', '\uff5e')
+                      for value in values.rstrip('/').split('/')
                       if value and not value.startswith(('(', '['))]
         if re.fullmatch('[ぁ-ゖー]+', reading):
             ordinary.setdefault(reading, []).extend(candidates)

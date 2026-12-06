@@ -161,8 +161,9 @@ NETWORK, AUDIO AND KEYBOARD
 - Type romaji for Japanese. Press Space to see kanji and kana choices for
   the current reading, then Enter to insert the highlighted choice. Convert
   sentences in chunks because conversion looks up one reading at a time.
-  Enter without conversion inserts hiragana. Both Chinese modes accept Pinyin
-  with optional tone numbers, tone marks and apostrophes. Traditional Chinese
+  Enter without conversion inserts hiragana. Convert から or なみ to insert
+  the fullwidth tilde ～. Both Chinese modes accept Pinyin with optional tone
+  numbers, tone marks and apostrophes. Traditional Chinese
   also offers the standard Taiwanese Zhuyin keyboard, with apostrophe available
   to separate syllables. Space accepts the highlighted Chinese candidate.
 - Korean Dubeolsik composes Jamo into Hangul syllables as you type. Space and
