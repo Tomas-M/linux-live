@@ -22,3 +22,6 @@ Slax
 - Add Latvian, Bulgarian, Cyrillic Serbian and Albanian sign-in, keyboards and
   translations for the Slax desktop, installers and Partition Manager.
 - Offer the fullwidth tilde in the Japanese input candidate list.
+- Add a native image viewer window to feh for images and screenshots, with zoom,
+  fullscreen, rotation, cropping, Save As, deletion and clipboard copying with Ctrl+C.
+  Fullscreen dedicates the display to the image.

@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+CWD=$(pwd)
+OUTPUT=$1
+VERSION=$(dpkg-query -W -f='${Version}' feh)
+SOURCEVERSION=$(dpkg-query -W -f='${source:Version}' feh)
+apt-get build-dep --yes --no-install-recommends "feh=$SOURCEVERSION"
+apt-get install --yes --no-install-recommends libgtk-3-dev
+WORK=$(mktemp -d /tmp/feh-rebuild.XXXXXX)
+trap 'rm -rf -- "$WORK"' 0
+cd "$WORK"
+apt-get source "feh=$SOURCEVERSION"
+cd feh-*/
+sed -i "1s/([^)]*)/($VERSION)/" debian/changelog
+patch -p1 < "$CWD/patches/feh-slax-viewer.diff"
+cp "$CWD/feh/viewer.c" src/slax-viewer.c
+cp -a "$CWD/feh/icons" src/slax-icons
+dpkg-buildpackage -b -us -uc
+cp ../feh_*.deb "$OUTPUT/"

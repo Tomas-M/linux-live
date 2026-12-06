@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/slax/feh/icons">
+    <file alias="scalable/actions/slax-feh-rotate-right-symbolic.svg" compressed="true">rotate-right.svg</file>
+    <file alias="scalable/actions/slax-feh-trash-can-symbolic.svg" compressed="true">trash-can.svg</file>
+    <file alias="scalable/actions/slax-feh-copy-symbolic.svg" compressed="true">copy.svg</file>
+    <file alias="scalable/actions/slax-feh-crop-simple-symbolic.svg" compressed="true">crop-simple.svg</file>
+    <file alias="scalable/actions/slax-feh-floppy-disk-symbolic.svg" compressed="true">floppy-disk.svg</file>
+    <file alias="scalable/actions/slax-feh-expand-symbolic.svg" compressed="true">expand.svg</file>
+  </gresource>
+</gresources>

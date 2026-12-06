@@ -914,6 +914,12 @@ must follow the general Slax repair rules above.
   Xarchiver. Use the shared `image-x-generic` artwork for feh. Keep its desktop
   entry available for icon lookup and MIME handling with `NoDisplay=true`; xlunch
   must respect that field.
+- Rebuild feh through `03-desktop/build-feh` and hold Debian's binary version.
+  The desktop association and Print Screen use its GTK `--viewer` mode. Keep
+  feh's file loading and CLI modes, and use the bundled DejaVu Sans for its
+  original menus. Keep the viewer's Font Awesome Free SVGs and attribution in
+  the package and use the X11 clipboard for the selected image pixels.
+  Hide the toolbar, file details and scrollbars in fullscreen.
 - Maintain xlunch changes in the sibling `../xlunch` repository. Slax downloads
   the tagged upstream release (currently `v5.14.1`) and builds it with
   `make PANGO=1` for Fontconfig fallback and shaping. Upstream's default build

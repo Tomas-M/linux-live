@@ -6,6 +6,7 @@ apt-get update
 sh "$CWD/build-lightdm" "$OUTPUT"
 sh "$CWD/build-gtk" "$OUTPUT"
 sh "$CWD/build-gtk2" "$OUTPUT"
+sh "$CWD/build-feh" "$OUTPUT"
 sh "$CWD/build-volumeicon" "$OUTPUT"
 sh "$CWD/build-connman-gtk" "$OUTPUT"
 sh "$CWD/build-libfm" "$OUTPUT"

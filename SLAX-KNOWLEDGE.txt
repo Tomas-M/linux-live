@@ -141,6 +141,13 @@ FILES AND DRIVES
   its sidebar entry has an unmount button.
 - Open JPEG, PNG and GIF files in File Manager to view them with Image viewer (feh).
 - Print Screen (fbprintscreen) saves a screenshot in ~/Pictures and opens a viewer.
+- The image viewer shows the file name, format, dimensions and size. Use its
+  toolbar to rotate, delete or save an image under another name. Drag on the
+  image to select a region. Crop keeps that region in the viewer, and Save As
+  saves the result. Copy and Ctrl+C copy the selected region or the whole
+  displayed image when nothing is selected. The zoom selector and mouse wheel
+  change magnification. F11 toggles fullscreen, which dedicates the display to
+  the image. Escape leaves fullscreen or closes the viewer in window mode.
 
 NETWORK, AUDIO AND KEYBOARD
 - Open Network Settings from the launcher or network tray icon to select wired/Wi-Fi
