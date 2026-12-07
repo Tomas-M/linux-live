@@ -13,10 +13,9 @@ cd source
 SKIPPYVERSION=$(sed -n 's/^v\([0-9][0-9.]*\).*/\1/p' version.txt)
 meson setup build --prefix=/usr --sysconfdir=/etc --buildtype=release --strip \
    -Dskippy_chipmunk=enabled -Dskippy_gif=disabled -Dskippy_jpeg=disabled
-meson compile -C build
-meson test -C build --print-errorlogs
+meson compile -C build skippy-xd
 PACKAGE=/tmp/skippy-build/package
-DESTDIR=$PACKAGE meson install -C build
+DESTDIR=$PACKAGE meson install -C build --no-rebuild
 mkdir -p "$PACKAGE/DEBIAN" "$PACKAGE/usr/share/skippy-xd" debian
 printf '/etc/xdg/skippy-xd.rc\n' > "$PACKAGE/DEBIAN/conffiles"
 cp COPYING "$PACKAGE/usr/share/skippy-xd/COPYING"

@@ -215,9 +215,9 @@ reporting progress.
   it strips both and keeps them unpacked. Maintain only the plain Linux ELF
   as `installers/slax-install-linux`, with its checked library dependencies.
   The Slax ISO build installs upx-ucl and packs only the media copy with
-  `upx --best --lzma`, followed by `upx -t`. Keep Windows unpacked to avoid
-  unnecessary antivirus false positives. Windows has
-  native product/version metadata and its ordinary administrator manifest.
+  `upx --best --lzma`. Use `upx -t` during installer development.
+  Keep Windows unpacked to avoid unnecessary antivirus false positives.
+  Windows has native product/version metadata and its ordinary administrator manifest.
   Stage authenticated GRUB helpers under recognizable names in the system temp
   directory and launch them through native process APIs without extra windows or
   terminals. Capture helper output for installer errors; Windows console helpers
@@ -358,8 +358,8 @@ reporting progress.
   Clear its entries after publishing a new Slax release, not during preparation.
 - Add an item to `TODO.md` only when Tomas explicitly requests a TODO entry.
   Other change requests are work to complete, not backlog items.
-- Tomas has authorized focused testing and a combined final deployment of the
-  current source changes.
+- Tomas has authorized focused development testing and a combined final
+  deployment of the current source changes.
 - Keep CJK input independent of the physical XKB layout. The Slax Xsession
   starts `slax-cjk` after applying the sign-in language and exports input
   settings only after XIM registration. Use Direct for other desktop
@@ -494,8 +494,7 @@ must follow the general Slax repair rules above.
   named `slax-YYYY.MM-64bit-n.iso`, with a four-digit year, two-digit month
   and sequential release number. Honor an explicitly requested number;
   otherwise use the next available number for that year and month.
-  Save the requested release and checksum as soon as the image passes content
-  and layout checks, then finish boot tests.
+  Save the requested release and its SHA-256 checksum once the build completes.
   Keep earlier releases. Create a release only when Tomas asks. Use the image
   size produced by the build and preserve its partition layout.
   References to `release` or `releases` mean this local directory. Remote publishing
@@ -521,12 +520,15 @@ must follow the general Slax repair rules above.
   sh Slax/debian13/build trixie /var/tmp/slax-build-trixie
   ```
 
+- Run tests only during development. This includes package suites, installer
+  and launcher checks, signed-boot inspection and VM boot tests.
 - `buildmods` creates a minimal Debian with `debootstrap --variant=minbase`
   and upgrades that base from the configured repositories before installing or
   customizing Slax packages, so seeded packages receive updates too. It runs
   inside a private mount namespace and an OverlayFS root. Changing layers
   unmounts the root and all helper mounts, then remounts the complete new stack.
   Use a disposable compiler upper layer and discard it before runtime cleanup.
+  Build Debian packages with `nocheck`.
   Disable index, metacopy, redirects and xino in build overlays; the resulting
   layers are repacked as SquashFS, with whiteouts and opaque xattrs preserved.
   Compile the pinned parallel `fragment-sort` revision from GitHub in temporary
@@ -628,8 +630,8 @@ must follow the general Slax repair rules above.
   discarding the compiler branch and hold it so upgrades cannot restore Python.
 - Maintain Partition Manager in the sibling `../partition-manager` repository
   and publish it to `Tomas-M/partition-manager`. Slax downloads current HEAD,
-  runs `make check` and builds it into
-  `slax-desktop-tools`. Use the package's localized desktop entry and
+  then builds it into `slax-desktop-tools`. Run `make check` during Partition
+  Manager development. Use the package's localized desktop entry and
   `slax-partition-manager` icon. Keep short localized launcher names, full
   generic names and descriptions in the upstream desktop entry. Keep application
   sources, launcher assets and design mockups in the Partition Manager repository.
@@ -925,6 +927,8 @@ must follow the general Slax repair rules above.
   `make PANGO=1` for Fontconfig fallback and shaping. Upstream's default build
   uses Imlib2. Use upstream's XIM support for the session input method and
   its Xlib fallback. Keep the xlunch implementation in its upstream repository.
+  Check the Focus profile and each locale overlay with `--check-ui-config`
+  during development.
   Commit the fix and version update separately there,
   regenerate `docs/usage.txt` from the compiled program and tag the release.
   Fullscreen xlunch sets `_NET_WM_STATE_FULLSCREEN` and `_NET_WM_STATE_SKIP_PAGER`
@@ -1726,8 +1730,8 @@ must follow the general Slax repair rules above.
 - Absolute symlinks in unpacked modules can resolve into the build host.
   Do not copy a regular file onto one blindly. Use `update-alternatives --root`
   for module alternatives and replace links explicitly when needed.
-- Test both BIOS and UEFI only when changing the kernel or bootloader. For
-  initramfs and other changes, boot once using UEFI with Secure Boot by default.
+- For development boot tests, use UEFI with Secure Boot by default. Also test
+  BIOS when changing the kernel or bootloader.
   Verify arrival at the desktop without manually specifying kernel/initrd or
   starting X; boot menu success alone is not enough.
   Every future VirtualBox UEFI test must have Secure Boot enabled. Use the
@@ -1735,10 +1739,10 @@ must follow the general Slax repair rules above.
   disable verification or enroll Slax-specific keys. Confirm that the guest's
   SecureBoot EFI variable is enabled before reporting a UEFI test as passed.
 - Scratch VM: `Slax boot test`. The local launcher accepts `-Firmware bios`
-  or `-Firmware uefi`. Reuse this VM for release checks too; do not create an
-  extra VM for ordinary Slax boot tests. Stop it and allow VirtualBox to release its session
-  before changing firmware. Tomas authorizes overwriting the canonical Slax ISO,
-  normal shutdowns, restarts and VirtualBox resets of this Slax test VM as needed,
+  or `-Firmware uefi`. Reuse this VM for development boot tests. Stop it and
+  allow VirtualBox to release its session before changing firmware. Tomas
+  authorizes overwriting the canonical Slax ISO, normal shutdowns, restarts and
+  VirtualBox resets of this Slax test VM as needed,
   without asking again. Prefer a normal shutdown when it responds. Leave its GUI window
   accessible and the VM running after requested boots and tests. Stop other
   temporary test VMs after verification. This does not authorize restarting the

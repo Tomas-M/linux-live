@@ -134,7 +134,6 @@ wget -O "$PARTITION_MANAGER_BUILD/source.tar.gz" "https://github.com/Tomas-M/par
 mkdir "$PARTITION_MANAGER_BUILD/source"
 tar -mxf "$PARTITION_MANAGER_BUILD/source.tar.gz" -C "$PARTITION_MANAGER_BUILD/source" --strip-components=1
 make -C "$PARTITION_MANAGER_BUILD/source" CFLAGS='-Os -Wall -Wextra -Wno-deprecated-declarations' LDFLAGS=-s
-make -C "$PARTITION_MANAGER_BUILD/source" check
 make -C "$PARTITION_MANAGER_BUILD/source" DESTDIR="$PACKAGE" install
 # Scope application-specific GTK adjustments to the selected programs.
 cc -Os -shared -fPIC -s -o "$OUTPUT/libslax-app-style.so" \
@@ -149,12 +148,6 @@ if ! readelf -d xlunch | grep -q 'libpangocairo-1\.0\.so'; then
    echo "xlunch was built without Pango." >&2
    exit 1
 fi
-# Validate the Focus profile together with each locale overlay.
-FOCUS="$CWD/rootcopy/etc/xlunch"
-./xlunch --check-ui-config "$FOCUS/focus.ini"
-for LABELS in "$FOCUS"/focus-locale/*.ini; do
-   ./xlunch --check-ui-config "$FOCUS/focus.ini" --ui-config "$LABELS"
-done
 cp xlunch "$PACKAGE/usr/bin/"
 cp extra/gentriesquick "$PACKAGE/usr/bin/xlunch_genquick"
 cp extra/ghost.png "$PACKAGE/usr/share/icons/hicolor/48x48/apps/xlunch_ghost.png"

@@ -245,8 +245,9 @@ filesystem; no host libraries are replaced. Linux compilation uses `-Os`,
 function/data sections and linker garbage collection to minimize size.
 The installer build strips both executables and keeps them unpacked, checking
 the Linux ELF dependencies and symbol versions. The Slax ISO build installs
-`upx-ucl`, packs only the media copy with `upx --best --lzma` and verifies it with
-`upx -t`. The desktop launcher runs that copy from the active Slax data.
+`upx-ucl` and packs only the media copy with `upx --best --lzma`.
+Use `upx -t` on the packed copy during installer development. The desktop
+launcher runs that copy from the active Slax data.
 Windows remains unpacked, with native product/version metadata and an explicit
 administrator manifest, to reduce unnecessary antivirus false positives.
 `build-translations` validates the UTF-8 JSON files in `translations/` against

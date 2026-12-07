@@ -1,5 +1,5 @@
 SLAX USER KNOWLEDGE
-Shipped defaults for Slax 2026.12 on Debian 13 (trixie), 64-bit x86.
+Shipped defaults for Slax 2026.13 on Debian 13 (trixie), 64-bit x86.
 Prefer graphical instructions for desktop users. Users can customize defaults;
 check the running system when needed. Older Slax guides may describe other versions.
 
@@ -52,6 +52,7 @@ DESKTOP
   Ctrl+Shift, Alt+Shift and Super+Space switch between English and the other
   layout or most recently selected input method when the keys are released.
   In an English desktop they toggle the selected alternate keyboard and English.
+  Manual input choices last for the current session.
 - Games, Slax Status, software installation prompts and the Slax additions to
   the file manager and file chooser use the desktop language.
 - The desktop and application launcher use bundled fallback fonts for CJK text.
@@ -64,8 +65,7 @@ DESKTOP
   a translation is available. Other console tools generally display English
   messages. Slax stores the system language as LANG in /etc/locale.conf.
   Choose Brasileiro for Brazilian Portuguese or Português for European
-  Portuguese. Partition Manager follows this selection. Norsk uses Bokmål.
-  Choose Српски for Serbian in Cyrillic.
+  Portuguese. Norsk uses Bokmål. Choose Српски for Serbian in Cyrillic.
   Run locale -a to list installed locales.
   Chromium's startup controls, menus, settings pages and dialogs follow the
   desktop language where translated. The remaining browser text uses English.
@@ -140,9 +140,9 @@ FILES AND DRIVES
 - Right-click a local .iso > Mount to browse it read-only under /media/ISO-...;
   its sidebar entry has an unmount button.
 - Open JPEG, PNG and GIF files in File Manager to view them with Image viewer (feh).
-- File Manager shows thumbnails for local images within its size limits. Use
-  Edit > Preferences > Display to change the limit. The limit also applies to the
-  decoded image dimensions, so a small compressed file can still exceed it.
+- File Manager shows thumbnails for local images. The default limit for its
+  built-in previews is 16 MiB on disk and about 16.8 megapixels when decoded.
+  Use Edit > Preferences > Display to change the limit.
 - Print Screen (fbprintscreen) saves a screenshot in ~/Pictures and opens a viewer.
 - The image viewer shows the file name, format, dimensions and size. Use its
   toolbar to rotate, delete or save an image under another name. Drag on the
@@ -182,11 +182,6 @@ NETWORK, AUDIO AND KEYBOARD
   1–7 for the current page or Enter for the highlighted result. Escape cancels
   and Backspace edits the reading. For words missing from the compact dictionary,
   convert shorter chunks or individual characters.
-- Layout shortcuts initially cycle the main flagged layouts. Picking a non-English
-  layout in the menu, or using it continuously for 30 seconds, remembers it as the
-  alternate; shortcuts then toggle English and that alternate. A new menu selection
-  replaces it. The active layout and alternate are restored on login in a persistent
-  profile.
 - In VirtualBox, automatic resizing works from the graphical sign-in screen.
 - VirtualBox, VMware and QEMU/KVM with SPICE have clipboard/resize integration;
   enable corresponding host integration. Host shares: VirtualBox /media/sf_*,
