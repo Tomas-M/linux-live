@@ -140,6 +140,9 @@ FILES AND DRIVES
 - Right-click a local .iso > Mount to browse it read-only under /media/ISO-...;
   its sidebar entry has an unmount button.
 - Open JPEG, PNG and GIF files in File Manager to view them with Image viewer (feh).
+- File Manager shows thumbnails for local images within its size limits. Use
+  Edit > Preferences > Display to change the limit. The limit also applies to the
+  decoded image dimensions, so a small compressed file can still exceed it.
 - Print Screen (fbprintscreen) saves a screenshot in ~/Pictures and opens a viewer.
 - The image viewer shows the file name, format, dimensions and size. Use its
   toolbar to rotate, delete or save an image under another name. Drag on the

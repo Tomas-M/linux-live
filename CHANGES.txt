@@ -25,3 +25,5 @@ Slax
 - Add a native image viewer window to feh for images and screenshots, with zoom,
   fullscreen, rotation, cropping, Save As, deletion and clipboard copying with Ctrl+C.
   Fullscreen dedicates the display to the image.
+- Raise the File Manager thumbnail limit so high-resolution images such as the
+  Slax wallpaper show a scaled preview.
