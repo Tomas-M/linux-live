@@ -2086,8 +2086,11 @@ must follow the general Slax repair rules above.
   Also inspect unmounted FAT, exFAT and ext2/3/4 for native dirty or error flags.
   Inspect suspect media read-only, without replaying ext journals. Report failed
   mounts of explicit saved-changes devices or otherwise unresolvable automatic
-  choices through the same recovery record. Preserve a usable resume choice on
-  another drive. Slax Status distinguishes these errors from an interrupted run.
+   choices through the same recovery record. Use kernel device numbers so aliases
+   receive the same checks. Exclude backing devices with active block holders
+   from filesystem checks, automatic storage discovery and automounting. Use the
+   exposed mappings for those operations. Preserve a usable resume choice on
+   another drive. Slax Status distinguishes these errors from an interrupted run.
   Lock and revalidate the original device, unmount normally, use native FAT,
   exFAT, ext2/3/4 or XFS tools and require a successful final read-only check.
   Replay a dirty XFS log only through a normal mount and unmount. Verify a

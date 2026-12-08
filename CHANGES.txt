@@ -4,5 +4,8 @@ Unreleased changes
 Linux Live Kit
 --------------
 
+- Avoid false filesystem recovery warnings when Ventoy or another block
+  mapping owns a backing device during saved-changes discovery.
+
 Slax
 ----

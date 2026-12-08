@@ -390,6 +390,27 @@ device_tag()
 }
 
 
+# Get the kernel device number even when a block device has another name.
+# $1 = block device to identify
+device_number()
+{
+   if [ ! -b "$1" ]; then return 1; fi
+   LC_ALL=C ls -lnL "$1" | awk '
+      $1 ~ /^b/ && $5 ~ /^[0-9]+,$/ && $6 ~ /^[0-9]+$/ {
+         sub(/,$/, "", $5); print $5 ":" $6; found=1
+      }
+      END {exit !found}
+   '
+}
+
+
+# Check whether a higher block layer is using this major:minor device number.
+device_has_holders()
+{
+   ls -d "/sys/dev/block/$1/holders/"* >/dev/null 2>&1
+}
+
+
 # Identify boot-only EFI partitions by their GPT or MBR type, not their filesystem.
 # $1 = block device to check
 device_is_efi()
@@ -574,8 +595,9 @@ filesystem_needs_check()
 unmounted_filesystem_needs_check()
 {
    local NUMBER
-   NUMBER=$(cat "/sys/class/block/${1##*/}/dev" 2>/dev/null)
-   if [ "$NUMBER" = "" ] || awk -v dev="$NUMBER" '$3==dev {found=1} END {exit !found}' /proc/self/mountinfo; then return 1; fi
+   NUMBER=$(device_number "$1") || return 1
+   if device_has_holders "$NUMBER"; then return 1; fi
+   if awk -v dev="$NUMBER" '$3==dev {found=1} END {exit !found}' /proc/self/mountinfo; then return 1; fi
    filesystem_needs_check "$1" "$2"
 }
 
@@ -1205,8 +1227,10 @@ select_perch_storage()
       blkid | sort | cut -d: -f 1 | grep -E -v '/loop|/ram|/zram' | while IFS= read -r DEVICE; do
          FS=$(device_bestfs "$DEVICE")
          if [ "$FS" = "" -o "$FS" = swap ]; then continue; fi
-         DIR=$(mktemp -d "$SCAN/disk.XXXXXX") || exit 1
          if device_is_efi "$DEVICE"; then continue; fi
+         # Scan the mapped device without trying to mount its backing device a second way.
+         if device_has_holders "$(device_number "$DEVICE")"; then continue; fi
+         DIR=$(mktemp -d "$SCAN/disk.XXXXXX") || exit 1
          STATUS=0
          mount_boot_device "$DEVICE" "$DIR" "$FS" || STATUS=$?
          if [ "$STATUS" != 0 -a ! -s "$SCAN/failure" ] && printf '%s\n' "$FS" | grep -qxE 'vfat|exfat|ext[234]|xfs|btrfs|ntfs3?'; then
@@ -1730,6 +1754,7 @@ fstab_create()
             # Keep boot and session storage mounted until initramfs shutdown.
             ln -s "/run/initramfs$MOUNTPOINT" "$1/media/$LABEL"
          elif [ "$AUTOMOUNT" = yes ]; then
+             if device_has_holders "$(device_number "$DEVICE")"; then continue; fi
             if unmounted_filesystem_needs_check "$DEVICE" "$FS"; then continue; fi
             # Use Slax's udev worker for the same NTFS hibernation check as manual mounts.
             if [ "$FS" = ntfs3 ]; then
