@@ -1,0 +1,22 @@
+--- a/scintilla/gtk/ScintillaGTK.cxx
++++ b/scintilla/gtk/ScintillaGTK.cxx
+@@ -1195,6 +1195,10 @@ void ScintillaGTK::NotifyFocus(bool focus) {
+ }
+ 
+ void ScintillaGTK::NotifyParent(NotificationData scn) {
++	// Keep the IME anchor current when the caret or the viewport moves.
++	if (scn.nmhdr.code == Notification::UpdateUI && hasFocus && im_context) {
++		SetCandidateWindowPos();
++	}
+ 	scn.nmhdr.hwndFrom = PWidget(wMain);
+ 	scn.nmhdr.idFrom = GetCtrlID();
+ 	g_signal_emit(G_OBJECT(sci), scintilla_signals[NOTIFY_SIGNAL], 0,
+@@ -2261,6 +2265,8 @@ gboolean ScintillaGTK::KeyThis(GdkEventKey *event) {
+ 	try {
+ 		//fprintf(stderr, "SC-key: %d %x [%s]\n",
+ 		//	event->keyval, event->state, (event->length > 0) ? event->string : "empty");
++		// Supply the caret before an IME opens its own composition window.
++		SetCandidateWindowPos();
+ 		if (gtk_im_context_filter_keypress(im_context.get(), event)) {
+ 			return 1;
+ 		}

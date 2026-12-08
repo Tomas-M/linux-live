@@ -9,3 +9,5 @@ Linux Live Kit
 
 Slax
 ----
+
+- Keep the CJK candidate window next to the text caret in SciTE.

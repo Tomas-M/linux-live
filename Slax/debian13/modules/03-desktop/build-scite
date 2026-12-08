@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+CWD=$(pwd)
+OUTPUT=$1
+VERSION=$(dpkg-query -W -f='${Version}' scite)
+SOURCEVERSION=$(dpkg-query -W -f='${source:Version}' scite)
+apt-get build-dep --yes --no-install-recommends "scite=$SOURCEVERSION"
+WORK=$(mktemp -d /tmp/scite-rebuild.XXXXXX)
+trap 'rm -rf -- "$WORK"' 0
+cd "$WORK"
+apt-get source "scite=$SOURCEVERSION"
+cd scite-*/
+sed -i "1s/([^)]*)/($VERSION)/" debian/changelog
+patch -p1 < "$CWD/patches/scite-ime-caret.diff"
+dpkg-buildpackage -b -us -uc
+cp ../scite_*.deb "$OUTPUT/"

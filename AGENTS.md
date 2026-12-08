@@ -118,6 +118,9 @@ reporting progress.
 - SciTE reads its native UTF-8 catalogs from `/usr/share/scite/locales` using
   the session's `LANG`. Keep the catalogs in `03-desktop/rootcopy` and preserve
   their translator credits, license notices and substitution markers.
+  Rebuild and hold the matching Debian SciTE package with `03-desktop/build-scite`.
+  Its Scintilla GTK widget reports the text caret before filtering input and
+  when the caret or viewport moves, including with a separate IME candidate window.
 - Rebuild `volumeicon-alsa` with `03-desktop/build-volumeicon` and
   `patches/volumeicon-bubble.diff`, preserving Debian's binary version and holding
   the package. Merge Slax's volume popup catalog entries into the upstream
