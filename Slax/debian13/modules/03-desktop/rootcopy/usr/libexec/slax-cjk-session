@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Wait briefly for XIM and end the service with this desktop.
+# Wait for XIM registration before starting clients and end the service with this desktop.
 STATE=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/slax-input.XXXXXX") || exec "$@"
 export SLAX_DESKTOP_SESSION=$STATE
 
@@ -21,7 +21,8 @@ cleanup()
 GTK_IM_MODULE=simple /usr/libexec/slax-cjk "$STATE/ready" &
 INPUT_PID=$!
 trap cleanup 0
-ATTEMPTS=20
+# Allow a cold GTK/D-Bus start on slow live media, while bounding a stalled startup.
+ATTEMPTS=600
 while [ "$ATTEMPTS" -gt 0 ]; do
    if [ -f "$STATE/ready" ] || ! kill -0 "$INPUT_PID" 2>/dev/null; then break; fi
    sleep 0.05

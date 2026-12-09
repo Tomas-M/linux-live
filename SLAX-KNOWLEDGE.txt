@@ -48,11 +48,18 @@ DESKTOP
   English, German, French and Spanish keyboards. Chinese, Japanese and Korean
   sessions offer related input methods alongside English. Entries show the
   tray abbreviation and the keyboard or input method name in the desktop
-  language. A checkmark shows the active input.
-  Ctrl+Shift, Alt+Shift and Super+Space switch between English and the other
-  layout or most recently selected input method when the keys are released.
-  In an English desktop they toggle the selected alternate keyboard and English.
-  Manual input choices last for the current session.
+  language. Choose Edit input methods to customize this menu. Search by name
+  or code, then tick entries to add them or untick them to remove them. Close
+  the editor and click a menu entry to start using it. For Chinese in an
+  English desktop, search for CN and tick Simplified Chinese input · Pinyin.
+  Slax remembers a separate menu for each account and desktop language.
+  The system defaults are in /etc/xdg/slax/input-methods.ini. Personal overrides
+  are in ~/.config/slax/input-methods.ini. Under [Menus], for example,
+  en_US=us cz pinyin-simplified offers English, Czech and Pinyin in that order.
+  Remove the locale's line to restore its system menu. Reopen the tray menu
+  after editing the file. Saving changes to disk retains preferences across reboots.
+  Ctrl+Shift, Alt+Shift and Super+Space toggle between available menu entries,
+  preferring English and the most recently selected alternate input.
 - Games, Slax Status, software installation prompts and the Slax additions to
   the file manager and file chooser use the desktop language.
 - The desktop and application launcher use bundled fallback fonts for CJK text.
@@ -163,8 +170,8 @@ NETWORK, AUDIO AND KEYBOARD
   use systemctl start ssh as root.
 - Moving the volume slider unmutes; mute remembers the selected level.
   Right-click the speaker icon for additional audio settings.
-- Choose Chinese, Japanese or Korean at sign-in to use its input method.
-  The desktop keyboard menu offers the related methods alongside English.
+- Choose Chinese, Japanese or Korean at sign-in to start with its input method,
+  or select a method later from the keyboard tray in any desktop language.
   Ctrl+Alt+Space toggles English and the selected method in a text field.
   At sign-in, the username supports composition. Use the eye beside the
   password field to compose while the password is visible.

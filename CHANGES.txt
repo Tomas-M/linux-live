@@ -11,4 +11,6 @@ Slax
 ----
 
 - Keep the CJK candidate window next to the text caret in SciTE.
+- Let each user edit the keyboard tray menu separately for each desktop language,
+  with searchable, translated choices and plain-text system and user settings.
 - Set the default system time zone from the language selected at sign-in.

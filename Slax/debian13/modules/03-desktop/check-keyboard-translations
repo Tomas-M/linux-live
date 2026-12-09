@@ -1,0 +1,40 @@
+#!/usr/bin/python3
+"""Check the tray catalogs against the layouts and translations actually installed."""
+import configparser
+import gettext
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+labels = configparser.ConfigParser(interpolation=None)
+labels.read(here / 'rootcopy/usr/share/slax/keyboard-menu.ini', encoding='utf-8')
+menus = configparser.ConfigParser(interpolation=None)
+menus.read(here / 'rootcopy/etc/xdg/slax/input-methods.ini', encoding='utf-8')
+methods = {'romaji', 'pinyin-simplified', 'pinyin-traditional', 'zhuyin', 'dubeolsik'}
+layouts = {}
+section = ''
+for line in Path('/usr/share/X11/xkb/rules/evdev.lst').read_text().splitlines():
+    if line.startswith('!'):
+        section = line[1:].strip()
+    elif section == 'layout' and line.strip():
+        code, name = line.split(None, 1)
+        layouts[code] = name
+
+# Distinguish an intentional identical translation from gettext's English fallback.
+class Missing(gettext.NullTranslations):
+    def gettext(self, message):
+        return ''
+
+for line in (here / 'greeter/languages.tsv').read_text().splitlines():
+    if not line or line.startswith('#'):
+        continue
+    locale = line.split('\t', 1)[0]
+    strings = labels[locale]
+    upstream = gettext.translation('xkeyboard-config', '/usr/share/locale', [locale], fallback=True)
+    upstream.add_fallback(Missing())
+    missing = {key for key in methods | {'edit', 'methods', 'keyboards'} if not strings.get(key)}
+    for code, name in layouts.items():
+        if locale != 'en_US' and not strings.get('layout.' + code) and not upstream.gettext(name):
+            missing.add(code)
+    unknown = set(menus['Menus'][locale].split()) - layouts.keys() - methods
+    if missing or unknown:
+        raise SystemExit(f'{locale}: missing keyboard labels {sorted(missing)}, unknown menu IDs {sorted(unknown)}')

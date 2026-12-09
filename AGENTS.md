@@ -73,8 +73,15 @@ reporting progress.
   Take the language and XKB mapping from the greeter's `languages.tsv`. Offer
   English and the sign-in language, or English and the related CJK methods for
   a CJK session. English desktop sessions also offer German, French and Spanish
-  keyboards. Prefix each choice with its tray abbreviation and use localized
-  keyboard and input method names from `/usr/share/slax/keyboard-menu.ini`.
+  keyboards. These are the defaults in /etc/xdg/slax/input-methods.ini. Each
+  user may override individual locale keys in the same [Menus] format under
+  $XDG_CONFIG_HOME/slax/input-methods.ini. Edit input methods changes membership
+  immediately for the signed-in desktop language. Re-read files when opening
+  the menu and merge individual checkbox changes with the latest user file.
+  Prefix each choice with its tray abbreviation and use localized
+  keyboard and input method names from xkeyboard-config and
+  `/usr/share/slax/keyboard-menu.ini`. Check coverage for all installed
+  XKB layout IDs and five input methods in every sign-in locale.
   Mark the active choice with a checkmark.
   CJK methods use the US physical map. Start each session from the sign-in
   language and keep manual input choices in memory for that session.
@@ -88,9 +95,10 @@ reporting progress.
   without rebuilding the tray or changing layout indexes or user selections.
   Apply a pending locale default only after the font check and only if the
   layout has not been selected or changed in the meantime.
-  Ctrl+Shift, Alt+Shift and desktop Super+Space toggle English and the sign-in
-  layout or most recently selected related method. In an English desktop they
-  toggle the selected alternate keyboard and English. Observe modifier chords
+  Ctrl+Shift, Alt+Shift and desktop Super+Space toggle English and the most
+  recently chosen alternate layout or method within the configured desktop menu.
+  Use the first available entry as the primary when English has been removed.
+  Observe modifier chords
   without grabbing application input. Ctrl+Shift plus another key leaves the
   layout unchanged. Keep the tray synchronized with external XKB changes.
   The tray handles either bare Super key on release to open `fbappselect`, suppressing
@@ -367,7 +375,7 @@ reporting progress.
   starts `slax-cjk` after applying the sign-in language and exports input
   settings only after XIM registration. Use Direct for other desktop
   languages. The shared selector reads the active mode from the owning XIM
-  server. Ctrl+Alt+Space toggles input in the active client of a CJK session
+  server. Ctrl+Alt+Space toggles input in the active client after a CJK method is selected
   without a global grab. Run a separate XIM instance under the LightDM greeter account for
   username entry and for the password while it is explicitly revealed.
   A masked password uses GTK Simple. Reset composition when hiding the

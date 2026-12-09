@@ -157,6 +157,13 @@ static void pick_candidate(GtkButton *button, gpointer data)
 // Switch the input method without touching XKB or the locale.
 static void set_mode(enum Mode next)
 {
+   /* Direct and Korean input can start without reading the conversion tables. */
+   static gboolean dictionaries_ready;
+   if (!dictionaries_ready && next!=DIRECT && next!=KOREAN)
+   {
+      if (!dictionary_load(DICTIONARIES)) g_error("Could not load the Slax input dictionaries.");
+      dictionaries_ready=TRUE;
+   }
    cancel(active);
    mode=next;
    if (mode!=DIRECT) last_method=mode;
@@ -367,7 +374,8 @@ static gboolean dispatch_xim(gint fd, GIOCondition condition, gpointer data)
           request->window==root && request->format==32 && request->data.data32[0]<=MODE_COUNT)
       {
          enum Mode next=request->data.data32[0];
-         if (greeter && request->data.data32[1] && next!=MODE_COUNT) language_mode=next;
+         /* A desktop can opt into composition in any UI language. */
+         if (next!=MODE_COUNT && (request->data.data32[1] || (!greeter && next!=DIRECT))) language_mode=next;
          if (next==MODE_COUNT) next=mode==DIRECT ? last_method : DIRECT;
          if (next==DIRECT || language_mode!=DIRECT) set_mode(next);
       }
@@ -444,7 +452,6 @@ int main(int argc, char **argv)
    }
    if ((!greeter && argc!=2) || !gtk_init_check(&argc, &argv) || !GDK_IS_X11_DISPLAY(gdk_display_get_default()))
       return 1;
-   if (!dictionary_load(DICTIONARIES)) return 1;
    display=GDK_DISPLAY_XDISPLAY(gdk_display_get_default());
    int screen_number;
    connection=xcb_connect(NULL, &screen_number);
