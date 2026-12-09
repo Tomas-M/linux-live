@@ -17,3 +17,4 @@ Slax
   Initialize the bubble with a transparent background and allow switching input
   methods while searching in the editor. Mark the editor entry with a right arrow.
 - Set the default system time zone from the language selected at sign-in.
+- Keep the network firmware module compact across Debian 6.x kernel updates.

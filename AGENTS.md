@@ -600,10 +600,9 @@ must follow the general Slax repair rules above.
   corresponding driver. Keep it when the driver is built in or modular.
   WLAN and Bluetooth can use separate drivers and firmware for the same chip.
   Check the matching Debian kernel sources for runtime filenames, version
-  ranges and aliases as well as modinfo. Apply exclusions based on runtime
-  names or versions only to the audited Debian kernel package version.
-  Recheck those exclusions against the source before applying them to a newer
-  kernel package.
+  ranges and aliases as well as modinfo. Reuse the firmware exclusions across
+  Debian 6.x kernel updates. If any target kernel has a major version above 6,
+  stop the build before pruning firmware and review the exclusions for that series.
 - Keep GRUB packages on the build host, not in the runtime core: Linux USB BIOS
   setup uses the source's packaged helpers and modules. UEFI USB setup copies
   the bundled loader, and ISO recreation builds a temporary FAT image with

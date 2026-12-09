@@ -2,6 +2,14 @@
 set -e
 
 KERNEL_CONFIG=$(cat /boot/config-*)
+# Check every target kernel before removing any firmware from the image.
+for CONFIG in /boot/config-*; do
+   RELEASE=${CONFIG##*/config-}
+   if [ "${RELEASE%%.*}" -gt 6 ]; then
+      echo "Linux $RELEASE: review the firmware exclusions in 02-firmware/cleanup for the new kernel major version before building Slax." >&2
+      exit 1
+   fi
+done
 
 # Remove driver-specific firmware only if every bundled kernel lacks its driver.
 remove_unused_firmware()
@@ -40,35 +48,23 @@ remove_unused_firmware CONFIG_RTL8192DU rtlwifi/rtl8192dufw.bin
 remove_unused_firmware CONFIG_CRYPTO_DEV_NITROX_CNN55XX cavium/cnn55xx_*.fw
 remove_unused_firmware CONFIG_ATARI_DSP56K dsp56k/bootstrap.bin
 
-# These runtime names and formats were checked against this Debian kernel package.
-# Keep them for any other kernel until its firmware requests have been audited.
-AUDITED_KERNEL=6.12.118-1
-for CONFIG in /boot/config-*; do
-   VERSION=$(dpkg-query -W -f='${Version}' "linux-image-${CONFIG##*/config-}" 2>/dev/null) || VERSION=
-   if [ "$VERSION" != "$AUDITED_KERNEL" ]; then
-      AUDITED_KERNEL=
-      break
-   fi
-done
-if [ -n "$AUDITED_KERNEL" ]; then
-   # ath11k uses WCN6855/hw2.1 for this chip with the shared PCI device ID.
-   rm -Rf ath11k/QCA6698AQ
-   # iwlwifi accepts API 77 for 22000, 77-89 for AX210, and 90-93 for BZ/GL.
-   rm -f iwlwifi-Qu*-59.ucode iwlwifi-Qu*-72.ucode iwlwifi-cc-a0-59.ucode iwlwifi-cc-a0-72.ucode \
-      iwlwifi-so-a0-*-72.ucode iwlwifi-ty-a0-gf-a0-59.ucode iwlwifi-ty-a0-gf-a0-72.ucode \
-      iwlwifi-bz-b0-*-9[467].ucode iwlwifi-gl-c0-fm-c0-9[467].ucode
-   # mt7996 uses the unsuffixed firmware and EEPROM names for both PCI chips.
-   rm -f mediatek/mt7996/mt7992_*_23.bin mediatek/mt7996/mt7996_*_233.bin \
-      mediatek/mt7996/mt799[26]_eeprom_*i*.bin
-   # rtw89 accepts RTL8922A formats 0 and 1. The RTL8723DE and RTL8822BE use rtw88.
-   rm -f rtw89/rtw8922a_fw-[23].bin rtlwifi/rtl8723defw.bin rtlwifi/rtl8822befw.bin
-   # bnx2x requests 7.13.21.0 or 7.13.15.0. rt2800 uses rt2860, rt2870 and rt3290.
-   rm -f bnx2x/bnx2x-e*-7.13.1.0.fw rt3070.bin rt3071.bin rt3090.bin
-   # b43's PHY and core-revision table never selects these files.
-   rm -f b43/a0g*.fw b43/ac[23]*vals*.fw b43/b0g*vals9.fw b43/lcn0*vals2[56].fw \
-      b43/lcn[12]*vals*.fw b43/lcn40[1-7]*vals*.fw b43/lp[12]*vals*.fw \
-      b43/n0absinitvals11.fw b43/n0*vals17.fw b43/n0*vals22.fw b43/n[12]initvals*.fw \
-      b43/n[12]bsinitvals*.fw b43/n1[89]*vals*.fw b43/n20*vals*.fw b43/pcm4.fw \
-      b43/*sslpn*.fw b43/ucode17_mimo.fw b43/ucode2[24]_mimo.fw b43/ucode3[246]_mimo.fw \
-      b43/ucode3[578]_lcn40.fw b43/ucode4[13].fw
-fi
+# ath11k uses WCN6855/hw2.1 for this chip with the shared PCI device ID.
+rm -Rf ath11k/QCA6698AQ
+# iwlwifi accepts API 77 for 22000, 77-89 for AX210, and 90-93 for BZ/GL.
+rm -f iwlwifi-Qu*-59.ucode iwlwifi-Qu*-72.ucode iwlwifi-cc-a0-59.ucode iwlwifi-cc-a0-72.ucode \
+   iwlwifi-so-a0-*-72.ucode iwlwifi-ty-a0-gf-a0-59.ucode iwlwifi-ty-a0-gf-a0-72.ucode \
+   iwlwifi-bz-b0-*-9[467].ucode iwlwifi-gl-c0-fm-c0-9[467].ucode
+# mt7996 uses the unsuffixed firmware and EEPROM names for both PCI chips.
+rm -f mediatek/mt7996/mt7992_*_23.bin mediatek/mt7996/mt7996_*_233.bin \
+   mediatek/mt7996/mt799[26]_eeprom_*i*.bin
+# rtw89 accepts RTL8922A formats 0 and 1. The RTL8723DE and RTL8822BE use rtw88.
+rm -f rtw89/rtw8922a_fw-[23].bin rtlwifi/rtl8723defw.bin rtlwifi/rtl8822befw.bin
+# bnx2x requests 7.13.21.0 or 7.13.15.0. rt2800 uses rt2860, rt2870 and rt3290.
+rm -f bnx2x/bnx2x-e*-7.13.1.0.fw rt3070.bin rt3071.bin rt3090.bin
+# b43's PHY and core-revision table never selects these files.
+rm -f b43/a0g*.fw b43/ac[23]*vals*.fw b43/b0g*vals9.fw b43/lcn0*vals2[56].fw \
+   b43/lcn[12]*vals*.fw b43/lcn40[1-7]*vals*.fw b43/lp[12]*vals*.fw \
+   b43/n0absinitvals11.fw b43/n0*vals17.fw b43/n0*vals22.fw b43/n[12]initvals*.fw \
+   b43/n[12]bsinitvals*.fw b43/n1[89]*vals*.fw b43/n20*vals*.fw b43/pcm4.fw \
+   b43/*sslpn*.fw b43/ucode17_mimo.fw b43/ucode2[24]_mimo.fw b43/ucode3[246]_mimo.fw \
+   b43/ucode3[578]_lcn40.fw b43/ucode4[13].fw
