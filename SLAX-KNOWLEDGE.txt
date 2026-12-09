@@ -487,7 +487,10 @@ QUICK DIAGNOSTICS AND SETTINGS
 - Use ip addr, ip route, connmanctl services and rfkill list for network
   diagnostics. Use aplay -l to list audio devices. Terminal tools include htop
   and Midnight Commander (mc).
-- timedatectl set-timezone REGION/CITY changes timezone (default UTC).
+- The language selected at sign-in supplies the default time zone. Czech uses
+  Europe/Prague, US English uses America/New_York and Brazilian Portuguese uses
+  America/Sao_Paulo. To choose another zone, run timedatectl set-timezone
+  REGION/CITY as root. The keyboard and input method can be changed independently.
 - Window shortcuts are in ~/.fluxbox/keys. Launcher appearance is in
   /etc/xlunch/focus.ini.
 - tmux prefix is Ctrl+A: then | splits left/right, _ splits top/bottom;

@@ -1,5 +1,6 @@
-// Let the dedicated LightDM greeter account set the system language before sign-in.
+// Let the greeter apply the sign-in language and its default time zone.
 polkit.addRule(function(action,subject)
 {
-    if (action.id=="org.freedesktop.locale1.set-locale" && subject.user=="lightdm") return polkit.Result.YES;
+    if (subject.user!="lightdm") return;
+    if (action.id=="org.freedesktop.locale1.set-locale" || action.id=="org.freedesktop.timedate1.set-timezone") return polkit.Result.YES;
 });

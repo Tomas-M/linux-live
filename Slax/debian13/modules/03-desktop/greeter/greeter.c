@@ -643,9 +643,9 @@ static gboolean load_languages(void)
    scene.languages=g_array_new(FALSE,FALSE,sizeof(Language));
    for (char **row=rows; *row; row++) {
       if (!**row || **row=='#') continue;
-      g_auto(GStrv) fields=g_strsplit(*row,"\t",5);
+      g_auto(GStrv) fields=g_strsplit(*row,"\t",-1);
       unsigned count=g_strv_length(fields);
-      if (count!=5) return FALSE;
+      if (count!=6) return FALSE;
       Language language={.locale=g_strconcat(fields[0],".UTF-8",NULL),.tag=g_strdup(fields[1]),
                          .name=g_strdup(fields[2]),.shortcut=atoi(fields[3])};
       for (int i=0; i<COPY_COUNT; i++) {

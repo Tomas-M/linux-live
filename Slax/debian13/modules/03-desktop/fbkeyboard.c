@@ -158,8 +158,8 @@ static void load_layouts(void)
     for (char **line=lines; *line; line++)
     {
         if (!**line || **line=='#') continue;
-        g_auto(GStrv) fields=g_strsplit(*line, "\t", 5);
-        if (g_strv_length(fields)!=5) g_error("Invalid sign-in language catalog.");
+        g_auto(GStrv) fields=g_strsplit(*line, "\t", -1);
+        if (g_strv_length(fields)!=6) g_error("Invalid sign-in language catalog.");
         Layout entry={.locale=g_strdup(fields[0]), .code=g_strdup(fields[4]), .available=TRUE};
         g_array_append_val(layouts, entry);
     }

@@ -1,38 +1,38 @@
-# Locale	Language tag	Name	Shortcut position	XKB layout
-en_US	en	English	1	us
-cs_CZ	cs	Čeština	2	cz
-de_DE	de	Deutsch	3	de
-es_ES	es	Español	4	es
-fr_FR	fr	Français	5	fr
-pt_BR	pt-BR	Brasileiro	6	br
-zh_CN	zh-Hans	简体中文		us
-zh_TW	zh-Hant	繁體中文		us
-ja_JP	ja	日本語		us
-ko_KR	ko	한국어		us
-vi_VN	vi	Tiếng Việt		vn
-sk_SK	sk	Slovenčina		sk
-pl_PL	pl	Polski		pl
-ru_RU	ru	Русский		ru
-uk_UA	uk	Українська		ua
-sl_SI	sl	Slovenščina		si
-hr_HR	hr	Hrvatski		hr
-sr_RS	sr	Српски		rs
-bg_BG	bg	Български		bg
-ca_ES	ca	Català		es
-gl_ES	gl	Galego		es
-pt_PT	pt	Português		pt
-it_IT	it	Italiano		it
-ro_RO	ro	Română		ro
-nl_NL	nl	Nederlands		nl
-da_DK	da	Dansk		dk
-nb_NO	nb	Norsk		no
-sv_SE	sv	Svenska		se
-is_IS	is	Íslenska		is
-lv_LV	lv	Latviešu		lv
-lt_LT	lt	Lietuvių		lt
-fi_FI	fi	Suomi		fi
-et_EE	et	Eesti		ee
-hu_HU	hu	Magyar		hu
-sq_AL	sq	Shqip		al
-el_GR	el	Ελληνικά		gr
-tr_TR	tr	Türkçe		tr
+# Locale	Language tag	Name	Shortcut position	XKB layout	Default time zone
+en_US	en	English	1	us	America/New_York
+cs_CZ	cs	Čeština	2	cz	Europe/Prague
+de_DE	de	Deutsch	3	de	Europe/Berlin
+es_ES	es	Español	4	es	Europe/Madrid
+fr_FR	fr	Français	5	fr	Europe/Paris
+pt_BR	pt-BR	Brasileiro	6	br	America/Sao_Paulo
+zh_CN	zh-Hans	简体中文		us	Asia/Shanghai
+zh_TW	zh-Hant	繁體中文		us	Asia/Taipei
+ja_JP	ja	日本語		us	Asia/Tokyo
+ko_KR	ko	한국어		us	Asia/Seoul
+vi_VN	vi	Tiếng Việt		vn	Asia/Ho_Chi_Minh
+sk_SK	sk	Slovenčina		sk	Europe/Bratislava
+pl_PL	pl	Polski		pl	Europe/Warsaw
+ru_RU	ru	Русский		ru	Europe/Moscow
+uk_UA	uk	Українська		ua	Europe/Kyiv
+sl_SI	sl	Slovenščina		si	Europe/Ljubljana
+hr_HR	hr	Hrvatski		hr	Europe/Zagreb
+sr_RS	sr	Српски		rs	Europe/Belgrade
+bg_BG	bg	Български		bg	Europe/Sofia
+ca_ES	ca	Català		es	Europe/Madrid
+gl_ES	gl	Galego		es	Europe/Madrid
+pt_PT	pt	Português		pt	Europe/Lisbon
+it_IT	it	Italiano		it	Europe/Rome
+ro_RO	ro	Română		ro	Europe/Bucharest
+nl_NL	nl	Nederlands		nl	Europe/Amsterdam
+da_DK	da	Dansk		dk	Europe/Copenhagen
+nb_NO	nb	Norsk		no	Europe/Oslo
+sv_SE	sv	Svenska		se	Europe/Stockholm
+is_IS	is	Íslenska		is	Atlantic/Reykjavik
+lv_LV	lv	Latviešu		lv	Europe/Riga
+lt_LT	lt	Lietuvių		lt	Europe/Vilnius
+fi_FI	fi	Suomi		fi	Europe/Helsinki
+et_EE	et	Eesti		ee	Europe/Tallinn
+hu_HU	hu	Magyar		hu	Europe/Budapest
+sq_AL	sq	Shqip		al	Europe/Tirane
+el_GR	el	Ελληνικά		gr	Europe/Athens
+tr_TR	tr	Türkçe		tr	Europe/Istanbul

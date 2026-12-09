@@ -11,7 +11,15 @@ read_locale()
 while true; do
    LOCALE=$(read_locale)
    if [ -z "$LOCALE" ]; then exit 0; fi
-   awk -F '\t' -v locale="$LOCALE" '($1 ".UTF-8")==locale { found=1 } END { exit !found }' /usr/share/slax/greeter/languages.tsv
+   CATALOG=/usr/share/slax/greeter/languages.tsv
+   ZONE=$(awk -F '\t' -v locale="$LOCALE" '($1 ".UTF-8")==locale { print $6; found=1 } END { exit !found }' "$CATALOG")
+   # Follow language defaults while preserving a time zone chosen by the user.
+   PREVIOUS=$(awk -f /usr/share/slax/greeter/locale-language.awk /etc/locale.conf)
+   DEFAULT=$(awk -F '\t' -v locale="$PREVIOUS" '($1 ".UTF-8")==locale { print $6 }' "$CATALOG")
+   CURRENT=$(timedatectl show -p Timezone --value) || CURRENT=
+   if [ "$CURRENT" = "${DEFAULT:-Etc/UTC}" ] && [ "$ZONE" != "$CURRENT" ]; then
+      timedatectl --no-ask-password set-timezone "$ZONE" || echo "Could not set the default time zone to $ZONE." >&2
+   fi
    localectl --no-ask-password set-locale "LANG=$LOCALE" "LC_MESSAGES=$LOCALE" "LANGUAGE=$LOCALE"
    if [ "$LOCALE" = "$(read_locale)" ]; then exit 0; fi
 done

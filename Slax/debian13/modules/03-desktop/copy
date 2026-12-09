@@ -54,6 +54,8 @@ chmod 755 /usr/libexec/slax-fbcon-palette /usr/libexec/fbmenu-driver
 chmod 755 /usr/libexec/slax-places-mount
 chmod 755 /usr/libexec/slax-display-setup /usr/libexec/slax-vbox-resize /usr/libexec/slax-cjk-session
 chmod 755 /usr/libexec/slax-save-greeter-language
+# timedated maintains /etc/localtime. Drop the core image's legacy UTC text file.
+rm -f /etc/timezone
 chmod 644 /usr/lib/systemd/system/slax-greeter-locale.path /usr/lib/systemd/system/slax-greeter-locale.service
 systemctl enable slax-greeter-locale.path
 chmod 644 /etc/systemd/system/lightdm.service.d/slax.conf /etc/systemd/system/getty@tty1.service.d/display-manager.conf /etc/systemd/system/getty@.service.d/framebuffer.conf

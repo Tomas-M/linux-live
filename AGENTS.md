@@ -2003,7 +2003,9 @@ must follow the general Slax repair rules above.
   borders at one device pixel. Publish the chosen language in `/run/slax-greeter`
   and start the page transition immediately. The Slax Xsession hook uses this
   choice for the desktop and input defaults. The path-triggered locale service
-  runs as LightDM and saves the latest choice through systemd-localed. Use the
+  runs as LightDM and saves the latest choice through systemd-localed. Use
+  systemd-timedated to follow the selected locale's time zone in languages.tsv
+  while the system is still using its previous default. Use the
   saved system language when the runtime locale file is empty. Keep C.UTF-8 as
   the factory default that opens the language picker, and return to that picker
   through the account chooser's back arrow.

@@ -11,3 +11,4 @@ Slax
 ----
 
 - Keep the CJK candidate window next to the text caret in SciTE.
+- Set the default system time zone from the language selected at sign-in.
