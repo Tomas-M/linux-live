@@ -49,8 +49,8 @@ DESKTOP
   sessions offer related input methods alongside English. Entries show the
   tray abbreviation and the keyboard or input method name in the desktop
   language. Choose Edit input methods to customize this menu. Search by name
-  or code, then tick entries to add them or untick them to remove them. Close
-  the editor and click a menu entry to start using it. For Chinese in an
+  or code, then tick entries to add them or untick them to remove them. You
+  can switch input methods from the tray while typing in the editor. For Chinese in an
   English desktop, search for CN and tick Simplified Chinese input · Pinyin.
   Slax remembers a separate menu for each account and desktop language.
   The system defaults are in /etc/xdg/slax/input-methods.ini. Personal overrides

@@ -621,7 +621,10 @@ static void position_popup(void)
     GtkRequisition old_list;
     gtk_widget_get_preferred_size(quick_scroll, NULL, &old_list);
     int limit=MAX(48, MAX(above, below)-36-(footer.height-old_list.height));
-    gtk_scrolled_window_set_max_content_height(GTK_SCROLLED_WINDOW(quick_scroll), limit);
+    GtkRequisition list;
+    gtk_widget_get_preferred_size(quick_list, NULL, &list);
+    /* Reserve the visible rows even on the first map, when GTK uses the minimum. */
+    gtk_scrolled_window_set_min_content_height(GTK_SCROLLED_WINDOW(quick_scroll), MIN(list.height, limit));
     GtkRequisition natural;
     gtk_widget_get_preferred_size(items, NULL, &natural);
     int width=natural.width+24, height=natural.height+36;
@@ -674,6 +677,15 @@ static gboolean start_font_filter(gpointer data)
     if (font_process) g_subprocess_communicate_utf8_async(font_process, NULL, NULL, fonts_checked, NULL);
     else { g_warning("Cannot start keyboard font check: %s", error->message); g_clear_error(&error); }
     return G_SOURCE_REMOVE;
+}
+
+/* Give the native RGBA window a transparent background before its first map. */
+static void bubble_realized(GtkWidget *widget, gpointer data)
+{
+    (void)data;
+    GdkWindow *window=gtk_widget_get_window(widget);
+    if (GDK_IS_X11_WINDOW(window) && gdk_visual_get_depth(gdk_window_get_visual(window))==32)
+        XSetWindowBackground(GDK_WINDOW_XDISPLAY(window), GDK_WINDOW_XID(window), 0);
 }
 
 /* Render the theme's rounded popover body and a matching triangular tail. */
@@ -736,7 +748,6 @@ static gboolean popup_menu(GtkWidget *widget, GdkEventButton *event, gpointer da
     (void)widget; (void)data;
     if (event->type!=GDK_BUTTON_PRESS || (event->button!=1 && event->button!=3)) return FALSE;
     if (gtk_widget_get_visible(popup)) { close_popup(); return TRUE; }
-    if (picker) { gtk_window_present(GTK_WINDOW(picker)); return TRUE; }
     refresh_quick_menu();
     read_mode();
     gtk_widget_show(popup);
@@ -1007,16 +1018,21 @@ static void build_keyboard_menu(void)
     gtk_container_add(GTK_CONTAINER(body), items);
     quick_scroll=gtk_scrolled_window_new(NULL, NULL);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(quick_scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
-    gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(quick_scroll), TRUE);
     quick_list=gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_container_add(GTK_CONTAINER(quick_scroll), quick_list);
     gtk_box_pack_start(GTK_BOX(items), quick_scroll, TRUE, TRUE, 0);
     gtk_box_pack_start(GTK_BOX(items), gtk_separator_new(GTK_ORIENTATION_HORIZONTAL), FALSE, FALSE, 4);
     g_autofree char *edit=menu_text("edit");
-    GtkWidget *browse=gtk_button_new_with_label(edit);
+    GtkWidget *browse=gtk_button_new(), *row=gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_button_set_relief(GTK_BUTTON(browse), GTK_RELIEF_NONE);
-    gtk_button_set_image(GTK_BUTTON(browse), gtk_image_new_from_icon_name("document-edit-symbolic", GTK_ICON_SIZE_MENU));
-    gtk_button_set_always_show_image(GTK_BUTTON(browse), TRUE);
+    GtkWidget *caption=gtk_label_new(edit);
+    gtk_label_set_xalign(GTK_LABEL(caption), 0);
+    gtk_widget_set_direction(row, GTK_TEXT_DIR_LTR);
+    gtk_box_pack_start(GTK_BOX(row), caption, TRUE, TRUE, 0);
+    GtkWidget *arrow=gtk_image_new_from_icon_name("slax-go-next-symbolic", GTK_ICON_SIZE_MENU);
+    gtk_box_pack_end(GTK_BOX(row), arrow, FALSE, FALSE, 0);
+    gtk_container_add(GTK_CONTAINER(browse), row);
+    atk_object_set_name(gtk_widget_get_accessible(browse), edit);
     g_signal_connect(browse, "clicked", G_CALLBACK(open_picker), NULL);
     gtk_box_pack_start(GTK_BOX(items), browse, FALSE, FALSE, 0);
     gtk_widget_show_all(body);
@@ -1087,6 +1103,7 @@ static void dock_tray(void)
         gtk_style_context_set_screen(bubble_style, screen);
         gtk_style_context_add_class(bubble_style, GTK_STYLE_CLASS_BACKGROUND);
         gtk_widget_path_unref(path);
+        g_signal_connect_after(popup, "realize", G_CALLBACK(bubble_realized), NULL);
         g_signal_connect(popup, "draw", G_CALLBACK(bubble_draw), NULL);
         g_signal_connect(popup, "focus-out-event", G_CALLBACK(popup_focus_out), NULL);
         g_signal_connect(popup, "key-press-event", G_CALLBACK(popup_key), NULL);

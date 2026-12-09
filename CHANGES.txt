@@ -13,4 +13,7 @@ Slax
 - Keep the CJK candidate window next to the text caret in SciTE.
 - Let each user edit the keyboard tray menu separately for each desktop language,
   with searchable, translated choices and plain-text system and user settings.
+- Show the complete keyboard tray list on first opening when it fits on screen.
+  Initialize the bubble with a transparent background and allow switching input
+  methods while searching in the editor. Mark the editor entry with a right arrow.
 - Set the default system time zone from the language selected at sign-in.

@@ -1554,7 +1554,7 @@ must follow the general Slax repair rules above.
   Give the Start launcher the same 12 percent hover through GTK CSS, without
   changing its geometry or patching the panel.
   Import it for root, guest and new users alongside scrollbar styles.
-- Initialize the native X11 RGBA backgrounds of the panel and Slax Status
+- Initialize the native X11 RGBA backgrounds of the panel, keyboard tray bubble and Slax Status
   bubbles to transparent black during realization, before the first map.
 - Start the panel and Picom on a near-black (`#010101`) root pixmap, then
   wait for visible keyboard, volume and network tray windows before the panel's
