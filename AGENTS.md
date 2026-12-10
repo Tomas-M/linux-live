@@ -82,7 +82,7 @@ reporting progress.
   keyboard and input method names from xkeyboard-config and
   `/usr/share/slax/keyboard-menu.ini`. Check coverage for all installed
   XKB layout IDs and five input methods in every sign-in locale.
-  Mark the active choice with a checkmark.
+  Highlight the active choice with the theme's selection colors and a checkmark.
   CJK methods use the US physical map. Save explicit desktop selections in
   [Selected] in the same user file, keyed by sign-in locale. Restore the selected
   layout or method if it is still offered and available; otherwise use the

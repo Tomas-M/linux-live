@@ -7,3 +7,4 @@ Linux Live Kit
 Slax
 ----
 - Restore the last selected desktop keyboard layout or input method at sign-in.
+- Highlight the active keyboard or input method across its menu row.

@@ -266,7 +266,16 @@ static char *layout_abbreviation(const char *code)
     return !strcmp(code, "us") ? g_strdup("EN") : g_ascii_strup(code, 2);
 }
 
-/* Keep the tray text and checkmarks synchronized with the active input. */
+/* Mark the active choice independently of pointer hover and keyboard focus. */
+static void mark_current_choice(GtkWidget *button, GtkWidget *check, gboolean active)
+{
+    GtkStyleContext *style=gtk_widget_get_style_context(button);
+    if (active) gtk_style_context_add_class(style, "selected");
+    else gtk_style_context_remove_class(style, "selected");
+    gtk_widget_set_opacity(check, active);
+}
+
+/* Keep the tray text and menu selection synchronized with the active input. */
 static void draw_label(void)
 {
     if (!label) return;
@@ -280,13 +289,13 @@ static void draw_label(void)
         gboolean visible=i==0 || (fonts_ready && entry->available);
         gtk_widget_set_no_show_all(entry->entry, !visible);
         gtk_widget_set_visible(entry->entry, visible);
-        gtk_widget_set_opacity(entry->check, direct && !strcmp(current_layout, entry->code));
+        mark_current_choice(entry->entry, entry->check, direct && !strcmp(current_layout, entry->code));
     }
     for (enum Mode item=JAPANESE; item<MODE_COUNT; item++)
     {
         if (!method_entries[item]) continue;
         gtk_widget_set_visible(method_entries[item], method_ready);
-        gtk_widget_set_opacity(method_checks[item], mode==item);
+        mark_current_choice(method_entries[item], method_checks[item], !direct && mode==item);
     }
     if (picker) gtk_list_box_invalidate_filter(GTK_LIST_BOX(picker_list));
 }
@@ -1116,12 +1125,17 @@ static void dock_tray(void)
         gtk_widget_set_name(label, "slax-keyboard-label");
         gtk_container_add(GTK_CONTAINER(anchor), label);
         gtk_container_add(GTK_CONTAINER(tray), anchor);
-        GtkCssProvider *css=gtk_css_provider_new();
-        gtk_css_provider_load_from_data(css,
-            "#slax-keyboard-tray, #slax-keyboard-popup { background: transparent; border: 0; box-shadow: none; padding: 0; }"
-            "#slax-keyboard-label { color: white; font: 14px Sans; padding: 0; margin: 0; }", -1, NULL);
-        gtk_style_context_add_provider(gtk_widget_get_style_context(tray), GTK_STYLE_PROVIDER(css), GTK_STYLE_PROVIDER_PRIORITY_USER+1);
-        gtk_style_context_add_provider(gtk_widget_get_style_context(label), GTK_STYLE_PROVIDER(css), GTK_STYLE_PROVIDER_PRIORITY_USER+1);
+        static GtkCssProvider *css;
+        if (!css)
+        {
+            css=gtk_css_provider_new();
+            gtk_css_provider_load_from_data(css,
+                "#slax-keyboard-tray, #slax-keyboard-popup { background: transparent; border: 0; box-shadow: none; padding: 0; }"
+                "#slax-keyboard-label { color: white; font: 14px Sans; padding: 0; margin: 0; }"
+                "#slax-keyboard-popup button.selected { background: @theme_selected_bg_color; color: @theme_selected_fg_color; }",
+                -1, NULL);
+            gtk_style_context_add_provider_for_screen(screen, GTK_STYLE_PROVIDER(css), GTK_STYLE_PROVIDER_PRIORITY_USER+1);
+        }
 
         g_signal_connect(tray, "draw", G_CALLBACK(tray_draw), NULL);
         g_signal_connect(tray, "destroy", G_CALLBACK(tray_destroyed), NULL);
@@ -1138,8 +1152,6 @@ static void dock_tray(void)
         gtk_widget_set_app_paintable(popup, TRUE);
         GdkVisual *rgba=gdk_screen_get_rgba_visual(screen);
         if (rgba) gtk_widget_set_visual(popup, rgba);
-        gtk_style_context_add_provider(gtk_widget_get_style_context(popup), GTK_STYLE_PROVIDER(css), GTK_STYLE_PROVIDER_PRIORITY_USER+1);
-        g_object_unref(css);
         GtkWidgetPath *path=gtk_widget_path_new();
         gtk_widget_path_append_type(path, GTK_TYPE_POPOVER);
         gtk_widget_path_iter_set_object_name(path, -1, "popover");
