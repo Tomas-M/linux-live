@@ -365,8 +365,9 @@ static void request_mode(enum Mode next, gboolean locale_changed)
 /* IDs passed here belong to the stable XKB or XIM catalog. */
 static void remember_alternate(const char *id)
 {
-    if (!menu_ids || !*menu_ids) return;
-    const char *primary=g_strv_contains((const char *const *)menu_ids, "us") ? "us" : menu_ids[0];
+    /* The session's default input method can start before the menu is loaded. */
+    const char *primary="us";
+    if (menu_ids && *menu_ids && !g_strv_contains((const char *const *)menu_ids, primary)) primary=menu_ids[0];
     if (strcmp(id, primary)) recent_alternate=id;
 }
 
@@ -1081,9 +1082,9 @@ static void build_keyboard_menu(void)
     gtk_button_set_relief(GTK_BUTTON(browse), GTK_RELIEF_NONE);
     GtkWidget *caption=gtk_label_new(edit);
     gtk_label_set_xalign(GTK_LABEL(caption), 0);
+    gtk_widget_set_direction(row, GTK_TEXT_DIR_LTR);
     gtk_box_pack_start(GTK_BOX(row), caption, TRUE, TRUE, 0);
-    const char *icon=gtk_widget_get_direction(row)==GTK_TEXT_DIR_RTL ? "slax-go-previous-symbolic" : "slax-go-next-symbolic";
-    GtkWidget *arrow=gtk_image_new_from_icon_name(icon, GTK_ICON_SIZE_MENU);
+    GtkWidget *arrow=gtk_image_new_from_icon_name("slax-go-next-symbolic", GTK_ICON_SIZE_MENU);
     gtk_box_pack_end(GTK_BOX(row), arrow, FALSE, FALSE, 0);
     gtk_container_add(GTK_CONTAINER(browse), row);
     atk_object_set_name(gtk_widget_get_accessible(browse), edit);
