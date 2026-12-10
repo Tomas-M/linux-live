@@ -868,14 +868,23 @@ static gboolean filter_choice(GtkListBoxRow *row, gpointer search)
     return !*query || g_str_match_string(query, g_object_get_data(item, "keywords"), TRUE);
 }
 
-/* Commit membership without switching the active input or closing the editor. */
+/* Apply menu edits and activate newly added choices while keeping the editor open. */
 static void edit_choice(GtkToggleButton *button, gpointer data)
 {
     const char *id=data;
     gboolean include=gtk_toggle_button_get_active(button);
     g_autoptr(GError) error=NULL;
     g_autoptr(GKeyFile) preferences=read_menu(id, include, NULL, &error);
-    if (preferences) return;
+    if (preferences)
+    {
+        if (include)
+        {
+            Layout *layout=layout_choice(id);
+            if (layout) select_layout(layout, TRUE);
+            else select_method(method_for_id(id), TRUE);
+        }
+        return;
+    }
     g_signal_handlers_block_by_func(button, edit_choice, data);
     gtk_toggle_button_set_active(button, !include);
     g_signal_handlers_unblock_by_func(button, edit_choice, data);
