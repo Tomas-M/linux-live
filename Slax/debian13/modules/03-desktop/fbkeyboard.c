@@ -41,9 +41,10 @@ static GtkWidget *quick_list, *quick_scroll, *method_entries[MODE_COUNT], *metho
 static GtkWidget *picker, *picker_list;
 static char **menu_ids;
 static const char *recent_alternate;
+static GQueue input_history=G_QUEUE_INIT;
 static Atom tray_selection, manager_atom, method_atom, method_selection;
 static int selection_event=-1, input_opcode;
-static enum Mode mode, pending_mode, alternate_method;
+static enum Mode mode, requested_mode=MODE_COUNT, pending_mode, alternate_method;
 static gboolean method_ready, pending_language, greeter, fonts_ready, direct_indicator;
 static GtkStyleContext *bubble_style;
 static int arrow_x;
@@ -153,6 +154,23 @@ static Layout *layout_choice(const char *code)
         if (!strcmp(code, entry->code)) return entry;
     }
     return NULL;
+}
+
+/* Return a stable catalog ID, including an explicit mode request awaiting XIM. */
+static const char *active_input(void)
+{
+    enum Mode active=requested_mode==MODE_COUNT ? mode : requested_mode;
+    if (active!=DIRECT) return input_methods[active].translation_key;
+    Layout *layout=layout_choice(current_layout);
+    return layout ? layout->code : NULL;
+}
+
+/* Keep the most recent use of each previously active desktop input. */
+static void remember_input(const char *id)
+{
+    if (greeter || !id || id==g_queue_peek_head(&input_history)) return;
+    g_queue_remove(&input_history, id);
+    g_queue_push_head(&input_history, (gpointer)id);
 }
 
 #ifndef FBKEYBOARD_EMBEDDED
@@ -359,6 +377,7 @@ static void request_mode(enum Mode next, gboolean locale_changed)
     event.xclient.data.l[0]=next;
     event.xclient.data.l[1]=locale_changed;
     XSendEvent(display, event.xclient.window, False, PropertyChangeMask, &event);
+    if (!greeter && next!=MODE_COUNT) requested_mode=next;
     XFlush(display);
 }
 
@@ -374,6 +393,7 @@ static void remember_alternate(const char *id)
 /* Trust the published mode only while its XIM selection owner exists. */
 static void read_mode(void)
 {
+    const char *previous=active_input();
     Atom type;
     int format;
     unsigned long count, remaining;
@@ -385,6 +405,8 @@ static void read_mode(void)
     gboolean published=status==Success && type==XA_CARDINAL && format==32 && count==2;
     method_ready=owner && published && !remaining && value[0]==owner && value[1]<MODE_COUNT;
     mode=method_ready ? value[1] : DIRECT;
+    if (!method_ready || mode==requested_mode) requested_mode=MODE_COUNT;
+    if (!startup_layout && previous!=active_input()) remember_input(previous);
     if (mode!=DIRECT)
     {
         alternate_method=mode;
@@ -421,10 +443,11 @@ static gboolean apply_layout(Layout *entry)
     return TRUE;
 }
 
-/* Save an explicit desktop choice for the current sign-in language. */
-static void save_selection(const char *id)
+/* Save an explicit desktop choice and remember the input it replaces. */
+static void record_selection(const char *id, const char *previous, gboolean save)
 {
-    if (greeter) return;
+    if (greeter || !save) return;
+    if (g_strcmp0(id, previous)) remember_input(previous);
     g_autoptr(GError) error=NULL;
     g_autoptr(GKeyFile) preferences=read_menu(NULL, FALSE, id, &error);
     if (!preferences) g_warning("Cannot save keyboard selection: %s", error->message);
@@ -433,13 +456,14 @@ static void save_selection(const char *id)
 /* Activate direct typing and update the remembered alternate layout. */
 static gboolean select_layout(Layout *entry, gboolean save)
 {
+    const char *previous=active_input();
     if (!apply_layout(entry)) return FALSE;
     gboolean alternate=strcmp(entry->code, "us")!=0;
     if (alternate) alternate_method=DIRECT;
     remember_alternate(entry->code);
     startup_layout=NULL;
     request_mode(DIRECT, alternate && !greeter);
-    if (save) save_selection(entry->code);
+    record_selection(entry->code, previous, save);
     return TRUE;
 }
 
@@ -454,11 +478,21 @@ static enum Mode method_for_id(const char *id)
 /* CJK methods always use US key positions. */
 static gboolean select_method(enum Mode next, gboolean save)
 {
+    const char *previous=active_input();
     if (!method_ready || !apply_layout(&g_array_index(layouts, Layout, 0))) return FALSE;
     startup_layout=NULL;
     request_mode(next, FALSE);
-    if (save) save_selection(input_methods[next].translation_key);
+    record_selection(input_methods[next].translation_key, previous, save);
     return TRUE;
+}
+
+/* Activate either kind of input by its menu ID. */
+static gboolean select_input(const char *id, gboolean save)
+{
+    Layout *entry=layout_choice(id);
+    if (entry) return select_layout(entry, save);
+    enum Mode method=method_for_id(id);
+    return method!=DIRECT && select_method(method, save);
 }
 
 /* Restore a choice only while it belongs to the current desktop menu. */
@@ -469,10 +503,7 @@ static gboolean restore_selection(void)
     if (!preferences) { g_warning("%s", error->message); return FALSE; }
     g_autofree char *id=g_key_file_get_string(preferences, "Selected", language->locale, NULL);
     if (!id || !g_strv_contains((const char *const *)menu_ids, id)) return FALSE;
-    Layout *entry=layout_choice(id);
-    if (entry) return select_layout(entry, FALSE);
-    enum Mode method=method_for_id(id);
-    return method!=DIRECT && select_method(method, FALSE);
+    return select_input(id, FALSE);
 }
 
 /* Prefer English and the last alternate if both still belong to the desktop menu. */
@@ -483,7 +514,7 @@ static void toggle_layout(void)
     {
         const char *primary=NULL, *alternate=NULL;
         const char *recent=recent_alternate ? recent_alternate : language->code;
-        const char *active=mode ? input_methods[mode].translation_key : current_layout;
+        const char *active=active_input();
         gboolean has_english=g_strv_contains((const char *const *)menu_ids, "us");
         for (char **id=menu_ids; *id; id++)
         {
@@ -494,10 +525,8 @@ static void toggle_layout(void)
             else if (!alternate || !strcmp(*id, recent)) alternate=*id;
         }
         const char *next=primary;
-        if (primary && !strcmp(active, primary)) next=alternate;
-        if (!next || !strcmp(next, active)) return;
-        Layout *layout=layout_choice(next);
-        if (layout) select_layout(layout, TRUE); else select_method(method_for_id(next), TRUE);
+        if (primary && !g_strcmp0(active, primary)) next=alternate;
+        if (next && g_strcmp0(next, active)) select_input(next, TRUE);
         return;
     }
     if (alternate_method!=DIRECT)
@@ -547,8 +576,10 @@ static void read_layout(void)
         if (XkbGetState(display, XkbUseCoreKbd, &state)==Success && state.group<g_strv_length(groups) &&
             strcmp(current_layout, groups[state.group]))
         {
+            const char *previous=startup_layout ? NULL : active_input();
             startup_layout=NULL;
             show_layout(groups[state.group]);
+            if (previous!=active_input()) remember_input(previous);
         }
     }
     XFree(data);
@@ -868,7 +899,18 @@ static gboolean filter_choice(GtkListBoxRow *row, gpointer search)
     return !*query || g_str_match_string(query, g_object_get_data(item, "keywords"), TRUE);
 }
 
-/* Apply menu edits and activate newly added choices while keeping the editor open. */
+/* Restore the most recent available choice, then the sign-in language's input. */
+static void select_previous_input(void)
+{
+    for (GList *item=input_history.head; item; item=item->next)
+        if (g_strv_contains((const char *const *)menu_ids, item->data) && select_input(item->data, TRUE)) return;
+    enum Mode fallback=locale_mode(language->locale);
+    if (fallback!=DIRECT && select_method(fallback, TRUE)) return;
+    if (select_layout(language, TRUE)) return;
+    select_layout(&g_array_index(layouts, Layout, 0), TRUE);
+}
+
+/* Apply menu edits, switching input when the active choice is removed or a new one is added. */
 static void edit_choice(GtkToggleButton *button, gpointer data)
 {
     const char *id=data;
@@ -877,12 +919,8 @@ static void edit_choice(GtkToggleButton *button, gpointer data)
     g_autoptr(GKeyFile) preferences=read_menu(id, include, NULL, &error);
     if (preferences)
     {
-        if (include)
-        {
-            Layout *layout=layout_choice(id);
-            if (layout) select_layout(layout, TRUE);
-            else select_method(method_for_id(id), TRUE);
-        }
+        if (include) select_input(id, TRUE);
+        else if (!g_strcmp0(id, active_input())) select_previous_input();
         return;
     }
     g_signal_handlers_block_by_func(button, edit_choice, data);
