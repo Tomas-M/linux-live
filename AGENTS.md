@@ -83,8 +83,10 @@ reporting progress.
   `/usr/share/slax/keyboard-menu.ini`. Check coverage for all installed
   XKB layout IDs and five input methods in every sign-in locale.
   Mark the active choice with a checkmark.
-  CJK methods use the US physical map. Start each session from the sign-in
-  language and keep manual input choices in memory for that session.
+  CJK methods use the US physical map. Save explicit desktop selections in
+  [Selected] in the same user file, keyed by sign-in locale. Restore the selected
+  layout or method if it is still offered and available; otherwise use the
+  sign-in language's defaults. The greeter uses the sign-in defaults.
   Filter the catalog against the combined Fontconfig coverage of installed fonts
   and each default XKB layout's normal/Shift letters, numbers and combining marks. Hide layouts
   whose basic text would render as missing-glyph boxes. Leave optional AltGr
@@ -93,8 +95,8 @@ reporting progress.
   Dock the tray before font analysis. Run the font/XKB check in a separate worker
   with nice 19 and idle I/O priority, then update entry visibility on GTK's thread
   without rebuilding the tray or changing layout indexes or user selections.
-  Apply a pending locale default only after the font check and only if the
-  layout has not been selected or changed in the meantime.
+  Apply pending startup input only after the font check and only if the layout
+  has not been selected or changed in the meantime.
   Ctrl+Shift, Alt+Shift and desktop Super+Space toggle English and the most
   recently chosen alternate layout or method within the configured desktop menu.
   Use the first available entry as the primary when English has been removed.

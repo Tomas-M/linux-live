@@ -43,8 +43,10 @@ DESKTOP
 - Click EN (or the current label) in the taskbar to select a keyboard layout or
   input method. On the account and password screens, the label next to the power
   icon shows the current input. Click it to reopen the language picker.
-  Each session starts with the sign-in language's input. The menu offers the
-  English keyboard and the local keyboard. In an English desktop it offers
+  Slax restores the last selected desktop layout or input method for this account
+  and desktop language. If that choice is unavailable or removed from the menu,
+  Slax starts with the sign-in language's input. The menu offers the English
+  keyboard and the local keyboard. In an English desktop it offers
   English, German, French and Spanish keyboards. Chinese, Japanese and Korean
   sessions offer related input methods alongside English. Entries show the
   tray abbreviation and the keyboard or input method name in the desktop

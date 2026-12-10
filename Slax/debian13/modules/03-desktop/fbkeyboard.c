@@ -92,21 +92,22 @@ static char **language_menu(GKeyFile *defaults, GKeyFile *user)
     return (char **)g_ptr_array_free(ids, FALSE);
 }
 
-/* Merge a single checkbox change with the latest settings from other sessions or editors. */
-static gboolean read_menu(const char *change, gboolean include, GError **error)
+/* Merge a menu edit or selection with the latest settings from other sessions or editors. */
+static GKeyFile *read_menu(const char *change, gboolean include, const char *selected, GError **error)
 {
     g_autofree char *dir=g_build_filename(g_get_user_config_dir(), "slax", NULL);
     g_autofree char *path=g_build_filename(dir, "input-methods.ini", NULL);
     g_autoptr(GKeyFile) defaults=g_key_file_new(), user=g_key_file_new();
-    if (!g_key_file_load_from_file(defaults, MENU_DEFAULTS, G_KEY_FILE_NONE, error)) return FALSE;
+    if (!g_key_file_load_from_file(defaults, MENU_DEFAULTS, G_KEY_FILE_NONE, error)) return NULL;
     int lock=-1;
-    if (change && (g_mkdir_with_parents(dir, 0700)<0 || (lock=open(dir, O_RDONLY))<0 || flock(lock, LOCK_EX)<0))
+    if ((change || selected) && (g_mkdir_with_parents(dir, 0700)<0 || (lock=open(dir, O_RDONLY))<0 || flock(lock, LOCK_EX)<0))
     {
         g_set_error(error, G_FILE_ERROR, g_file_error_from_errno(errno), "%s: %s", dir, g_strerror(errno));
         if (lock>=0) close(lock);
-        return FALSE;
+        return NULL;
     }
     gboolean ok=load_preferences(user, path, error);
+    gboolean save=FALSE;
     if (ok && change)
     {
         g_auto(GStrv) ids=language_menu(defaults, user);
@@ -117,9 +118,22 @@ static gboolean read_menu(const char *change, gboolean include, GError **error)
                 if (strcmp(*id, change)) g_string_append_printf(value, "%s ", *id);
             if (include) g_string_append(value, change);
             g_key_file_set_string(user, "Menus", language->locale, g_strchomp(value->str));
-            g_autofree char *contents=g_key_file_to_data(user, NULL, NULL);
-            ok=g_file_set_contents_full(path, contents, -1, G_FILE_SET_CONTENTS_CONSISTENT, 0600, error);
+            save=TRUE;
         }
+    }
+    if (ok && selected)
+    {
+        g_autofree char *previous=g_key_file_get_string(user, "Selected", language->locale, NULL);
+        if (g_strcmp0(previous, selected))
+        {
+            g_key_file_set_string(user, "Selected", language->locale, selected);
+            save=TRUE;
+        }
+    }
+    if (save)
+    {
+        g_autofree char *contents=g_key_file_to_data(user, NULL, NULL);
+        ok=g_file_set_contents_full(path, contents, -1, G_FILE_SET_CONTENTS_CONSISTENT, 0600, error);
     }
     if (lock>=0) close(lock);
     if (ok)
@@ -127,7 +141,7 @@ static gboolean read_menu(const char *change, gboolean include, GError **error)
         g_strfreev(menu_ids);
         menu_ids=language_menu(defaults, user);
     }
-    return ok;
+    return ok ? g_steal_pointer(&user) : NULL;
 }
 
 /* Shared physical layouts appear only once in the full picker. */
@@ -397,8 +411,17 @@ static gboolean apply_layout(Layout *entry)
     return TRUE;
 }
 
-/* Remember the last direct layout selected in the session. */
-static gboolean select_layout(Layout *entry)
+/* Save an explicit desktop choice for the current sign-in language. */
+static void save_selection(const char *id)
+{
+    if (greeter) return;
+    g_autoptr(GError) error=NULL;
+    g_autoptr(GKeyFile) preferences=read_menu(NULL, FALSE, id, &error);
+    if (!preferences) g_warning("Cannot save keyboard selection: %s", error->message);
+}
+
+/* Activate direct typing and update the remembered alternate layout. */
+static gboolean select_layout(Layout *entry, gboolean save)
 {
     if (!apply_layout(entry)) return FALSE;
     gboolean alternate=strcmp(entry->code, "us")!=0;
@@ -406,6 +429,7 @@ static gboolean select_layout(Layout *entry)
     remember_alternate(entry->code);
     startup_layout=NULL;
     request_mode(DIRECT, alternate && !greeter);
+    if (save) save_selection(entry->code);
     return TRUE;
 }
 
@@ -418,12 +442,27 @@ static enum Mode method_for_id(const char *id)
 }
 
 /* CJK methods always use US key positions. */
-static gboolean select_method(enum Mode next)
+static gboolean select_method(enum Mode next, gboolean save)
 {
     if (!method_ready || !apply_layout(&g_array_index(layouts, Layout, 0))) return FALSE;
     startup_layout=NULL;
     request_mode(next, FALSE);
+    if (save) save_selection(input_methods[next].translation_key);
     return TRUE;
+}
+
+/* Restore a choice only while it belongs to the current desktop menu. */
+static gboolean restore_selection(void)
+{
+    g_autoptr(GError) error=NULL;
+    g_autoptr(GKeyFile) preferences=read_menu(NULL, FALSE, NULL, &error);
+    if (!preferences) { g_warning("%s", error->message); return FALSE; }
+    g_autofree char *id=g_key_file_get_string(preferences, "Selected", language->locale, NULL);
+    if (!id || !g_strv_contains((const char *const *)menu_ids, id)) return FALSE;
+    Layout *entry=layout_choice(id);
+    if (entry) return select_layout(entry, FALSE);
+    enum Mode method=method_for_id(id);
+    return method!=DIRECT && select_method(method, FALSE);
 }
 
 /* Prefer English and the last alternate if both still belong to the desktop menu. */
@@ -448,7 +487,7 @@ static void toggle_layout(void)
         if (primary && !strcmp(active, primary)) next=alternate;
         if (!next || !strcmp(next, active)) return;
         Layout *layout=layout_choice(next);
-        if (layout) select_layout(layout); else select_method(method_for_id(next));
+        if (layout) select_layout(layout, TRUE); else select_method(method_for_id(next), TRUE);
         return;
     }
     if (alternate_method!=DIRECT)
@@ -459,7 +498,7 @@ static void toggle_layout(void)
     {
         Layout *alternate=language;
         Layout *next=!strcmp(current_layout, "us") ? alternate : english;
-        if (strcmp(current_layout, next->code)) select_layout(next);
+        if (strcmp(current_layout, next->code)) select_layout(next, TRUE);
     }
 }
 
@@ -564,7 +603,7 @@ static gboolean x_events(GIOChannel *channel, GIOCondition condition, gpointer d
         {
             char *code=XGetAtomName(display, event.xclient.data.l[0]);
             Layout *entry=code ? layout_choice(code) : NULL;
-            if (entry) select_layout(entry);
+            if (entry) select_layout(entry, TRUE);
             XFree(code);
         }
         else if (event.type==ClientMessage && event.xclient.message_type==manager_atom &&
@@ -595,14 +634,14 @@ static void close_popup(void)
 static void menu_select(GtkButton *button, gpointer data)
 {
     (void)button;
-    if (select_layout(data)) close_popup();
+    if (select_layout(data, TRUE)) close_popup();
 }
 
 /* Start the chosen CJK method with the standard US key positions. */
 static void method_select(GtkButton *button, gpointer data)
 {
     (void)button;
-    if (select_method(GPOINTER_TO_INT(data))) close_popup();
+    if (select_method(GPOINTER_TO_INT(data), TRUE)) close_popup();
 }
 
 /* Fit the menu to the tray's monitor and keep the arrow over its text. */
@@ -656,7 +695,11 @@ static void fonts_checked(GObject *source, GAsyncResult *result, gpointer data)
             Layout *entry=&g_array_index(layouts, Layout, i);
             entry->available=i==0 || g_strv_contains((const char *const *)codes, entry->code);
         }
-        if (startup_layout && strcmp(current_layout, startup_layout->code)) apply_layout(startup_layout);
+        if (startup_layout)
+        {
+            Layout *fallback=startup_layout;
+            if ((greeter || !restore_selection()) && strcmp(current_layout, fallback->code)) apply_layout(fallback);
+        }
     }
     else g_warning("Cannot check keyboard fonts: %s", error ? error->message : "worker failed");
     startup_layout=NULL;
@@ -821,7 +864,8 @@ static void edit_choice(GtkToggleButton *button, gpointer data)
     const char *id=data;
     gboolean include=gtk_toggle_button_get_active(button);
     g_autoptr(GError) error=NULL;
-    if (read_menu(id, include, &error)) return;
+    g_autoptr(GKeyFile) preferences=read_menu(id, include, NULL, &error);
+    if (preferences) return;
     g_signal_handlers_block_by_func(button, edit_choice, data);
     gtk_toggle_button_set_active(button, !include);
     g_signal_handlers_unblock_by_func(button, edit_choice, data);
@@ -957,7 +1001,8 @@ static void open_picker(GtkButton *button, gpointer data)
 static void refresh_quick_menu(void)
 {
     g_autoptr(GError) error=NULL;
-    if (!read_menu(NULL, FALSE, &error)) g_warning("%s", error->message);
+    g_autoptr(GKeyFile) preferences=read_menu(NULL, FALSE, NULL, &error);
+    if (!preferences) g_warning("%s", error->message);
     g_autoptr(GList) rows=gtk_container_get_children(GTK_CONTAINER(quick_list));
     for (GList *row=rows; row; row=row->next) gtk_widget_destroy(row->data);
     for (guint i=0; i<layouts->len; i++) g_array_index(layouts, Layout, i).entry=NULL;
@@ -1027,9 +1072,9 @@ static void build_keyboard_menu(void)
     gtk_button_set_relief(GTK_BUTTON(browse), GTK_RELIEF_NONE);
     GtkWidget *caption=gtk_label_new(edit);
     gtk_label_set_xalign(GTK_LABEL(caption), 0);
-    gtk_widget_set_direction(row, GTK_TEXT_DIR_LTR);
     gtk_box_pack_start(GTK_BOX(row), caption, TRUE, TRUE, 0);
-    GtkWidget *arrow=gtk_image_new_from_icon_name("slax-go-next-symbolic", GTK_ICON_SIZE_MENU);
+    const char *icon=gtk_widget_get_direction(row)==GTK_TEXT_DIR_RTL ? "slax-go-previous-symbolic" : "slax-go-next-symbolic";
+    GtkWidget *arrow=gtk_image_new_from_icon_name(icon, GTK_ICON_SIZE_MENU);
     gtk_box_pack_end(GTK_BOX(row), arrow, FALSE, FALSE, 0);
     gtk_container_add(GTK_CONTAINER(browse), row);
     atk_object_set_name(gtk_widget_get_accessible(browse), edit);
