@@ -665,11 +665,11 @@ static void position_popup(void)
     GdkRectangle area;
     gdk_monitor_get_geometry(monitor, &area);
     int above=y-area.y, below=area.y+area.height-y-anchor.height;
-    GtkRequisition footer;
-    gtk_widget_get_preferred_size(gtk_widget_get_parent(quick_scroll), NULL, &footer);
+    GtkRequisition menu;
+    gtk_widget_get_preferred_size(gtk_widget_get_parent(quick_scroll), NULL, &menu);
     GtkRequisition old_list;
     gtk_widget_get_preferred_size(quick_scroll, NULL, &old_list);
-    int limit=MAX(48, MAX(above, below)-36-(footer.height-old_list.height));
+    int limit=MAX(48, MAX(above, below)-36-(menu.height-old_list.height));
     GtkRequisition list;
     gtk_widget_get_preferred_size(quick_list, NULL, &list);
     /* Reserve the visible rows even on the first map, when GTK uses the minimum. */
@@ -1080,12 +1080,6 @@ static void build_keyboard_menu(void)
     gtk_container_add(GTK_CONTAINER(popup), body);
     items=gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_container_add(GTK_CONTAINER(body), items);
-    quick_scroll=gtk_scrolled_window_new(NULL, NULL);
-    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(quick_scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
-    quick_list=gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-    gtk_container_add(GTK_CONTAINER(quick_scroll), quick_list);
-    gtk_box_pack_start(GTK_BOX(items), quick_scroll, TRUE, TRUE, 0);
-    gtk_box_pack_start(GTK_BOX(items), gtk_separator_new(GTK_ORIENTATION_HORIZONTAL), FALSE, FALSE, 4);
     g_autofree char *edit=menu_text("edit");
     GtkWidget *browse=gtk_button_new(), *row=gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_button_set_relief(GTK_BUTTON(browse), GTK_RELIEF_NONE);
@@ -1099,6 +1093,12 @@ static void build_keyboard_menu(void)
     atk_object_set_name(gtk_widget_get_accessible(browse), edit);
     g_signal_connect(browse, "clicked", G_CALLBACK(open_picker), NULL);
     gtk_box_pack_start(GTK_BOX(items), browse, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(items), gtk_separator_new(GTK_ORIENTATION_HORIZONTAL), FALSE, FALSE, 4);
+    quick_scroll=gtk_scrolled_window_new(NULL, NULL);
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(quick_scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+    quick_list=gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+    gtk_container_add(GTK_CONTAINER(quick_scroll), quick_list);
+    gtk_box_pack_start(GTK_BOX(items), quick_scroll, TRUE, TRUE, 0);
     gtk_widget_show_all(body);
     refresh_quick_menu();
 }
