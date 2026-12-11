@@ -189,8 +189,8 @@
 +
 +#define DESKTOP_SCALE_HELPER "/usr/libexec/slax-desktop-scale"
 +
-+/* Read the last accepted percentage for either of the independent controls. */
-+static gint saved_desktop_scale(const gchar *kind)
++/* Read the active percentage for either of the independent controls. */
++static gint desktop_scale(const gchar *kind)
 +{
 +    gchar *argv[] = {DESKTOP_SCALE_HELPER, "--get", (gchar*)kind, NULL};
 +    g_autofree gchar *value = NULL;
@@ -232,8 +232,8 @@
 +    g_autofree gchar *previous_mode = NULL;
 +    g_autofree gchar *snapshot = NULL;
 +    g_autoptr(GError) error = NULL;
-+    gint previous_zoom = saved_desktop_scale("zoom");
-+    gint previous_text = saved_desktop_scale("text");
++    gint previous_zoom = desktop_scale("zoom");
++    gint previous_text = desktop_scale("text");
 +    gint zoom_percent = gtk_range_get_value(zoom);
 +    gint text_percent = gtk_range_get_value(text);
 +    gboolean change_zoom = zoom_percent != previous_zoom;
@@ -241,7 +241,7 @@
 +    gboolean previewed = FALSE, text_previewed = FALSE, accepted = FALSE;
 +    gchar zoom_value[4], text_value[4];
 +    gchar *preview_text[] = {DESKTOP_SCALE_HELPER, "--preview-text", text_value, NULL};
-+    gchar *keep[] = {DESKTOP_SCALE_HELPER, "--keep", zoom_value, text_value, NULL};
++    gchar *keep[] = {DESKTOP_SCALE_HELPER, "--keep", zoom_value, text_value, (gchar*)(output ? output : ""), NULL};
 +
 +    if(mode && !screen_modes(output, NULL, &previous_mode, &error))
          goto finished;
@@ -319,7 +319,7 @@
 +    }
 +    if(!confirm_screen_change(combo))
 +        goto finished;
-+    accepted = !(change_zoom || change_text) || screen_command(keep, NULL, &error);
++    accepted = screen_command(keep, NULL, &error);
 +
  finished:
 -    if(gtk_widget_get_parent(GTK_WIDGET(combo)))
@@ -369,8 +369,8 @@
 -    g_object_set_data(G_OBJECT(combo), "resolution-pending", GUINT_TO_POINTER(pending));
 +        if(!accepted)
 +        {
-+            gtk_range_set_value(zoom, saved_desktop_scale("zoom"));
-+            gtk_range_set_value(text, saved_desktop_scale("text"));
++            gtk_range_set_value(zoom, desktop_scale("zoom"));
++            gtk_range_set_value(text, desktop_scale("text"));
 +        }
 +    }
 +    if(error)
@@ -393,7 +393,7 @@
 +    GtkScale *scale = GTK_SCALE(gtk_builder_get_object(builder, id));
 +    gtk_range_set_range(GTK_RANGE(scale), 75, 200);
 +    gtk_range_set_increments(GTK_RANGE(scale), 1, 25);
-+    gtk_range_set_value(GTK_RANGE(scale), saved_desktop_scale(kind));
++    gtk_range_set_value(GTK_RANGE(scale), desktop_scale(kind));
 +    g_signal_connect(scale, "format-value", G_CALLBACK(format_desktop_scale), NULL);
 +    g_signal_connect(scale, "button-press-event", G_CALLBACK(reset_desktop_scale), NULL);
 +    return GTK_RANGE(scale);

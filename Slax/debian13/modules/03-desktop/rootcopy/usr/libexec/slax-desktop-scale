@@ -3,6 +3,8 @@ set -eu
 export LC_ALL=C
 
 CONFIG=${XDG_CONFIG_HOME:-$HOME/.config}/slax
+PROFILES=$CONFIG/display-profiles
+NATIVE_TRANSFORM=1.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,1.000000
 
 # Both sliders use whole percentages in the same range.
 valid_scale()
@@ -11,14 +13,125 @@ valid_scale()
    [ "$1" -ge 75 ] && [ "$1" -le 200 ]
 }
 
-# Read the two confirmed scales together, using normal size for missing values.
-read_scales()
+# Identify outputs without a unique EDID serial by their machine and connector.
+machine_identity()
 {
-   ZOOM=100
-   TEXT=100
-   if [ -r "$CONFIG/display-scale" ]; then read -r ZOOM TEXT < "$CONFIG/display-scale" || true; fi
+   if [ -r /sys/class/dmi/id/product_uuid ] && read -r UUID < /sys/class/dmi/id/product_uuid; then
+      if [ -n "$UUID" ] && [ "$UUID" != 00000000-0000-0000-0000-000000000000 ] && [ "$UUID" != ffffffff-ffff-ffff-ffff-ffffffffffff ]; then
+         printf '%s\n' "$UUID"
+         return
+      fi
+   fi
+   for INTERFACE in /sys/class/net/*; do
+      if [ -e "$INTERFACE/device" ] && read -r MAC < "$INTERFACE/address"; then
+         if [ "$MAC" != 00:00:00:00:00:00 ]; then printf '%s\n' "$MAC"; return; fi
+      fi
+   done
+   cat /etc/machine-id
+}
+
+# Report active outputs, their current modes, and connector-independent EDID keys.
+monitor_profiles()
+{
+   PROPERTIES=$(xrandr --current --props) || return 1
+   MONITOR_ROWS=$(printf '%s\n' "$PROPERTIES" | awk '
+      function emit(  identity,serial,offset) {
+         if (mode=="") return
+         identity="-"
+         if (length(edid)>=256 && substr(edid,1,16)=="00ffffffffffff00") {
+            serial=substr(edid,25,8)
+            if (serial=="00000000" || serial=="ffffffff") {
+               serial=""
+               for (offset=109; offset<=217; offset+=36) if (substr(edid,offset,10)=="000000ff00") {
+                  serial=substr(edid,offset+10,26)
+                  sub(/(0a|20|00)+$/, "", serial)
+                  break
+               }
+            }
+            if (serial=="") identity=substr(edid,1,252)
+            else identity="edid:" substr(edid,17,8) serial
+         }
+         print name, primary, mode, identity
+      }
+      /^[^[:space:]]/ {
+         emit()
+         name=($2=="connected" ? $1 : "")
+         primary=($3=="primary")
+         mode=edid=""
+         reading=0
+         next
+      }
+      name!="" && $1=="EDID:" { reading=1; next }
+      reading && length($1)==32 && $1 ~ /^[[:xdigit:]]+$/ { edid=edid tolower($1); next }
+      { reading=0 }
+      name!="" { for (i=2; i<=NF; i++) if ($i ~ /^[0-9.]+[*][+]?$/) { mode=$1; break } }
+      END { emit() }
+   ')
+   HOST=
+   while read -r NAME PRIMARY MODE EDID; do
+      if [ -z "$NAME" ]; then continue; fi
+      if [ "$EDID" = "${EDID#edid:}" ]; then
+         if [ -z "$HOST" ]; then HOST=$(machine_identity); fi
+         IDENTITY=output:$HOST:$NAME:$EDID
+      else
+         IDENTITY=$EDID
+      fi
+      HASH=$(printf '%s' "$IDENTITY" | sha256sum)
+      printf '%s %s %s %s\n' "$NAME" "$PRIMARY" "$MODE" "${HASH%% *}"
+   done <<EOF
+$MONITOR_ROWS
+EOF
+}
+
+# Prefer the primary output and use the first active output when none is marked.
+primary_monitor()
+{
+   printf '%s\n' "$1" | awk 'NR==1 { first=$0 } $2==1 { print; found=1; exit } END { if (!found && first!="") print first }'
+}
+
+# Profiles store the two scales and a mode name, independent of RandR mode IDs.
+read_profile()
+{
+   VALUES=
+   if [ -r "$PROFILES" ]; then VALUES=$(awk -v key="$1" '$1==key && NF==4 { print $2,$3,$4; exit }' "$PROFILES"); fi
+   read -r ZOOM TEXT PROFILE_MODE <<EOF
+$VALUES
+EOF
    if ! valid_scale "$ZOOM"; then ZOOM=100; fi
    if ! valid_scale "$TEXT"; then TEXT=100; fi
+}
+
+# Save the global scales under the primary monitor and the chosen mode under its output.
+save_monitor_profiles()
+{
+   MONITORS=$(monitor_profiles) || return 1
+   read -r MAIN PRIMARY MAIN_MODE MAIN_KEY <<EOF
+$(primary_monitor "$MONITORS")
+EOF
+   if [ -z "$MAIN_KEY" ]; then
+      printf 'No active displays were found.\n' >&2
+      return 1
+   fi
+   read -r NAME PRIMARY MODE KEY <<EOF
+$(printf '%s\n' "$MONITORS" | awk -v output="$3" '$1==output {print; exit}')
+EOF
+   mkdir -p -- "$CONFIG"
+   exec 8>"$CONFIG/display-profiles.lock"
+   flock 8
+   RECORDS=
+   if [ -r "$PROFILES" ]; then RECORDS=$(cat "$PROFILES"); fi
+   RECORDS=$(printf '%s\n' "$RECORDS" | awk -v main="$MAIN_KEY" -v zoom="$1" -v text="$2" -v main_mode="$MAIN_MODE" \
+      -v monitor="$KEY" -v mode="$MODE" '
+      BEGIN { previous_zoom=previous_text=100 }
+      NF!=4 || $1==main { next }
+      $1==monitor { previous_zoom=$2; previous_text=$3; next }
+      { print }
+      END {
+         print main, zoom, text, main_mode
+         if (monitor!="" && monitor!=main) print monitor, previous_zoom, previous_text, mode
+      }
+   ')
+   write_value "$PROFILES" "$RECORDS"
 }
 
 # Replace each preference or session setting as a complete file.
@@ -84,14 +197,15 @@ apply_text_scale()
    fi
 }
 
-# Record the mode, position and complete transform of each active output for rollback.
+# Read the mode and transform of active outputs, or only the primary when requested.
 display_state()
 {
    OUTPUTS=$(xrandr --current --verbose) || return 1
-   printf '%s\n' "$OUTPUTS" | awk '
+   printf '%s\n' "$OUTPUTS" | awk -v only_primary="${1:-0}" '
       /^[^[:space:]]/ {
          output=""
          if ($2!="connected") next
+         primary=($3=="primary")
          for (i=3; i<=NF; i++) if ($i ~ /^[0-9]+x[0-9]+[+-][0-9]+[+-][0-9]+$/) {
             pos=$i
             sub(/^[0-9]+x[0-9]+/, "", pos)
@@ -109,8 +223,15 @@ display_state()
          getline; matrix=matrix "," $1 "," $2 "," $3
          getline; matrix=matrix "," $1 "," $2 "," $3
          getline
-         print output, x, y, matrix, ($1=="filter:" && NF>1 ? $2 : "-"), mode
+         filter=($1=="filter:" && NF>1 ? $2 : "-")
+         if (!only_primary) print output, x, y, matrix, filter, mode
+         else {
+            row=output " " x " " y " " matrix " " filter " " mode
+            if (primary) { print row; found=1; exit }
+            if (first=="") first=row
+         }
       }
+      END { if (only_primary && !found && first!="") print first }
    '
 }
 
@@ -127,12 +248,15 @@ apply_display()
    POSITIONS=$(printf '%s\n' "$2" | awk -v zoom="$1" '
       BEGIN { factor=100/zoom }
       NR==1 { split($4, matrix, ","); ratio=factor/(matrix[1]>0 ? matrix[1] : 1) }
-      { printf "%s %.0fx%.0f %.8f\n", $1, $2*ratio, $3*ratio, factor }
+      { printf "%s %.0fx%.0f %.8f %s\n", $1, $2*ratio, $3*ratio, factor, $6 }
    ')
    set -- xrandr
-   while read -r NAME POSITION FACTOR; do
+   while read -r NAME POSITION FACTOR OUTPUT_MODE; do
       set -- "$@" --output "$NAME" --pos "$POSITION"
-      if [ "$NAME" = "$OUTPUT" ]; then set -- "$@" --mode "$MODE"; MODE=; fi
+      if [ "$NAME" = "$OUTPUT" ]; then OUTPUT_MODE=$MODE; MODE=; fi
+      if [ "$OUTPUT_MODE" = - ]; then set -- "$@" --preferred
+      else set -- "$@" --mode "$OUTPUT_MODE"
+      fi
       if [ "$FACTOR" = 1.00000000 ]; then set -- "$@" --transform none
       else set -- "$@" --scale "$FACTOR"
       fi
@@ -158,7 +282,7 @@ restore_displays()
    if [ -z "$SAVED" ]; then return; fi
    set -- xrandr
    while read -r NAME X Y MATRIX FILTER MODE; do
-      if [ "$FILTER" = - ] && [ "$MATRIX" = 1.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,1.000000 ]; then MATRIX=none; fi
+      if [ "$FILTER" = - ] && [ "$MATRIX" = "$NATIVE_TRANSFORM" ]; then MATRIX=none; fi
       set -- "$@" --output "$NAME" --mode "$MODE" --pos "${X}x${Y}" --transform "$MATRIX"
       if [ "$FILTER" != - ]; then set -- "$@" --filter "$FILTER"; fi
    done <<EOF
@@ -167,24 +291,123 @@ EOF
    "$@"
 }
 
-if [ "$1" = --get ]; then
-   read_scales
-   if [ "$2" = text ]; then printf '%s\n' "$TEXT"
-   elif [ "$2" = zoom ]; then printf '%s\n' "$ZOOM"
-   else exit 2
+# Remember the pre-desktop mode for each output whose mode Slax changed.
+remember_mode_overrides()
+{
+   CURRENT=$(display_state) || return 1
+   MODES=$(printf '%s\n\n%s\n\n%s\n' "$1" "$CURRENT" "$3" | awk -v outputs="$2" '
+      BEGIN { count=split(outputs, names); for (i=1; i<=count; i++) changed[names[i]]=1 }
+      !NF { section++; next }
+      !section { before[$1]=$6; next }
+      section==1 { after[$1]=$6; next }
+      { original[$1]=$2; desktop[$1]=$3 }
+      END {
+         for (output in changed) if (output in before && output in after && before[output]!=after[output]) {
+            if (before[output]!=desktop[output]) original[output]=before[output]
+            desktop[output]=after[output]
+         }
+         for (output in original) if (original[output]!=desktop[output])
+            print output, original[output], desktop[output]
+      }
+   ')
+   write_value "$SLAX_DESKTOP_SESSION/display-modes" "$MODES"
+}
+
+# Use the primary monitor's scales and any available saved mode for each output.
+apply_monitor_profiles()
+{
+   if [ ! -s "$PROFILES" ]; then return 0; fi
+   MONITORS=$(monitor_profiles) || return 1
+   read -r MAIN PRIMARY MODE KEY <<EOF
+$(primary_monitor "$MONITORS")
+EOF
+   if [ -z "$MAIN" ]; then return 0; fi
+   read_profile "$KEY"
+   if ! display_fits "$ZOOM" "$TEXT" "$MAIN" "$PROFILE_MODE" && ! display_fits "$ZOOM" "$TEXT" "$MAIN"; then
+      ZOOM=100
+      TEXT=100
    fi
-elif [ "$1" = --active-text ]; then
+   PLAN=$(while read -r NAME PRIMARY MODE KEY; do
+      SAVED_MODE=$(awk -v key="$KEY" '$1==key && NF==4 {print $4; exit}' "$PROFILES")
+      if [ -n "$SAVED_MODE" ] && [ "$SAVED_MODE" != "$MODE" ] && display_fits "$ZOOM" "$TEXT" "$NAME" "$SAVED_MODE"; then
+         printf '%s %s\n' "$NAME" "$SAVED_MODE"
+      fi
+   done <<EOF
+$MONITORS
+EOF
+   )
+   BEFORE=$(display_state) || return 1
+   if [ "$ZOOM" != 100 ] || [ -n "$PLAN" ]; then
+      TARGET=$(printf '%s\n\n%s\n' "$PLAN" "$BEFORE" | awk '
+         !NF { layout=1; next }
+         !layout { selected[$1]=$2; next }
+         $1 in selected { $6=selected[$1] }
+         { print }
+      ')
+      if ! apply_display "$ZOOM" "$TARGET" ||
+         ! remember_mode_overrides "$BEFORE" "$(printf '%s\n' "$PLAN" | awk 'NF { print $1 }')" ""; then
+         restore_displays "$BEFORE"
+         return
+      fi
+   fi
+   if [ "$TEXT" != 100 ] && ! apply_text_scale "$TEXT"; then
+      restore_displays "$BEFORE"
+      apply_text_scale 100 || true
+   fi
+}
+
+# Report the applied text scale, including a preview in the active desktop.
+active_text_scale()
+{
    if [ -n "${SLAX_DESKTOP_SESSION:-}" ] && [ -r "$SLAX_DESKTOP_SESSION/xft-dpi" ]; then
-      # Use the session DPI so new launchers see a preview and its rollback.
       BASE=$(cat "$SLAX_DESKTOP_SESSION/xft-dpi")
       dump_xsettings 2>/dev/null | awk -v base="${BASE:-96}" '
          $1=="Xft/DPI" { scale=int($2*100/(1024*base)+0.5) }
          END { print (scale>=75 && scale<=200) ? scale : 100 }
       '
    else
-      read_scales
-      printf '%s\n' "$TEXT"
+      printf '100\n'
    fi
+}
+
+# Restore desktop overrides and native zoom together before the greeter starts.
+restore_session_layout()
+{
+   ACTIVE=$(display_state) || return 1
+   if [ -z "$ACTIVE" ]; then return 0; fi
+   MODE_FILE=$SLAX_DESKTOP_SESSION/display-modes
+   TARGET=$ACTIVE
+   if [ -s "$MODE_FILE" ]; then
+      TARGET=$(printf '%s\n' "$ACTIVE" | awk '
+         FNR==NR { original[$1]=$2; desktop[$1]=$3; next }
+         $6==desktop[$1] { $6=original[$1] }
+         { print }
+      ' "$MODE_FILE" -)
+   fi
+   if [ "$TARGET" = "$ACTIVE" ] && ! printf '%s\n' "$ACTIVE" | awk -v native="$NATIVE_TRANSFORM" '$4!=native { scaled=1 } END { exit !scaled }'; then return 0; fi
+   if apply_display 100 "$TARGET"; then return 0; fi
+
+   # Use the preferred mode when the original is no longer available.
+   TARGET=$(printf '%s\n\n%s\n' "$ACTIVE" "$TARGET" | awk '
+      !NF { target=1; next }
+      !target { active[$1]=$6; next }
+      $6!=active[$1] { $6="-" }
+      { print }
+   ')
+   apply_display 100 "$TARGET"
+}
+
+if [ "$1" = --get ]; then
+   if [ "$2" = text ]; then active_text_scale
+   elif [ "$2" = zoom ]; then
+      display_state 1 | awk '
+         NR==1 { split($4,matrix,","); if (matrix[1]>0) scale=int(100/matrix[1]+0.5) }
+         END { print (scale>=75 && scale<=200) ? scale : 100 }
+      '
+   else exit 2
+   fi
+elif [ "$1" = --active-text ]; then
+   active_text_scale
 elif [ "$1" = --start ]; then
    exec 9>"$SLAX_DESKTOP_SESSION/scale.lock"
    flock 9
@@ -192,23 +415,13 @@ elif [ "$1" = --start ]; then
       BASE=$(xrdb -query | awk '$1=="Xft.dpi:" && $2 ~ /^[0-9]+([.][0-9]+)?$/ { print $2; exit }')
       write_value "$SLAX_DESKTOP_SESSION/xft-dpi" "$BASE"
    fi
-   read_scales
-   if [ "$ZOOM $TEXT" != "100 100" ] && ! display_fits "$ZOOM" "$TEXT"; then
-      write_value "$CONFIG/display-scale" "100 100"
-      exit
-   fi
-   if [ "$TEXT" != 100 ]; then apply_text_scale "$TEXT" || true; fi
-   if [ "$ZOOM" != 100 ]; then
-      BEFORE=$(display_state)
-      if ! apply_display "$ZOOM" "$BEFORE"; then restore_displays "$BEFORE"; fi
-   fi
+   apply_monitor_profiles
 elif [ "$1" = --stop ]; then
-   # Leave the sign-in screen and its recorded layout in native coordinates.
+   # Leave the sign-in screen at its normal DPI, zoom and monitor modes.
    exec 9>"$SLAX_DESKTOP_SESSION/scale.lock"
    flock 9
    if [ -s "$SLAX_DESKTOP_SESSION/xsettings" ]; then apply_text_scale 100 || true; fi
-   read_scales
-   if [ "$ZOOM" != 100 ]; then apply_display 100 "$(display_state)"; fi
+   restore_session_layout
 elif [ "$1" = --check-display ]; then
    if ! valid_scale "$2" || ! valid_scale "$3"; then exit 2; fi
    if [ "$2 $3" = "100 100" ] && [ -z "${5:-}" ]; then exit 0; fi
@@ -220,18 +433,29 @@ elif [ "$1" = --preview-text ]; then
    apply_text_scale "$2"
 elif [ "$1" = --preview-display ]; then
    if [ -n "$2" ] && ! valid_scale "$2"; then exit 2; fi
+   exec 9>"$SLAX_DESKTOP_SESSION/scale.lock"
+   flock 9
    BEFORE=$(display_state)
-   printf '%s\n' "$BEFORE" > "$3"
+   MODES=$SLAX_DESKTOP_SESSION/display-modes
+   OLD_MODES=
+   if [ -r "$MODES" ]; then OLD_MODES=$(cat "$MODES"); fi
+   printf '%s\n\n%s\n' "$BEFORE" "$OLD_MODES" > "$3"
    if ! apply_display "$2" "$BEFORE" "${4:-}" "${5:-}"; then
+      restore_displays "$BEFORE" || true
+      exit 1
+   fi
+   if [ -n "${4:-}" ] && ! remember_mode_overrides "$BEFORE" "$4" "$OLD_MODES"; then
       restore_displays "$BEFORE" || true
       exit 1
    fi
 elif [ "$1" = --keep ]; then
    if ! valid_scale "$2" || ! valid_scale "$3"; then exit 2; fi
-   mkdir -p -- "$CONFIG"
-   write_value "$CONFIG/display-scale" "$2 $3"
+   save_monitor_profiles "$2" "$3" "${4:-}"
 elif [ "$1" = --restore-display ]; then
-   restore_displays "$(cat "$2")"
+   exec 9>"$SLAX_DESKTOP_SESSION/scale.lock"
+   flock 9
+   restore_displays "$(sed '/^$/,$d' "$2")"
+   write_value "$SLAX_DESKTOP_SESSION/display-modes" "$(sed '1,/^$/d' "$2")"
 else
    exit 2
 fi

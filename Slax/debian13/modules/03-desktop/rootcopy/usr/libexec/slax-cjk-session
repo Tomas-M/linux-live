@@ -16,7 +16,7 @@ cleanup()
    kill "$INPUT_PID" "$XSETTINGS_PID" 2>/dev/null
    wait "$INPUT_PID" 2>/dev/null
    wait "$XSETTINGS_PID" 2>/dev/null
-   rm -f -- "$STATE/ready" "$STATE/xsettings" "$STATE/xsettings.pid" "$STATE/xft-dpi" "$STATE/scale.lock"
+   rm -f -- "$STATE/ready" "$STATE/xsettings" "$STATE/xsettings.pid" "$STATE/xft-dpi" "$STATE/scale.lock" "$STATE/display-modes"
    rmdir -- "$STATE"
 }
 

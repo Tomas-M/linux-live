@@ -412,8 +412,9 @@ reporting progress.
   VMware exposes its shares under `/mnt/hgfs`.
   Host clipboard and folder sharing still require the host owner's settings.
   Let Xorg select the initial mode and let the guest tools apply host requests.
-  Save each VirtualBox display's active RandR layout in the LightDM session
-  cleanup hook. Restore it in display setup after the Xorg reset and pass its
+  Save each VirtualBox display's RandR layout in the LightDM session cleanup
+  hook, after the desktop restores its display defaults. Restore it in display
+  setup after the Xorg reset and pass its
   preferred modes and positions to a replacement Xorg before it starts.
   Preserve disabled outputs and let the driver handle hardware changes.
   Use direct, per-output `xrandr` commands for layout
@@ -1395,10 +1396,15 @@ must follow the general Slax repair rules above.
   for resolution and both sliders. Check the combined scale against the
   selected monitor's usable size before preview. Preview mode and zoom in one
   RandR request and publish preview DPI through XSETTINGS and X resources.
-  Revert all three on cancellation. Save the two scales together after
-  confirmation and use them at sign-in when the active displays can fit them.
+  Revert all three on cancellation. Save confirmed mode names and scales in
+  per-user monitor profiles keyed by the EDID identity. When an output has no
+  EDID serial, include the machine and connector. Restore available saved modes
+  and the primary monitor's scales at sign-in when there is enough room.
+  Retain the saved profile if the active outputs need a fallback.
   Initialize display scaling in the system Xsession wrapper after X resources
-  have loaded, and restore the starting DPI on logout. At launch, scale
+  have loaded. Before LightDM starts the greeter, restore the starting DPI,
+  native zoom and the prior modes of outputs changed in Desktop Preferences.
+  Keep later host or driver changes. At launch, scale
   xlunch's fonts by the active XSETTINGS DPI, including previews.
   Update the fixed-size desktop's size request so its geometry hints follow the mode.
   Fluxbox startup launches `pcmanfm --desktop` after the panel's initial redraw.
