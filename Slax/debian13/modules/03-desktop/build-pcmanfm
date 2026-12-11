@@ -12,6 +12,8 @@ cd pcmanfm-*/
 sed -i "1s/([^)]*)/($VERSION)/" debian/changelog
 # Keep desktop drag state, captions and icon redraws consistent after every drop.
 patch -p1 < "$CWD/patches/pcmanfm-desktop.diff"
+# Share text and zoom preferences with the running Slax session.
+patch -p1 < "$CWD/patches/pcmanfm-desktop-scale.diff"
 # Open desktop search only through Ctrl+F.
 patch -p1 < "$CWD/patches/pcmanfm-desktop-search.diff"
 # Use compact navigation and an unlabelled sidebar in file-manager windows.

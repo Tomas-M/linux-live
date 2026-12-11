@@ -7,15 +7,38 @@ fi
 
 # Use the panel's artwork so the close button works before Xfce finishes drawing.
 BUTTON=/usr/share/icons/hicolor/48x48/apps/org.xfce.panel.applicationsmenu
-set -- --focuslostterminate --ui-config /etc/xlunch/focus.ini --button "$BUTTON.png;$BUTTON-hi.png;2,-2;:quit"
+PROFILE=/etc/xlunch/focus.ini
+set -- --focuslostterminate --ui-config "$PROFILE" --button "$BUTTON.png;$BUTTON-hi.png;2,-2;:quit"
 
 # Apply the same messages locale that xlunch uses for desktop entries.
 APP_LOCALE=${LC_ALL:-${LC_MESSAGES:-${LANG:-C}}}
 APP_LOCALE=${APP_LOCALE%%[.@]*}
+LABELS=
 if [ -n "${APP_LOCALE##*[!a-zA-Z0-9_]*}" ]; then
    LABELS=/etc/xlunch/focus-locale/$APP_LOCALE.ini
    if [ ! -r "$LABELS" ]; then LABELS=/etc/xlunch/focus-locale/${APP_LOCALE%%_*}.ini; fi
-   if [ -r "$LABELS" ]; then set -- "$@" --ui-config "$LABELS"; fi
+   if [ -r "$LABELS" ]; then set -- "$@" --ui-config "$LABELS"; else LABELS=; fi
+fi
+
+# xlunch's Pango fonts use device pixels; scale the font sizes in the selected profiles.
+TEXT_SCALE=$(/usr/libexec/slax-desktop-scale --active-text)
+if [ "$TEXT_SCALE" != 100 ]; then
+   FONTS=$(LC_ALL=C awk -F = -v scale="$TEXT_SCALE" '
+      /^\[/ { fonts=($0=="[fonts]"); next }
+      fonts && $2 ~ /\/[0-9]+([.][0-9]+)?[[:space:]]*$/ {
+         key=$1
+         gsub(/[[:space:]]/, "", key)
+         font=$2
+         sub(/^[[:space:]]+/, "", font)
+         match(font, /\/[0-9]+([.][0-9]+)?[[:space:]]*$/)
+         printf "fonts.%s=%s%.0f\n", key, substr(font,1,RSTART), (substr(font,RSTART+1)+0)*scale/100
+      }
+   ' "$PROFILE" ${LABELS:+"$LABELS"})
+   while IFS= read -r FONT; do
+      if [ -n "$FONT" ]; then set -- "$@" --set "$FONT"; fi
+   done <<EOF
+$FONTS
+EOF
 fi
 
 exec xlunch "$@"

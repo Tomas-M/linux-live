@@ -1,0 +1,748 @@
+--- a/src/desktop.c
++++ b/src/desktop.c
+@@ -35,6 +35,7 @@
+ #include <X11/Xlib.h>
+ #include <X11/Xatom.h>
+ #include <math.h>
++#include <unistd.h>
+ 
+ #include <cairo-xlib.h>
+ 
+@@ -5363,7 +5364,7 @@
+ 
+ static GtkWindow* desktop_pref_dlg = NULL;
+ 
+-/* Run xrandr with separate arguments and stable, locale-independent output. */
++/* Run display helpers with separate arguments and locale-independent output. */
+ static gboolean screen_command(gchar **argv, gchar **output, GError **error)
+ {
+     gchar **env = g_get_environ();
+@@ -5387,12 +5388,12 @@
+     return success;
+ }
+ 
+-/* Query only this monitor's modes, including its current mode and refresh rate. */
++/* Query only this monitor's modes and current mode. */
+ static gboolean screen_modes(const gchar *output, GtkComboBoxText *combo,
+-                             gchar **mode, gchar **rate, GError **error)
++                             gchar **mode, GError **error)
+ {
+     gchar *argv[] = {"xrandr", "--query", NULL};
+-    gchar *text = NULL, *current = NULL, *refresh = NULL;
++    gchar *text = NULL, *current = NULL;
+     gchar **lines;
+     gboolean active = FALSE;
+     guint i, j;
+@@ -5426,9 +5427,7 @@
+             if(strchr(words[j], '*'))
+             {
+                 g_free(current);
+-                g_free(refresh);
+                 current = g_strdup(words[0]);
+-                refresh = g_strndup(words[j], strcspn(words[j], "*+"));
+             }
+         g_strfreev(words);
+     }
+@@ -5443,20 +5442,6 @@
+         gtk_combo_box_set_active_id(GTK_COMBO_BOX(combo), current);
+     if(mode) *mode = current;
+     else g_free(current);
+-    if(rate) *rate = refresh;
+-    else g_free(refresh);
+-    return TRUE;
+-}
+-
+-/* Preserve the other outputs and restore the original refresh rate on rollback. */
+-static gboolean set_screen_mode(const gchar *output, const gchar *mode,
+-                                const gchar *rate, GError **error)
+-{
+-    gchar *argv[] = {"xrandr", "--output", (gchar*)output, "--mode", (gchar*)mode,
+-                    rate ? "--rate" : NULL, (gchar*)rate, NULL};
+-    if(!screen_command(argv, NULL, error))
+-        return FALSE;
+-    g_spawn_command_line_async("fbvboxpointer", NULL);
+     return TRUE;
+ }
+ 
+@@ -5472,21 +5457,16 @@
+     ScreenConfirmation *confirmation = user_data;
+     gint seconds = MAX(0, (confirmation->deadline - g_get_monotonic_time() + G_USEC_PER_SEC - 1) / G_USEC_PER_SEC);
+     gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(confirmation->dialog),
+-        ngettext("The previous resolution will be restored in %d second.",
+-                 "The previous resolution will be restored in %d seconds.", seconds), seconds);
++        ngettext("Reverting in %d second.",
++                 "Reverting in %d seconds.", seconds), seconds);
+     if(seconds == 0)
+         gtk_dialog_response(GTK_DIALOG(confirmation->dialog), GTK_RESPONSE_REJECT);
+     return G_SOURCE_CONTINUE;
+ }
+ 
+-static void on_screen_resolution_changed(GtkComboBoxText *combo, gpointer user_data);
+-
+-/* Keep the selector synchronized with hotplug and external resolution changes. */
+-static void on_screen_modes_changed(GdkScreen *screen, GtkComboBoxText *combo)
+-{
+-    const gchar *output = g_object_get_data(G_OBJECT(combo), "screen-output");
+-    gboolean available;
+-    /* Resolution changes must not leave the preferences outside the work area. */
++/* Keep the preferences and its confirmation reachable after a display or font change. */
++static void place_screen_preferences(GdkScreen *screen, GtkComboBoxText *combo)
++{
+     if(screen && desktop_pref_dlg && gtk_widget_get_realized(GTK_WIDGET(desktop_pref_dlg)))
+     {
+         GdkRectangle frame, bounds;
+@@ -5494,6 +5474,20 @@
+         gint x, y;
+         gdk_window_get_frame_extents(window, &frame);
+         gdk_screen_get_monitor_workarea(screen, gdk_screen_get_monitor_at_window(screen, window), &bounds);
++        GtkScrolledWindow *scroll = g_object_get_data(G_OBJECT(desktop_pref_dlg), "appearance-scroll");
++        if(scroll && gtk_widget_get_mapped(GTK_WIDGET(scroll)))
++        {
++            gint dx = bounds.width - frame.width - 8;
++            gint dy = bounds.height - frame.height - 8;
++            gtk_scrolled_window_set_max_content_width(scroll,
++                MAX(64, gtk_widget_get_allocated_width(GTK_WIDGET(scroll)) + dx));
++            gtk_scrolled_window_set_max_content_height(scroll,
++                MAX(64, gtk_widget_get_allocated_height(GTK_WIDGET(scroll)) + dy));
++            if(frame.width > bounds.width || frame.height > bounds.height)
++                gtk_window_resize(desktop_pref_dlg,
++                    MAX(1, gdk_window_get_width(window) + MIN(0, dx)),
++                    MAX(1, gdk_window_get_height(window) + MIN(0, dy)));
++        }
+         x = CLAMP(frame.x, bounds.x, MAX(bounds.x, bounds.x + bounds.width - frame.width));
+         y = CLAMP(frame.y, bounds.y, MAX(bounds.y, bounds.y + bounds.height - frame.height));
+         if(x != frame.x || y != frame.y)
+@@ -5512,8 +5506,23 @@
+                 CLAMP(y + 8, bounds.y, MAX(bounds.y, bounds.y + bounds.height - height)));
+         }
+     }
+-    g_signal_handlers_block_by_func(combo, on_screen_resolution_changed, NULL);
+-    available = output && screen_modes(output, combo, NULL, NULL, NULL);
++}
++
++/* Refit the appearance page when the text scale changes its natural size. */
++static gboolean on_screen_preferences_configure(GtkWidget *widget, GdkEventConfigure *event, GtkComboBoxText *combo)
++{
++    (void)event;
++    place_screen_preferences(gtk_widget_get_screen(widget), combo);
++    return FALSE;
++}
++
++/* Keep the selector synchronized with hotplug and external resolution changes. */
++static void on_screen_modes_changed(GdkScreen *screen, GtkComboBoxText *combo)
++{
++    const gchar *output = g_object_get_data(G_OBJECT(combo), "screen-output");
++    gboolean available;
++    place_screen_preferences(screen, combo);
++    available = output && screen_modes(output, combo, NULL, NULL);
+     if(!available)
+     {
+         gtk_combo_box_text_remove_all(combo);
+@@ -5521,88 +5530,222 @@
+         gtk_combo_box_set_active(GTK_COMBO_BOX(combo), 0);
+     }
+     gtk_widget_set_sensitive(GTK_WIDGET(combo), available);
+-    g_signal_handlers_unblock_by_func(combo, on_screen_resolution_changed, NULL);
+-}
+-
+-/* Every unconfirmed change, including closing either dialog, restores the old mode. */
+-static gboolean on_screen_resolution_apply(gpointer user_data)
+-{
+-    GtkComboBoxText *combo = user_data;
++}
++
++/* Reuse the timed display trial for mode and zoom changes. */
++static gboolean confirm_screen_change(GtkComboBoxText *combo)
++{
++    ScreenConfirmation confirmation;
++    guint timer;
++    gint response;
++
++    if(!desktop_pref_dlg)
++        return FALSE;
++    confirmation.dialog = gtk_message_dialog_new(desktop_pref_dlg,
++        GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
++        GTK_MESSAGE_QUESTION, GTK_BUTTONS_NONE, "%s", _("Keep these display settings?"));
++    g_object_ref(confirmation.dialog);
++    gtk_dialog_add_buttons(GTK_DIALOG(confirmation.dialog), _("_Keep changes"), GTK_RESPONSE_ACCEPT,
++                           _("_Revert"), GTK_RESPONSE_REJECT, NULL);
++    gtk_window_set_title(GTK_WINDOW(confirmation.dialog), _("Display settings"));
++    GtkWidget *buttons = gtk_dialog_get_action_area(GTK_DIALOG(confirmation.dialog));
++    gtk_button_box_set_layout(GTK_BUTTON_BOX(buttons), GTK_BUTTONBOX_END);
++    gtk_box_set_spacing(GTK_BOX(buttons), 8);
++    gtk_container_set_border_width(GTK_CONTAINER(buttons), 12);
++    gtk_style_context_remove_class(gtk_widget_get_style_context(buttons), "linked");
++    gtk_dialog_set_default_response(GTK_DIALOG(confirmation.dialog), GTK_RESPONSE_REJECT);
++    gtk_window_set_position(GTK_WINDOW(confirmation.dialog), GTK_WIN_POS_NONE);
++    confirmation.deadline = g_get_monotonic_time() + 10 * G_USEC_PER_SEC;
++    screen_confirmation_tick(&confirmation);
++    g_object_set_data(G_OBJECT(combo), "screen-confirmation", confirmation.dialog);
++    place_screen_preferences(gtk_widget_get_screen(GTK_WIDGET(desktop_pref_dlg)), combo);
++    timer = g_timeout_add(100, screen_confirmation_tick, &confirmation);
++    response = gtk_dialog_run(GTK_DIALOG(confirmation.dialog));
++    g_source_remove(timer);
++    g_object_set_data(G_OBJECT(combo), "screen-confirmation", NULL);
++    gtk_widget_destroy(confirmation.dialog);
++    g_object_unref(confirmation.dialog);
++    return response == GTK_RESPONSE_ACCEPT;
++}
++
++#define DESKTOP_SCALE_HELPER "/usr/libexec/slax-desktop-scale"
++
++/* Read the last accepted percentage for either of the independent controls. */
++static gint saved_desktop_scale(const gchar *kind)
++{
++    gchar *argv[] = {DESKTOP_SCALE_HELPER, "--get", (gchar*)kind, NULL};
++    g_autofree gchar *value = NULL;
++    if(!screen_command(argv, &value, NULL))
++        return 100;
++    return atoi(value);
++}
++
++/* Show the value in percent next to both scales. */
++static gchar *format_desktop_scale(GtkScale *scale, gdouble value, gpointer user_data)
++{
++    (void)scale;
++    (void)user_data;
++    return g_strdup_printf("%.0f%%", value);
++}
++
++/* Check the combined scale before any preview, then commit both scales together. */
++static void apply_desktop_settings(GtkWindow *dialog)
++{
++    g_autoptr(GtkWindow) owner = g_object_ref(dialog);
++    g_autoptr(GtkComboBoxText) combo = g_object_ref(g_object_get_data(G_OBJECT(owner), "resolution-selector"));
++    GtkRange *zoom = g_object_get_data(G_OBJECT(owner), "zoom-scale");
++    GtkRange *text = g_object_get_data(G_OBJECT(owner), "text-scale");
+     const gchar *output = g_object_get_data(G_OBJECT(combo), "screen-output");
+-    gchar *selected = gtk_combo_box_text_get_active_text(combo);
+-    gchar *previous = NULL, *rate = NULL;
+-    GError *error = NULL;
+-
+-    g_object_set_data(G_OBJECT(combo), "resolution-pending", NULL);
+-    if(!selected || !gtk_widget_get_parent(GTK_WIDGET(combo)))
+-    {
+-        g_free(selected);
+-        return G_SOURCE_REMOVE;
+-    }
+-    if(!screen_modes(output, NULL, &previous, &rate, &error))
+-        goto failed;
+-    if(g_strcmp0(selected, previous) == 0)
++    g_autofree gchar *mode = g_strdup(gtk_combo_box_get_active_id(GTK_COMBO_BOX(combo)));
++    g_autofree gchar *previous_mode = NULL;
++    g_autofree gchar *snapshot = NULL;
++    g_autoptr(GError) error = NULL;
++    gint previous_zoom = saved_desktop_scale("zoom");
++    gint previous_text = saved_desktop_scale("text");
++    gint zoom_percent = gtk_range_get_value(zoom);
++    gint text_percent = gtk_range_get_value(text);
++    gboolean change_zoom = zoom_percent != previous_zoom;
++    gboolean change_text = text_percent != previous_text;
++    gboolean previewed = FALSE, text_previewed = FALSE, accepted = FALSE;
++    gchar zoom_value[4], text_value[4];
++    gchar *preview_text[] = {DESKTOP_SCALE_HELPER, "--preview-text", text_value, NULL};
++    gchar *keep[] = {DESKTOP_SCALE_HELPER, "--keep", zoom_value, text_value, NULL};
++
++    if(mode && !screen_modes(output, NULL, &previous_mode, &error))
+         goto finished;
+-    if(!set_screen_mode(output, selected, NULL, &error))
+-    {
+-        set_screen_mode(output, previous, rate, NULL);
+-        goto failed;
+-    }
+-    {
+-        ScreenConfirmation confirmation;
+-        guint timer;
+-        gint response;
+-        confirmation.dialog = gtk_message_dialog_new(desktop_pref_dlg,
+-            GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
+-            GTK_MESSAGE_QUESTION, GTK_BUTTONS_NONE, "%s", _("Keep this resolution?"));
+-        g_object_ref(confirmation.dialog);
+-        gtk_dialog_add_buttons(GTK_DIALOG(confirmation.dialog), _("_Revert"), GTK_RESPONSE_REJECT,
+-                               _("_Keep changes"), GTK_RESPONSE_ACCEPT, NULL);
+-        gtk_window_set_title(GTK_WINDOW(confirmation.dialog), _("Display settings"));
+-        gtk_button_box_set_layout(GTK_BUTTON_BOX(gtk_dialog_get_action_area(GTK_DIALOG(confirmation.dialog))), GTK_BUTTONBOX_END);
+-        gtk_box_set_spacing(GTK_BOX(gtk_dialog_get_action_area(GTK_DIALOG(confirmation.dialog))), 8);
+-        gtk_container_set_border_width(GTK_CONTAINER(gtk_dialog_get_action_area(GTK_DIALOG(confirmation.dialog))), 12);
+-        gtk_style_context_remove_class(gtk_widget_get_style_context(gtk_dialog_get_action_area(GTK_DIALOG(confirmation.dialog))), "linked");
+-        gtk_dialog_set_default_response(GTK_DIALOG(confirmation.dialog), GTK_RESPONSE_REJECT);
+-        gtk_window_set_position(GTK_WINDOW(confirmation.dialog), GTK_WIN_POS_NONE);
+-        confirmation.deadline = g_get_monotonic_time() + 10 * G_USEC_PER_SEC;
+-        screen_confirmation_tick(&confirmation);
+-        g_object_set_data(G_OBJECT(combo), "screen-confirmation", confirmation.dialog);
+-        on_screen_modes_changed(gtk_widget_get_screen(GTK_WIDGET(desktop_pref_dlg)), combo);
+-        timer = g_timeout_add(100, screen_confirmation_tick, &confirmation);
+-        response = gtk_dialog_run(GTK_DIALOG(confirmation.dialog));
+-        g_source_remove(timer);
+-        g_object_set_data(G_OBJECT(combo), "screen-confirmation", NULL);
+-        gtk_widget_destroy(confirmation.dialog);
+-        g_object_unref(confirmation.dialog);
+-        if(response != GTK_RESPONSE_ACCEPT && !set_screen_mode(output, previous, rate, &error))
+-            goto failed;
+-    }
+-    goto finished;
+-failed:
+-    fm_show_error(desktop_pref_dlg, _("Display settings"), error->message);
+-    g_clear_error(&error);
++    gboolean change_mode = mode && g_strcmp0(mode, previous_mode) != 0;
++    g_snprintf(zoom_value, sizeof(zoom_value), "%d", zoom_percent);
++    g_snprintf(text_value, sizeof(text_value), "%d", text_percent);
++    if(!change_mode && !change_zoom && !change_text)
++        return;
++
++    gchar *check[] = {DESKTOP_SCALE_HELPER, "--check-display", zoom_value, text_value,
++                      (gchar*)(output ? output : ""), change_mode ? mode : "", NULL};
++    if(!screen_command(check, NULL, NULL))
++    {
++        fm_show_error(dialog, _("Display settings"),
++            _("There is too little room for these display settings. Choose a higher resolution or reduce zoom or text size."));
++        return;
++    }
++    if(change_zoom || change_mode)
++    {
++        gint fd = g_file_open_tmp("slax-display.XXXXXX", &snapshot, &error);
++        if(fd < 0)
++            goto finished;
++        close(fd);
++        gchar *preview[] = {DESKTOP_SCALE_HELPER, "--preview-display", change_zoom ? zoom_value : "",
++                            snapshot, change_mode ? (gchar*)output : NULL, mode, NULL};
++        if(!screen_command(preview, NULL, &error))
++            goto finished;
++        previewed = TRUE;
++        g_spawn_command_line_async("fbvboxpointer", NULL);
++    }
++    if(change_text)
++    {
++        text_previewed = TRUE;
++        if(!screen_command(preview_text, NULL, &error))
++            goto finished;
++    }
++    if(!confirm_screen_change(combo))
++        goto finished;
++    accepted = !(change_zoom || change_text) || screen_command(keep, NULL, &error);
++
+ finished:
+-    if(gtk_widget_get_parent(GTK_WIDGET(combo)))
++    if(previewed && !accepted)
++    {
++        gchar *restore[] = {DESKTOP_SCALE_HELPER, "--restore-display", snapshot, NULL};
++        g_autoptr(GError) restore_error = NULL;
++        if(!screen_command(restore, NULL, &restore_error))
++        {
++            if(error)
++                g_prefix_error(&restore_error, "%s\n", error->message);
++            g_clear_error(&error);
++            error = g_steal_pointer(&restore_error);
++        }
++        g_spawn_command_line_async("fbvboxpointer", NULL);
++    }
++    if(text_previewed && !accepted)
++    {
++        g_autoptr(GError) restore_error = NULL;
++        g_snprintf(text_value, sizeof(text_value), "%d", previous_text);
++        if(!screen_command(preview_text, NULL, &restore_error))
++        {
++            if(error)
++                g_prefix_error(&restore_error, "%s\n", error->message);
++            g_clear_error(&error);
++            error = g_steal_pointer(&restore_error);
++        }
++    }
++    if(snapshot)
++        unlink(snapshot);
++    if(desktop_pref_dlg == owner)
++    {
+         on_screen_modes_changed(NULL, combo);
+-    g_free(selected);
+-    g_free(previous);
+-    g_free(rate);
+-    return G_SOURCE_REMOVE;
+-}
+-
+-/* Let the combo popup finish closing and release its grab before opening a dialog. */
+-static void on_screen_resolution_changed(GtkComboBoxText *combo, gpointer user_data)
+-{
+-    guint pending = GPOINTER_TO_UINT(g_object_get_data(G_OBJECT(combo), "resolution-pending"));
+-    if(pending)
+-        g_source_remove(pending);
+-    pending = g_idle_add_full(G_PRIORITY_DEFAULT_IDLE, on_screen_resolution_apply, g_object_ref(combo), g_object_unref);
+-    g_object_set_data(G_OBJECT(combo), "resolution-pending", GUINT_TO_POINTER(pending));
++        if(!accepted)
++        {
++            gtk_range_set_value(zoom, saved_desktop_scale("zoom"));
++            gtk_range_set_value(text, saved_desktop_scale("text"));
++        }
++    }
++    if(error)
++        fm_show_error(desktop_pref_dlg, _("Display settings"), error->message);
++}
++
++/* Double-clicking either slider stages its normal size. */
++static gboolean reset_desktop_scale(GtkWidget *widget, GdkEventButton *event, gpointer user_data)
++{
++    (void)user_data;
++    if(event->button != GDK_BUTTON_PRIMARY || event->type != GDK_2BUTTON_PRESS)
++        return FALSE;
++    gtk_range_set_value(GTK_RANGE(widget), 100);
++    return TRUE;
++}
++
++/* Share the range and percentage formatting across the two sliders. */
++static GtkRange *setup_desktop_scale(GtkBuilder *builder, const gchar *id, const gchar *kind)
++{
++    GtkScale *scale = GTK_SCALE(gtk_builder_get_object(builder, id));
++    gtk_range_set_range(GTK_RANGE(scale), 75, 200);
++    gtk_range_set_increments(GTK_RANGE(scale), 1, 25);
++    gtk_range_set_value(GTK_RANGE(scale), saved_desktop_scale(kind));
++    g_signal_connect(scale, "format-value", G_CALLBACK(format_desktop_scale), NULL);
++    g_signal_connect(scale, "button-press-event", G_CALLBACK(reset_desktop_scale), NULL);
++    return GTK_RANGE(scale);
++}
++
++/* Keep controls accessible when the logical screen shrinks or the fonts grow. */
++static void setup_appearance_scrolling(GtkBuilder *builder, GdkScreen *screen, gint monitor)
++{
++    GtkNotebook *notebook = GTK_NOTEBOOK(gtk_builder_get_object(builder, "notebook1"));
++    GtkWidget *grid = GTK_WIDGET(gtk_builder_get_object(builder, "appearance_grid"));
++    GtkWidget *tab = g_object_ref(gtk_notebook_get_tab_label(notebook, grid));
++    GtkWidget *scroll = gtk_scrolled_window_new(NULL, NULL);
++    GdkRectangle bounds;
++
++    gdk_screen_get_monitor_workarea(screen, monitor, &bounds);
++    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
++    gtk_scrolled_window_set_propagate_natural_width(GTK_SCROLLED_WINDOW(scroll), TRUE);
++    gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(scroll), TRUE);
++    gtk_scrolled_window_set_max_content_width(GTK_SCROLLED_WINDOW(scroll), MAX(64, bounds.width - 32));
++    gtk_scrolled_window_set_max_content_height(GTK_SCROLLED_WINDOW(scroll), MAX(64, bounds.height - 110));
++    g_object_ref(grid);
++    gtk_notebook_remove_page(notebook, gtk_notebook_page_num(notebook, grid));
++    gtk_container_add(GTK_CONTAINER(scroll), grid);
++    gtk_notebook_insert_page(notebook, scroll, tab, 0);
++    gtk_widget_show(scroll);
++    gtk_notebook_set_current_page(notebook, 0);
++    g_object_unref(grid);
++    g_object_unref(tab);
++    g_object_set_data(G_OBJECT(desktop_pref_dlg), "appearance-scroll", scroll);
+ }
+ 
+ static void on_response(GtkDialog* dlg, int res, GtkWindow** pdlg)
+ {
++    if(res == GTK_RESPONSE_APPLY)
++    {
++        apply_desktop_settings(GTK_WINDOW(dlg));
++        return;
++    }
+     *pdlg = NULL;
+     gtk_widget_destroy(GTK_WIDGET(dlg));
+ }
+@@ -5726,32 +5869,6 @@
+     {
+         desktop->conf.show_wm_menu = new_val;
+         queue_config_save(desktop);
+-    }
+-}
+-
+-static void on_desktop_font_set(GtkFontButton* btn, FmDesktop *desktop)
+-{
+-    const char* font = gtk_font_button_get_font_name(btn);
+-
+-    if(font)
+-    {
+-        PangoFontDescription *font_desc;
+-
+-        g_free(desktop->conf.desktop_font);
+-        desktop->conf.desktop_font = g_strdup(font);
+-        queue_config_save(desktop);
+-        if(desktop->monitor < 0)
+-            return;
+-        font_desc = pango_font_description_from_string(desktop->conf.desktop_font);
+-        if(font_desc)
+-        {
+-            PangoContext* pc = gtk_widget_get_pango_context((GtkWidget*)desktop);
+-
+-            pango_context_set_font_description(pc, font_desc);
+-            pango_layout_context_changed(desktop->pl);
+-            gtk_widget_queue_resize(GTK_WIDGET(desktop));
+-            pango_font_description_free(font_desc);
+-        }
+     }
+ }
+ 
+@@ -5944,11 +6061,17 @@
+         g_object_set_data_full(item, "screen-output",
+                               gdk_screen_get_monitor_plug_name(gtk_widget_get_screen(GTK_WIDGET(desktop)), desktop->monitor), g_free);
+         on_screen_modes_changed(NULL, GTK_COMBO_BOX_TEXT(item));
+-        g_signal_connect(item, "changed", G_CALLBACK(on_screen_resolution_changed), NULL);
+         g_signal_connect_object(gtk_widget_get_screen(GTK_WIDGET(desktop)), "monitors-changed",
+                                 G_CALLBACK(on_screen_modes_changed), item, 0);
+         g_signal_connect_object(gtk_widget_get_screen(GTK_WIDGET(desktop)), "size-changed",
+                                 G_CALLBACK(on_screen_modes_changed), item, 0);
++        g_signal_connect_object(desktop_pref_dlg, "configure-event",
++                                G_CALLBACK(on_screen_preferences_configure), item, 0);
++        setup_appearance_scrolling(builder, gtk_widget_get_screen(GTK_WIDGET(desktop)), desktop->monitor);
++        GtkRange *zoom = setup_desktop_scale(builder, "desktop_zoom", "zoom");
++        GtkRange *text = setup_desktop_scale(builder, "desktop_text_scale", "text");
++        g_object_set_data(G_OBJECT(desktop_pref_dlg), "zoom-scale", zoom);
++        g_object_set_data(G_OBJECT(desktop_pref_dlg), "text-scale", text);
+         item = gtk_builder_get_object(builder, "wallpaper");
+         g_signal_connect(item, "file-set", G_CALLBACK(on_wallpaper_set), desktop);
+         img_preview = gtk_image_new();
+@@ -5985,11 +6108,6 @@
+         item = gtk_builder_get_object(builder, "show_wm_menu");
+         gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(item), desktop->conf.show_wm_menu);
+         g_signal_connect(item, "toggled", G_CALLBACK(on_wm_menu_toggled), desktop);
+-        item = gtk_builder_get_object(builder, "desktop_font");
+-        if(desktop->conf.desktop_font)
+-            gtk_font_button_set_font_name(GTK_FONT_BUTTON(item), desktop->conf.desktop_font);
+-        g_signal_connect(item, "font-set", G_CALLBACK(on_desktop_font_set), desktop);
+-
+         data = g_new(FolderChooserData, 1);
+         data->desktop = desktop;
+         data->desktop_folder_box = GTK_WIDGET(gtk_builder_get_object(builder, "desktop_folder_box"));
+@@ -6062,9 +6180,7 @@
+     }
+     /* Reopening preferences retries a transient display-query failure. */
+     GtkComboBoxText *resolution = g_object_get_data(G_OBJECT(desktop_pref_dlg), "resolution-selector");
+-    gboolean pending = g_object_get_data(G_OBJECT(resolution), "resolution-pending") != NULL;
+-    gboolean confirming = g_object_get_data(G_OBJECT(resolution), "screen-confirmation") != NULL;
+-    if(!pending && !confirming)
++    if(!g_object_get_data(G_OBJECT(resolution), "screen-confirmation"))
+         on_screen_modes_changed(NULL, resolution);
+     gtk_window_present(desktop_pref_dlg);
+ }
+--- a/data/ui/desktop-pref.glade
++++ b/data/ui/desktop-pref.glade
+@@ -6,7 +6,6 @@
+     <property name="can_focus">False</property>
+     <property name="border_width">5</property>
+     <property name="title" translatable="yes">Desktop Preferences</property>
+-    <property name="resizable">False</property>
+     <property name="window_position">center</property>
+     <property name="type_hint">dialog</property>
+     <child internal-child="vbox">
+@@ -20,6 +19,19 @@
+             <property name="can_focus">False</property>
+             <property name="layout_style">end</property>
+             <child>
++              <object class="GtkButton" id="display_apply">
++                <property name="label">gtk-apply</property>
++                <property name="visible">True</property>
++                <property name="can_focus">True</property>
++                <property name="use_stock">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">False</property>
++                <property name="position">0</property>
++              </packing>
++            </child>
++            <child>
+               <object class="GtkButton" id="close">
+                 <property name="label">gtk-close</property>
+                 <property name="visible">True</property>
+@@ -31,7 +43,7 @@
+               <packing>
+                 <property name="expand">False</property>
+                 <property name="fill">False</property>
+-                <property name="position">0</property>
++                <property name="position">1</property>
+               </packing>
+             </child>
+           </object>
+@@ -129,79 +141,51 @@
+                   <packing><property name="left_attach">0</property><property name="top_attach">3</property></packing>
+                 </child>
+                 <child>
+-                  <object class="GtkColorButton" id="desktop_bg">
+-                    <property name="visible">True</property>
+-                    <property name="can_focus">True</property>
+-                    <property name="halign">start</property>
+-                    <property name="color">#000000000000</property>
++                  <object class="GtkBox" id="desktop_colors">
++                    <property name="visible">True</property>
++                    <property name="spacing">8</property>
++                    <child>
++                      <object class="GtkColorButton" id="desktop_bg">
++                        <property name="visible">True</property>
++                        <property name="can_focus">True</property>
++                        <property name="halign">start</property>
++                        <property name="color">#000000000000</property>
++                      </object>
++                    </child>
++                    <child>
++                      <object class="GtkLabel">
++                        <property name="visible">True</property>
++                        <property name="label" translatable="yes">Te_xt:</property>
++                        <property name="use_underline">True</property>
++                        <property name="mnemonic_widget">desktop_fg</property>
++                      </object>
++                    </child>
++                    <child>
++                      <object class="GtkColorButton" id="desktop_fg">
++                        <property name="visible">True</property>
++                        <property name="can_focus">True</property>
++                        <property name="halign">start</property>
++                        <property name="color">#ffffffffffff</property>
++                      </object>
++                    </child>
++                    <child>
++                      <object class="GtkLabel">
++                        <property name="visible">True</property>
++                        <property name="label" translatable="yes">S_hadow:</property>
++                        <property name="use_underline">True</property>
++                        <property name="mnemonic_widget">desktop_shadow</property>
++                      </object>
++                    </child>
++                    <child>
++                      <object class="GtkColorButton" id="desktop_shadow">
++                        <property name="visible">True</property>
++                        <property name="can_focus">True</property>
++                        <property name="halign">start</property>
++                        <property name="color">#000000000000</property>
++                      </object>
++                    </child>
+                   </object>
+                   <packing><property name="left_attach">1</property><property name="top_attach">3</property></packing>
+-                </child>
+-                <child>
+-                  <object class="GtkLabel" id="label6">
+-                    <property name="visible">True</property>
+-                    <property name="xalign">0</property>
+-                    <property name="margin_top">10</property>
+-                    <property name="label" translatable="yes">&lt;b&gt;Text&lt;/b&gt;</property>
+-                    <property name="use_markup">True</property>
+-                  </object>
+-                  <packing><property name="left_attach">0</property><property name="top_attach">4</property><property name="width">2</property></packing>
+-                </child>
+-                <child>
+-                  <object class="GtkLabel" id="label5">
+-                    <property name="visible">True</property>
+-                    <property name="xalign">0</property>
+-                    <property name="label" translatable="yes">_Font of label text:</property>
+-                    <property name="use_underline">True</property>
+-                    <property name="mnemonic_widget">desktop_font</property>
+-                  </object>
+-                  <packing><property name="left_attach">0</property><property name="top_attach">5</property></packing>
+-                </child>
+-                <child>
+-                  <object class="GtkFontButton" id="desktop_font">
+-                    <property name="visible">True</property>
+-                    <property name="can_focus">True</property>
+-                    <property name="hexpand">True</property>
+-                  </object>
+-                  <packing><property name="left_attach">1</property><property name="top_attach">5</property></packing>
+-                </child>
+-                <child>
+-                  <object class="GtkLabel" id="label11">
+-                    <property name="visible">True</property>
+-                    <property name="xalign">0</property>
+-                    <property name="label" translatable="yes">C_olor of label text:</property>
+-                    <property name="use_underline">True</property>
+-                    <property name="mnemonic_widget">desktop_fg</property>
+-                  </object>
+-                  <packing><property name="left_attach">0</property><property name="top_attach">6</property></packing>
+-                </child>
+-                <child>
+-                  <object class="GtkColorButton" id="desktop_fg">
+-                    <property name="visible">True</property>
+-                    <property name="can_focus">True</property>
+-                    <property name="halign">start</property>
+-                    <property name="color">#ffffffffffff</property>
+-                  </object>
+-                  <packing><property name="left_attach">1</property><property name="top_attach">6</property></packing>
+-                </child>
+-                <child>
+-                  <object class="GtkLabel" id="label13">
+-                    <property name="visible">True</property>
+-                    <property name="xalign">0</property>
+-                    <property name="label" translatable="yes">Color of _shadow:</property>
+-                    <property name="use_underline">True</property>
+-                    <property name="mnemonic_widget">desktop_shadow</property>
+-                  </object>
+-                  <packing><property name="left_attach">0</property><property name="top_attach">7</property></packing>
+-                </child>
+-                <child>
+-                  <object class="GtkColorButton" id="desktop_shadow">
+-                    <property name="visible">True</property>
+-                    <property name="can_focus">True</property>
+-                    <property name="halign">start</property>
+-                    <property name="color">#000000000000</property>
+-                  </object>
+-                  <packing><property name="left_attach">1</property><property name="top_attach">7</property></packing>
+                 </child>
+                 <child>
+                   <object class="GtkLabel" id="display_heading">
+@@ -211,7 +195,7 @@
+                     <property name="label" translatable="yes">&lt;b&gt;Display&lt;/b&gt;</property>
+                     <property name="use_markup">True</property>
+                   </object>
+-                  <packing><property name="left_attach">0</property><property name="top_attach">8</property><property name="width">2</property></packing>
++                  <packing><property name="left_attach">0</property><property name="top_attach">4</property><property name="width">2</property></packing>
+                 </child>
+                 <child>
+                   <object class="GtkLabel" id="resolution_label">
+@@ -221,14 +205,54 @@
+                     <property name="use_underline">True</property>
+                     <property name="mnemonic_widget">screen_resolution</property>
+                   </object>
+-                  <packing><property name="left_attach">0</property><property name="top_attach">9</property></packing>
++                  <packing><property name="left_attach">0</property><property name="top_attach">5</property></packing>
+                 </child>
+                 <child>
+                   <object class="GtkComboBoxText" id="screen_resolution">
+                     <property name="visible">True</property>
+                     <property name="hexpand">True</property>
+                   </object>
+-                  <packing><property name="left_attach">1</property><property name="top_attach">9</property></packing>
++                  <packing><property name="left_attach">1</property><property name="top_attach">5</property></packing>
++                </child>
++                <child>
++                  <object class="GtkLabel" id="desktop_zoom_label">
++                    <property name="visible">True</property>
++                    <property name="xalign">0</property>
++                    <property name="label" translatable="yes">Desktop _zoom:</property>
++                    <property name="use_underline">True</property>
++                    <property name="mnemonic_widget">desktop_zoom</property>
++                  </object>
++                  <packing><property name="left_attach">0</property><property name="top_attach">6</property></packing>
++                </child>
++                <child>
++                  <object class="GtkScale" id="desktop_zoom">
++                    <property name="visible">True</property>
++                    <property name="can_focus">True</property>
++                    <property name="hexpand">True</property>
++                    <property name="digits">0</property>
++                    <property name="value_pos">right</property>
++                  </object>
++                  <packing><property name="left_attach">1</property><property name="top_attach">6</property></packing>
++                </child>
++                <child>
++                  <object class="GtkLabel" id="desktop_text_scale_label">
++                    <property name="visible">True</property>
++                    <property name="xalign">0</property>
++                    <property name="label" translatable="yes">_Text size:</property>
++                    <property name="use_underline">True</property>
++                    <property name="mnemonic_widget">desktop_text_scale</property>
++                  </object>
++                  <packing><property name="left_attach">0</property><property name="top_attach">7</property></packing>
++                </child>
++                <child>
++                  <object class="GtkScale" id="desktop_text_scale">
++                    <property name="visible">True</property>
++                    <property name="can_focus">True</property>
++                    <property name="hexpand">True</property>
++                    <property name="digits">0</property>
++                    <property name="value_pos">right</property>
++                  </object>
++                  <packing><property name="left_attach">1</property><property name="top_attach">7</property></packing>
+                 </child>
+               </object>
+             </child>
+@@ -544,6 +568,7 @@
+       </object>
+     </child>
+     <action-widgets>
++      <action-widget response="-10">display_apply</action-widget>
+       <action-widget response="0">close</action-widget>
+     </action-widgets>
+   </object>

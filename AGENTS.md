@@ -1386,10 +1386,20 @@ must follow the general Slax repair rules above.
   refresh rate; Keep changes leaves the mode active in the current X session.
   Refresh the available modes when opening preferences and after external display
   changes, and report failures.
-  Defer changes until the combo popup has released its grab. Keep the preferences
-  inside the monitor's work area after resizing, and resize the desktop window on
-  both monitor topology changes and screen size changes. Anchor the confirmation
-  near the preferences' upper-left corner and keep its entire frame in the work area.
+  Keep the preferences inside the monitor's work area after resizing, and resize
+  the desktop window on both monitor topology changes and screen size changes.
+  Anchor the confirmation near the preferences' upper-left corner and keep its
+  entire frame in the work area.
+  Offer independent 75–200% zoom and text size sliders on Appearance, with
+  double-click setting either value to 100%. Use one Apply button left of Close
+  for resolution and both sliders. Check the combined scale against the
+  selected monitor's usable size before preview. Preview mode and zoom in one
+  RandR request and publish preview DPI through XSETTINGS and X resources.
+  Revert all three on cancellation. Save the two scales together after
+  confirmation and use them at sign-in when the active displays can fit them.
+  Initialize display scaling in the system Xsession wrapper after X resources
+  have loaded, and restore the starting DPI on logout. At launch, scale
+  xlunch's fonts by the active XSETTINGS DPI, including previews.
   Update the fixed-size desktop's size request so its geometry hints follow the mode.
   Fluxbox startup launches `pcmanfm --desktop` after the panel's initial redraw.
   Its default profile uses Slax's stretched wallpaper, white labels with black

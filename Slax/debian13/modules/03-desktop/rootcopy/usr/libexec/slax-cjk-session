@@ -7,16 +7,24 @@ export SLAX_DESKTOP_SESSION=$STATE
 # End detached assistant processes belonging to this desktop only.
 cleanup()
 {
+   /usr/libexec/slax-desktop-scale --stop
    for PID in $(pgrep -u "$(id -u)" -x linux-assistant); do
       if grep -zFxq -- "SLAX_DESKTOP_SESSION=$STATE" "/proc/$PID/environ" 2>/dev/null; then
          kill "$PID" 2>/dev/null
       fi
    done
-   kill "$INPUT_PID" 2>/dev/null
+   kill "$INPUT_PID" "$XSETTINGS_PID" 2>/dev/null
    wait "$INPUT_PID" 2>/dev/null
-   rm -f -- "$STATE/ready"
+   wait "$XSETTINGS_PID" 2>/dev/null
+   rm -f -- "$STATE/ready" "$STATE/xsettings" "$STATE/xsettings.pid" "$STATE/xft-dpi" "$STATE/scale.lock"
    rmdir -- "$STATE"
 }
+
+# Publish text DPI updates for the lifetime of the signed-in desktop.
+: > "$STATE/xsettings"
+xsettingsd -c "$STATE/xsettings" &
+XSETTINGS_PID=$!
+printf '%s\n' "$XSETTINGS_PID" > "$STATE/xsettings.pid"
 
 GTK_IM_MODULE=simple /usr/libexec/slax-cjk "$STATE/ready" &
 INPUT_PID=$!
@@ -34,6 +42,9 @@ if [ -f "$STATE/ready" ]; then
 else
    kill "$INPUT_PID" 2>/dev/null
 fi
+
+# Initialize scaling after Xsession loads X resources and before starting desktop clients.
+/usr/libexec/slax-desktop-scale --start
 "$@" &
 SESSION_PID=$!
 trap 'kill "$SESSION_PID" 2>/dev/null; wait "$SESSION_PID"; exit 143' TERM HUP INT

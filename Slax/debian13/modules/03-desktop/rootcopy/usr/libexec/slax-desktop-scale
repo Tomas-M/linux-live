@@ -1,0 +1,237 @@
+#!/bin/sh
+set -eu
+export LC_ALL=C
+
+CONFIG=${XDG_CONFIG_HOME:-$HOME/.config}/slax
+
+# Both sliders use whole percentages in the same range.
+valid_scale()
+{
+   if [ -z "${1##*[!0-9]*}" ] || [ "${#1}" -gt 3 ]; then return 1; fi
+   [ "$1" -ge 75 ] && [ "$1" -le 200 ]
+}
+
+# Read the two confirmed scales together, using normal size for missing values.
+read_scales()
+{
+   ZOOM=100
+   TEXT=100
+   if [ -r "$CONFIG/display-scale" ]; then read -r ZOOM TEXT < "$CONFIG/display-scale" || true; fi
+   if ! valid_scale "$ZOOM"; then ZOOM=100; fi
+   if ! valid_scale "$TEXT"; then TEXT=100; fi
+}
+
+# Replace each preference or session setting as a complete file.
+write_value()
+{
+   TEMP=$(mktemp "$1.XXXXXX") || return 1
+   if ! printf '%s\n' "$2" > "$TEMP" || ! mv -f -- "$TEMP" "$1"; then
+      rm -f -- "$TEMP"
+      return 1
+   fi
+}
+
+# Leave room for the preferences and panel after both scales and the mode are applied.
+display_fits()
+{
+   MODES=$(xrandr --current --verbose) || return 1
+   printf '%s\n' "$MODES" | awk -v zoom="$1" -v text="$2" -v target="${3:-}" -v mode="${4:-}" '
+      /^[^[:space:]]/ {
+         current=""
+         if ($2!="connected" || (target!="" && $1!=target)) next
+         for (i=3; i<NF; i++) if ($i ~ /^[0-9]+x[0-9]+[+-][0-9]+[+-][0-9]+$/) {
+            current=$(i+1)
+            rotated=($(i+2)=="left" || $(i+2)=="right")
+            break
+         }
+      }
+      current!="" && ((mode=="" && $2==current) || (mode!="" && $1==mode && $2 ~ /^\(0x/)) {
+         getline
+         width=$3
+         getline
+         height=$3
+         if (rotated) { swap=width; width=height; height=swap }
+         if (width*10000 >= 560*zoom*text && height*10000 >= 320*zoom*text) fits=1
+      }
+      END { exit !fits }
+   '
+}
+
+# Publish new DPI to running GTK clients and Xft resources to new X11 clients.
+apply_text_scale()
+{
+   BASE=$(cat "$SLAX_DESKTOP_SESSION/xft-dpi") || return 1
+   DPI=$(awk -v base="${BASE:-96}" -v scale="$1" 'BEGIN { printf "%.2f", base * scale / 100 }')
+   SETTINGS=$SLAX_DESKTOP_SESSION/xsettings
+   read -r PID < "$SLAX_DESKTOP_SESSION/xsettings.pid" || return 1
+   VALUE=$(awk -v dpi="$DPI" 'BEGIN { printf "Xft/DPI %.0f", dpi * 1024 }')
+   write_value "$SETTINGS" "$VALUE" || return 1
+   for ATTEMPT in 1 2 3 4 5; do
+      if dump_xsettings 2>/dev/null | grep -Fxq "$VALUE"; then break; fi
+      if ! grep -zFxq -- "$SETTINGS" "/proc/$PID/cmdline" 2>/dev/null; then break; fi
+      kill -HUP "$PID" 2>/dev/null || break
+      sleep 0.05
+   done
+   if ! dump_xsettings 2>/dev/null | grep -Fxq "$VALUE"; then
+      printf 'The text size could not be applied to this desktop session.\n' >&2
+      return 1
+   fi
+   if [ "$1" = 100 ] && [ -z "$BASE" ]; then
+      RESOURCES=$(xrdb -query) || return 1
+      printf '%s\n' "$RESOURCES" | awk '$1!="Xft.dpi:"' | xrdb -nocpp -load
+   else
+      printf 'Xft.dpi: %s\n' "$DPI" | xrdb -nocpp -merge
+   fi
+}
+
+# Record the mode, position and complete transform of each active output for rollback.
+display_state()
+{
+   OUTPUTS=$(xrandr --current --verbose) || return 1
+   printf '%s\n' "$OUTPUTS" | awk '
+      /^[^[:space:]]/ {
+         output=""
+         if ($2!="connected") next
+         for (i=3; i<=NF; i++) if ($i ~ /^[0-9]+x[0-9]+[+-][0-9]+[+-][0-9]+$/) {
+            pos=$i
+            sub(/^[0-9]+x[0-9]+/, "", pos)
+            match(pos, /^[+-][0-9]+/)
+            x=substr(pos, 1, RLENGTH)+0
+            y=substr(pos, RLENGTH+1)+0
+            output=$1
+            mode=$(i+1)
+            gsub(/[()]/, "", mode)
+            break
+         }
+      }
+      output && $1=="Transform:" {
+         matrix=$2 "," $3 "," $4
+         getline; matrix=matrix "," $1 "," $2 "," $3
+         getline; matrix=matrix "," $1 "," $2 "," $3
+         getline
+         print output, x, y, matrix, ($1=="filter:" && NF>1 ? $2 : "-"), mode
+      }
+   '
+}
+
+# Apply the mode and zoom in one RandR request, retaining the relative output positions.
+apply_display()
+{
+   OUTPUT=${3:-}
+   MODE=${4:-}
+   if [ -z "$1" ]; then xrandr --output "$OUTPUT" --mode "$MODE"; return; fi
+   if [ -z "$2" ]; then
+      printf 'No active displays were found.\n' >&2
+      return 1
+   fi
+   POSITIONS=$(printf '%s\n' "$2" | awk -v zoom="$1" '
+      BEGIN { factor=100/zoom }
+      NR==1 { split($4, matrix, ","); ratio=factor/(matrix[1]>0 ? matrix[1] : 1) }
+      { printf "%s %.0fx%.0f %.8f\n", $1, $2*ratio, $3*ratio, factor }
+   ')
+   set -- xrandr
+   while read -r NAME POSITION FACTOR; do
+      set -- "$@" --output "$NAME" --pos "$POSITION"
+      if [ "$NAME" = "$OUTPUT" ]; then set -- "$@" --mode "$MODE"; MODE=; fi
+      if [ "$FACTOR" = 1.00000000 ]; then set -- "$@" --transform none
+      else set -- "$@" --scale "$FACTOR"
+      fi
+   done <<EOF
+$POSITIONS
+EOF
+   if [ -n "$MODE" ]; then
+      printf 'The selected display is no longer active.\n' >&2
+      return 1
+   fi
+   "$@"
+}
+
+# A display disconnected during the trial must remain disabled.
+restore_displays()
+{
+   ACTIVE=$(display_state) || return 1
+   SAVED=$(printf '%s\n\n%s\n' "$ACTIVE" "$1" | awk '
+      !NF { saved=1; next }
+      !saved { active[$1]=1; next }
+      $1 in active
+   ') || return 1
+   if [ -z "$SAVED" ]; then return; fi
+   set -- xrandr
+   while read -r NAME X Y MATRIX FILTER MODE; do
+      if [ "$FILTER" = - ] && [ "$MATRIX" = 1.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,1.000000 ]; then MATRIX=none; fi
+      set -- "$@" --output "$NAME" --mode "$MODE" --pos "${X}x${Y}" --transform "$MATRIX"
+      if [ "$FILTER" != - ]; then set -- "$@" --filter "$FILTER"; fi
+   done <<EOF
+$SAVED
+EOF
+   "$@"
+}
+
+if [ "$1" = --get ]; then
+   read_scales
+   if [ "$2" = text ]; then printf '%s\n' "$TEXT"
+   elif [ "$2" = zoom ]; then printf '%s\n' "$ZOOM"
+   else exit 2
+   fi
+elif [ "$1" = --active-text ]; then
+   if [ -n "${SLAX_DESKTOP_SESSION:-}" ] && [ -r "$SLAX_DESKTOP_SESSION/xft-dpi" ]; then
+      # Use the session DPI so new launchers see a preview and its rollback.
+      BASE=$(cat "$SLAX_DESKTOP_SESSION/xft-dpi")
+      dump_xsettings 2>/dev/null | awk -v base="${BASE:-96}" '
+         $1=="Xft/DPI" { scale=int($2*100/(1024*base)+0.5) }
+         END { print (scale>=75 && scale<=200) ? scale : 100 }
+      '
+   else
+      read_scales
+      printf '%s\n' "$TEXT"
+   fi
+elif [ "$1" = --start ]; then
+   exec 9>"$SLAX_DESKTOP_SESSION/scale.lock"
+   flock 9
+   if [ ! -f "$SLAX_DESKTOP_SESSION/xft-dpi" ]; then
+      BASE=$(xrdb -query | awk '$1=="Xft.dpi:" && $2 ~ /^[0-9]+([.][0-9]+)?$/ { print $2; exit }')
+      write_value "$SLAX_DESKTOP_SESSION/xft-dpi" "$BASE"
+   fi
+   read_scales
+   if [ "$ZOOM $TEXT" != "100 100" ] && ! display_fits "$ZOOM" "$TEXT"; then
+      write_value "$CONFIG/display-scale" "100 100"
+      exit
+   fi
+   if [ "$TEXT" != 100 ]; then apply_text_scale "$TEXT" || true; fi
+   if [ "$ZOOM" != 100 ]; then
+      BEFORE=$(display_state)
+      if ! apply_display "$ZOOM" "$BEFORE"; then restore_displays "$BEFORE"; fi
+   fi
+elif [ "$1" = --stop ]; then
+   # Leave the sign-in screen and its recorded layout in native coordinates.
+   exec 9>"$SLAX_DESKTOP_SESSION/scale.lock"
+   flock 9
+   if [ -s "$SLAX_DESKTOP_SESSION/xsettings" ]; then apply_text_scale 100 || true; fi
+   read_scales
+   if [ "$ZOOM" != 100 ]; then apply_display 100 "$(display_state)"; fi
+elif [ "$1" = --check-display ]; then
+   if ! valid_scale "$2" || ! valid_scale "$3"; then exit 2; fi
+   if [ "$2 $3" = "100 100" ] && [ -z "${5:-}" ]; then exit 0; fi
+   display_fits "$2" "$3" "${4:-}" "${5:-}"
+elif [ "$1" = --preview-text ]; then
+   if ! valid_scale "$2"; then exit 2; fi
+   exec 9>"$SLAX_DESKTOP_SESSION/scale.lock"
+   flock 9
+   apply_text_scale "$2"
+elif [ "$1" = --preview-display ]; then
+   if [ -n "$2" ] && ! valid_scale "$2"; then exit 2; fi
+   BEFORE=$(display_state)
+   printf '%s\n' "$BEFORE" > "$3"
+   if ! apply_display "$2" "$BEFORE" "${4:-}" "${5:-}"; then
+      restore_displays "$BEFORE" || true
+      exit 1
+   fi
+elif [ "$1" = --keep ]; then
+   if ! valid_scale "$2" || ! valid_scale "$3"; then exit 2; fi
+   mkdir -p -- "$CONFIG"
+   write_value "$CONFIG/display-scale" "$2 $3"
+elif [ "$1" = --restore-display ]; then
+   restore_displays "$(cat "$2")"
+else
+   exit 2
+fi

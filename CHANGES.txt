@@ -9,3 +9,8 @@ Slax
 - Restore the last selected desktop keyboard layout or input method at sign-in.
 - Highlight the active keyboard or input method across its menu row.
 - Restore the active input method when switching back from the English keyboard.
+- Add desktop zoom and text size sliders with double-click reset and a shared Apply button for display settings.
+- Restore the saved display scales when signing in, including with existing Fluxbox startup files.
+- Apply the active text size to xlunch as well as desktop applications.
+- Check the space available at the selected display settings before opening a reversible preview.
+- Put background, label and shadow colors on the same row and remove desktop label font selection.

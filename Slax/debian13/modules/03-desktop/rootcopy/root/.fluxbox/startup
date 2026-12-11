@@ -13,8 +13,8 @@ if [ -f "$HOME/.Xmodmap" ]; then
    xmodmap "$HOME/.Xmodmap"
 fi
 
-# merge xresource settings
-xrdb -merge "$HOME/.Xresources"
+# Slax's Xsession has already loaded X resources and applied the saved DPI.
+if [ -z "${SLAX_DESKTOP_SESSION:-}" ]; then xrdb -merge "$HOME/.Xresources"; fi
 
 # Restore the keyboard tray's saved layout and preferred alternate.
 fbkeyboard &

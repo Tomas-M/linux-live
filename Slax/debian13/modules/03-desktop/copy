@@ -52,7 +52,7 @@ chmod 755 /root/.xinitrc /root/.fluxbox/startup
 chmod 755 /etc/X11/xinit/xserverrc
 chmod 755 /usr/libexec/slax-fbcon-palette /usr/libexec/fbmenu-driver
 chmod 755 /usr/libexec/slax-places-mount
-chmod 755 /usr/libexec/slax-display-setup /usr/libexec/slax-vbox-resize /usr/libexec/slax-cjk-session
+chmod 755 /usr/libexec/slax-display-setup /usr/libexec/slax-vbox-resize /usr/libexec/slax-cjk-session /usr/libexec/slax-desktop-scale
 chmod 755 /usr/libexec/slax-save-greeter-language
 # timedated maintains /etc/localtime. Drop the core image's legacy UTC text file.
 rm -f /etc/timezone

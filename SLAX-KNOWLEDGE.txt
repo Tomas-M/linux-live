@@ -91,10 +91,16 @@ DESKTOP
   Low-space and storage warnings appear beside the icon;
   Remind in 15 min postpones them. Open Saved states from this bubble.
 - Right-click empty desktop space for Create New and Desktop Preferences.
-  Desktop Preferences controls wallpaper, icon appearance and screen resolution.
+  Desktop Preferences controls wallpaper, icon appearance, and display settings.
+  On Appearance, choose a screen resolution, desktop zoom or text size, then
+  click Apply beside Close. Both sliders range from 75% to 200%. Double-click
+  either slider to set it to 100%. Desktop zoom resizes the entire desktop.
+  Text size adjusts text in GTK applications and the launcher. Some applications
+  pick up the new text size the next time they open.
+  Slax checks that the combination leaves enough room to use the desktop. After
+  applying changes, choose Keep changes within 10 seconds. Revert or the timeout
+  restores the previous resolution, zoom and text size.
   VirtualBox keeps the desktop's monitor layout when returning to sign-in.
-  After a resolution change, choose Keep changes within 10 seconds; Revert or
-  the timeout restores the previous mode.
 - Drag title bars to move windows and borders/corners to resize them. Double-click
   a title bar to maximize/restore; right-click it for window options.
 - Launcher > Session provides Logout, Restart and Shut down. Logout ends the
