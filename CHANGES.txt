@@ -15,3 +15,4 @@ Slax
 - Check the space available at the selected display settings before opening a reversible preview.
 - Restore the sign-in display mode and native scaling on logout.
 - Put background, label and shadow colors on the same row and remove desktop label font selection.
+- Clarify that the boot menu can set up saving as well as resume a saved state.

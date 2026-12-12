@@ -1801,8 +1801,8 @@ must follow the general Slax repair rules above.
   preserve Slax's original mark and the menu icons' clean outlines and gradients.
 - Inject test keystrokes only after GRUB has started. Early input during POST
   caused a local SeaBIOS keyboard error. Keep automation timing fixes outside
-  Slax. Use `Choose a saved state` to select saved changes on
-  the attached fixtures while booting from CD.
+  Slax. Use `Set up saving or choose a State to resume` to select saved changes
+  on the attached fixtures while booting from CD.
 - The scratch VM boots the current distribution ISO at SATA port 0, with its
   two disposable persistence fixtures at ports 1 and 2. The launcher must not
   create or format disks. Never use the work VM's disk for these tests. Do not
@@ -1955,7 +1955,8 @@ must follow the general Slax repair rules above.
   `[Enter] boot` and `[e] cmdline`; no anykey module or Tab remapping is shipped.
   Both menus source `grub/entries.cfg` and preserve the configured default.
   The first three entries are `Resume previously saved changes (if any)`,
-  `Choose a saved state` and `Run Slax from RAM (with no automount)`.
+  `Set up saving or choose a state to resume` and
+  `Run Slax from RAM (with no automount)`.
   The fourth is `Start Slax in text mode only (no desktop)`, using `text nomodeset`
   without splash, quiet, hidden cursor, persistence, automount or copy-to-RAM flags.
   Initramfs must suppress the splash for `text` even if `quiet` is also supplied;

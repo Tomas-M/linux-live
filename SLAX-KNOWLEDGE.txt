@@ -282,9 +282,10 @@ BOOT AND PERSISTENCE
   Each drive has one history; there are no separate profiles or sessions to manage.
 - Normal startup continues saved changes from the most recently selected writable
   drive. On a writable boot medium, storage can be prepared automatically.
-- Choose a saved state opens a drive list, then that drive's saved-state tree. Choose
-  Last saved state to continue, a saved state to return to it, or Fresh start
-  to return to the original Slax. Fresh start keeps the existing history.
+- Set up saving or choose a State to resume opens a drive list, then that drive's
+  saved-state tree. Choose Last saved state to continue, a saved state to return
+  to it, or Fresh start to return to the original Slax. Fresh start keeps the
+  existing history.
   On a drive without saved changes, Fresh start prepares storage there.
   F5 Refresh detects newly connected disks in the drive list. Esc from history
   returns to drives; Esc from drives continues in RAM without saving changes.
