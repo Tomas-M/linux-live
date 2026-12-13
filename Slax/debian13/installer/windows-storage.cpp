@@ -177,6 +177,24 @@ static void filesystemHeader(HANDLE disk,Partition &part,uint32_t sector)
    }
 }
 
+// Validate the variable-length layout before reading or updating its partition entries.
+static DRIVE_LAYOUT_INFORMATION_EX *driveLayout(HANDLE disk,std::vector<unsigned char> &buffer,DWORD &bytes)
+{
+   if (!DeviceIoControl(disk,IOCTL_DISK_GET_DRIVE_LAYOUT_EX,nullptr,0,buffer.data(),buffer.size(),&bytes,nullptr)) return nullptr;
+   auto layout=reinterpret_cast<DRIVE_LAYOUT_INFORMATION_EX *>(buffer.data());
+   size_t header=offsetof(DRIVE_LAYOUT_INFORMATION_EX,PartitionEntry);
+   if (bytes<header || layout->PartitionCount>(bytes-header)/sizeof(PARTITION_INFORMATION_EX))
+   { SetLastError(ERROR_INVALID_DATA); return nullptr; }
+   return layout;
+}
+
+// Hybrid USB images can mark their hidden ISO partition read-only even on writable media.
+static bool readOnlyData(const PARTITION_INFORMATION_EX &part)
+{
+   if (part.PartitionStyle!=PARTITION_STYLE_GPT || !(part.Gpt.Attributes&GPT_BASIC_DATA_ATTRIBUTE_READ_ONLY)) return false;
+   return guidText(part.Gpt.PartitionType)=="ebd0a0a2-b9e5-4433-87c0-68b6b72699c7";
+}
+
 // Offer each basic volume and unpartitioned disk, including internal storage and volumes without letters.
 std::vector<Device> scanDevices(const std::string &source)
 {
@@ -248,9 +266,8 @@ std::vector<Device> scanDevices(const std::string &source)
       if (!whole.system && origin.count(number.DeviceNumber)) whole.eraseBlocked="This disk contains the ISO image or running installer. Move them to another disk before erasing it.";
       if (!DeviceIoControl(disk,IOCTL_DISK_IS_WRITABLE,nullptr,0,nullptr,0,&returned,nullptr) && GetLastError()==ERROR_WRITE_PROTECT) whole.blocked="This disk is read-only.";
       std::vector<unsigned char> layoutBytes(1024*1024);
-      bool layoutRead=DeviceIoControl(disk,IOCTL_DISK_GET_DRIVE_LAYOUT_EX,nullptr,0,layoutBytes.data(),layoutBytes.size(),&returned,nullptr);
-      auto layout=reinterpret_cast<DRIVE_LAYOUT_INFORMATION_EX *>(layoutBytes.data());
-      if (layoutRead && returned>=offsetof(DRIVE_LAYOUT_INFORMATION_EX,PartitionEntry) && layout->PartitionCount<=(returned-offsetof(DRIVE_LAYOUT_INFORMATION_EX,PartitionEntry))/sizeof(PARTITION_INFORMATION_EX))
+      auto layout=driveLayout(disk,layoutBytes,returned);
+      if (layout)
       {
          whole.layout=std::to_string(layout->PartitionStyle)+":"+(layout->PartitionStyle==PARTITION_STYLE_GPT?guidText(layout->Gpt.DiskId):std::to_string(layout->Mbr.Signature));
          for (DWORD p=0; p<layout->PartitionCount; p++)
@@ -268,6 +285,7 @@ std::vector<Device> scanDevices(const std::string &source)
                part.volumeLabel=volume.part.volumeLabel; part.readonly=volume.part.readonly;
                if (!volume.part.label.empty()) part.label=volume.part.label;
             }
+            if (readOnlyData(entry)) part.readonly=true;
             filesystemHeader(disk,part,whole.sector);
             whole.partitions.push_back(part);
             whole.layout+=";"+std::to_string(part.number)+":"+std::to_string(part.start)+":"+std::to_string(part.bytes)+":"+part.type+":"+part.uuid;
@@ -413,9 +431,43 @@ void Disk::claim(bool erase)
       } while (FindNextVolumeW(search,name,64));
       FindVolumeClose(search);
    }
+   // Mount Manager skips hidden GPT volumes. Lock those whose protection will change too.
+   if (erase) for (const auto &part:device.partitions)
+   {
+      if (!part.readonly || !part.mount.empty()) continue;
+      auto path=L"\\\\?\\GLOBALROOT\\Device\\Harddisk"+std::to_wstring(diskNumber)+L"\\Partition"+std::to_wstring(part.number);
+      HANDLE volume=CreateFileW(path.c_str(),GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,0,nullptr);
+      if (volume==INVALID_HANDLE_VALUE) failed("Cannot open a hidden partition for exclusive access");
+      impl->locks.push_back(volume);
+      STORAGE_DEVICE_NUMBER id={};
+      if (!DeviceIoControl(volume,IOCTL_STORAGE_GET_DEVICE_NUMBER,nullptr,0,&id,sizeof(id),&done,nullptr) ||
+          id.DeviceNumber!=diskNumber || id.PartitionNumber!=part.number) throw std::runtime_error("The hidden partition identity changed. Select the target again.");
+      if (!DeviceIoControl(volume,FSCTL_LOCK_VOLUME,nullptr,0,nullptr,0,&done,nullptr)) failed("Cannot lock a hidden partition");
+   }
    for (auto volume:impl->locks) if (!DeviceIoControl(volume,FSCTL_DISMOUNT_VOLUME,nullptr,0,nullptr,0,&done,nullptr)) failed("Cannot dismount an exclusively locked partition");
    unsigned char sector[4096]; read(0,sector,device.sector);
    impl->claimed=true;
+}
+
+// Windows enforces the old GPT write protection even for raw writes to the physical disk.
+void Disk::clearReadOnlyGpt()
+{
+   if (!impl->claimed || !device.eraseBlocked.empty()) throw std::runtime_error("Whole-disk access was not approved.");
+   if (std::none_of(device.partitions.begin(),device.partitions.end(),[](const Partition &p) { return p.readonly; })) return;
+   verify();
+   std::vector<unsigned char> buffer(1024*1024); DWORD bytes=0,done=0;
+   auto layout=driveLayout(impl->handle,buffer,bytes);
+   if (!layout) failed("Cannot read the approved disk layout before erasure");
+   bool changed=false;
+   for (DWORD i=0; i<layout->PartitionCount; i++)
+   {
+      auto &part=layout->PartitionEntry[i];
+      if (!readOnlyData(part)) continue;
+      part.Gpt.Attributes&=~GPT_BASIC_DATA_ATTRIBUTE_READ_ONLY;
+      part.RewritePartition=TRUE; changed=true;
+   }
+   if (changed && !DeviceIoControl(impl->handle,IOCTL_DISK_SET_DRIVE_LAYOUT_EX,layout,bytes,nullptr,0,&done,nullptr))
+      failed("Cannot clear the old GPT partition's read-only attribute for erasure");
 }
 
 // Windows permits raw boot writes outside mounted volume extents; never grant access to their contents.

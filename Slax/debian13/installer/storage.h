@@ -45,6 +45,9 @@ public:
    void verify();
    void reserve();
    void claim(bool erase);
+#ifdef _WIN32
+   void clearReadOnlyGpt();
+#endif
    void claimBoot(const std::vector<DiskRange> &ranges);
    void release();
    void read(uint64_t offset,void *data,size_t bytes);

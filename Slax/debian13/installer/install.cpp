@@ -663,6 +663,9 @@ void install(const InstallPlan &approved,const Progress &progress)
          plan.disk->claim(true);
          if (partitionSnapshot(*plan.disk,false)!=plan.snapshot) throw std::runtime_error("The approved disk contents changed before erasure. No changes were made.");
          changed=true;
+#ifdef _WIN32
+         plan.disk->clearReadOnlyGpt();
+#endif
          writeFat(*plan.disk,layout.data,ordered(std::move(payload)),source.get(),[&](const auto &text,int percent) { progress(text,5+percent); });
          writeFat(*plan.disk,layout.efi,boot,source.get(),[&](const auto &text,int percent) { progress(text,80+percent/6); });
          progress(tr("Writing BIOS and UEFI boot records…"),94);

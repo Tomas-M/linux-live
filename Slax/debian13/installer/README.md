@@ -218,6 +218,12 @@ rejected before writing. The running system, live session, ISO and executable
 disks cannot be erased. All sibling volumes must be safely locked/unmounted
 before erase writes; preserve installs do not lock or unmount live data volumes.
 
+On Windows a hybrid ISO can leave a hidden GPT basic data partition marked
+read-only. Windows enforces this attribute even for raw writes to the disk.
+Only after whole-disk erase confirmation, volume locking and a final partition
+table check does the installer clear that attribute through the Windows disk
+driver. It writes the new FAT32 filesystems before publishing the new layout.
+
 Disk handles stay pinned across confirmation. Linux plans hold read-only handles;
 writable handles open only under the disk lock after approval and close before
 unlocking, so replacing a plan cannot trigger a competing udev probe.
@@ -334,6 +340,9 @@ FAT tests inject silent metadata corruption and exercise short-name collisions
 and valid DOS timestamps. Native checks also cover special-file inputs and
 substituted directory links during cleanup.
 
+Test Windows erasure on a virtual disk containing a hybrid Slax ISO and an
+expanded data partition. Check that cancelling leaves the hidden partition
+read-only and that a confirmed erase can write inside its former extent.
 Destructive Windows tests belong only in designated VMs. Never automate write
 confirmation against host drives. Boot tests must cover BIOS, UEFI Secure Boot,
 and both Slax and the previous Windows entry after preserving an OS installation.
