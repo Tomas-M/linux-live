@@ -545,7 +545,8 @@ must follow the general Slax repair rules above.
   inside a private mount namespace and an OverlayFS root. Changing layers
   unmounts the root and all helper mounts, then remounts the complete new stack.
   Use a disposable compiler upper layer and discard it before runtime cleanup.
-  Build Debian packages with `nocheck`.
+  Build Debian packages with `nocheck noautodbgsym`. Preserve these options
+  when recipes add their own parallel build settings.
   Disable index, metacopy, redirects and xino in build overlays; the resulting
   layers are repacked as SquashFS, with whiteouts and opaque xattrs preserved.
   Compile the pinned parallel `fragment-sort` revision from GitHub in temporary

@@ -9,6 +9,7 @@ Linux Live Kit
 
 Slax
 ----
+- Skip unused automatic debug packages during clean Slax builds.
 - Speed up loading, refreshing and drawing long saved-state histories in Slax Status.
 - Speed up USB installation by flushing writes in batches and skipping file checksums, read-back and GRUB file comparisons.
 - Restore the last selected desktop keyboard layout or input method at sign-in.

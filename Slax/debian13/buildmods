@@ -6,8 +6,8 @@ SUITE=${1:?Usage: buildmods suite workdir media-dir}
 WORK=${2:?}
 MEDIA=${3:?}
 RUN=$(mktemp -d "$WORK/rootfs.XXXXXX")
-# Build Debian packages without running their upstream test suites.
-export DEB_BUILD_OPTIONS="${DEB_BUILD_OPTIONS:+$DEB_BUILD_OPTIONS }nocheck"
+# Skip upstream tests and automatic debug packages in the disposable build layers.
+export DEB_BUILD_OPTIONS="${DEB_BUILD_OPTIONS:+$DEB_BUILD_OPTIONS }nocheck noautodbgsym"
 UNION=$RUN/root
 BRANCH=$RUN/branches/01-core
 LOWER=empty

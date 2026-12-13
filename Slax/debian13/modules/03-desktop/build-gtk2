@@ -12,5 +12,5 @@ apt-get source "gtk+2.0=$SOURCEVERSION"
 cd gtk+2.0-*/
 patch -p1 < "$CWD/patches/gtk2-combo-list.diff"
 sed -i "1s/([^)]*)/($VERSION)/" debian/changelog
-DEB_BUILD_OPTIONS="parallel=$(nproc) nocheck" dpkg-buildpackage -B -us -uc
+DEB_BUILD_OPTIONS="${DEB_BUILD_OPTIONS:-nocheck} parallel=$(nproc)" dpkg-buildpackage -B -us -uc
 cp ../libgtk2.0-0t64_*.deb "$OUTPUT/"
