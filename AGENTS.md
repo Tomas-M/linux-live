@@ -2080,6 +2080,9 @@ must follow the general Slax repair rules above.
   layout. Show device paths before labels, plus filesystem and free/total space
   in the same unit. Keep Enter to choose and Esc to return; F5 Refresh belongs
   only in the drive list. The restore list needs no F8 submenu or profile row.
+  The boot password prompt uses the former saved-state name editor's layout:
+  the unscaled logo above the title, a dark masked field with a visible caret
+  and keyboard shortcuts at the bottom. Redraw only the field while typing.
   Preserve UTF-8 names, scroll indicators, fixed date columns and small-screen
   support. The tty decoder waits 100 ms after a single Esc; double Esc cancels
   immediately. Consume unsupported escape sequences without treating them as input.
@@ -2162,7 +2165,8 @@ must follow the general Slax repair rules above.
   `static/dynfilefs` in `Tomas-M/dynfilefs`, verify its provenance and `-i` output,
   then synchronize the work VM and repack Slax's initramfs when the binary changes. Keep the static
   32-bit x86 build. The current binary is DynFileFS 6.05, storage payload
-  format 600; it automatically converts format 500 on first mount. Its permanent
+  format 600 for plain stores and 602 for encrypted stores. It automatically
+  converts format 500 on first mount. Its permanent
   checksummed `.txn` and `.txn.lock` companions implement redo recovery before
   in-place metadata updates. Retain the redo file with backups; published metadata
   keeps its allocation, including padded deleted-state records. Older 6.02 binaries
@@ -2178,10 +2182,27 @@ must follow the general Slax repair rules above.
   tmpfs and retain its static 32-bit/UPX checks. Verify the upstream pivot regression
   and full persistent Slax boots before replacing it; do not overwrite it with an
   older published binary that lacks this fix. The storage format is unchanged.
-  The bundled retention build comes from DynFileFS commit `1e27b2d`. The static
-  binary SHA256 is `42ea33edaea38b21f0e4c6fb66f8288a1a5382e52a00f4e81c89612fe02dbd5c`;
-  its ELF32/static/UPX, snapshot and ext4/XFS pivot-root tests passed. Full Slax
-  boot validation passed through the desktop in BIOS and UEFI with Secure Boot.
+  The bundled encryption build comes from DynFileFS commit `d053f05`.
+  Early boot requests the password before opening a run or showing encrypted
+  history, then passes it by descriptor to each inspection and mount. Keep
+  password input masked and clear its unlinked initramfs file before handoff.
+  The Slax Status bubble opens separate Encryption and Saved states windows.
+  Show the active store's live encryption mode and conversion percentage in the
+  bubble and the Encryption window. Use lowercase "not encrypted" and "encrypted"
+  with Font Awesome Free file-lines and file-shield. Poll a new conversion every
+  200 ms for five seconds and then every second until it finishes. Extra progress
+  reads must not refresh device discovery or saved-state history.
+  The Encryption window follows variant A3 in `VM/mockups/slax-status-encryption/wording.html`.
+  Its two private Selawik 1.01 faces match the prototype's Segoe UI metrics.
+  Keep the upstream fonts and SIL OFL in `rootcopy/usr/share/slax/status-fonts`.
+  Without an active store, explain how to enable saving and show only a Saved
+  states button that closes Encryption and opens the drive selection page.
+  With an active store, explain saved changes, then show Status, Stored on and all three actions.
+  Open the selected password form inline and fit the window height to its contents.
+  Keep unavailable actions visible and insensitive. Clear credentials when switching
+  actions or stores, canceling, closing the window or completing an operation.
+  Root and guest can manage encryption through the storage broker.
+  DynFileFS verifies the current password for decryption and password changes.
   Saved-state history is prefetched after tray startup and retained while hidden.
   Opening the manager keeps its prepared rows; visible refreshes and mutations
   update the cache. Broker history requests use nice 19 and idle I/O priority,
@@ -2248,10 +2269,12 @@ must follow the general Slax repair rules above.
   Display device paths first, with optional labels in parentheses, and omit
   approximation symbols before available-space numbers. Keep panel padding inside
   styled surfaces so backgrounds and separators reach their section edges.
-  Background startup and polling inspect mounted drives without mounting others.
-  Discover only the active store published by initramfs; never mount other drives
-  for the application. List mounted eligible disks so their resume markers can
-  be compared without mounting additional disks or inspecting inactive histories.
+  Startup and polling never mount drives. Discover only the active store
+  published by initramfs. In RAM, list mounted and unmounted filesystems and
+  refresh device discovery every second while the drive chooser is open.
+  Mount only the confirmed target through Slax Places, then revalidate it
+  before setup. Compare resume markers on mounted drives without mounting
+  additional disks or inspecting inactive histories.
   Show the current drive's saved-state tree and inspector without a drive
   selector, profile sidebar or profile creation/rename/delete controls. Draw
   square branch connectors and highlight the corresponding node when its row
@@ -2336,12 +2359,14 @@ must follow the general Slax repair rules above.
   Use GtkListBox placeholders for empty, loading and error messages. Only actual
   saved-state rows are selectable and carry point IDs.
   In RAM, use the approved Clear guide layout with a memory-chip badge, benefits,
-  a single current-run loss warning and mounted drives. Use the manager's plain
+  a single current-run loss warning and drive choices. Use the manager's plain
   background and inspector divider between columns; retain the highlighted loss
   warning and RAM chip badge. Stack the divider horizontally in narrow layouts.
   Align the Saved changes, Saved states and Choose a drive headings with their
   descriptions. Keep explanatory text free of decorative drive icons; reserve
-  device icons for the actual drive choices. Put Refresh beside Mounted drives.
+  device icons for the actual drive choices. Add and remove individual rows by
+  volume identity. Update mount details and capacity in place, preserving the
+  selection until the volume disappears or becomes ineligible.
   Scope saving and saved states explicitly to runs after the next restart. Never
   imply that enabling saving preserves the current RAM run. Keep existing-store
   resume details out of this introduction and its confirmation.

@@ -678,13 +678,13 @@ msgstr "De geschiedenis van opgeslagen toestanden is onvolledig of inconsistent.
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s vrij"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Aangekoppelde schijven laden…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Niet aangekoppeld"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Geen aangekoppelde schijven. Koppel een beschrijfbare schijf aan en klik op Vernieuwen."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Geen stations gevonden."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Kies een schijf"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Wijzigingen uit komende Slax-sessies worden op de gekozen schijf opgeslagen."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Aangekoppelde schijven"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Vernieuwen"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "De laatste controle is geslaagd. U kunt de schijf aankoppelen in bestand
 msgid "The check failed. The filesystem remains blocked."
 msgstr "De controle is mislukt. Het bestandssysteem blijft geblokkeerd."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "De geselecteerde schijf is niet meer beschikbaar. Vernieuw de schijvenlijst."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Het geselecteerde bestandssysteem is vervangen."
@@ -993,3 +981,127 @@ msgstr "De gekozen opgeslagen wijzigingen hebben een ongeldige tijdstempel."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "U kunt de schijf alleen instellen als de wijzigingen in het werkgeheugen staan."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Versleuteling"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "niet versleuteld"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "versleuteld"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Bezig met versleutelen"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Bezig met ontsleutelen"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Omzetting gepauzeerd"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Versleutelen"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Wachtwoord wijzigen"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Ontsleutelen"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Huidig wachtwoord"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Nieuw wachtwoord"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Elk wachtwoord moet 1 tot 1024 bytes lang zijn en mag geen stuurtekens bevatten."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Het huidige wachtwoord is onjuist."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Wachtwoord gewijzigd."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Opgeslagen Slax-wijzigingen"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Status"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Opgeslagen op"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Versleuteling starten"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Ontsleuteling starten"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Wachtwoord opslaan"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Nieuw wachtwoord bevestigen"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "De nieuwe wachtwoorden komen niet overeen."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Gebruik maximaal 1024 bytes per wachtwoord, zonder stuurtekens."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Beveilig uw opgeslagen bestanden en instellingen met een wachtwoord voor het geval u deze schijf verliest. Slax versleutelt ze terwijl u doorwerkt. De oorspronkelijke systeembestanden van Slax blijven voor iedereen leesbaar."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Met uw wachtwoord ontgrendelt u bij het opstarten uw opgeslagen bestanden, instellingen en toestanden. De oorspronkelijke systeembestanden van Slax blijven voor iedereen leesbaar."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax versleutelt uw huidige wijzigingen en opgeslagen toestanden. U kunt ondertussen doorwerken. De oorspronkelijke systeembestanden van Slax zijn zonder uw wachtwoord leesbaar."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax ontsleutelt uw opgeslagen wijzigingen en toestanden terwijl u doorwerkt. Tot dit is voltooid, hebt u bij het opstarten nog steeds uw wachtwoord nodig om ze te openen."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax versleutelt ook alle toestanden die al op deze schijf zijn opgeslagen. Met dit wachtwoord opent u bij het opstarten uw huidige wijzigingen of een eerder opgeslagen toestand."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Door te ontsleutelen verwijdert u de wachtwoordbeveiliging van uw opgeslagen wijzigingen."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Voer uw huidige wachtwoord in en kies een nieuw wachtwoord."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Schakel opslaan op een schijf in en start Slax opnieuw. Daarna kunt u in dit venster de versleuteling van uw opgeslagen wijzigingen in- of uitschakelen."

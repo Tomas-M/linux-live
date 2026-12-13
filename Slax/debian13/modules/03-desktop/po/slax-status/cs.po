@@ -678,13 +678,13 @@ msgstr "Historie uložených stavů je neúplná nebo nekonzistentní."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · volných %s"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Načítání připojených disků…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Nepřipojeno"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Nebyly nalezeny připojené disky. Připojte disk umožňující zápis a klikněte na Obnovit."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Nebyly nalezeny žádné disky."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Vyberte disk"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Vybraný disk bude ukládat změny z budoucích relací Slaxu."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Připojené disky"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Obnovit"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "Závěrečná kontrola proběhla úspěšně. Disk můžete připojit ve
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Kontrola selhala. Systém souborů zůstává zablokovaný."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Vybraný disk už není dostupný. Obnovte seznam disků."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Vybraný systém souborů byl nahrazen."
@@ -993,3 +981,127 @@ msgstr "Výběr uložených změn má neplatný časový údaj."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Disk lze nastavit, jen když jsou změny v paměti RAM."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Šifrování"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "není zašifrováno"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "zašifrováno"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Šifrování"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Dešifrování"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Převod pozastaven"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Zašifrovat"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Změnit heslo"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Dešifrovat"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Současné heslo"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Nové heslo"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Každé heslo musí mít 1 až 1024 bajtů a nesmí obsahovat řídicí znaky."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Nesprávné současné heslo."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Heslo bylo změněno."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Uložené změny Slaxu"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Stav"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Uloženo na"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Spustit šifrování"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Spustit dešifrování"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Uložit heslo"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Potvrzení nového hesla"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Nová hesla se neshodují."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Každé heslo může mít nejvýše 1024 bajtů a nesmí obsahovat řídicí znaky."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Chraňte své uložené soubory a nastavení heslem pro případ, že tento disk ztratíte. Slax je zašifruje, zatímco můžete dál pracovat. Původní systémové soubory Slaxu zůstanou čitelné pro každého."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Heslem při startu odemknete své uložené soubory, nastavení a uložené stavy. Původní systémové soubory Slaxu zůstávají čitelné pro každého."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax šifruje aktuální změny a uložené stavy. Mezitím můžete dál pracovat. Původní systémové soubory Slaxu jsou čitelné i bez vašeho hesla."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax za běhu dešifruje uložené změny a stavy. Dokud dešifrování neskončí, budete k jejich otevření při startu stále potřebovat heslo."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax zašifruje také všechny stavy už uložené na tomto disku. Tímto heslem při startu otevřete aktuální změny nebo některý z dříve uložených stavů."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Dešifrováním odstraníte ochranu uložených změn heslem."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Zadejte současné heslo a zvolte nové."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Zapněte ukládání na disk a restartujte Slax. V tomto okně pak můžete zapnout nebo vypnout šifrování uložených změn."

@@ -679,13 +679,13 @@ msgstr "Историята на запазените състояния е не�
 msgid "%s · %s · %s free"
 msgstr "%s · %s · свободни %s"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Зареждат се монтираните дискове…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Не е монтиран"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Няма монтирани дискове. Монтирайте диск с право на запис и натиснете „Обновяване“."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Не са открити дискове."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -730,14 +730,6 @@ msgstr "Изберете диск"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "На избрания диск ще се съхраняват промените от бъдещите сесии на Slax."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Монтирани дискове"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Обновяване"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -975,10 +967,6 @@ msgstr "Последната проверка е успешна. Можете д
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Проверката е неуспешна. Файловата система остава блокирана."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Избраният диск вече не е наличен. Обновете списъка с дискове."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Избраната файлова система е заменена."
@@ -994,3 +982,127 @@ msgstr "Избраните запазени промени имат невали
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Настройка на диска е възможна само докато промените са в оперативната памет."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Шифроване"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "нешифровано"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "шифровано"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Шифрова се"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Дешифрова се"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Преобразуването е на пауза"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Шифроване"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Смяна на паролата"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Дешифроване"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Текуща парола"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Нова парола"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Всяка парола трябва да е от 1 до 1024 байта и да не съдържа управляващи знаци."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Текущата парола е грешна."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Паролата е променена."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Запазени промени в Slax"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Състояние"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Запазени на"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Стартиране на шифрирането"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Стартиране на дешифрирането"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Запазване на паролата"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Потвърждаване на новата парола"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Новите пароли не съвпадат."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Всяка парола може да бъде до 1024 байта и не трябва да съдържа управляващи знаци."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Защитете запазените си файлове и настройки с парола, в случай че изгубите този диск. Slax ги шифрира, докато работите. Оригиналните системни файлове на Slax остават четими за всички."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "При стартиране паролата отключва запазените файлове, настройки и състояния. Оригиналните системни файлове на Slax остават четими за всички."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax шифрира текущите промени и запазените състояния. Междувременно можете да продължите да работите. Оригиналните системни файлове на Slax могат да се четат без вашата парола."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax дешифрира запазените промени и състояния, докато работите. До приключването ще ви е необходима паролата, за да ги отворите при стартиране."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax ще шифрира и всички състояния, вече запазени на този диск. При стартиране използвайте тази парола, за да отворите текущите промени или по-рано запазено състояние."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Дешифрирането премахва защитата с парола от запазените промени."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Въведете текущата си парола и изберете нова."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Включете запазването на диск и рестартирайте Slax. След това в този прозорец можете да включите или изключите шифроването на запазените промени."

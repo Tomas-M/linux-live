@@ -678,13 +678,13 @@ msgstr "Historikken for lagrede tilstander er ufullstendig eller inkonsistent."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s ledig"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Laster monterte stasjoner…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Ikke montert"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Ingen monterte stasjoner. Monter en skrivbar stasjon og klikk på Oppdater."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Ingen stasjoner funnet."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Velg en stasjon"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Valgt stasjon lagrer endringer fra kommende Slax-økter."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Monterte stasjoner"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Oppdater"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "Sluttkontrollen lyktes. Du kan montere stasjonen i filbehandleren."
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Kontrollen mislyktes. Filsystemet forblir blokkert."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Den valgte stasjonen er ikke lenger tilgjengelig. Oppdater stasjonslisten."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Det valgte filsystemet er byttet ut."
@@ -993,3 +981,127 @@ msgstr "De valgte lagrede endringene har et ugyldig tidsstempel."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Stasjonen kan bare konfigureres mens endringene ligger i RAM."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Kryptering"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "ikke kryptert"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "kryptert"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Krypterer"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Dekrypterer"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Konvertering satt på pause"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Krypter"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Endre passord"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Dekrypter"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Gjeldende passord"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Nytt passord"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Hvert passord må være på 1 til 1024 byte og kan ikke inneholde kontrolltegn."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Gjeldende passord er feil."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Passordet er endret."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Lagrede Slax-endringer"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Status"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Lagret på"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Start kryptering"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Start dekryptering"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Lagre passord"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Bekreft nytt passord"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "De nye passordene er ikke like."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Bruk opptil 1024 byte per passord, uten kontrolltegn."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Beskytt lagrede filer og innstillinger med et passord i tilfelle du mister denne stasjonen. Slax krypterer dem mens du arbeider. Alle kan fortsatt lese de opprinnelige systemfilene til Slax."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Passordet låser opp lagrede filer, innstillinger og tilstander ved oppstart. Alle kan fortsatt lese de opprinnelige systemfilene til Slax."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax krypterer gjeldende endringer og lagrede tilstander. Du kan arbeide videre imens. De opprinnelige systemfilene til Slax kan leses uten passordet ditt."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax dekrypterer lagrede endringer og tilstander mens du arbeider. Inntil dekrypteringen er ferdig, trenger du fortsatt passordet for å åpne dem ved oppstart."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax krypterer også alle tilstandene som allerede er lagret på denne stasjonen. Bruk dette passordet ved oppstart for å åpne gjeldende endringer eller en tidligere lagret tilstand."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Dekryptering fjerner passordbeskyttelsen fra de lagrede endringene."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Skriv inn gjeldende passord og velg et nytt."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Aktiver lagring på en stasjon og start Slax på nytt. Deretter kan du slå kryptering av lagrede endringer av eller på i dette vinduet."

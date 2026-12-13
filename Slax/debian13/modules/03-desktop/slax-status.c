@@ -14,24 +14,28 @@
 #include <string.h>
 #include "ui-translations.h"
 #include "slax-status-history.h"
+#include "slax-status-crypto.h"
 
 typedef struct { GtkWidget *window, *body; int arrow; gboolean bottom; } Bubble;
 typedef struct { JsonObject *point; int depth; gboolean path; GtkWidget *widget, *name, *size; } HistoryRow;
-typedef struct { JsonObject *request; char *op, *store; gboolean mutation; } Request;
+typedef struct { JsonObject *request; char *op, *store, *password; gboolean mutation; } Request;
 typedef struct { GtkWidget *heading, *text, *icon; } Location;
 static Request *active_request; /* Borrowed from the running GTask. */
-static JsonObject *state, *history, *pending_request;
+static JsonObject *state, *history;
+static Request *pending_request;
 static JsonObject *history_refresh_request; /* Retain saved-state edits until refreshed history confirms them. */
 static char *selected, *selected_point, *history_store, *history_signature;
 static char *connection_error, *history_error, *last_warning;
+static gint64 password_changed_until;
+static gint64 fast_progress_until, next_full_poll;
+static guint poll_source, poll_interval;
 static gboolean requesting, mutating, updating, manager_dirty=TRUE, compact, stacked;
 static gboolean keep_focus_hidden; /* Used only between GTK's key observer and focus-visible notification. */
-static gboolean scan_requested;
 static GSubprocess *restart_process;
 static JsonObject *restart_request;
 static char *restart_error;
 static gint64 snooze_until;
-static GtkWidget *tray, *tray_icon, *manager, *manager_body;
+static GtkWidget *tray, *tray_icon, *manager, *manager_body, *encryption_window;
 static GtkWidget *history_box, *history_scroll, *history_list, *inspector, *inspector_scroll, *inspector_panel, *inspector_session, *history_layout, *main_layout, *context_box;
 static Location manager_source, manager_storage, popup_source, popup_storage;
 static GtkWidget *manager_space, *manager_status;
@@ -57,12 +61,19 @@ static Atom tray_selection, manager_atom, command_atom, check_atom, check_done_a
 
 static void refresh(void);
 static void update_ui(void);
+static void update_encryption(JsonObject *active);
+static void encryption_result(Request *request, const char *error);
+static void reset_encryption(void);
+static void position_bubble(Bubble *bubble);
+static gboolean poll_state(gpointer data);
 static void show_manager(void);
+static gboolean window_key(GtkWidget *widget, GdkEventKey *event, gpointer data);
 static void render_history(void);
 static void render_inspector(void);
 static void update_history_rows(void);
 static void dock_tray(void);
 static void send_request(JsonObject *request, gboolean mutation);
+static void submit_request(Request *request);
 static void action(GtkButton *button, gpointer data);
 static void name_dialog(gboolean rename);
 static void restart_done(GObject *source, GAsyncResult *result, gpointer data);
@@ -132,7 +143,7 @@ static gboolean changing(const char *op)
     if (history_refresh_request) return !strcmp(op,str(history_refresh_request,"op"));
     if (!mutating) return FALSE;
     if (active_request && active_request->mutation && strcmp(active_request->op,op)) return FALSE;
-    return !pending_request || !strcmp(str(pending_request,"op"),op);
+    return !pending_request || !strcmp(pending_request->op,op);
 }
 
 static const char *point_name(JsonObject *item)
@@ -218,16 +229,19 @@ static void hide_popup(void)
 }
 
 /* Dialogs appear only after explicit actions and use the ordinary native window frame. */
-static void message(const char *title, const char *text)
+static void window_message(GtkWidget *parent, const char *title, const char *text)
 {
     hide_popup();
-    GtkWidget *dialog=gtk_message_dialog_new(gtk_widget_get_visible(manager) ? GTK_WINDOW(manager) : NULL,
+    GtkWidget *dialog=gtk_message_dialog_new(gtk_widget_get_visible(parent) ? GTK_WINDOW(parent) : NULL,
         GTK_DIALOG_DESTROY_WITH_PARENT,GTK_MESSAGE_ERROR,GTK_BUTTONS_CLOSE,"%s",title);
     gtk_window_set_titlebar(GTK_WINDOW(dialog),NULL);gtk_window_set_title(GTK_WINDOW(dialog),title);
-    if (!gtk_widget_get_visible(manager)) gtk_window_set_position(GTK_WINDOW(dialog),GTK_WIN_POS_CENTER);
+    if (!gtk_widget_get_visible(parent)) gtk_window_set_position(GTK_WINDOW(dialog),GTK_WIN_POS_CENTER);
     gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dialog),"%s",text);
     gtk_dialog_run(GTK_DIALOG(dialog));gtk_widget_destroy(dialog);
 }
+
+/* Saved-state and tray actions share the manager as their normal dialog parent. */
+static void message(const char *title, const char *text) { window_message(manager,title,text); }
 
 /* Send one complete JSON command; no shell or UI-supplied filesystem paths cross the boundary. */
 static JsonObject *command(const char *op, gboolean with_store)
@@ -241,6 +255,7 @@ static JsonObject *command(const char *op, gboolean with_store)
 static void request_free(gpointer data)
 {
     Request *request=data;
+    if (request->password) {explicit_bzero(request->password,strlen(request->password));g_free(request->password);}
     json_object_unref(request->request);g_free(request->op);g_free(request->store);g_free(request);
 }
 
@@ -256,6 +271,14 @@ static gboolean valid_reply(JsonObject *reply, const char *op, GError **error)
     JsonObject *value=object(reply,"result");
     if (!value) goto invalid;
     if (!g_strcmp0(op,"history")) return valid_history(value,error);
+    if (!g_strcmp0(op,"storage.progress"))
+    {
+        const char *modes[]={"plain","encrypted","encrypting","decrypting",NULL};
+        if (!g_strv_contains(modes,str(value,"encryption")) || !status_value(value,"conversionPercent",G_TYPE_INT64)) goto invalid;
+        gint64 percent=number(value,"conversionPercent");
+        if (percent<0 || percent>100) goto invalid;
+        if (json_object_has_member(value,"conversionError") && !status_value(value,"conversionError",G_TYPE_INT64)) goto invalid;
+    }
     if (!g_strcmp0(op,"storage.check") || !g_strcmp0(op,"storage.repair"))
     {
         gboolean identified=status_text(value,"device") && status_text(value,"filesystem");
@@ -281,7 +304,8 @@ static gboolean valid_reply(JsonObject *reply, const char *op, GError **error)
             JsonObject *drive=json_node_get_object(node);
             for (guint j=0;j<G_N_ELEMENTS(fields);j++) if (!status_text(drive,fields[j])) goto invalid;
             if (!g_strv_contains(icons,str(drive,"icon")) || !*str(drive,"id")) goto invalid;
-            if (!g_path_is_absolute(str(drive,"path")) || !g_path_is_absolute(str(drive,"device"))) goto invalid;
+            if (!g_path_is_absolute(str(drive,"device"))) goto invalid;
+            if (*str(drive,"path") && !g_path_is_absolute(str(drive,"path"))) goto invalid;
             if (!status_value(drive,"writable",G_TYPE_BOOLEAN) || !status_value(drive,"canSetup",G_TYPE_BOOLEAN)) goto invalid;
             if (!status_value(drive,"freeBytes",G_TYPE_INT64) || !status_value(drive,"totalBytes",G_TYPE_INT64)) goto invalid;
             if (number(drive,"freeBytes")<0 || number(drive,"totalBytes")<0 || (flag(drive,"canSetup") && !flag(drive,"writable"))) goto invalid;
@@ -310,8 +334,15 @@ static void request_worker(GTask *task, gpointer source, gpointer task_data, GCa
     JsonNode *node=json_node_new(JSON_NODE_OBJECT);json_node_set_object(node,request->request);
     char *json=json_to_string(node,FALSE),*line=g_strconcat(json,"\n",NULL);
     json_node_free(node);g_free(json);
-    gboolean written=g_output_stream_write_all(g_io_stream_get_output_stream(G_IO_STREAM(connection)),line,strlen(line),NULL,cancel,&error);
+    GOutputStream *output=g_io_stream_get_output_stream(G_IO_STREAM(connection));
+    gboolean written=g_output_stream_write_all(output,line,strlen(line),NULL,cancel,&error);
     g_free(line);
+    if (request->password)
+    {
+        gsize size=strlen(request->password);
+        if (written) written=g_output_stream_write_all(output,request->password,size,NULL,cancel,&error);
+        explicit_bzero(request->password,size);g_clear_pointer(&request->password,g_free);
+    }
     JsonParser *parser=json_parser_new();
     if (written)
     {
@@ -357,6 +388,30 @@ static char *signature(JsonNode *node)
     char *text=json_to_string(root,FALSE);json_node_free(root);return text;
 }
 
+/* Only the open RAM drive chooser needs fresh device discovery on every poll. */
+static gboolean choosing_drive(JsonObject *current)
+{
+    return gtk_widget_get_visible(manager) && (!current || !strcmp(str(current,"kind"),"ram"));
+}
+
+/* Start the five-second burst once per conversion, including one first observed after login. */
+static void schedule_poll(JsonObject *next, gboolean store_changed)
+{
+    const char *mode=str(next,"encryption");
+    guint interval=choosing_drive(next) ? 1000 : 3000;
+    if (!strcmp(mode,"encrypting") || !strcmp(mode,"decrypting"))
+    {
+        gint64 now=g_get_monotonic_time();
+        if (!fast_progress_until || store_changed || strcmp(mode,str(run(),"encryption")))
+            fast_progress_until=now+5*G_USEC_PER_SEC;
+        interval=now<fast_progress_until ? 200 : 1000;
+    }
+    else fast_progress_until=0;
+    if (interval==poll_interval) return;
+    if (poll_source) g_source_remove(poll_source);
+    poll_interval=interval;poll_source=g_timeout_add(interval,poll_state,NULL);
+}
+
 /* Apply confirmed results on GTK's thread and reload authoritative state after every mutation. */
 static void request_done(GObject *source, GAsyncResult *result, gpointer data)
 {
@@ -366,6 +421,7 @@ static void request_done(GObject *source, GAsyncResult *result, gpointer data)
     JsonObject *reply=g_task_propagate_pointer(G_TASK(result),&error);
     requesting=FALSE;active_request=NULL;mutating=pending_request || history_refresh_request;
     gboolean failed=error || !flag(reply,"ok");
+    gboolean progress=!strcmp(request->op,"storage.progress");
     if (failed && (!strcmp(request->op,"restart.prepare") || !strcmp(request->op,"storage.prepare")))
     {
         g_autofree char *detail=service_error(error ? error->message : str(object(reply,"error"),"message"));
@@ -382,8 +438,12 @@ static void request_done(GObject *source, GAsyncResult *result, gpointer data)
         g_autofree char *detail=service_error(error ? error->message : str(object(reply,"error"),"message"));
         if (!strcmp(request->op,"storage.repair")) repair_failed(detail);
         else if (!strcmp(request->op,"storage.check")) {repair_reply(FALSE);message(_("Cannot check filesystem"),detail);}
+        else if (json_object_has_member(request->request,"passwordBytes")) encryption_result(request,detail);
         else if (request->mutation) message(_("The action could not be completed"),detail);
-        else if (!strcmp(request->op,"state")) {g_free(connection_error);connection_error=g_strdup(detail);}
+        else if (!strcmp(request->op,"state") || progress)
+        {
+            g_free(connection_error);connection_error=g_strdup(detail);schedule_poll(NULL,FALSE);
+        }
         else if (!strcmp(request->op,"history") && !g_strcmp0(selected,request->store))
         {
             g_free(history_error);history_error=g_strdup(detail);
@@ -396,16 +456,23 @@ static void request_done(GObject *source, GAsyncResult *result, gpointer data)
         JsonObject *value=object(reply,"result");
         if (!strcmp(request->op,"state"))
         {
+            gboolean store_changed=g_strcmp0(selected,str(object(value,"run"),"storeId"))!=0;
+            schedule_poll(object(value,"run"),store_changed);
             if (state) json_object_unref(state);
             state=json_object_ref(value);g_clear_pointer(&connection_error,g_free);
-            if (g_strcmp0(selected,str(run(),"storeId")))
+            if (store_changed)
             {
+                reset_encryption();
                 g_clear_pointer(&history_refresh_request,json_object_unref);mutating=pending_request!=NULL;
                 g_free(selected);selected=g_strdup(str(run(),"storeId"));
                 g_clear_pointer(&history_error,g_free);
                 g_clear_pointer(&selected_point,g_free);manager_dirty=TRUE;reveal_current=TRUE;
                 render_history();render_inspector();
             }
+        }
+        else if (progress && !g_strcmp0(selected,request->store))
+        {
+            schedule_poll(value,FALSE);copy_encryption(run(),value);
         }
         else if (!strcmp(request->op,"history") && !g_strcmp0(selected,request->store))
         {
@@ -441,6 +508,7 @@ static void request_done(GObject *source, GAsyncResult *result, gpointer data)
                 start_restart();
             }
             if (!strcmp(request->op,"storage.repair")) repair_completed(value);
+            if (json_object_has_member(request->request,"passwordBytes")) encryption_result(request,NULL);
             if (!strcmp(request->op,"point.create")) {g_free(selected_point);selected_point=g_strdup(str(value,"pointId"));}
             if (!strcmp(request->op,"point.delete") || !strcmp(request->op,"point.rename")) {history_refresh_request=json_object_ref(request->request);mutating=TRUE;}
             if (!strcmp(request->op,"run.save")) json_object_set_boolean_member(run(),"save",flag(request->request,"save"));
@@ -448,11 +516,16 @@ static void request_done(GObject *source, GAsyncResult *result, gpointer data)
         }
     }
     g_clear_error(&error);if (reply) json_object_unref(reply);
-    update_ui();
+    if (progress && !failed)
+    {
+        update_encryption(store());
+        if (gtk_widget_get_visible(popup.window)) position_bubble(&popup);
+    }
+    else update_ui();
     gboolean history_missing=!history || g_strcmp0(history_store,selected);
     gboolean history_needed=gtk_widget_get_visible(manager) || history_refresh_request || history_missing;
-    if (pending_request) {JsonObject *queued=pending_request;pending_request=NULL;send_request(queued,TRUE);}
-    else if (request->mutation || scan_requested) refresh();
+    if (pending_request) submit_request(g_steal_pointer(&pending_request));
+    else if (request->mutation || (progress && failed)) refresh();
     else if (!strcmp(request->op,"state") && store() && history_needed)
         send_request(command("history",TRUE),FALSE);
     else if (!strcmp(request->op,"history") && g_strcmp0(request->store,selected) && gtk_widget_get_visible(manager) && store())
@@ -460,33 +533,57 @@ static void request_done(GObject *source, GAsyncResult *result, gpointer data)
 }
 
 /* One request at a time also prevents conflicting UI mutations and stale poll replies. */
-static void send_request(JsonObject *value, gboolean mutation)
+static void submit_request(Request *request)
 {
     if (requesting)
     {
         /* Keep the newest native switch intent instead of dropping rapid changes. */
-        if (mutation && !strcmp(str(value,"op"),"run.save") && changing("run.save")) g_clear_pointer(&pending_request,json_object_unref);
-        if (mutation && !pending_request) {pending_request=value;mutating=TRUE;update_ui();}
-        else json_object_unref(value);
+        if (request->mutation && !strcmp(request->op,"run.save") && changing("run.save")) g_clear_pointer(&pending_request,request_free);
+        if (request->mutation && !pending_request) {pending_request=request;mutating=TRUE;update_ui();}
+        else request_free(request);
         return;
     }
-    Request *request=g_new0(Request,1);
-    request->request=value;request->op=g_strdup(str(value,"op"));request->store=g_strdup(str(value,"storeId"));request->mutation=mutation;
-    requesting=TRUE;active_request=request;mutating=mutation || history_refresh_request;update_ui();
+    requesting=TRUE;active_request=request;mutating=request->mutation || history_refresh_request;
+    if (strcmp(request->op,"storage.progress")) update_ui();
     GTask *task=g_task_new(NULL,NULL,request_done,NULL);
     g_task_set_task_data(task,request,request_free);g_task_run_in_thread(task,request_worker);g_object_unref(task);
 }
-/* The application inspects the running storage only; drive selection belongs to boot. */
+
+/* Password bytes travel only on the authenticated socket, outside serialized JSON. */
+static void queue_command(JsonObject *value, gboolean mutation, char *password)
+{
+    Request *request=g_new0(Request,1);
+    request->request=value;request->op=g_strdup(str(value,"op"));request->store=g_strdup(str(value,"storeId"));request->mutation=mutation;
+    if (password) {request->password=password;json_object_set_int_member(value,"passwordBytes",strlen(password));}
+    submit_request(request);
+}
+
+/* Ordinary commands carry just their JSON header. */
+static void send_request(JsonObject *value, gboolean mutation)
+{
+    queue_command(value,mutation,NULL);
+}
+/* Bypass the broker's device cache while choosing a drive for the next run. */
 static void refresh(void)
 {
     if (requesting || restart_request) return;
+    next_full_poll=g_get_monotonic_time()+3*G_USEC_PER_SEC;
     JsonObject *request=command("state",FALSE);
-    if (scan_requested) {json_object_set_boolean_member(request,"refresh",TRUE);scan_requested=FALSE;}
+    if (choosing_drive(run())) json_object_set_boolean_member(request,"refresh",TRUE);
     send_request(request,FALSE);
 }
 
-/* Prefetch one authoritative tree while hidden; visible history refreshes retain its cached rows. */
-static gboolean poll_state(gpointer data) { (void)data;refresh();return G_SOURCE_CONTINUE; }
+/* Keep ordinary status and history on their normal cadence between progress-only reads. */
+static gboolean poll_state(gpointer data)
+{
+    (void)data;
+    if (!requesting && !restart_request)
+    {
+        if (!fast_progress_until || g_get_monotonic_time()>=next_full_poll) refresh();
+        else send_request(command("storage.progress",TRUE),FALSE);
+    }
+    return G_SOURCE_CONTINUE;
+}
 
 /* Give controls the same native relief and separate accessible labels as the mockup. */
 static GtkWidget *button(const char *text, const char *icon, const char *op)
@@ -579,7 +676,7 @@ static void update_save(GtkWidget *toggle, GtkWidget *help)
 {
     gboolean save=flag(run(),"save");
     /* Describe the latest intent while acknowledgements catch up with the native thumb. */
-    if (changing("run.save")) save=flag(pending_request ? pending_request : active_request->request,"save");
+    if (changing("run.save")) save=flag((pending_request ? pending_request : active_request)->request,"save");
     if (!mutating)
     {
         /* Setting an unchanged active value cancels GTK's animation and can strand its slider. */
@@ -711,6 +808,8 @@ static void make_bubble(Bubble *bubble, const char *role)
     g_signal_connect(bubble->window,"configure-event",G_CALLBACK(bubble_configure),bubble);
 }
 
+#include "slax-status-encryption.h"
+
 /* The fixed status layout shares its fields with the manager instead of duplicating backend policy. */
 static void make_popups(void)
 {
@@ -725,7 +824,8 @@ static void make_popups(void)
     pack(popup.body,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
     GtkWidget *locations=box(GTK_ORIENTATION_VERTICAL,6);pack(locations,location_row(_("Running from"),&popup_source),FALSE);
     pack(locations,location_row(_("Changes on"),&popup_storage),FALSE);pack(popup.body,locations,FALSE);
-    gtk_widget_set_margin_top(popup_source.icon,1);gtk_widget_set_margin_top(popup_storage.icon,1);
+    popup_crypto_row=location_row(_("Encryption"),&popup_crypto);pack(locations,popup_crypto_row,FALSE);
+    gtk_widget_set_margin_top(popup_source.icon,1);gtk_widget_set_margin_top(popup_storage.icon,1);gtk_widget_set_margin_top(popup_crypto.icon,1);
     popup_recovery=box(GTK_ORIENTATION_VERTICAL,8);popup_recovery_message=paragraph("");pack(popup_recovery,popup_recovery_message,FALSE);
     popup_repair=button(_("Check and repair…"),NULL,"repair");pack(popup_recovery,popup_repair,FALSE);pack(popup.body,popup_recovery,FALSE);
     pack(popup.body,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
@@ -742,7 +842,7 @@ static void make_popups(void)
     g_signal_connect(popup_save,"state-set",G_CALLBACK(save_changed),NULL);
     pack(popup.body,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
     GtkWidget *footer=box(GTK_ORIENTATION_HORIZONTAL,10);popup_status=label("","muted");pack(footer,popup_status,TRUE);
-    pack(footer,button(_("Saved states"),NULL,"manager"),FALSE);pack(popup.body,footer,FALSE);
+    pack(footer,button(_("Saved states"),NULL,"manager"),FALSE);pack(footer,button(_("Encryption"),NULL,"encryption"),FALSE);pack(popup.body,footer,FALSE);
     g_signal_connect(popup.window,"focus-out-event",G_CALLBACK(popup_focus_out),NULL);
     g_signal_connect(popup.window,"key-press-event",G_CALLBACK(popup_key),NULL);
     gtk_widget_add_events(popup.window,GDK_BUTTON_PRESS_MASK|GDK_KEY_PRESS_MASK);
@@ -1153,7 +1253,8 @@ static gboolean manager_close(GtkWidget *widget, GdkEvent *event, gpointer data)
 {
     (void)event;(void)data;gtk_widget_hide(widget);return TRUE;
 }
-static gboolean manager_key(GtkWidget *widget, GdkEventKey *event, gpointer data)
+/* Escape closes the focused tool window without affecting the other window or the tray. */
+static gboolean window_key(GtkWidget *widget, GdkEventKey *event, gpointer data)
 {
     (void)data;if (event->keyval!=GDK_KEY_Escape) return FALSE;gtk_widget_hide(widget);return TRUE;
 }
@@ -1172,7 +1273,7 @@ static void make_manager(void)
     gtk_window_set_wmclass(GTK_WINDOW(manager),"slax-status","slax-status");gtk_window_set_icon_name(GTK_WINDOW(manager),"slax-status");
     gtk_window_set_default_size(GTK_WINDOW(manager),910,640);gtk_window_set_position(GTK_WINDOW(manager),GTK_WIN_POS_CENTER);
     gtk_widget_set_size_request(manager,540,440);
-    g_signal_connect(manager,"delete-event",G_CALLBACK(manager_close),NULL);g_signal_connect(manager,"key-press-event",G_CALLBACK(manager_key),NULL);
+    g_signal_connect(manager,"delete-event",G_CALLBACK(manager_close),NULL);g_signal_connect(manager,"key-press-event",G_CALLBACK(window_key),NULL);
     manager_body=box(GTK_ORIENTATION_VERTICAL,0);gtk_container_add(GTK_CONTAINER(manager),manager_body);
     context_box=box(GTK_ORIENTATION_HORIZONTAL,12);gtk_container_set_border_width(GTK_CONTAINER(context_box),16);
     pack(context_box,location_row(_("Running from"),&manager_source),TRUE);pack(context_box,location_row(_("Changes on"),&manager_storage),TRUE);pack(manager_body,context_box,FALSE);
@@ -1224,8 +1325,10 @@ static void show_manager(void)
     hide_popup();gtk_widget_hide(notice.window);
     /* Set the visible page and footer before GTK measures the first mapped window. */
     if (manager_dirty) {render_history();manager_dirty=FALSE;}
-    render_inspector();update_ui();gtk_widget_show(manager);gtk_window_present(GTK_WINDOW(manager));refresh();
-    if (!store()) gtk_widget_grab_focus(setup_refresh);
+    render_inspector();update_ui();
+    /* Focusing the first list row on map would implicitly choose a destination. */
+    if (!store() && !setup_selected()) gtk_widget_grab_focus(gtk_stack_get_child_by_name(GTK_STACK(manager_content),"intro"));
+    gtk_widget_show(manager);gtk_window_present(GTK_WINDOW(manager));refresh();
 }
 
 /* Hysteresis avoids warning flicker while allocations cross the low-space boundary. */
@@ -1248,6 +1351,7 @@ static void update_ui(void)
 {
     if (!manager || !popup.window) return;
     JsonObject *active=find(array(state,"stores"),"id",str(run(),"storeId"));
+    update_encryption(active);
     const char *mode=state ? _("Temporary run") : _("Slax Status");
     if (active) mode=flag(run(),"save") ? _("Saving changes") : _("Changes will be discarded");
     set_label(popup_storage.heading,!strcmp(str(run(),"kind"),"ram") ? _("Changes in") : _("Changes on"));
@@ -1519,13 +1623,20 @@ static void files_finished(GObject *source, GAsyncResult *result, gpointer data)
 /* Map visible actions directly to the backend contract; confirmation never mutates storage. */
 static void action(GtkButton *button_widget, gpointer data)
 {
-    (void)button_widget;const char *op=data;
+    const char *op=data;
     if (!strcmp(op,"close-popup")) {hide_popup();return;}
-    if (!strcmp(op,"manager")) {show_manager();return;}
+    if (!strcmp(op,"manager"))
+    {
+        if (GTK_WIDGET(button_widget)==crypto_setup) gtk_widget_hide(encryption_window);
+        show_manager();return;
+    }
+    if (!strcmp(op,"encryption"))
+    {
+        hide_popup();gtk_widget_hide(notice.window);show_encryption();refresh();return;
+    }
     if (!strcmp(op,"dismiss")) {gtk_widget_hide(notice.window);return;}
     if (!strcmp(op,"snooze")) {snooze_until=g_get_monotonic_time()+15*60*G_USEC_PER_SEC;g_clear_pointer(&last_warning,g_free);gtk_widget_hide(notice.window);update_ui();return;}
     if (!strcmp(op,"review")) {show_popup();return;}
-    if (!strcmp(op,"storage.refresh")) {scan_requested=TRUE;refresh();return;}
     if (!strcmp(op,"current"))
     {
         g_clear_pointer(&selected_point,g_free);reveal_current=TRUE;render_history();render_inspector();
@@ -1663,6 +1774,24 @@ static void load_style(void)
     gtk_css_provider_load_from_data(css,
         "#slax-status-tray, #slax-status-bubble { background: transparent; border: 0; box-shadow: none; }"
         "window { font-size: 14px; } .muted { color: #65705f; font-size: 13px; }"
+        "#slax-status-encryption { background: #f7f6f5; color: #28312d; font-family: Selawik, sans-serif; }"
+        "#slax-status-encryption .crypto-body { padding: 14px 14px 12px; }"
+        "#slax-status-encryption .scope { color: #364037; } #slax-status-encryption .detail-heading { color: #58665d; }"
+        "#slax-status-encryption .hint, #slax-status-encryption .notice, #slax-status-encryption .error { font-size: 13px; }"
+        "#slax-status-encryption .hint { color: #4d5a50; } #slax-status-encryption .notice { color: #315d39; }"
+        "#slax-status-encryption .error { color: #99382e; }"
+        "#slax-status-encryption separator { min-height: 1px; border: 0; background: #d3d9d3; }"
+        "#slax-status-encryption button { min-width: 0; min-height: 18px; padding: 6px 10px; border: 1px solid #b6bcb5; border-radius: 5px;"
+        " background: linear-gradient(#fff,#eaece8); color: #26302b; font-weight: normal; box-shadow: none; text-shadow: none; }"
+        "#slax-status-encryption button:hover { background: #e6ece3; border-color: #879888; }"
+        "#slax-status-encryption button.primary-action { background: #367a37; color: #fff; border-color: #2f6d2f; }"
+        "#slax-status-encryption button.primary-action:hover { background: #2b652c; }"
+        "#slax-status-encryption button.chosen { background: #e4ede3; color: #244b2c; border-color: #648468; font-weight: 600; }"
+        "#slax-status-encryption button:disabled { background: #efefed; color: #727971; border-color: #d6d8d4; opacity: 1; }"
+        "#slax-status-encryption entry { min-height: 22px; padding: 3px 7px; border: 1px solid #aeb8ad; border-radius: 4px; background: #fff; color: #28312d; box-shadow: none; }"
+        "#slax-status-encryption entry:focus { border-color: #43864b; }"
+        "#slax-status-encryption progressbar trough, #slax-status-encryption progressbar progress { min-height: 7px; border: 0; border-radius: 5px; }"
+        "#slax-status-encryption progressbar trough { background: #d8dfd8; } #slax-status-encryption progressbar progress { background: #538951; }"
         "switch slider { min-width: 18px; min-height: 18px; }"
         "#slax-status-manager * { transition: none; }"
         "#slax-status-manager .focus-control, #slax-status-manager .focus-control * { outline-style: none; }"
@@ -1730,7 +1859,7 @@ int main(int argc, char **argv)
     manager_atom=XInternAtom(display,"MANAGER",False);XSelectInput(display,DefaultRootWindow(display),StructureNotifyMask);XFlush(display);
     g_unix_fd_add(ConnectionNumber(display),G_IO_IN|G_IO_HUP,x_events,NULL);
     file_browsers=g_hash_table_new_full(g_str_hash,g_str_equal,g_free,g_object_unref);
-    load_style();make_manager();make_popups();dock_tray();update_ui();refresh();g_timeout_add_seconds(3,poll_state,NULL);
+    load_style();make_manager();make_encryption_window();make_popups();dock_tray();update_ui();schedule_poll(NULL,FALSE);refresh();
     if (manage) show_manager();
     gtk_main();XDestroyWindow(display,command_window);XCloseDisplay(display);return 0;
 }

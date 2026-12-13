@@ -678,13 +678,13 @@ msgstr "Tallennettujen tilojen historia on puutteellinen tai ristiriitainen."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s vapaana"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Ladataan liitetyt levyt…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Ei liitetty"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Liitettyjä levyjä ei löytynyt. Liitä levy, jolle voi kirjoittaa, ja napsauta Päivitä."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Asemia ei löytynyt."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Valitse levy"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Valitulle levylle tallennetaan tulevien Slax-istuntojen muutokset."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Liitetyt levyt"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Päivitä"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "Lopputarkistus onnistui. Voit liittää levyn tiedostonhallinnassa."
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Tarkistus epäonnistui. Tiedostojärjestelmä pysyy estettynä."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Valittu levy ei ole enää käytettävissä. Päivitä levyjen luettelo."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Valittu tiedostojärjestelmä on vaihdettu."
@@ -993,3 +981,127 @@ msgstr "Valituissa tallennetuissa muutoksissa on virheellinen aikaleima."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Levyn voi määrittää vain, kun muutokset ovat RAM-muistissa."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Salaus"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "salaamaton"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "salattu"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Salataan"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Salausta puretaan"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Muunnos keskeytetty"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Salaa"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Vaihda salasana"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Pura salaus"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Nykyinen salasana"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Uusi salasana"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Kunkin salasanan on oltava 1–1024 tavua pitkä, eikä se saa sisältää ohjausmerkkejä."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Nykyinen salasana on väärä."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Salasana vaihdettu."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Tallennetut Slax-muutokset"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Tila"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Tallennuspaikka"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Aloita salaus"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Aloita salauksen purku"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Tallenna salasana"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Vahvista uusi salasana"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Uudet salasanat eivät täsmää."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Salasana saa olla enintään 1024 tavua pitkä eikä se saa sisältää ohjausmerkkejä."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Suojaa tallennetut tiedostot ja asetukset salasanalla siltä varalta, että asema katoaa. Slax salaa ne työskentelyn aikana. Alkuperäiset Slaxin järjestelmätiedostot ovat edelleen kaikkien luettavissa."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Salasanasi avaa tallennetut tiedostot, asetukset ja tilat käynnistyksen yhteydessä. Alkuperäiset Slaxin järjestelmätiedostot ovat edelleen kaikkien luettavissa."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax salaa nykyisiä muutoksia ja tallennettuja tiloja. Voit jatkaa työskentelyä sillä välin. Slaxin alkuperäisiä järjestelmätiedostoja voi lukea ilman salasanaasi."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax purkaa tallennettujen muutosten ja tilojen salausta työskentelyn aikana. Kunnes purku on valmis, tarvitset yhä salasanan niiden avaamiseen käynnistyksen yhteydessä."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax salaa myös kaikki asemalle aiemmin tallennetut tilat. Avaa tällä salasanalla käynnistyksen yhteydessä nykyiset muutokset tai aiemmin tallennettu tila."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Salauksen purkaminen poistaa tallennettujen muutosten salasanasuojauksen."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Anna nykyinen salasanasi ja valitse uusi."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Ota levylle tallentaminen käyttöön ja käynnistä Slax uudelleen. Sen jälkeen voit ottaa tallennettujen muutosten salauksen käyttöön tai poistaa sen käytöstä tässä ikkunassa."

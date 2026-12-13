@@ -679,13 +679,13 @@ msgstr "Historiku i gjendjeve të ruajtura është i paplotë ose jo i njëtrajt
 msgid "%s · %s · %s free"
 msgstr "%s · %s · të lira: %s"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Po ngarkohen disqet e montuara…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "I pamontuar"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Nuk u gjet asnjë disk i montuar. Montoni një disk ku mund të shkruani, pastaj klikoni «Rifresko»."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Nuk u gjet asnjë disk."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -730,14 +730,6 @@ msgstr "Zgjidhni një disk"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Disku i zgjedhur do të ruajë ndryshimet nga seancat e ardhshme të Slax."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Disqet e montuara"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Rifresko"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -975,10 +967,6 @@ msgstr "Kontrolli përfundimtar pati sukses. Mund ta montoni diskun në Menaxher
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Kontrolli dështoi. Sistemi i skedarëve mbetet i bllokuar."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Disku i zgjedhur nuk gjendet më. Rifreskoni listën e disqeve."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Sistemi i zgjedhur i skedarëve është zëvendësuar."
@@ -994,3 +982,127 @@ msgstr "Zgjedhja e ndryshimeve të ruajtura ka një vulë kohore të pavlefshme.
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Konfigurimi i diskut ofrohet vetëm kur ndryshimet janë në RAM."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Enkriptimi"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "i paenkriptuar"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "i enkriptuar"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Po enkriptohet"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Po dekriptohet"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Shndërrimi është pezulluar"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Enkripto"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Ndrysho fjalëkalimin"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Dekripto"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Fjalëkalimi aktual"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Fjalëkalimi i ri"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Çdo fjalëkalim duhet të ketë nga 1 deri në 1024 bajte, pa karaktere kontrolli."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Fjalëkalimi aktual është i pasaktë."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Fjalëkalimi u ndryshua."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Ndryshimet e ruajtura të Slax-it"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Gjendja"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Ruajtur në"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Nis shifrimin"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Nis deshifrimin"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Ruaj fjalëkalimin"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Konfirmo fjalëkalimin e ri"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Fjalëkalimet e reja nuk përputhen."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Përdorni deri në 1024 bajte për fjalëkalim, pa karaktere kontrolli."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Mbroni skedarët dhe cilësimet e ruajtura me fjalëkalim, në rast se e humbni këtë disk. Slax i shifron ndërsa punoni. Skedarët origjinalë të sistemit Slax mbeten të lexueshëm për këdo."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Gjatë nisjes, fjalëkalimi hap skedarët, cilësimet dhe gjendjet e ruajtura. Skedarët origjinalë të sistemit Slax mbeten të lexueshëm për këdo."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax po shifron ndryshimet e tanishme dhe gjendjet e ruajtura. Ndërkohë mund të vazhdoni punën. Skedarët origjinalë të sistemit Slax mund të lexohen pa fjalëkalimin tuaj."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax po deshifron ndryshimet dhe gjendjet e ruajtura ndërsa punoni. Derisa të mbarojë, fjalëkalimi do të nevojitet ende për t’i hapur gjatë nisjes."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax do të shifrojë edhe të gjitha gjendjet e ruajtura më parë në këtë disk. Gjatë nisjes përdorni këtë fjalëkalim për të hapur ndryshimet e tanishme ose një gjendje të ruajtur më parë."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Deshifrimi heq mbrojtjen me fjalëkalim nga ndryshimet e ruajtura."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Jepni fjalëkalimin e tanishëm dhe zgjidhni një të ri."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Aktivizoni ruajtjen në një disk, pastaj rinisni Slax. Më pas, në këtë dritare mund të aktivizoni ose çaktivizoni enkriptimin e ndryshimeve të ruajtura."

@@ -678,13 +678,13 @@ msgstr "L’historial dels estats desats és incomplet o incoherent."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s lliures"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "S’estan carregant les unitats muntades…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Sense muntar"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "No hi ha cap unitat muntada. Munteu una unitat on es pugui escriure i feu clic a Actualitza."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "No s’ha trobat cap unitat."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Trieu una unitat"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "La unitat seleccionada desarà els canvis de les properes sessions de Slax."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Unitats muntades"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Actualitza"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "La comprovació final ha acabat correctament. Podeu muntar la unitat al 
 msgid "The check failed. The filesystem remains blocked."
 msgstr "La comprovació ha fallat. El sistema de fitxers continua blocat."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "La unitat seleccionada ja no està disponible. Actualitzeu la llista d’unitats."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "El sistema de fitxers seleccionat s’ha substituït."
@@ -993,3 +981,127 @@ msgstr "Els canvis desats seleccionats tenen una marca de temps no vàlida."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Només podeu configurar la unitat mentre els canvis són a la RAM."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Xifratge"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "sense xifrar"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "xifrat"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "S'està xifrant"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "S'està desxifrant"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Conversió en pausa"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Xifra"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Canvia la contrasenya"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Desxifra"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Contrasenya actual"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Contrasenya nova"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Cada contrasenya ha de tenir entre 1 i 1024 bytes i no pot contenir caràcters de control."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "La contrasenya actual és incorrecta."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "S'ha canviat la contrasenya."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Canvis desats del Slax"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Estat"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Desats a"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Inicia el xifratge"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Inicia el desxifratge"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Desa la contrasenya"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Confirma la contrasenya nova"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Les contrasenyes noves no coincideixen."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Feu servir un màxim de 1024 bytes per contrasenya, sense caràcters de control."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Protegiu els fitxers i els paràmetres desats amb una contrasenya per si perdeu aquesta unitat. El Slax els xifra mentre treballeu. Tothom pot continuar llegint els fitxers originals del sistema Slax."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "En arrencar, la contrasenya desbloqueja els fitxers, els paràmetres i els estats desats. Tothom pot continuar llegint els fitxers originals del sistema Slax."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "El Slax està xifrant els canvis actuals i els estats desats. Podeu continuar treballant. Els fitxers originals del sistema Slax es poden llegir sense la vostra contrasenya."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "El Slax desxifra els canvis i els estats desats mentre treballeu. Fins que acabi, en arrencar encara us caldrà la contrasenya per obrir-los."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "El Slax també xifrarà tots els estats que ja hi ha desats en aquesta unitat. En arrencar, feu servir aquesta contrasenya per obrir els canvis actuals o un estat anterior."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "El desxifratge elimina la protecció amb contrasenya dels canvis desats."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Introduïu la contrasenya actual i trieu-ne una de nova."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Activeu el desament en una unitat i reinicieu Slax. Després, en aquesta finestra podreu activar o desactivar el xifratge dels canvis desats."

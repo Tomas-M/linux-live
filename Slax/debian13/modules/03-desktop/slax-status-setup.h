@@ -3,7 +3,7 @@
 /* Reopen a mounted filesystem root and reject replacement media before privileged writes. */
 static int setup_drive_fd(Drive *drive, GError **error)
 {
-   if (!drive) { fail(error,ENOENT,N_("The selected drive is no longer available. Refresh the drive list.")); return -1; }
+   if (!drive || !drive->path) { fail(error,ESTALE,N_("The selected drive changed or was disconnected.")); return -1; }
    char *path=mounted(drive->number); struct stat root,node;
    gboolean same=!g_strcmp0(path,drive->path); g_free(path);
    int fd=same ? open(drive->path,O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW) : -1;
@@ -38,11 +38,11 @@ static int setup_directory(int root, gboolean create, GError **error)
    return fd;
 }
 
-/* Resolve opaque drive handles only against the daemon's mounted-volume inventory. */
+/* Accept only current drive identities from the daemon's own inventory. */
 static Drive *setup_drive(const char *id)
 {
    for (guint i=0;id && i<drives->len;i++)
-   { Drive *drive=g_ptr_array_index(drives,i); if (!strcmp(drive->id,id)) return drive; }
+   { Drive *drive=g_ptr_array_index(drives,i); if (drive->present && !strcmp(drive->id,id)) return drive; }
    return NULL;
 }
 
@@ -63,7 +63,7 @@ static gboolean mark_resume(int folder, GError **error)
    for (guint i=0;i<drives->len;i++)
    {
       Drive *drive=g_ptr_array_index(drives,i); struct stat root;
-      if (!drive->present) continue;
+      if (!drive->present || !drive->path) continue;
       int base=open(drive->path,O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);
       gboolean same=base>=0 && !fstat(base,&root) && root.st_dev==drive->filesystem && root.st_ino==drive->inode;
       int previous=same ? setup_directory(base,FALSE,NULL) : -1;
@@ -87,7 +87,18 @@ static gboolean prepare_setup(JsonObject *request, GError **error)
    if (!kind) return FALSE;
    gboolean ram=!strcmp(g_strchomp(kind),"ram"); g_free(kind);
    if (!ram || (active_path && *active_path)) return fail(error,EPERM,N_("Drive setup is available only while changes are in RAM."));
-   Drive *drive=setup_drive(string(request,"driveId"));
+   const char *id=string(request,"driveId");
+   Drive *drive=setup_drive(id);
+   if (drive && !drive->path)
+   {
+      /* Slax Places locks and probes the selected volume before mounting it. */
+      const char *reason=setup_reason(drive);
+      if (*reason) return fail(error,ENOTSUP,reason);
+      const char *argv[]={"/usr/libexec/slax-places","mount",drive->id,NULL};
+      g_autofree char *result=command(argv,error);
+      if (!result || !discover(TRUE,error)) return FALSE;
+      drive=setup_drive(id);
+   }
    int root=setup_drive_fd(drive,error); if (root<0) return FALSE;
    int folder=setup_directory(root,TRUE,error);
    gboolean ok=folder>=0;

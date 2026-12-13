@@ -678,13 +678,13 @@ msgstr "已儲存狀態的歷史記錄不完整或不一致。"
 msgid "%s · %s · %s free"
 msgstr "%s · %s · 可用 %s"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "正在載入已掛載的磁碟…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "尚未掛載"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "沒有已掛載的磁碟。請掛載可寫磁碟，然後點選「重新整理」。"
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "找不到磁碟機。"
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "選擇磁碟"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "選取的磁碟將儲存 Slax 後續工作階段中的變更。"
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "已掛載的磁碟"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "重新整理"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "最終檢查透過。可在檔案管理員中掛載磁碟。"
 msgid "The check failed. The filesystem remains blocked."
 msgstr "檢查失敗。檔案系統仍被阻止使用。"
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "選取的磁碟已不可用。請重新整理磁碟列表。"
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "選取的檔案系統已被替換。"
@@ -993,3 +981,127 @@ msgstr "選中的已儲存變更具有無效的時間戳記。"
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "只有變更保留在記憶體中時，才可設定磁碟。"
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "加密"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "未加密"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "已加密"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "正在加密"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "正在解密"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "轉換已暫停"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "加密"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "變更密碼"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "解密"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "目前密碼"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "新密碼"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "每個密碼的長度必須為 1 到 1024 位元組，且不能包含控制字元。"
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "目前的密碼不正確。"
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "密碼已變更。"
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "已儲存的 Slax 變更"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "狀態"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "儲存位置"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "開始加密"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "開始解密"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "儲存密碼"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "確認新密碼"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "兩次輸入的新密碼不一致。"
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "每個密碼最多可有 1024 個位元組，且不得包含控制字元。"
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "使用密碼保護已儲存的檔案和設定，以防磁碟機遺失。Slax 會在您工作時進行加密。任何人仍可讀取原始的 Slax 系統檔案。"
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "啟動時，您可以用密碼解鎖已儲存的檔案、設定和狀態。任何人仍可讀取原始的 Slax 系統檔案。"
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax 正在加密目前的變更和已儲存的狀態。您可以繼續工作。原始的 Slax 系統檔案不需您的密碼即可讀取。"
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax 正在解密已儲存的變更和狀態，您可以繼續工作。解密完成前，啟動時仍需輸入密碼才能開啟這些內容。"
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax 也會加密這個磁碟機上已儲存的所有狀態。啟動時，請用此密碼開啟目前的變更或先前儲存的狀態。"
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "解密會移除已儲存變更的密碼保護。"
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "請輸入目前的密碼並設定新密碼。"
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "啟用磁碟儲存並重新啟動 Slax。之後，您就可以在此視窗中為已儲存的變更加密或取消加密。"

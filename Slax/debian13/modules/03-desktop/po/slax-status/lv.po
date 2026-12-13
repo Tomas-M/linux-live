@@ -679,13 +679,13 @@ msgstr "Saglabāto stāvokļu vēsture ir nepilnīga vai nekonsekventa."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · brīvi %s"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Notiek piemontēto disku saraksta ielāde…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Nav piemontēts"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Nav atrasts neviens piemontēts disks. Piemontējiet rakstāmu disku un noklikšķiniet uz «Atsvaidzināt»."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Nav atrasts neviens disks."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -730,14 +730,6 @@ msgstr "Izvēlieties disku"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Izvēlētajā diskā tiks glabātas turpmāko Slax sesiju izmaiņas."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Piemontētie diski"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Atsvaidzināt"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -975,10 +967,6 @@ msgstr "Noslēdzošā pārbaude ir sekmīga. Disku var piemontēt failu pārvald
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Pārbaude neizdevās. Failu sistēma joprojām ir bloķēta."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Izvēlētais disks vairs nav pieejams. Atsvaidziniet disku sarakstu."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Izvēlētā failu sistēma tika nomainīta."
@@ -994,3 +982,127 @@ msgstr "Izvēlēto saglabāto izmaiņu laikspiedols nav derīgs."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Disku var konfigurēt tikai tad, ja izmaiņas tiek glabātas RAM."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Šifrēšana"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "nešifrēts"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "šifrēts"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Notiek šifrēšana"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Notiek atšifrēšana"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Pārveidošana apturēta"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Šifrēt"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Mainīt paroli"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Atšifrēt"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Pašreizējā parole"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Jaunā parole"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Katrai parolei jābūt no 1 līdz 1024 baitiem garai, bez vadības rakstzīmēm."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Pašreizējā parole nav pareiza."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Parole ir mainīta."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Saglabātās Slax izmaiņas"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Statuss"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Saglabātas ierīcē"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Sākt šifrēšanu"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Sākt atšifrēšanu"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Saglabāt paroli"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Apstipriniet jauno paroli"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Jaunās paroles nesakrīt."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Katra parole drīkst būt līdz 1024 baitiem gara un nedrīkst saturēt vadības rakstzīmes."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Aizsargājiet saglabātos failus un iestatījumus ar paroli gadījumam, ja pazaudējat šo disku. Slax tos šifrē, kamēr jūs strādājat. Sākotnējos Slax sistēmas failus joprojām var lasīt ikviens."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Startēšanas laikā ar paroli varat atslēgt saglabātos failus, iestatījumus un stāvokļus. Sākotnējos Slax sistēmas failus joprojām var lasīt ikviens."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax šifrē pašreizējās izmaiņas un saglabātos stāvokļus. Tikmēr varat turpināt darbu. Sākotnējos Slax sistēmas failus var lasīt bez jūsu paroles."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax atšifrē saglabātās izmaiņas un stāvokļus, kamēr jūs strādājat. Līdz atšifrēšanas beigām to atvēršanai startēšanas laikā joprojām būs vajadzīga parole."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax šifrēs arī visus šajā diskā jau saglabātos stāvokļus. Startēšanas laikā ar šo paroli atveriet pašreizējās izmaiņas vai iepriekš saglabātu stāvokli."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Atšifrēšana noņem saglabāto izmaiņu aizsardzību ar paroli."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Ievadiet pašreizējo paroli un izvēlieties jaunu."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Ieslēdziet saglabāšanu diskā un pēc tam pārstartējiet Slax. Pēc tam šajā logā varēsiet ieslēgt vai izslēgt saglabāto izmaiņu šifrēšanu."

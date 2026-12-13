@@ -678,13 +678,13 @@ msgstr "O histórico de estados salvos está incompleto ou inconsistente."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s livres"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Carregando unidades montadas…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Não montada"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Nenhuma unidade montada foi encontrada. Monte uma unidade que permita gravação e clique em Atualizar."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Nenhuma unidade encontrada."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Escolha uma unidade"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "A unidade selecionada armazenará as alterações das próximas sessões do Slax."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Unidades montadas"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Atualizar"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "A verificação final foi concluída. Você pode montar a unidade no Ger
 msgid "The check failed. The filesystem remains blocked."
 msgstr "A verificação falhou. O sistema de arquivos continua bloqueado."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "A unidade selecionada não está mais disponível. Atualize a lista de unidades."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "O sistema de arquivos selecionado foi substituído."
@@ -993,3 +981,127 @@ msgstr "A seleção de alterações salvas tem um registro de data e hora invál
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "A unidade só pode ser configurada enquanto as alterações estiverem na RAM."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Criptografia"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "sem criptografia"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "criptografado"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Criptografando"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Descriptografando"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Conversão pausada"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Criptografar"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Alterar senha"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Descriptografar"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Senha atual"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Nova senha"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Cada senha deve ter de 1 a 1024 bytes e não pode conter caracteres de controle."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "A senha atual está incorreta."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Senha alterada."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Alterações salvas do Slax"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Estado"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Salvas em"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Iniciar criptografia"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Iniciar descriptografia"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Salvar senha"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Confirmar nova senha"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "As novas senhas não coincidem."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Use até 1024 bytes por senha, sem caracteres de controle."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Proteja seus arquivos e configurações salvos com uma senha caso perca esta unidade. O Slax os criptografa enquanto você trabalha. Os arquivos de sistema originais do Slax continuam legíveis para qualquer pessoa."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Na inicialização, sua senha desbloqueia os arquivos, as configurações e os estados salvos. Qualquer pessoa pode continuar lendo os arquivos de sistema originais do Slax."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "O Slax está criptografando as alterações atuais e os estados salvos. Você pode continuar trabalhando. Os arquivos de sistema originais do Slax podem ser lidos sem sua senha."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "O Slax está descriptografando as alterações e os estados salvos enquanto você trabalha. Até que o processo termine, você ainda precisará da senha para abri-los na inicialização."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "O Slax também criptografará todos os estados já salvos nesta unidade. Na inicialização, use esta senha para abrir as alterações atuais ou um estado salvo anteriormente."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "A descriptografia remove a proteção por senha das alterações salvas."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Digite a senha atual e escolha uma nova."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Ative o salvamento em uma unidade e reinicie o Slax. Depois, você poderá ativar ou desativar a criptografia das alterações salvas nesta janela."

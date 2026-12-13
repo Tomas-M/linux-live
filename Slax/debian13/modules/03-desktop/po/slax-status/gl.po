@@ -678,13 +678,13 @@ msgstr "O historial de estados gardados está incompleto ou non concorda."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s libres"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Cargando as unidades montadas…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Sen montar"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Non hai unidades montadas. Monte unha unidade na que poida escribir e prema Actualizar."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Non se atoparon unidades."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Escolla unha unidade"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "A unidade escollida gardará os cambios das próximas sesións de Slax."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Unidades montadas"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Actualizar"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "A comprobación final rematou correctamente. Pode montar a unidade no xe
 msgid "The check failed. The filesystem remains blocked."
 msgstr "A comprobación fallou. O sistema de ficheiros segue bloqueado."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "A unidade seleccionada xa non está dispoñible. Actualice a lista de unidades."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "O sistema de ficheiros seleccionado foi substituído."
@@ -993,3 +981,127 @@ msgstr "Os cambios gardados seleccionados teñen unha marca de tempo incorrecta.
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Só se pode configurar a unidade mentres os cambios estean na RAM."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Cifrado"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "sen cifrar"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "cifrado"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Cifrando"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Descifrando"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Conversión en pausa"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Cifrar"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Cambiar o contrasinal"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Descifrar"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Contrasinal actual"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Novo contrasinal"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Cada contrasinal debe ocupar entre 1 e 1024 bytes e non pode conter caracteres de control."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "O contrasinal actual é incorrecto."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Cambiouse o contrasinal."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Cambios gardados de Slax"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Estado"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Gardados en"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Iniciar o cifrado"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Iniciar o descifrado"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Gardar o contrasinal"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Confirmar o novo contrasinal"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Os novos contrasinais non coinciden."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Use ata 1024 bytes por contrasinal, sen caracteres de control."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Protexa cun contrasinal os ficheiros e os axustes gardados por se perde esta unidade. Slax cífraos mentres vostede traballa. Calquera persoa poderá seguir lendo os ficheiros orixinais do sistema Slax."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Ao iniciar, o contrasinal desbloquea os ficheiros, os axustes e os estados gardados. Calquera persoa pode seguir lendo os ficheiros orixinais do sistema Slax."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax está a cifrar os cambios actuais e os estados gardados. Pode seguir traballando. Os ficheiros orixinais do sistema Slax pódense ler sen o seu contrasinal."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax descifra os cambios e os estados gardados mentres vostede traballa. Ata que remate, seguirá precisando o contrasinal para abrilos ao iniciar."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax tamén cifrará todos os estados xa gardados nesta unidade. Ao iniciar, use este contrasinal para abrir os cambios actuais ou un estado gardado anteriormente."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Ao descifrar, elimínase a protección por contrasinal dos cambios gardados."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Introduza o contrasinal actual e escolla un novo."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Active o gardado nunha unidade e reinicie Slax. Despois poderá activar ou desactivar nesta xanela o cifrado dos cambios gardados."

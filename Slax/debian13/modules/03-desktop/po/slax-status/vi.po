@@ -679,13 +679,13 @@ msgstr "Lịch sử trạng thái lưu bị thiếu hoặc không nhất quán."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · Còn trống %s"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Đang tải danh sách ổ đã gắn kết…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Chưa gắn kết"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Không tìm thấy ổ nào đã gắn kết. Hãy gắn kết một ổ có thể ghi rồi nhấp Làm mới."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Không tìm thấy ổ đĩa nào."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -730,14 +730,6 @@ msgstr "Chọn một ổ đĩa"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Ổ đã chọn sẽ lưu các thay đổi của những phiên Slax sau."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Ổ đã gắn kết"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Làm mới"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -975,10 +967,6 @@ msgstr "Lần kiểm tra cuối đã thành công. Bạn có thể gắn kết �
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Kiểm tra thất bại. Hệ thống tệp vẫn bị chặn."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Ổ đã chọn không còn khả dụng. Hãy làm mới danh sách ổ đĩa."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Hệ thống tệp đã chọn đã bị thay thế."
@@ -994,3 +982,127 @@ msgstr "Mục thay đổi đã lưu được chọn có dấu thời gian không
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Chỉ có thể thiết lập ổ đĩa khi các thay đổi nằm trong RAM."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Mã hóa"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "chưa mã hóa"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "đã mã hóa"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Đang mã hóa"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Đang giải mã"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Đã tạm dừng chuyển đổi"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Mã hóa"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Đổi mật khẩu"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Giải mã"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Mật khẩu hiện tại"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Mật khẩu mới"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Mỗi mật khẩu phải dài từ 1 đến 1024 byte và không chứa ký tự điều khiển."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Mật khẩu hiện tại không đúng."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Đã đổi mật khẩu."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Thay đổi đã lưu của Slax"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Trạng thái"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Nơi lưu"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Bắt đầu mã hóa"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Bắt đầu giải mã"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Lưu mật khẩu"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Xác nhận mật khẩu mới"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Hai mật khẩu mới không khớp."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Mỗi mật khẩu có tối đa 1024 byte và không được chứa ký tự điều khiển."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Hãy bảo vệ các tệp và thiết lập đã lưu bằng mật khẩu phòng khi bạn làm mất ổ đĩa này. Slax mã hóa chúng trong lúc bạn làm việc. Mọi người vẫn có thể đọc các tệp hệ thống gốc của Slax."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Khi khởi động, mật khẩu sẽ mở khóa các tệp, thiết lập và trạng thái đã lưu. Mọi người vẫn có thể đọc các tệp hệ thống gốc của Slax."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax đang mã hóa các thay đổi hiện tại và trạng thái đã lưu. Bạn có thể tiếp tục làm việc. Các tệp hệ thống gốc của Slax vẫn đọc được mà không cần mật khẩu của bạn."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax đang giải mã các thay đổi và trạng thái đã lưu trong khi bạn làm việc. Cho đến khi giải mã xong, bạn vẫn cần mật khẩu để mở chúng lúc khởi động."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax cũng sẽ mã hóa tất cả các trạng thái đã lưu trên ổ đĩa này. Khi khởi động, hãy dùng mật khẩu này để mở các thay đổi hiện tại hoặc một trạng thái đã lưu trước đó."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Giải mã sẽ gỡ bỏ lớp bảo vệ bằng mật khẩu cho các thay đổi đã lưu."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Nhập mật khẩu hiện tại và chọn mật khẩu mới."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Bật lưu trên một ổ đĩa rồi khởi động lại Slax. Sau đó, bạn có thể bật hoặc tắt mã hóa các thay đổi đã lưu trong cửa sổ này."

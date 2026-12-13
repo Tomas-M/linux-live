@@ -123,7 +123,7 @@ cc -Os -s -o "$PACKAGE/usr/bin/fbstartupnotify" "$CWD/fbstartupnotify.c" $(pkg-c
 cc -Os -s -o "$PACKAGE/usr/bin/fbvboxpointer" "$CWD/fbvboxpointer.c" -lX11
 cc -Os -s -o "$PACKAGE/usr/bin/fbkeyboard" "$CWD/fbkeyboard.c" "$CWD/cjk/mode.c" $(pkg-config --cflags --libs gtk+-3.0 x11 xi xfixes fontconfig xkbcommon)
 cc -Os -s -o "$PACKAGE/usr/bin/slax-status" "$CWD/slax-status.c" $(pkg-config --cflags --libs gtk+-3.0 gio-unix-2.0 json-glib-1.0 x11) -lm
-cc -Os -s -o "$PACKAGE/usr/bin/slax-statusd" "$CWD/slax-statusd.c" $(pkg-config --cflags --libs gio-unix-2.0 json-glib-1.0)
+cc -Os -s -o "$PACKAGE/usr/bin/slax-statusd" "$CWD/slax-statusd.c" $(pkg-config --cflags --libs gio-unix-2.0 json-glib-1.0 libudev)
 cc -Os -s -o "$PACKAGE/usr/libexec/slax-places" "$CWD/slax-places.c" $(pkg-config --cflags --libs gio-unix-2.0 libudev mount blkid)
 cc -std=c11 -Os -s -Wall -Wextra -Wformat=2 -Wno-deprecated-declarations -o "$PACKAGE/usr/bin/slax-games" \
    "$CWD"/games/*.c $(pkg-config --cflags --libs gtk+-3.0 alsa) -lm

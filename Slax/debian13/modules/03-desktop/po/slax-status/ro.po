@@ -678,13 +678,13 @@ msgstr "Istoricul stărilor salvate este incomplet sau neconcordant."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s liber"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Se încarcă discurile montate…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Nemontată"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Niciun disc montat. Montați un disc inscriptibil și apăsați „Actualizează”."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Nu s-au găsit unități."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Alegeți un disc"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Discul selectat va stoca modificările sesiunilor viitoare Slax."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Discuri montate"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Actualizează"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "Verificarea finală a reușit. Puteți monta discul în administratorul 
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Verificarea a eșuat. Sistemul de fișiere rămâne blocat."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Discul selectat nu mai este disponibil. Actualizați lista de discuri."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Sistemul de fișiere selectat a fost înlocuit."
@@ -993,3 +981,127 @@ msgstr "Modificările salvate selectate au o marcă temporală nevalidă."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Discul poate fi configurat numai când modificările sunt în RAM."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Criptare"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "necriptat"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "criptat"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Se criptează"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Se decriptează"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Conversie întreruptă temporar"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Criptează"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Schimbă parola"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Decriptează"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Parola actuală"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Parola nouă"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Fiecare parolă trebuie să aibă între 1 și 1024 de octeți și să nu conțină caractere de control."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Parola actuală este incorectă."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Parola a fost schimbată."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Modificări Slax salvate"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Stare"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Salvate pe"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Pornește criptarea"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Pornește decriptarea"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Salvează parola"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Confirmă parola nouă"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Parolele noi nu coincid."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Folosește cel mult 1024 de octeți pentru fiecare parolă, fără caractere de control."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Protejează fișierele și setările salvate cu o parolă pentru cazul în care pierzi această unitate. Slax le criptează în timp ce lucrezi. Oricine poate citi în continuare fișierele de sistem originale ale Slax."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "La pornire, parola deblochează fișierele, setările și stările salvate. Oricine poate citi în continuare fișierele de sistem originale ale Slax."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax criptează modificările curente și stările salvate. Poți continua să lucrezi. Fișierele de sistem originale ale Slax pot fi citite fără parola ta."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax decriptează modificările și stările salvate în timp ce lucrezi. Până la finalizare, încă ai nevoie de parolă pentru a le deschide la pornire."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax va cripta și toate stările deja salvate pe această unitate. La pornire, folosește această parolă pentru a deschide modificările curente sau o stare salvată anterior."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Decriptarea elimină protecția prin parolă de pe modificările salvate."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Introdu parola curentă și alege una nouă."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Activați salvarea pe un disc și reporniți Slax. Apoi puteți activa sau dezactiva din această fereastră criptarea modificărilor salvate."

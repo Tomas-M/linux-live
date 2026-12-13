@@ -678,13 +678,13 @@ msgstr "Salvestatud olekute ajalugu on puudulik või vastuoluline."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · vaba %s"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Haagitud ketaste laadimine…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Haakimata"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Haagitud kettaid ei leitud. Haagi kirjutatav ketas ja klõpsa „Värskenda”."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Ühtegi ketast ei leitud."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Vali ketas"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Valitud kettale salvestatakse tulevaste Slaxi seansside muudatused."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Haagitud kettad"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Värskenda"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "Lõplik kontroll õnnestus. Ketast saab failihalduris haakida."
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Kontroll nurjus. Failisüsteem jääb blokeerituks."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Valitud ketas pole enam saadaval. Värskenda ketaste loendit."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Valitud failisüsteem on asendatud."
@@ -993,3 +981,127 @@ msgstr "Valitud salvestatud muudatuste ajatempel on vigane."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Ketast saab seadistada ainult siis, kui muudatused on muutmälus."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Krüptimine"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "krüptimata"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "krüptitud"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Krüptimine pooleli"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Lahtikrüptimine pooleli"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Teisendus peatatud"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Krüpti"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Muuda parooli"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Krüpti lahti"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Praegune parool"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Uus parool"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Iga parooli pikkus peab olema 1 kuni 1024 baiti ja see ei tohi sisaldada juhtmärke."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Praegune parool on vale."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Parool on muudetud."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Salvestatud Slaxi muudatused"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Olek"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Salvestuskoht"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Alusta krüptimist"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Alusta dekrüptimist"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Salvesta parool"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Kinnita uus parool"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Uued paroolid ei kattu."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Parool võib olla kuni 1024 baiti pikk ega tohi sisaldada juhtmärke."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Kaitse salvestatud faile ja sätteid parooliga juhuks, kui see ketas kaob. Slax krüptib need sinu töö ajal. Algseid Slaxi süsteemifaile saavad endiselt lugeda kõik."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Parool avab käivitamisel sinu salvestatud failid, sätted ja olekud. Algseid Slaxi süsteemifaile saavad endiselt lugeda kõik."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax krüptib sinu praeguseid muudatusi ja salvestatud olekuid. Võid samal ajal tööd jätkata. Algseid Slaxi süsteemifaile saab lugeda ilma sinu paroolita."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax dekrüptib töö ajal sinu salvestatud muudatusi ja olekuid. Kuni see pole lõppenud, vajad nende avamiseks käivitamisel endiselt parooli."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax krüptib ka kõik sellele kettale juba salvestatud olekud. Kasuta käivitamisel seda parooli praeguste muudatuste või mõne varem salvestatud oleku avamiseks."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Dekrüptimine eemaldab sinu salvestatud muudatustelt paroolikaitse."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Sisesta praegune parool ja vali uus."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Lülita sisse kettale salvestamine ja taaskäivita Slax. Seejärel saad selles aknas salvestatud muudatuste krüptimise sisse või välja lülitada."

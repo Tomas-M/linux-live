@@ -3,7 +3,7 @@
 #include <gio/gio.h>
 #include <gio/gunixmounts.h>
 #include <glib-unix.h>
-#include <libudev.h>
+#include "slax-block.h"
 #include <libmount/libmount.h>
 #include <blkid/blkid.h>
 #include <errno.h>
@@ -56,8 +56,7 @@ static char *decode_label(const char *encoded)
 static Place *place_add(GPtrArray *places,const char *kind,const char *identity,const char *name,const char *group,const char *icon,const char *type,const char *source)
 {
     Place *place=g_new0(Place,1);
-    char *hash=g_compute_checksum_for_string(G_CHECKSUM_SHA256,identity,-1);
-    place->id=g_strconcat(kind,":",hash,NULL);
+    place->id=place_id(kind,identity);
     place->name=g_strdup(name);
     place->group=g_strdup(group);
     place->icon=g_strdup(icon);
@@ -65,7 +64,6 @@ static Place *place_add(GPtrArray *places,const char *kind,const char *identity,
     place->source=g_strdup(source);
     place->reason=g_strdup("");
     g_ptr_array_add(places,place);
-    g_free(hash);
     return place;
 }
 
@@ -124,15 +122,6 @@ static gboolean hidden_loop(struct udev_device *device,struct libmnt_table *moun
     return hidden;
 }
 
-/* Hardware generation and the actual filesystem identify a volume independently of its label. */
-static char *block_identity(struct udev_device *device,const char *type,const char *uuid)
-{
-    struct udev_device *parent=udev_device_get_parent_with_subsystem_devtype(device,"block","disk");
-    if (!parent) parent=device;
-    const char *sequence=udev_device_get_sysattr_value(parent,"diskseq");
-    return g_strdup_printf("%s:%s:%s:%s",udev_device_get_syspath(device),sequence?sequence:"",uuid?uuid:"",type);
-}
-
 /* Probe after locking so stale udev data cannot authorize mounting a replacement filesystem. */
 static gboolean block_matches(Place *place)
 {
@@ -149,9 +138,9 @@ static gboolean block_matches(Place *place)
         if (device)
         {
             char *identity=block_identity(device,type,uuid);
-            char *hash=g_compute_checksum_for_string(G_CHECKSUM_SHA256,identity,-1);
-            same=!strcmp(strchr(place->id,':')+1,hash);
-            g_free(identity); g_free(hash); udev_device_unref(device);
+            char *id=place_id("block",identity);
+            same=!strcmp(place->id,id);
+            g_free(identity); g_free(id); udev_device_unref(device);
         }
         udev_unref(udev);
     }

@@ -678,13 +678,13 @@ msgstr "保存済みの状態の履歴が不完全か、整合性がありませ
 msgid "%s · %s · %s free"
 msgstr "%s · %s · 空き %s"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "マウント済みドライブを読み込み中…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "未マウント"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "マウント済みドライブがありません。書き込み可能なドライブをマウントし、「更新」をクリックしてください。"
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "ドライブが見つかりません。"
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "ドライブを選択"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "選択したドライブに今後の Slax セッションの変更を保存します。"
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "マウント済みドライブ"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "更新"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "最終検査に合格しました。ファイルマネージャーから
 msgid "The check failed. The filesystem remains blocked."
 msgstr "検査に失敗しました。ファイルシステムは引き続き利用できません。"
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "選択したドライブは利用できなくなりました。ドライブ一覧を更新してください。"
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "選択したファイルシステムが交換されました。"
@@ -993,3 +981,127 @@ msgstr "選択した保存済みの変更のタイムスタンプが無効です
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "変更が RAM にある場合にのみ、ドライブを設定できます。"
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "暗号化"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "暗号化なし"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "暗号化済み"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "暗号化中"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "復号中"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "変換を一時停止しました"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "暗号化"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "パスワードを変更"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "復号"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "現在のパスワード"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "新しいパスワード"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "パスワードは 1～1024 バイトとし、制御文字を含めないでください。"
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "現在のパスワードが正しくありません。"
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "パスワードを変更しました。"
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "保存した Slax の変更"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "状態"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "保存先"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "暗号化を開始"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "復号を開始"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "パスワードを保存"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "新しいパスワードの確認"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "新しいパスワードが一致しません。"
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "各パスワードは 1024 バイト以内とし、制御文字は使わないでください。"
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "ドライブを紛失したときに備えて、保存したファイルや設定をパスワードで保護できます。Slax は作業中にこれらを暗号化します。Slax の元のシステムファイルは引き続き誰でも読み取れます。"
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "起動時にパスワードを入力すると、保存したファイルや設定、保存済みの状態を開けます。Slax の元のシステムファイルは引き続き誰でも読み取れます。"
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax は現在の変更と保存済みの状態を暗号化しています。その間も作業を続けられます。Slax の元のシステムファイルはパスワードなしで読み取れます。"
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax は作業中に、保存した変更と状態を復号しています。完了するまでは、起動時にこれらを開くためにパスワードが必要です。"
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "このドライブに保存済みの状態もすべて暗号化されます。起動時にこのパスワードを入力すると、現在の変更や以前に保存した状態を開けます。"
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "復号すると、保存した変更のパスワード保護が解除されます。"
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "現在のパスワードを入力し、新しいパスワードを設定してください。"
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "ドライブへの保存を有効にして Slax を再起動してください。その後、このウィンドウで保存した変更の暗号化を有効または無効にできます。"

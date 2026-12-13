@@ -678,13 +678,13 @@ msgstr "Povijest spremljenih stanja nije potpuna ili je nedosljedna."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · slobodno: %s"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Učitavanje montiranih diskova…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Nije montiran"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Nema montiranih diskova. Montirajte zapisiv disk i kliknite Osvježi."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Nije pronađen nijedan disk."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Odaberite disk"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Odabrani disk spremat će promjene iz budućih sesija Slaxa."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Montirani diskovi"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Osvježi"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "Završna provjera je uspjela. Disk možete montirati u upravitelju datot
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Provjera nije uspjela. Datotečni sustav ostaje blokiran."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Odabrani disk više nije dostupan. Osvježite popis diskova."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Odabrani datotečni sustav je zamijenjen."
@@ -993,3 +981,127 @@ msgstr "Odabrane spremljene promjene imaju nevaljanu vremensku oznaku."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Disk možete postaviti samo dok su promjene u RAM-u."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Šifriranje"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "nešifrirano"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "šifrirano"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Šifriranje u tijeku"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Dešifriranje u tijeku"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Pretvorba je pauzirana"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Šifriraj"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Promijeni lozinku"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Dešifriraj"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Trenutačna lozinka"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Nova lozinka"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Svaka lozinka mora imati od 1 do 1024 bajta i ne smije sadržavati kontrolne znakove."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Trenutačna lozinka nije točna."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Lozinka je promijenjena."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Spremljene promjene sustava Slax"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Stanje"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Spremljeno na"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Pokreni šifriranje"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Pokreni dešifriranje"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Spremi lozinku"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Potvrdi novu lozinku"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Nove se lozinke ne podudaraju."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Upotrijebite najviše 1024 bajta po lozinci, bez kontrolnih znakova."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Zaštitite spremljene datoteke i postavke lozinkom za slučaj da izgubite ovaj pogon. Slax ih šifrira dok radite. Izvorne datoteke sustava Slax i dalje može čitati svatko."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Lozinkom pri pokretanju otključavate spremljene datoteke, postavke i stanja. Izvorne datoteke sustava Slax i dalje može čitati svatko."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax šifrira trenutačne promjene i spremljena stanja. U međuvremenu možete nastaviti s radom. Izvorne datoteke sustava Slax čitljive su bez vaše lozinke."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax dešifrira spremljene promjene i stanja dok radite. Dok dešifriranje ne završi, za njihovo otvaranje pri pokretanju i dalje trebate lozinku."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax će šifrirati i sva stanja koja su već spremljena na ovom pogonu. Pri pokretanju ovom lozinkom otvorite trenutačne promjene ili neko ranije spremljeno stanje."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Dešifriranjem uklanjate zaštitu lozinkom sa spremljenih promjena."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Unesite trenutačnu lozinku i odaberite novu."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Uključite spremanje na disk i ponovno pokrenite Slax. Zatim u ovom prozoru možete uključiti ili isključiti šifriranje spremljenih promjena."

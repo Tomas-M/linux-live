@@ -9,6 +9,7 @@
  * Optional fourth/fifth fields add a compact tree lane and parent value.
  * Add --cancel to a menu request to return an empty selection when Esc is pressed.
  * Add --refresh to return refresh on F5, including when the menu is empty.
+ * --password TITLE reads one masked UTF-8 line; Esc returns an empty result.
  * --pause/--continue bracket driver loading; overlapping pauses are counted.
  * --shutdown BRANDDIR shows the same animation from the retained initramfs.
  * One process owns both rendering and keyboard input; clients use a local socket.
@@ -55,6 +56,7 @@ static int logo_width, logo_height, selected, count, menu_client=-1;
 static unsigned accent=0x80b8e0, pending_color, ram_color, recovery_color, dots_color;
 static struct item *items;
 static struct request menu;
+static char password[1025]; /* DynFileFS accepts up to 1024 UTF-8 bytes. */
 static struct timespec menu_time;
 static volatile sig_atomic_t running=1, released, shutdown_expired;
 
@@ -295,9 +297,43 @@ static void draw_tree(int x, int y, int first, int rows, int width)
    }
 }
 
+/* Use the saved-state name editor's layout, painting only masked cells while typing. */
+static void draw_password(int full)
+{
+   const char *hint="Enter: unlock     Esc: cancel";
+   char mask[33]={0};
+   int length=0;
+   for (const unsigned char *p=(unsigned char *)password;*p && length<32;p++)
+      if ((*p&0xc0)!=0x80) mask[length++]='*';
+   if (!graphics) {
+      dprintf(tty,"\033[2J\033[H%s\r\n\r\n[%s]\r\n\r\n%s",menu.title,mask,hint);
+      return;
+   }
+   int height=logo && logo_height<(int)screen.yres-180?logo_height:0;
+   int top=((int)screen.yres-height-100)/2, y=top+height+72;
+   int width=screen.xres>64?(int)screen.xres-64:(int)screen.xres;
+   if (width>600) width=600;
+   int x=((int)screen.xres-width)/2, inset=width>32?16:width/4;
+   if (full) {
+      clear_screen();
+      if (height) draw_logo(top);
+      text(((int)screen.xres-text_width(menu.title))/2,y-44,menu.title,0xaaaaaa,0,0);
+      text(((int)screen.xres-text_width(hint))/2,(int)screen.yres-24,hint,0x888888,0,0);
+   }
+   int advance=glyph('*')->advance;
+   while (length && inset+length*advance>=width-inset) mask[--length]=0;
+   int first=full || !length?0:length-1, caret=x+inset+length*advance;
+   int left=full?x:x+inset+first*advance, right=x+width;
+   if (!full && caret+advance+1<right) right=caret+advance+1;
+   for (int row=-4;row<24;row++) for (int col=left;col<right;col++) pixel(col,y+row,0x151515);
+   text(x+inset+first*advance,y,mask+first,0xffffff,0x151515,(length-first)*advance);
+   for (int row=1;row<15;row++) pixel(caret,y+row,0xffffff);
+}
+
 /* Center logo and menu together; scroll the list within the available height. */
 static void draw_menu(void)
 {
+   if (menu.operation=='p') { draw_password(1); return; }
    const char *navigation="Up/Down: select   Enter: confirm";
    char actions[120], hint[200];
    snprintf(actions,sizeof(actions),"%sEsc: %s",menu.refresh?"F5: refresh   ":"",menu.cancel?"cancel":"text mode");
@@ -413,6 +449,7 @@ static void finish_menu(const char *value, unsigned frame)
 {
    write_all(menu_client,value,strlen(value));
    write_all(menu_client,"\n",1); close(menu_client); menu_client=-1;
+   if (menu.operation=='p') explicit_bzero(password,sizeof(password));
    if (graphics) { clear_screen(); draw_splash(frame); }
    else { keyboard(0); dprintf(tty,"\033[2J\033[H"); if (logfd>=0) lseek(logfd,0,SEEK_SET); show_log(); }
 }
@@ -433,8 +470,9 @@ static void disable_splash(void)
 }
 
 /* Consume a complete UTF-8 character, including ignored Alt combinations. */
-static int read_character(unsigned char value)
+static int read_character(unsigned char value, char typed[5])
 {
+   *typed++=(char)value;
    if (value<0x80) return value;
    if (value<0xc2 || value>0xf4) return 0;
    unsigned code=value&31, remaining=1, minimum=0x80;
@@ -443,6 +481,7 @@ static int read_character(unsigned char value)
    struct pollfd pending={keyboard_fd,POLLIN,0};
    while (remaining--) {
       if (poll(&pending,1,40)<=0 || read(keyboard_fd,&value,1)!=1 || (value&0xc0)!=0x80) return 0;
+      *typed++=(char)value;
       code=(code<<6)|(value&63);
    }
    if (code<minimum || code>0x10ffff || (code>=0xd800 && code<=0xdfff)) return 0;
@@ -450,16 +489,16 @@ static int read_character(unsigned char value)
 }
 
 /* Bare Esc waits 100 ms; double Esc is immediate. Ignore unsupported sequences. */
-static int key(void)
+static int key(char typed[5])
 {
    unsigned char value;
    if (read(keyboard_fd,&value,1)!=1) return 0;
-   if (value!=27) return read_character(value);
+   if (value!=27) return read_character(value,typed);
    struct pollfd pending={keyboard_fd,POLLIN,0};
    if (poll(&pending,1,100)<=0) return 27;
    if (read(keyboard_fd,&value,1)!=1) return 0;
    if (value==27) return 27;
-   if (value!='[' && value!='O') { read_character(value); return 0; }
+   if (value!='[' && value!='O') { read_character(value,typed); return 0; }
    char sequence[16]={0};
    int length=1;
    sequence[0]=value;
@@ -624,11 +663,11 @@ static int serve(const char *directory, const char *log, enum phase phase, int r
          if (received==sizeof(request)) {
             if (request.operation=='a') { pauses++; pause_graphics(frame); }
             if (request.operation=='c' && pauses) pauses--;
-            if (request.operation=='m' && menu_client<0) {
+            if ((request.operation=='m' || request.operation=='p') && menu_client<0) {
                menu=request; menu_time=(struct timespec){0}; menu_client=client;
                keyboard(1);
                if (!disabled && !pauses && !open_graphics()) { ioctl(tty,KDSETMODE,KD_GRAPHICS); graphics=1; }
-               load_menu();
+               if (menu.operation=='m') load_menu();
                draw_menu(); continue;
             }
             if (request.operation=='d') disable_splash();
@@ -674,10 +713,21 @@ static int serve(const char *directory, const char *log, enum phase phase, int r
          close(client);
       }
       if (events[1].revents&POLLIN) {
-         int pressed=key();
+         char typed[5]={0};
+         int pressed=key(typed);
          if (pressed==27) {
             if (menu_client>=0 && menu.cancel) finish_menu("",frame);
             else { disable_splash(); if (resumed || shutting_down) running=0; }
+         }
+         else if (menu_client>=0 && menu.operation=='p') {
+            size_t len=strlen(password);
+            if (pressed=='\r' || pressed=='\n') { if (len) finish_menu(password,frame); }
+            else if (pressed==8 || pressed==127) {
+               while (len && ((unsigned char)password[--len]&0xc0)==0x80) password[len]=0;
+               password[len]=0;
+            } else if (pressed>=32 && pressed<=0x10ffff && len+strlen(typed)<sizeof(password))
+               memcpy(password+len,typed,strlen(typed)+1);
+            if (menu_client>=0) draw_password(0);
          }
          else if (menu_client>=0 && pressed==KEY_F5 && menu.refresh) finish_menu("refresh",frame);
          else if (menu_client>=0 && count) {
@@ -697,9 +747,10 @@ static int serve(const char *directory, const char *log, enum phase phase, int r
       if (events[1].revents&(POLLHUP|POLLERR)) break;
       if (events[2].revents&POLLHUP) {
          close(menu_client); menu_client=-1;
+         explicit_bzero(password,sizeof(password));
          if (graphics) { clear_screen(); draw_splash(frame); } else keyboard(0);
       }
-      if (menu_client>=0) { if (load_menu()) draw_menu(); }
+      if (menu_client>=0 && menu.operation=='m') { if (load_menu()) draw_menu(); }
       if (events[3].revents&POLLIN) {
          uint64_t expired;
          if (read(animation,&expired,sizeof(expired))==sizeof(expired) && graphics && menu_client<0)
@@ -755,7 +806,10 @@ int main(int argc, char **argv)
       else break;
       argc--;
    }
-   if (argc==4 && !strcmp(argv[1],"--menu")) {
+   if (argc==3 && !strcmp(argv[1],"--password")) {
+      request.operation='p'; request.cancel=1;
+      snprintf(request.title,sizeof(request.title),"%s",argv[2]);
+   } else if (argc==4 && !strcmp(argv[1],"--menu")) {
       request.operation='m';
       snprintf(request.title,sizeof(request.title),"%s",argv[2]);
       snprintf(request.file,sizeof(request.file),"%s",argv[3]);
@@ -777,26 +831,32 @@ int main(int argc, char **argv)
       if (!strcmp(argv[1],"--keep")) request.operation='h';
    }
    if (!request.operation) {
-      fprintf(stderr,"Usage: fbmenu --serve BRANDDIR LOG | --shutdown BRANDDIR | --menu TITLE FILE [--cancel] [--refresh] | --handoff ROOT | --start [SOCKET | --storage ram|container|recovery] | --pause | --continue | --disable | --stop | --keep\n");
+      fprintf(stderr,"Usage: fbmenu --serve BRANDDIR LOG | --shutdown BRANDDIR | --menu TITLE FILE [--cancel] [--refresh] | --password TITLE | --handoff ROOT | --start [SOCKET | --storage ram|container|recovery] | --pause | --continue | --disable | --stop | --keep\n");
       return 1;
    }
    int fd=connect_server(), child=0;
    if (fd<0 && (request.operation=='a' || request.operation=='c')) return 1;
-   if (fd<0 && request.operation=='m') {
+   int interactive=request.operation=='m' || request.operation=='p';
+   if (fd<0 && interactive) {
       child=fork();
-      if (!child) _exit(serve(NULL,NULL,BOOT,-1,0));
+      if (!child) _exit(serve("/lib/bootsplash",NULL,BOOT,-1,0));
    }
    for (int i=0;fd<0 && i<50;i++) { usleep(20000); fd=connect_server(); }
    if (fd<0 || write_all(fd,&request,sizeof(request))) return 1;
    /* Rendering must not indefinitely delay boot or shutdown if its owner stalls. */
-   if (request.operation!='m') {
+   if (!interactive) {
       struct timeval timeout={.tv_sec=2};
       setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout));
    }
    char buffer[1024]; ssize_t size; int failed=0, replied=0;
    while ((size=read(fd,buffer,sizeof(buffer)))>0) {
       replied=1;
-      if (request.operation=='m') write_all(STDOUT_FILENO,buffer,size);
+      if (request.operation=='p') {
+         if (buffer[size-1]=='\n') size--;
+         if (write_all(STDOUT_FILENO,buffer,size)) failed=1;
+         explicit_bzero(buffer,sizeof(buffer));
+      }
+      else if (request.operation=='m') write_all(STDOUT_FILENO,buffer,size);
       else if (size>1) failed=1;
    }
    close(fd);

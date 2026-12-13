@@ -1,6 +1,5 @@
 /* The RAM introduction shares the confirmed Clear guide layout and native GTK controls. */
-static GtkWidget *setup_drives,*setup_button,*setup_refresh,*setup_empty,*setup_none,*intro_title;
-static char *setup_rows_signature;
+static GtkWidget *setup_drives,*setup_button,*setup_empty,*setup_none,*intro_title;
 
 /* Installed symbolic SVGs use GTK's foreground and the same artwork as Partition Manager. */
 static GtkWidget *setup_icon(const char *name, int size, gboolean badge)
@@ -41,64 +40,67 @@ static void setup_radio(GtkToggleButton *toggle, gpointer data)
     if (gtk_toggle_button_get_active(toggle)) gtk_list_box_select_row(GTK_LIST_BOX(setup_drives),GTK_LIST_BOX_ROW(data));
 }
 
-/* Rebuild only inventory changes; live free-space counters update existing labels in place. */
+/* Keep a row's controls alive across mount, capacity and availability changes. */
+static GtkListBoxRow *setup_drive_row(JsonObject *drive)
+{
+    GtkWidget *row=gtk_list_box_row_new(),*line=box(GTK_ORIENTATION_HORIZONTAL,10),*text=box(GTK_ORIENTATION_VERTICAL,4);
+    GtkWidget *radio=gtk_radio_button_new_from_widget(GTK_RADIO_BUTTON(setup_none));
+    gtk_widget_set_valign(radio,GTK_ALIGN_CENTER);
+    pack(line,radio,FALSE);pack(line,setup_icon(str(drive,"icon"),22,TRUE),FALSE);pack(line,text,TRUE);
+    GtkWidget *name=label("","strong"),*details=label("","muted"),*reason=label("","muted");
+    gtk_label_set_max_width_chars(GTK_LABEL(name),42);gtk_label_set_max_width_chars(GTK_LABEL(details),42);
+    gtk_label_set_max_width_chars(GTK_LABEL(reason),42);
+    GtkWidget *metadata=box(GTK_ORIENTATION_HORIZONTAL,8),*readonly=label("RO","muted");
+    gtk_widget_set_tooltip_text(readonly,_("Storage is read-only"));pack(metadata,details,TRUE);pack(metadata,readonly,FALSE);
+    pack(text,name,FALSE);pack(text,metadata,FALSE);pack(text,reason,FALSE);
+    g_object_set_data_full(G_OBJECT(row),"drive-id",g_strdup(str(drive,"id")),g_free);
+    g_object_set_data(G_OBJECT(row),"radio",radio);g_object_set_data(G_OBJECT(row),"name",name);
+    g_object_set_data(G_OBJECT(row),"details",details);g_object_set_data(G_OBJECT(row),"readonly",readonly);
+    g_object_set_data(G_OBJECT(row),"reason",reason);
+    g_signal_connect(radio,"toggled",G_CALLBACK(setup_radio),row);
+    gtk_container_add(GTK_CONTAINER(row),line);gtk_container_add(GTK_CONTAINER(setup_drives),row);
+    gtk_widget_show_all(row);return GTK_LIST_BOX_ROW(row);
+}
+
+/* Match by volume identity so hotplug never replaces unrelated rows or their selection. */
 static void render_setup_drives(void)
 {
-    JsonArray *items=array(state,"drives");GString *key=g_string_new(NULL);
-    const char *fields[]={"id","device","label","path","filesystem","icon","setupError"};
+    JsonArray *items=array(state,"drives");
+    GtkListBox *list=GTK_LIST_BOX(setup_drives);
+    g_autoptr(GHashTable) rows=g_hash_table_new(g_str_hash,g_str_equal);
+    for (int i=0;;i++)
+    {
+        GtkListBoxRow *row=gtk_list_box_get_row_at_index(list,i);
+        if (!row) break;
+        g_hash_table_insert(rows,g_object_get_data(G_OBJECT(row),"drive-id"),row);
+    }
+    if (!flag(setup_selected(),"canSetup")) gtk_list_box_unselect_all(list);
     for (guint i=0;i<count(items);i++)
     {
         JsonObject *drive=json_array_get_object_element(items,i);
-        for (guint j=0;j<G_N_ELEMENTS(fields);j++) g_string_append_printf(key,"%s\n",str(drive,fields[j]));
-        g_string_append_c(key,flag(drive,"canSetup") ? '1' : '0');
-    }
-    if (g_strcmp0(key->str,setup_rows_signature))
-    {
-        char *chosen=g_strdup(str(setup_selected(),"id"));clear_box(setup_drives);
-        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(setup_none),TRUE);
-        for (guint i=0;i<count(items);i++)
-        {
-            JsonObject *drive=json_array_get_object_element(items,i);GtkWidget *row=gtk_list_box_row_new();
-            GtkWidget *line=box(GTK_ORIENTATION_HORIZONTAL,10),*text=box(GTK_ORIENTATION_VERTICAL,4);
-            GtkWidget *radio=gtk_radio_button_new_from_widget(GTK_RADIO_BUTTON(setup_none));
-            gtk_widget_set_valign(radio,GTK_ALIGN_CENTER);gtk_widget_set_sensitive(radio,flag(drive,"canSetup"));
-            pack(line,radio,FALSE);pack(line,setup_icon(str(drive,"icon"),22,TRUE),FALSE);pack(line,text,TRUE);
-            GtkWidget *name=label("","strong"),*details=label("","muted");
-            gtk_label_set_max_width_chars(GTK_LABEL(name),42);gtk_label_set_max_width_chars(GTK_LABEL(details),42);
-            /* Keep the access flag visible even when a long path is ellipsized. */
-            GtkWidget *metadata=box(GTK_ORIENTATION_HORIZONTAL,8),*readonly=label("RO","muted");
-            gtk_widget_set_tooltip_text(readonly,"Read-only");pack(metadata,details,TRUE);pack(metadata,readonly,FALSE);
-            pack(text,name,FALSE);pack(text,metadata,FALSE);
-            if (flag(drive,"writable") && *str(drive,"setupError"))
-            {
-                GtkWidget *reason=label(service_label(str(drive,"setupError")),"muted");gtk_label_set_max_width_chars(GTK_LABEL(reason),42);pack(text,reason,FALSE);
-            }
-            gtk_container_add(GTK_CONTAINER(row),line);gtk_container_add(GTK_CONTAINER(setup_drives),row);
-            gtk_list_box_row_set_selectable(GTK_LIST_BOX_ROW(row),flag(drive,"canSetup"));
-            g_object_set_data_full(G_OBJECT(row),"drive-id",g_strdup(str(drive,"id")),g_free);
-            g_object_set_data(G_OBJECT(row),"radio",radio);g_object_set_data(G_OBJECT(row),"name",name);g_object_set_data(G_OBJECT(row),"details",details);g_object_set_data(G_OBJECT(row),"readonly",readonly);
-            g_signal_connect(radio,"toggled",G_CALLBACK(setup_radio),row);gtk_widget_show_all(row);
-            if (flag(drive,"canSetup") && !strcmp(chosen,str(drive,"id"))) gtk_list_box_select_row(GTK_LIST_BOX(setup_drives),GTK_LIST_BOX_ROW(row));
-        }
-        g_free(chosen);g_free(setup_rows_signature);setup_rows_signature=g_strdup(key->str);
-    }
-    g_string_free(key,TRUE);
-    for (guint i=0;i<count(items);i++)
-    {
-        JsonObject *drive=json_array_get_object_element(items,i);
-        GtkListBoxRow *row=gtk_list_box_get_row_at_index(GTK_LIST_BOX(setup_drives),i);
+        GtkListBoxRow *row=g_hash_table_lookup(rows,str(drive,"id"));
+        if (row) g_hash_table_remove(rows,str(drive,"id"));
+        else row=setup_drive_row(drive);
         char *name=*str(drive,"label") ? g_strdup_printf("%s (%s)",str(drive,"device"),str(drive,"label")) : g_strdup(str(drive,"device"));
-        char *free=size_text(number(drive,"freeBytes"));
-        char *details=g_strdup_printf(_("%s · %s · %s free"),str(drive,"path"),str(drive,"filesystem"),free);
+        gboolean mounted=*str(drive,"path")!=0;
+        char *size=size_text(number(drive,mounted ? "freeBytes" : "totalBytes"));
+        char *details=mounted ? g_strdup_printf(_("%s · %s · %s free"),str(drive,"path"),str(drive,"filesystem"),size)
+                              : g_strdup_printf("%s · %s · %s",_("Not mounted"),str(drive,"filesystem"),size);
         set_label(g_object_get_data(G_OBJECT(row),"name"),name);set_label(g_object_get_data(G_OBJECT(row),"details"),details);
+        GtkWidget *reason=g_object_get_data(G_OBJECT(row),"reason");
+        set_label(reason,service_label(str(drive,"setupError")));
+        gtk_widget_set_visible(reason,flag(drive,"writable") && *str(drive,"setupError"));
         gtk_widget_set_visible(g_object_get_data(G_OBJECT(row),"readonly"),!flag(drive,"writable"));
-        gtk_widget_set_sensitive(g_object_get_data(G_OBJECT(row),"radio"),flag(drive,"canSetup") && !mutating && !restart_request);
-        gtk_list_box_row_set_selectable(row,flag(drive,"canSetup") && !mutating && !restart_request);
-        g_free(name);g_free(free);g_free(details);
+        gboolean enabled=flag(drive,"canSetup") && !mutating && !restart_request;
+        gtk_widget_set_sensitive(g_object_get_data(G_OBJECT(row),"radio"),enabled);
+        gtk_list_box_row_set_selectable(row,enabled);
+        g_free(name);g_free(size);g_free(details);
     }
-    set_label(setup_empty,connection_error ? connection_error : !state ? _("Loading mounted drives…") : _("No mounted drives found. Mount a writable drive, then click Refresh."));
+    GHashTableIter iter;gpointer removed;
+    g_hash_table_iter_init(&iter,rows);
+    while (g_hash_table_iter_next(&iter,NULL,&removed)) gtk_widget_destroy(removed);
+    set_label(setup_empty,connection_error ? connection_error : !state ? _("Loading…") : _("No drives found."));
     gtk_widget_set_visible(setup_empty,!count(items));
-    gtk_widget_set_sensitive(setup_refresh,!mutating && !restart_request);
     gtk_widget_set_sensitive(setup_button,flag(setup_selected(),"canSetup") && !mutating && !restart_request);
     const char *caption=_("Enable and restart…");
     if (restart_request) caption=mutating ? _("Preparing…") : _("Restarting…");
@@ -137,13 +139,11 @@ static GtkWidget *make_ram_intro(void)
     gtk_style_context_add_class(gtk_widget_get_style_context(intro_example),"inspector-panel");pack(intro_columns,intro_example,TRUE);
     pack(intro_example,label(_("Choose a drive"),"title"),FALSE);
     pack(intro_example,setup_paragraph(_("The selected drive will store changes from future Slax runs.")),FALSE);
-    GtkWidget *inventory=box(GTK_ORIENTATION_HORIZONTAL,12);pack(inventory,label(_("Mounted drives"),"muted"),TRUE);
-    setup_refresh=link_button(_("Refresh"),"storage.refresh");pack(inventory,setup_refresh,FALSE);pack(intro_example,inventory,FALSE);
     setup_none=gtk_radio_button_new(NULL);gtk_widget_set_no_show_all(setup_none,TRUE);pack(intro_example,setup_none,FALSE);
     setup_drives=gtk_list_box_new();gtk_list_box_set_selection_mode(GTK_LIST_BOX(setup_drives),GTK_SELECTION_SINGLE);
     gtk_style_context_add_class(gtk_widget_get_style_context(setup_drives),"setup-drives");pack(intro_example,setup_drives,FALSE);
     g_signal_connect(setup_drives,"row-selected",G_CALLBACK(setup_selection),NULL);
-    setup_empty=setup_paragraph(_("Loading mounted drives…"));pack(intro_example,setup_empty,FALSE);
+    setup_empty=setup_paragraph(_("Loading…"));pack(intro_example,setup_empty,FALSE);
     pack(intro_example,gtk_separator_new(GTK_ORIENTATION_HORIZONTAL),FALSE);
     setup_button=primary_button(_("Enable and restart…"),"storage.setup");gtk_widget_set_sensitive(setup_button,FALSE);pack(intro_example,setup_button,FALSE);
     return scroll;
@@ -171,7 +171,7 @@ static void setup_restart(void)
     if (accepted && !mutating && !restart_request)
     {
         JsonObject *request=command("storage.prepare",FALSE);json_object_set_string_member(request,"driveId",id);
-        json_object_set_boolean_member(request,"refresh",TRUE);restart_request=json_object_ref(request);send_request(request,TRUE);
+        restart_request=json_object_ref(request);send_request(request,TRUE);
     }
     g_free(id);
 }

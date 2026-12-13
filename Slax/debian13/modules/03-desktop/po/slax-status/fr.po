@@ -678,13 +678,13 @@ msgstr "L’historique des états est incomplet ou incohérent."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s libres"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Chargement des disques montés…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Non monté"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Aucun disque monté. Montez un disque accessible en écriture et cliquez sur Actualiser."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Aucun lecteur trouvé."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Choisir un disque"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Les modifications des prochaines sessions de Slax seront enregistrées sur le disque choisi."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Disques montés"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Actualiser"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "La vérification finale a réussi. Le disque peut être monté dans le g
 msgid "The check failed. The filesystem remains blocked."
 msgstr "La vérification a échoué. Le système de fichiers reste bloqué."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Le disque sélectionné n’est plus disponible. Actualisez la liste des disques."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Le système de fichiers sélectionné a été remplacé."
@@ -993,3 +981,127 @@ msgstr "La sélection de modifications enregistrées contient un horodatage non 
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Le disque peut être configuré uniquement lorsque les modifications sont en mémoire vive."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Chiffrement"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "non chiffré"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "chiffré"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Chiffrement en cours"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Déchiffrement en cours"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Conversion en pause"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Chiffrer"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Changer le mot de passe"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Déchiffrer"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Mot de passe actuel"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Chaque mot de passe doit contenir de 1 à 1024 octets, sans caractère de contrôle."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Le mot de passe actuel est incorrect."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Mot de passe modifié."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Modifications Slax enregistrées"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "État"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Enregistrées sur"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Démarrer le chiffrement"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Démarrer le déchiffrement"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Enregistrer le mot de passe"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Confirmer le nouveau mot de passe"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Les nouveaux mots de passe ne correspondent pas."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Chaque mot de passe peut contenir jusqu’à 1024 octets, sans caractères de contrôle."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Protégez vos fichiers et réglages enregistrés avec un mot de passe en cas de perte du disque. Slax les chiffre pendant que vous travaillez. Les fichiers système d’origine de Slax restent lisibles par tous."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Au démarrage, votre mot de passe déverrouille vos fichiers, réglages et états enregistrés. Les fichiers système d’origine de Slax restent lisibles par tous."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax chiffre vos modifications actuelles et vos états enregistrés. Vous pouvez continuer à travailler. Les fichiers système d’origine de Slax restent lisibles sans votre mot de passe."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax déchiffre vos modifications et vos états enregistrés pendant que vous travaillez. Jusqu’à la fin du déchiffrement, leur ouverture au démarrage nécessite toujours votre mot de passe."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax chiffrera aussi tous les états déjà enregistrés sur ce disque. Au démarrage, utilisez ce mot de passe pour ouvrir vos modifications actuelles ou un état antérieur."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Le déchiffrement supprime la protection par mot de passe de vos modifications enregistrées."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Saisissez votre mot de passe actuel et choisissez-en un nouveau."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Activez l’enregistrement sur un disque, puis redémarrez Slax. Vous pourrez ensuite activer ou désactiver le chiffrement de vos modifications enregistrées dans cette fenêtre."

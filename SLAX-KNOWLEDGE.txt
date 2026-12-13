@@ -90,6 +90,18 @@ DESKTOP
   Available space includes reusable blocks already allocated inside the active container.
   Low-space and storage warnings appear beside the icon;
   Remind in 15 min postpones them. Open Saved states from this bubble.
+- If Slax keeps changes in RAM, open Encryption in the Slax Status bubble
+  and click Saved states to choose a drive. After enabling saving and
+  restarting Slax, return to Encryption to turn encryption on or off.
+- For changes stored on a drive, the Slax Status bubble shows whether the
+  saved changes are encrypted. Choose Encryption beside Saved states, then Encrypt.
+  Enter the new password twice in that window and choose Start encryption. Slax
+  encrypts the current changes and saved states on that drive while you work.
+  The original Slax system files stay readable. Follow the percentage in the
+  bubble or the Encryption window.
+  Change password requires the current password and the new password twice.
+  Decrypt requires the current password. Both root and guest can use these controls.
+  Wait for a conversion to finish before starting one in the opposite direction.
 - Right-click empty desktop space for Create New and Desktop Preferences.
   Desktop Preferences controls wallpaper, icon appearance, and display settings.
   On Appearance, choose a screen resolution, desktop zoom or text size, then
@@ -282,6 +294,12 @@ BOOT AND PERSISTENCE
   Each drive has one history; there are no separate profiles or sessions to manage.
 - Normal startup continues saved changes from the most recently selected writable
   drive. On a writable boot medium, storage can be prepared automatically.
+- At startup, type the storage password in the masked field and press Enter to
+  unlock encrypted saved changes.
+  Choose a password you can type with the startup console's keyboard layout.
+  Slax applies your desktop keyboard layout after you unlock the storage.
+  Esc returns to drive selection when choosing a drive or continues in RAM
+  during automatic resume. You need the password until decryption finishes.
 - Set up saving or choose a State to resume opens a drive list, then that drive's
   saved-state tree. Choose Last saved state to continue, a saved state to return
   to it, or Fresh start to return to the original Slax. Fresh start keeps the
@@ -297,7 +315,7 @@ BOOT AND PERSISTENCE
 - Run Slax from RAM (with no automount) copies the complete Slax source into memory,
   allowing removal of the original medium. This entry keeps system changes in RAM;
   save files to a mounted drive to retain them after shutdown. This entry leaves
-  automatic disk mounting disabled. Slax Status does not mount other drives.
+  automatic disk mounting disabled. You can still select a drive in Saved states.
 - Start Slax in text mode only (no desktop) opens a console session. Run startx
   from a logged-in console to start the graphical desktop.
   The guest account starts the same Slax desktop, with its own
@@ -342,8 +360,10 @@ BOOT AND PERSISTENCE
   Go to now selects and reveals Current session.
   The separate Current session section at the bottom right controls whether this
   run’s changes are kept after restart, regardless of the selected saved state.
-  In a RAM run, this window offers mounted drives. Select a writable drive and
-  Enable and restart to start saving changes from the next Slax run. Future runs
+  In a RAM run, the drive list updates every second while the window is open.
+  Unmounted drives show total size. Mounted drives show free space.
+  Select a writable drive and confirm Enable and restart. Slax mounts the
+  selected drive if needed and starts saving changes on the next run. Future runs
   can keep apps, settings and files and create saved states. The current RAM run
   cannot be saved or transferred; copy important files to a drive before restarting.
   A drive or saved state selected at boot also selects that drive for future

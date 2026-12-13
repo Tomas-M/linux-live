@@ -678,13 +678,13 @@ msgstr "Ferill vistaðra staða er ófullnægjandi eða ósamræmdur."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s laust"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Hleð inn tengdum drifum…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Ekki tengt"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Engin tengd drif fundust. Tengdu skrifanlegt drif og smelltu á Uppfæra."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Engin drif fundust."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Veldu drif"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Valið drif geymir breytingar úr komandi setum í Slax."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Tengd drif"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Uppfæra"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "Lokaathugun tókst. Þú getur tengt drifið í skráastjóranum."
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Athugun mistókst. Skráakerfið verður áfram lokað fyrir notkun."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Valda drifið er ekki lengur tiltækt. Uppfærðu drifalistann."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Valda skráakerfinu var skipt út."
@@ -993,3 +981,127 @@ msgstr "Valdar vistaðar breytingar hafa ógildan tímastimpil."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Aðeins er hægt að stilla drifið meðan breytingarnar eru í vinnsluminni."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Dulritun"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "ódulritað"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "dulritað"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Dulritun í gangi"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Afkóðun í gangi"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Umbreyting í bið"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Dulrita"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Breyta lykilorði"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Afkóða"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Núverandi lykilorð"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Nýtt lykilorð"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Hvert lykilorð verður að vera 1 til 1024 bæti án stýritákna."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Núverandi lykilorð er rangt."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Lykilorðinu var breytt."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Vistaðar Slax-breytingar"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Staða"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Vistað á"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Hefja dulritun"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Hefja afkóðun"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Vista lykilorð"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Staðfesta nýtt lykilorð"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Nýju lykilorðin eru ekki eins."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Notaðu að hámarki 1024 bæti í hvert lykilorð og enga stýristafi."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Verndaðu vistaðar skrár og stillingar með lykilorði ef þú skyldir týna drifinu. Slax dulritar þær á meðan þú vinnur. Allir geta enn lesið upprunalegar kerfisskrár Slax."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Lykilorðið opnar vistaðar skrár, stillingar og vistuð stöðusnið við ræsingu. Allir geta enn lesið upprunalegar kerfisskrár Slax."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax er að dulrita núverandi breytingar og vistuð stöðusnið. Þú getur haldið áfram að vinna á meðan. Hægt er að lesa upprunalegar kerfisskrár Slax án lykilorðsins þíns."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Slax afkóðar vistaðar breytingar og stöðusnið á meðan þú vinnur. Þar til því er lokið þarftu enn lykilorðið til að opna þau við ræsingu."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax dulritar einnig öll stöðusnið sem þegar eru vistuð á drifinu. Notaðu þetta lykilorð við ræsingu til að opna núverandi breytingar eða eldra vistað stöðusnið."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Afkóðun fjarlægir lykilorðsvörn af vistuðum breytingum."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Sláðu inn núverandi lykilorð og veldu nýtt."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Virkjaðu vistun á drifi og endurræstu Slax. Þá geturðu kveikt eða slökkt á dulkóðun vistaðra breytinga í þessum glugga."

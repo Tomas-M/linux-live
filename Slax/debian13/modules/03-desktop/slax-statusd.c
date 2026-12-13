@@ -24,14 +24,16 @@
 #include <sys/sysmacros.h>
 #include <time.h>
 #include <unistd.h>
+#include "slax-block.h"
 #include "slax-status-history.h"
+#include "slax-status-crypto.h"
 
 #define RUNTIME "/run/slax-status"
 #define BOOT "/run/initramfs/memory/storage"
 #define DYN "/run/initramfs/bin/@mount.dynfilefs"
 #define LIMIT (8*1024*1024)
 
-typedef struct { char *id,*device,*path,*label,*fstype,*uuid,*icon; dev_t number,filesystem; ino_t inode; gboolean writable,present; guint64 free,total; } Drive;
+typedef struct { char *id,*device,*path,*label,*fstype,*uuid,*icon; dev_t number,filesystem; ino_t inode; gboolean writable,present,needs_check; guint64 free,total; } Drive;
 typedef struct { char *id,*path,*mount,*inner; Drive *drive; ino_t inode; gboolean active; guint64 reusable; gint64 stats_at; } Store;
 typedef struct { char *id,*store,*point,*path,*image; uid_t uid; pid_t pid; guint64 started; gboolean overlay; } View;
 static GPtrArray *drives,*stores,*views;
@@ -55,19 +57,30 @@ static gboolean fail(GError **error, int code, const char *message)
 }
 
 /* Run only caller-independent executables with explicit argv entries. */
-static char *command_at(const char *const *argv, int directory, GError **error)
+static char *run_command(const char *const *argv, int directory, const char *input, GError **error)
 {
-   GSubprocessLauncher *launcher=g_subprocess_launcher_new(G_SUBPROCESS_FLAGS_STDOUT_PIPE|G_SUBPROCESS_FLAGS_STDERR_PIPE);
+   GSubprocessFlags flags=G_SUBPROCESS_FLAGS_STDOUT_PIPE|G_SUBPROCESS_FLAGS_STDERR_PIPE;
+   GSubprocessLauncher *launcher=g_subprocess_launcher_new(input ? flags|G_SUBPROCESS_FLAGS_STDIN_PIPE : flags);
    if (directory>=0) g_subprocess_launcher_take_fd(launcher,dup(directory),198);
    GSubprocess *process=g_subprocess_launcher_spawnv(launcher,argv,error); g_object_unref(launcher);
    if (!process) return NULL;
    char *out=NULL,*err=NULL;
-   gboolean ok=g_subprocess_communicate_utf8(process,NULL,NULL,&out,&err,error);
+   gboolean ok=g_subprocess_communicate_utf8(process,input,NULL,&out,&err,error);
    if (ok && !g_subprocess_get_successful(process))
-      ok=fail(error,EIO,err && *err ? g_strstrip(err) : N_("The storage operation failed."));
+   {
+      const char *message=err && *err ? g_strstrip(err) : N_("The storage operation failed.");
+      int code=input && !strcmp(message,N_("Incorrect current password.")) ? EACCES : EIO;
+      ok=fail(error,code,message);
+   }
    g_free(err); g_object_unref(process);
    if (!ok) { g_free(out); return NULL; }
    return out;
+}
+
+/* Bind metadata commands to a verified directory. */
+static char *command_at(const char *const *argv, int directory, GError **error)
+{
+   return run_command(argv,directory,NULL,error);
 }
 
 /* Commands without user-controlled backing paths need no inherited directory handle. */
@@ -392,8 +405,16 @@ static const char *drive_icon(JsonObject *device, const char *parent)
    return !g_strcmp0(transport,"usb") ? "usb" : "hard-drive";
 }
 
-/* List mounted disks without mounting discovery targets or opening inactive stores. */
-static void scan_devices(JsonArray *array, const char *parent)
+/* Retire disconnected setup candidates without invalidating the active store's drive. */
+static void free_drive(gpointer data)
+{
+   Drive *drive=data;
+   g_free(drive->id); g_free(drive->device); g_free(drive->path); g_free(drive->label);
+   g_free(drive->fstype); g_free(drive->uuid); g_free(drive->icon); g_free(drive);
+}
+
+/* In RAM, use the same filesystem identities as Slax Places, even before mounting. */
+static void scan_devices(JsonArray *array, const char *parent, struct udev *udev)
 {
    struct stat active;
    gboolean have_active=active_path && !stat(active_path,&active);
@@ -402,36 +423,59 @@ static void scan_devices(JsonArray *array, const char *parent)
       JsonObject *item=json_array_get_object_element(array,i);
       JsonArray *children=json_object_has_member(item,"children") ? json_object_get_array_member(item,"children") : NULL;
       const char *icon=drive_icon(item,parent);
-      if (children) scan_devices(children,icon);
+      if (children) scan_devices(children,icon,udev);
       const char *device=string(item,"name"),*fs=string(item,"fstype");
       if (!device || !fs || !*fs) continue;
       const char *type=string(item,"type");
       if (!have_active && g_strcmp0(type,"part") && g_strcmp0(type,"disk")) continue;
+      if (!have_active && children && !g_strcmp0(type,"disk")) continue;
       const char *partition=string(item,"parttype");
       if (partition && (!g_ascii_strcasecmp(partition,"c12a7328-f81f-11d2-ba4b-00a0c93ec93b") || !g_ascii_strcasecmp(partition,"0xef"))) continue;
-      struct stat node,root;
+      struct stat node,root={0};
       if (stat(device,&node) || !S_ISBLK(node.st_mode)) continue;
-      char *path=mounted(node.st_rdev);
-      gboolean attached=path && !stat(path,&root);
-      gboolean current=attached && have_active && root.st_dev==active.st_dev;
-      if (!attached) { g_free(path); continue; }
+      g_autofree char *path=mounted(node.st_rdev);
+      if (path && stat(path,&root)) continue;
+      if (!path && have_active) continue;
+      const char *uuid=string(item,"uuid");
+      g_autofree char *id=NULL;
+      gboolean needs_check=FALSE;
+      if (have_active) id=handle(device,uuid,path,root.st_ino);
+      else
+      {
+         struct udev_device *block=udev_device_new_from_devnum(udev,'b',node.st_rdev);
+         if (!block) continue;
+         /* A swap signature, RAID member or locked container is not a filesystem. */
+         if (!g_strcmp0(udev_device_get_property_value(block,"ID_FS_USAGE"),"filesystem"))
+         {
+            g_autofree char *identity=block_identity(block,fs,uuid);
+            id=place_id("block",identity);
+            needs_check=!g_strcmp0(udev_device_get_property_value(block,"SLAX_FS_NEEDS_CHECK"),"1");
+         }
+         udev_device_unref(block);
+         if (!id) continue;
+      }
       Drive *drive=NULL;
       for (guint j=0;j<drives->len;j++)
       {
          Drive *d=g_ptr_array_index(drives,j);
-         gboolean same_root=d->number==node.st_rdev && d->inode==root.st_ino && !g_strcmp0(d->path,path);
-         if (same_root && !g_strcmp0(d->uuid,string(item,"uuid"))) { drive=d; break; }
+         if (d->number==node.st_rdev && !strcmp(d->id,id)) { drive=d; break; }
       }
       if (!drive)
       {
          drive=g_new0(Drive,1); drive->device=g_strdup(device); drive->number=node.st_rdev;
-         drive->uuid=g_strdup(string(item,"uuid")); drive->fstype=g_strdup(fs); drive->id=handle(device,drive->uuid,path,root.st_ino);
-         drive->path=path; path=NULL; drive->inode=root.st_ino; g_ptr_array_add(drives,drive);
+         drive->uuid=g_strdup(uuid); drive->fstype=g_strdup(fs); drive->id=g_steal_pointer(&id);
+         g_ptr_array_add(drives,drive);
       }
-      g_free(path); drive->filesystem=root.st_dev; drive->present=TRUE; capacity(drive);
+      g_free(drive->path); drive->path=g_steal_pointer(&path); drive->inode=root.st_ino;
+      drive->filesystem=root.st_dev; drive->present=TRUE; drive->needs_check=!drive->path && needs_check;
+      if (drive->path) capacity(drive);
+      else
+      {
+         drive->writable=!boolean(item,"ro"); drive->free=0; drive->total=json_object_get_int_member(item,"size");
+      }
       const char *label=string(item,"label"); g_free(drive->label); drive->label=g_strdup(label ? label : "");
       g_free(drive->icon); drive->icon=g_strdup(icon);
-      char *changes=current ? active_store_path(drive) : NULL;
+      char *changes=have_active && root.st_dev==active.st_dev ? active_store_path(drive) : NULL;
       if (changes) { scan_stores_at(drive,changes); g_free(changes); }
    }
 }
@@ -441,7 +485,9 @@ static gboolean discover(gboolean force, GError **error)
 {
    boot_state();
    if (!force && scanned && g_get_monotonic_time()-scanned<15*G_USEC_PER_SEC) return TRUE;
-   const char *argv[]={"/bin/lsblk","--json","--bytes","--paths","--output","NAME,TYPE,FSTYPE,LABEL,UUID,PARTTYPE,TRAN",NULL};
+   /* Repeated RAM scans read udev metadata without probing the contents of each disk. */
+   const char *properties=active_path && *active_path ? "udev,blkid" : "udev";
+   const char *argv[]={"/bin/lsblk","--json","--bytes","--paths","--output","NAME,TYPE,FSTYPE,LABEL,UUID,PARTTYPE,TRAN,RO,SIZE","--properties-by",properties,NULL};
    char *output=command(argv,error);
    if (!output) return FALSE;
    JsonObject *data=parse(output,error); g_free(output);
@@ -451,7 +497,12 @@ static gboolean discover(gboolean force, GError **error)
       g_clear_pointer(&block_devices,json_array_unref); block_devices=json_array_ref(json_object_get_array_member(data,"blockdevices"));
       for (guint i=0;i<stores->len;i++) ((Store *)g_ptr_array_index(stores,i))->active=FALSE;
       for (guint i=0;i<drives->len;i++) ((Drive *)g_ptr_array_index(drives,i))->present=FALSE;
-      scan_devices(block_devices,"hard-drive");
+      struct udev *udev=udev_new();
+      scan_devices(block_devices,"hard-drive",udev);
+      udev_unref(udev);
+      if (!stores->len)
+         for (guint i=drives->len;i>0;i--)
+            if (!((Drive *)g_ptr_array_index(drives,i-1))->present) g_ptr_array_remove_index(drives,i-1);
    }
    json_object_unref(data); scanned=g_get_monotonic_time();
    if (!recovered) { recover_mounts(); recovered=TRUE; }
@@ -606,19 +657,20 @@ static char *source(const char **icon)
    g_free(device); return path;
 }
 
-/* New stores must be reachable at normal early boot, without mounting or unlocking extra devices. */
+/* Check the mount root and available space only once the filesystem is mounted. */
 static const char *setup_reason(Drive *drive)
 {
    JsonObject *repair=repair_state();
    gboolean interrupted=repair && !g_strcmp0(string(repair,"device"),drive->device);
    if (repair) json_object_unref(repair);
-   if (interrupted) return N_("Check this filesystem before enabling saved changes");
-   if (!drive->writable) return "Read-only drive";
+   if (interrupted || drive->needs_check) return N_("Check this filesystem before enabling saved changes");
+   if (!drive->writable) return N_("Storage is read-only");
    if (!drive->uuid || !*drive->uuid) return N_("This filesystem has no stable UUID");
    const char *supported[]={"vfat","exfat","ntfs","ntfs3","ext2","ext3","ext4","xfs","btrfs"};
    gboolean readable=FALSE;
    for (guint i=0;i<G_N_ELEMENTS(supported);i++) if (!strcmp(drive->fstype,supported[i])) readable=TRUE;
    if (!readable) return N_("This filesystem is not supported for saved changes");
+   if (!drive->path) return "";
    if (!drive->free) return N_("No space available");
    char *text=NULL; gboolean root=FALSE;
    if (g_file_get_contents("/proc/self/mountinfo",&text,NULL,NULL))
@@ -658,13 +710,17 @@ static JsonObject *state(GError **error)
       Drive *drive=g_ptr_array_index(drives,i); struct stat st;
       struct stat node;
       if (!drive->present) continue;
-      if (stat(drive->path,&st) || st.st_dev!=drive->filesystem || st.st_ino!=drive->inode) continue;
       if (stat(drive->device,&node) || !S_ISBLK(node.st_mode) || node.st_rdev!=drive->number) continue;
       char *attached=mounted(drive->number); gboolean present=!g_strcmp0(attached,drive->path); g_free(attached);
       if (!present) continue;
-      capacity(drive); JsonObject *object=json_object_new();
+      if (drive->path)
+      {
+         if (stat(drive->path,&st) || st.st_dev!=drive->filesystem || st.st_ino!=drive->inode) continue;
+         capacity(drive);
+      }
+      JsonObject *object=json_object_new();
       json_object_set_string_member(object,"id",drive->id); json_object_set_string_member(object,"label",drive->label);
-      json_object_set_string_member(object,"device",drive->device); json_object_set_string_member(object,"path",drive->path);
+      json_object_set_string_member(object,"device",drive->device); json_object_set_string_member(object,"path",drive->path ? drive->path : "");
       json_object_set_string_member(object,"filesystem",drive->fstype); json_object_set_string_member(object,"icon",drive->icon);
       const char *reason=setup_reason(drive);
       json_object_set_boolean_member(object,"canSetup",!*reason); json_object_set_string_member(object,"setupError",reason);
@@ -692,6 +748,7 @@ static JsonObject *state(GError **error)
             if (json_object_has_member(stats,"reusableBytes")) store->reusable=json_object_get_int_member(stats,"reusableBytes");
             if (store->active)
             {
+               copy_encryption(run,stats);
                JsonNode *mode=json_object_get_member(stats,"automaticSnapshots");
                gboolean supported=mode && JSON_NODE_HOLDS_VALUE(mode) && json_node_get_value_type(mode)==G_TYPE_BOOLEAN;
                if (!supported) fail(&local,ENOTSUP,N_("The changes storage cannot control automatically saved states."));
@@ -1043,15 +1100,24 @@ static gboolean prepare_restart(Store *store, JsonObject *request, GError **erro
 #include "slax-status-repair.h"
 
 /* Mutations share one worker lock; requests never provide privileged filesystem paths. */
-static JsonObject *dispatch(JsonObject *request, uid_t uid, pid_t pid, GError **error)
+static JsonObject *dispatch(JsonObject *request, uid_t uid, pid_t pid, const char *password, GError **error)
 {
    const char *op=string(request,"op");
    if (!op) { fail(error,EINVAL,N_("Missing operation.")); return NULL; }
+   /* Conversion polls need only the mounted engine's counters. Full state handles discovery. */
+   if (!strcmp(op,"storage.progress"))
+   {
+      Store *store=find_store(string(request,"storeId"));
+      if (!active_mount(store,FALSE,error)) return NULL;
+      g_autoptr(JsonObject) stats=report(store,FALSE,error);
+      if (!stats) return NULL;
+      JsonObject *progress=json_object_new(); copy_encryption(progress,stats); return progress;
+   }
    gboolean filesystem_check=!strcmp(op,"storage.check") || !strcmp(op,"storage.repair");
    const char *place_id=string(request,"placeId");
    if (filesystem_check && json_object_has_member(request,"placeId") && !place_id) { fail(error,EINVAL,N_("Invalid filesystem identity.")); return NULL; }
    gboolean check_place=filesystem_check && place_id;
-   if (!discover(boolean(request,"refresh") || check_place,error)) return NULL;
+   if (!discover(boolean(request,"refresh") || check_place || !strcmp(op,"storage.prepare"),error)) return NULL;
    if (!strcmp(op,"state")) return state(error);
    Store *store=find_store(string(request,"storeId"));
    if (!strcmp(op,"history")) return history(store,error);
@@ -1063,6 +1129,17 @@ static JsonObject *dispatch(JsonObject *request, uid_t uid, pid_t pid, GError **
       return json_object_new();
    }
    if (restart_request) { fail(error,EBUSY,N_("Slax is preparing to restart.")); return NULL; }
+   gboolean encrypt=!strcmp(op,"storage.encrypt"),change_password=!strcmp(op,"storage.password");
+   if (encrypt || change_password || !strcmp(op,"storage.decrypt"))
+   {
+      if (!active_mount(store,TRUE,error)) return NULL;
+      const char *option="--decrypt";
+      if (encrypt) option="--encrypt";
+      if (change_password) option="--change-password";
+      const char *argv[]={DYN,option,store->mount,"--password-fd","0",NULL};
+      g_autofree char *output=run_command(argv,-1,password,error);
+      return output ? json_object_new() : NULL;
+   }
    if (!strcmp(op,"storage.check")) return repair_place(string(request,"placeId"),error);
    if (!strcmp(op,"storage.repair")) return repair_filesystem(string(request,"placeId"),boolean(request,"repair"),error);
    if (!strcmp(op,"storage.prepare")) return prepare_setup(request,error) ? json_object_new() : NULL;
@@ -1148,16 +1225,38 @@ static gboolean request_connection(GThreadedSocketService *service, GSocketConne
    if (!error && line->len<65536) request=parse(line->str,&error);
    else if (!error) fail(&error,EFBIG,N_("The request is too large."));
    g_string_free(line,TRUE);
-   if (request)
+   /* Passwords follow the JSON header, in the engine's current/new line order. */
+   char password[2050]={0};
+   const char *op=string(request,"op");
+   gboolean change_password=!g_strcmp0(op,"storage.password");
+   gboolean needs_password=change_password || !g_strcmp0(op,"storage.encrypt") || !g_strcmp0(op,"storage.decrypt");
+   if (needs_password)
+   {
+      gint64 size=status_value(request,"passwordBytes",G_TYPE_INT64) ? json_object_get_int_member(request,"passwordBytes") : 0;
+      gsize received=0;
+      if (size>0 && size<(gint64)sizeof(password))
+         g_input_stream_read_all(input,password,size,&received,NULL,&error);
+      if (!error)
+      {
+         gboolean complete=received && (gint64)received==size && g_utf8_validate(password,received,NULL);
+         char *next=strchr(password,'\n');
+         if (next) *next=0;
+         gboolean valid=complete && valid_password(password) && change_password==(next!=NULL);
+         if (next) {valid=valid && valid_password(next+1);*next='\n';}
+         if (!valid) fail(&error,EINVAL,N_("Use 1 to 1024 bytes without control characters for each password."));
+      }
+   }
+   if (request && !error)
    {
       /* Catalogue reads run below interactive work; pooled threads regain their original priority. */
-      gboolean background=!strcmp(string(request,"op"),"history");
+      gboolean background=!g_strcmp0(op,"history");
       int priority=getpriority(PRIO_PROCESS,0),io_priority=syscall(SYS_ioprio_get,IOPRIO_WHO_PROCESS,0);
       if (background) {setpriority(PRIO_PROCESS,0,19);syscall(SYS_ioprio_set,IOPRIO_WHO_PROCESS,0,IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE,0));}
-      g_mutex_lock(&operation_lock); result=dispatch(request,peer.uid,peer.pid,&error); g_mutex_unlock(&operation_lock);
+      g_mutex_lock(&operation_lock); result=dispatch(request,peer.uid,peer.pid,needs_password ? password : NULL,&error); g_mutex_unlock(&operation_lock);
       if (background) {setpriority(PRIO_PROCESS,0,priority);syscall(SYS_ioprio_set,IOPRIO_WHO_PROCESS,0,io_priority);}
-      json_object_unref(request);
    }
+   explicit_bzero(password,sizeof(password));
+   if (request) json_object_unref(request);
    json_object_set_boolean_member(response,"ok",result!=NULL);
    if (result) json_object_set_object_member(response,"result",result);
    else
@@ -1183,7 +1282,7 @@ int main(int argc, char **argv)
    umask(022); g_mkdir_with_parents(RUNTIME,0755); g_mkdir_with_parents(RUNTIME "/views",0755);
    int lock=open(RUNTIME "/lock",O_CREAT|O_RDWR|O_CLOEXEC|O_NOFOLLOW,0600);
    if (lock<0 || flock(lock,LOCK_EX|LOCK_NB)) { fprintf(stderr,"Slax Status is already running.\n"); return 1; }
-   drives=g_ptr_array_new(); stores=g_ptr_array_new(); views=g_ptr_array_new();
+   drives=g_ptr_array_new_with_free_func(free_drive); stores=g_ptr_array_new(); views=g_ptr_array_new();
    GSocketService *service=g_threaded_socket_service_new(4); GSocketAddress *address=g_unix_socket_address_new(RUNTIME "/socket"); GError *error=NULL;
    unlink(RUNTIME "/socket");
    if (!g_socket_listener_add_address(G_SOCKET_LISTENER(service),address,G_SOCKET_TYPE_STREAM,G_SOCKET_PROTOCOL_DEFAULT,NULL,NULL,&error))

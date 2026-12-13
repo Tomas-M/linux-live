@@ -53,9 +53,18 @@ if ! aufs_is_supported >/dev/null; then
    CHANGES_MOUNT=$MEMORY/overlay
    UPPER=$CHANGES_MOUNT/changes
 fi
+# Share a seekable, unlinked initramfs file across the picker and its mount helpers.
+KEYFILE=$(mktemp /tmp/changes-key.XXXXXX) || exit 1
+exec 9<>"$KEYFILE"
+rm -f "$KEYFILE"
+export PERCH_KEY=/proc/self/fd/9
 while ! persistent_changes "$DATA" "$CHANGES" "$CHANGES_MOUNT"; do
+   : > "$PERCH_KEY"
    fatal 'Could not activate persistent changes'
 done
+: > "$PERCH_KEY"
+exec 9>&-
+unset PERCH_KEY
 STORAGE_KIND="$(cat "$MEMORY/storage/kind")"
 if [ "$STORAGE_KIND" = ram ] && [ -f "$MEMORY/storage/unclean/device" ]; then
    STORAGE_KIND=recovery

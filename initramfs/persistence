@@ -162,7 +162,7 @@ policy_initial()
 {
    local CATALOG ROOT ID NAME OWNER
    if [ "${2:-}" != "" ]; then CATALOG=$(cat "$2/snapshots.json") || return 1
-   else CATALOG=$(@mount.dynfilefs -f "$1/changes.dat" --snapshots --json) || return 1; fi
+   else CATALOG=$(perch_dynfilefs -f "$1/changes.dat" --snapshots --json) || return 1; fi
    ROOT=$(printf '%s\n' "$CATALOG" | awk 'BEGIN {RS="\"id\":"; FS="\""} /^"/ && /,"parent":null/ {
       name=$0; sub(/.*,"name":"/,"",name); sub(/".*/,"",name); printf "%s\t%s\n",$2,name
    }')
@@ -197,7 +197,7 @@ policy_import()
       if [ -L "$FILE" ] || { [ ! -f "$FILE" ] && [ ! -d "$FILE" ]; }; then return 1; fi
    done
    @mount.dynfilefs --metadata "$SOURCE/changes.dat" recover || return 1
-   @mount.dynfilefs -f "$SOURCE/changes.dat" -i >/dev/null || return 1
+   perch_dynfilefs -f "$SOURCE/changes.dat" -i >/dev/null || return 1
    set --
    for FILE in "$SOURCE"/changes.dat?* "$SOURCE"/changes.dat; do
       if [ ! -e "$FILE" ]; then continue; fi

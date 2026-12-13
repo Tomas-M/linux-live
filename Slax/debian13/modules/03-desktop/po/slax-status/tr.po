@@ -678,13 +678,13 @@ msgstr "Kayıtlı durum geçmişi eksik veya tutarsız."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s boş"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "Bağlı sürücüler yükleniyor…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "Bağlı değil"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "Bağlı sürücü bulunamadı. Yazılabilir bir sürücü bağlayıp Yenile’ye tıklayın."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "Sürücü bulunamadı."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "Sürücü seçin"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "Seçilen sürücü, sonraki Slax oturumlarının değişikliklerini saklayacak."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "Bağlı sürücüler"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "Yenile"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "Son denetim başarılı oldu. Sürücüyü dosya yöneticisinden bağlay
 msgid "The check failed. The filesystem remains blocked."
 msgstr "Denetim başarısız oldu. Dosya sistemi engelli kalır."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "Seçilen sürücü artık kullanılamıyor. Sürücü listesini yenileyin."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "Seçilen dosya sistemi değiştirildi."
@@ -993,3 +981,127 @@ msgstr "Seçilen kayıtlı değişikliklerin zaman damgası geçersiz."
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "Sürücü yalnızca değişiklikler RAM’deyken ayarlanabilir."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "Şifreleme"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "şifrelenmemiş"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "şifrelenmiş"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "Şifreleniyor"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "Şifre çözülüyor"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "Dönüştürme duraklatıldı"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "Şifrele"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "Parolayı değiştir"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "Şifreyi çöz"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "Geçerli parola"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "Yeni parola"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "Her parola 1 ile 1024 bayt arasında olmalı ve denetim karakteri içermemelidir."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "Geçerli parola yanlış."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "Parola değiştirildi."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "Kaydedilmiş Slax değişiklikleri"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "Durum"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "Kayıt yeri"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "Şifrelemeyi başlat"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "Şifre çözmeyi başlat"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "Parolayı kaydet"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "Yeni parolayı doğrula"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "Yeni parolalar eşleşmiyor."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "Her parola en fazla 1024 bayt olabilir ve denetim karakteri içeremez."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "Bu sürücüyü kaybetme olasılığına karşı kaydedilmiş dosya ve ayarlarınızı bir parolayla koruyun. Siz çalışırken Slax bunları şifreler. Özgün Slax sistem dosyalarını herkes okumaya devam edebilir."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "Başlangıçta parolanızla kaydedilmiş dosyalarınızı, ayarlarınızı ve durumlarınızı açabilirsiniz. Özgün Slax sistem dosyalarını herkes okumaya devam edebilir."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax geçerli değişikliklerinizi ve kaydedilmiş durumlarınızı şifreliyor. Bu sırada çalışmaya devam edebilirsiniz. Özgün Slax sistem dosyaları parolanız olmadan okunabilir."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "Siz çalışırken Slax kaydedilmiş değişikliklerinizin ve durumlarınızın şifresini çözüyor. İşlem tamamlanana kadar bunları başlangıçta açmak için parolanız gerekir."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax bu sürücüde önceden kaydedilmiş tüm durumları da şifreleyecek. Başlangıçta geçerli değişikliklerinizi veya önceden kaydedilmiş bir durumu açmak için bu parolayı kullanın."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "Şifre çözme işlemi, kaydedilmiş değişikliklerinizin parola korumasını kaldırır."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "Geçerli parolanızı girin ve yeni bir parola seçin."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "Sürücüye kaydetmeyi açın ve Slax’ı yeniden başlatın. Ardından bu pencerede kaydedilen değişikliklerin şifrelenmesini açabilir veya kapatabilirsiniz."

@@ -14,13 +14,12 @@ Binary SHA256: 2cbe124638392fd55261a70fff9f4fd193228bbe84005362a3ecc39fda20df08
 This is the upstream UPX-packed static i686 binary, including its terminal data.
 
 mount.dynfilefs: DynFileFS 6.05, https://github.com/Tomas-M/dynfilefs (GNU GPL).
-Published static/dynfilefs at commit 08b9ad5894b3bb760e9d9b49d27e71146b90d379,
-release dynfilefs-v6.05. Git blob: 6319b648e7ba4990af9382ba4c5dd945822fe10c
-Includes checksummed metadata redo, ordered cleanup and conversion publication,
-with the pivot-root, snapshot, stable-ID and restore-deduplication fixes retained.
-Adds ordered TSV snapshot-tree rows and exact identity/name display filters.
+Published static/dynfilefs at commit d053f05a759688e396274cbe8c1e0babecdfed0a.
+Git blob: e5bb30b5d03c6aa1edf77975ae32d023448d935e
+Supports resumable online encryption of format-600 stores. Encrypted stores use
+format 602. Password changes and decryption require the current password.
 Use the project's static/build.sh: musl i686, -Os, stripped and UPX-packed.
-Compiled source manifest SHA256: a6f15c57a626b3a0aab1bbe651c9a4e09797bee8b01744db83fb04fc2da2ddce
+Compiled source manifest SHA256: a9bae567a05796de7651729b1d4a43e949f7308cf04bb7c1c5ef3afe4b6be2c1
 Manifest: sorted tracked .c/.h/.in/.ac files, Makefile.am and static/build.sh;
 concatenate each UTF-8 path, NUL, exact file bytes and NUL before hashing.
-Binary SHA256: dedd8048c25646add3df48a5c9a372294fe9a7366abf4a00c39c4577d4ecd530
+Binary SHA256: 8bd5f41b66fb05ea30358e5b5c617f5286e5c0d357b7bd4029c3cc45aec245ec

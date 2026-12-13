@@ -678,13 +678,13 @@ msgstr "저장 상태 기록이 불완전하거나 일치하지 않습니다."
 msgid "%s · %s · %s free"
 msgstr "%s · %s · %s 여유"
 
-#: slax-status-ram.h:99 slax-status-ram.h:146
-msgid "Loading mounted drives…"
-msgstr "마운트된 드라이브를 불러오는 중…"
+#: slax-status-ram.h:87
+msgid "Not mounted"
+msgstr "마운트되지 않음"
 
-#: slax-status-ram.h:99
-msgid "No mounted drives found. Mount a writable drive, then click Refresh."
-msgstr "마운트된 드라이브가 없습니다. 쓰기 가능한 드라이브를 마운트하고 ‘새로 고침’을 누르세요."
+#: slax-status-ram.h:101
+msgid "No drives found."
+msgstr "드라이브를 찾을 수 없습니다."
 
 #: slax-status-ram.h:103 slax-status-ram.h:148
 msgid "Enable and restart…"
@@ -729,14 +729,6 @@ msgstr "드라이브 선택"
 #: slax-status-ram.h:139
 msgid "The selected drive will store changes from future Slax runs."
 msgstr "선택한 드라이브에 이후 Slax 세션의 변경 사항을 저장합니다."
-
-#: slax-status-ram.h:140
-msgid "Mounted drives"
-msgstr "마운트된 드라이브"
-
-#: slax-status-ram.h:141
-msgid "Refresh"
-msgstr "새로 고침"
 
 #: slax-status-ram.h:157
 msgid "Enable saving"
@@ -974,10 +966,6 @@ msgstr "최종 검사를 통과했습니다. 파일 관리자에서 드라이브
 msgid "The check failed. The filesystem remains blocked."
 msgstr "검사에 실패했습니다. 파일 시스템은 계속 차단됩니다."
 
-#: slax-status-setup.h:6
-msgid "The selected drive is no longer available. Refresh the drive list."
-msgstr "선택한 드라이브를 더 이상 사용할 수 없습니다. 드라이브 목록을 새로 고치세요."
-
 #: slax-status-setup.h:19
 msgid "The selected filesystem was replaced."
 msgstr "선택한 파일 시스템이 교체되었습니다."
@@ -993,3 +981,127 @@ msgstr "선택한 저장 변경 사항에 잘못된 시간 정보가 있습니�
 #: slax-status-setup.h:89
 msgid "Drive setup is available only while changes are in RAM."
 msgstr "변경 사항이 RAM에 있을 때만 드라이브를 설정할 수 있습니다."
+
+#: slax-status.c
+msgid "Encryption"
+msgstr "암호화"
+
+#: slax-status-encryption.h
+msgid "not encrypted"
+msgstr "암호화되지 않음"
+
+#: slax-status-encryption.h
+msgid "encrypted"
+msgstr "암호화됨"
+
+#: slax-status-encryption.h
+msgid "Encrypting"
+msgstr "암호화 중"
+
+#: slax-status-encryption.h
+msgid "Decrypting"
+msgstr "복호화 중"
+
+#: slax-status-encryption.h
+msgid "Conversion paused"
+msgstr "변환 일시 중지됨"
+
+#: slax-status-encryption.h
+msgid "Encrypt"
+msgstr "암호화"
+
+#: slax-status-encryption.h
+msgid "Change password"
+msgstr "비밀번호 변경"
+
+#: slax-status-encryption.h
+msgid "Decrypt"
+msgstr "복호화"
+
+#: slax-status-encryption.h
+msgid "Current password"
+msgstr "현재 비밀번호"
+
+#: slax-status-encryption.h
+msgid "New password"
+msgstr "새 비밀번호"
+
+#: slax-statusd.c
+msgid "Use 1 to 1024 bytes without control characters for each password."
+msgstr "각 비밀번호는 1~1024바이트여야 하며 제어 문자를 포함할 수 없습니다."
+
+#: slax-statusd.c
+msgid "Incorrect current password."
+msgstr "현재 비밀번호가 올바르지 않습니다."
+
+#: slax-status-encryption.h
+msgid "Password changed."
+msgstr "비밀번호가 변경되었습니다."
+
+#: slax-status-encryption.h
+msgid "Saved Slax changes"
+msgstr "저장된 Slax 변경 사항"
+
+#: slax-status-encryption.h
+msgid "Status"
+msgstr "상태"
+
+#: slax-status-encryption.h
+msgid "Stored on"
+msgstr "저장 위치"
+
+#: slax-status-encryption.h
+msgid "Start encryption"
+msgstr "암호화 시작"
+
+#: slax-status-encryption.h
+msgid "Start decryption"
+msgstr "암호 해독 시작"
+
+#: slax-status-encryption.h
+msgid "Save password"
+msgstr "비밀번호 저장"
+
+#: slax-status-encryption.h
+msgid "Confirm new password"
+msgstr "새 비밀번호 확인"
+
+#: slax-status-encryption.h
+msgid "The new passwords do not match."
+msgstr "새 비밀번호가 일치하지 않습니다."
+
+#: slax-status-encryption.h
+msgid "Use up to 1024 bytes without control characters per password."
+msgstr "각 비밀번호는 최대 1024바이트이며 제어 문자를 포함할 수 없습니다."
+
+#: slax-status-encryption.h
+msgid "Protect your saved files and settings with a password in case you lose this drive. Slax encrypts them while you work. Anyone can still read the original Slax system files."
+msgstr "드라이브 분실에 대비해 저장한 파일과 설정을 비밀번호로 보호하세요. Slax는 작업하는 동안 이를 암호화합니다. 원래 Slax 시스템 파일은 계속 누구나 읽을 수 있습니다."
+
+#: slax-status-encryption.h
+msgid "Your password unlocks your saved files, settings and saved states at startup. Anyone can still read the original Slax system files."
+msgstr "시작할 때 비밀번호를 입력하면 저장한 파일, 설정 및 저장된 상태를 열 수 있습니다. 원래 Slax 시스템 파일은 계속 누구나 읽을 수 있습니다."
+
+#: slax-status-encryption.h
+msgid "Slax is encrypting your current changes and saved states. You can keep working while it finishes. The original Slax system files are readable without your password."
+msgstr "Slax가 현재 변경 사항과 저장된 상태를 암호화하고 있습니다. 완료될 때까지 작업을 계속할 수 있습니다. 원래 Slax 시스템 파일은 비밀번호 없이 읽을 수 있습니다."
+
+#: slax-status-encryption.h
+msgid "Slax is decrypting your saved changes and saved states while you work. Until it finishes, you’ll still need your password to open them at startup."
+msgstr "작업하는 동안 Slax가 저장된 변경 사항과 상태를 해독하고 있습니다. 완료되기 전까지는 시작할 때 이를 열려면 비밀번호가 필요합니다."
+
+#: slax-status-encryption.h
+msgid "Slax will also encrypt every saved state already on this drive. At startup, use this password to open your current changes or an earlier saved state."
+msgstr "Slax는 이 드라이브에 이미 저장된 모든 상태도 암호화합니다. 시작할 때 이 비밀번호를 입력하면 현재 변경 사항이나 이전에 저장된 상태를 열 수 있습니다."
+
+#: slax-status-encryption.h
+msgid "Decryption removes password protection from your saved changes."
+msgstr "비밀번호를 해독하면 저장된 변경 사항의 비밀번호 보호가 해제됩니다."
+
+#: slax-status-encryption.h
+msgid "Enter your current password and choose a new one."
+msgstr "현재 비밀번호를 입력하고 새 비밀번호를 정하세요."
+
+#: slax-status-encryption.h
+msgid "Enable saving on a drive and restart Slax. You can then turn encryption on or off for your saved changes in this window."
+msgstr "드라이브에 저장하는 기능을 켠 후 Slax를 재시작하세요. 그다음 이 창에서 저장된 변경 사항의 암호화를 켜거나 끌 수 있습니다."
