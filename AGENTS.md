@@ -1630,8 +1630,9 @@ must follow the general Slax repair rules above.
   are native programs and picom-trans is a POSIX shell script. Python belongs
   only in the disposable build branch when required by build tools.
   `xrender-round-top-only` preserves square lower corners in XRender masks.
-  Use XRender without OpenGL shaders and repaint full frames to avoid stale
-  translucent pixels. Round WM frames and opaque normal/dialog windows; opaque
+  Use XRender without OpenGL shaders and keep `use-damage = true` for partial
+  repaints. Workspace transitions and captures still render the full scene.
+  Round WM frames and opaque normal/dialog windows; opaque
   client-decorated GTK windows cannot draw transparent corners themselves.
   ARGB client-decorated windows retain their own corners. Keep frames and Chromium opaque, fade normal/dialog
   windows in and out. Fully maximized and

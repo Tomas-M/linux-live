@@ -9,6 +9,7 @@ Linux Live Kit
 
 Slax
 ----
+- Reduce desktop CPU usage by repainting only the changed areas of the screen.
 - Skip unused automatic debug packages during clean Slax builds.
 - Use fast Zstandard compression for temporary Chromium resource packages.
 - Pack savechanges modules directly from the writable layer without copying the tree to RAM first. Keep the previous export if compression fails.
