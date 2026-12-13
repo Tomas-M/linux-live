@@ -1,6 +1,12 @@
 #!/bin/sh
 set -e
 
-# Keep the assistant in the desktop user's session and sandbox Chromium as usual.
+# Keep the assistant in the desktop user's session and run the browser through fbliveapp.
 URL=$(linux-assistant)
-exec fbliveapp sh -c 'exec chromium --no-first-run --no-default-browser-check --class=slax-ai --user-data-dir="${XDG_CONFIG_HOME:-$HOME/.config}/slax-ai" --app="$1"' sh "$URL"
+exec fbliveapp sh -c '
+   if ! command -v chromium >/dev/null 2>&1; then
+      exec gio open "$1"
+   fi
+   exec chromium --no-first-run --no-default-browser-check --class=slax-ai \
+      --user-data-dir="${XDG_CONFIG_HOME:-$HOME/.config}/slax-ai" --app="$1"
+' sh "$URL"

@@ -807,7 +807,9 @@ must follow the general Slax repair rules above.
 - `03-desktop` provides the Slax Assistant launcher and its `slax-ai` PNG icons. It runs
   `linux-assistant` as the desktop user, reading backend and branding defaults
   from `/etc/linux-assistant/config` in core rootcopy, then opens its private
-  local URL through `fbliveapp` in a dedicated Chromium app profile.
+  local URL through `fbliveapp` in a dedicated Chromium app profile. If Chromium
+  is missing, use `gio open` inside `fbliveapp` to launch the default browser.
+  Keep `TryExec=chromium` in the desktop entry so GIO skips it without Chromium.
   At desktop session exit, signal detached Linux Assistant processes that
   inherited that session's marker. Leave other sessions' assistants alone.
   Set `assistant-image` in that configuration to `/usr/share/slax/slax-assistant.png`.

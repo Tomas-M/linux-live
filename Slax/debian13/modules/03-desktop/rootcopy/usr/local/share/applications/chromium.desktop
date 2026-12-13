@@ -127,6 +127,7 @@ Comment[zh_MO]=使用 Chromium 瀏覽網站及使用網頁應用程式
 Comment[zh_SG]=使用 Chromium 浏览网站并运行网页应用
 Comment[zh_TW]=使用 Chromium 瀏覽網站及使用網頁應用程式
 Exec=fbliveapp chromium --no-default-browser-check %U
+TryExec=chromium
 Terminal=false
 X-MultipleArgs=false
 Type=Application
