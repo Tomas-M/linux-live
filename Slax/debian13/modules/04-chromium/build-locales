@@ -190,8 +190,9 @@ def build_package(package, output, description, field, relationship):
             if path.is_file():
                 digest = hashlib.md5(path.read_bytes(), usedforsecurity=False).hexdigest()
                 output_checksums.write(f"{digest}  {filename}\n")
+    # These packages only transfer files between build layers. SquashFS compresses the ISO contents.
     subprocess.run(
-        ["dpkg-deb", "--root-owner-group", "-Zxz", "-z9", "--threads-max=1", "--build", package, output],
+        ["dpkg-deb", "--root-owner-group", "-Zzstd", "-z1", "--build", package, output],
         check=True,
     )
 

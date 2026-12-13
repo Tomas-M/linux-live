@@ -568,7 +568,8 @@ must follow the general Slax repair rules above.
   run `build-locales` in the disposable compile branch. Keep individual GRIT
   IDs for startup, menus, visible settings and linked browser pages in
   `locale-messages`. Measure compressed size when expanding the selection.
-  Store the English fallback in `resources.pak`. Install the matching browser,
+  Store the English fallback in `resources.pak`. Use fast Zstandard compression
+  for the two temporary resource packages. Install the matching browser,
   sandbox and rebuilt resource packages together in the runtime layer.
 - Slax boots with OverlayFS. Generic Live Kit still supports AUFS when available,
   and `UNIONFS=overlay` explicitly selects OverlayFS. `slax activate/deactivate`
