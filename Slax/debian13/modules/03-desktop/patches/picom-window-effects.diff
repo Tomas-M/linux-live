@@ -1,0 +1,106 @@
+Description: Apply desktop window effects without restarting Picom
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/src/atom.h
++++ b/src/atom.h
+@@ -26,6 +26,7 @@
+ 	_NET_CURRENT_DESKTOP, \
+ 	_NET_NUMBER_OF_DESKTOPS, \
+ 	_NET_WM_DESKTOP, \
++	_SLAX_WINDOW_EFFECTS, \
+ 	_SLAX_WORKSPACE_CAPTURE, \
+ 	_SLAX_WINDOW_PREVIEW, \
+ 	_COMPTON_SHADOW, \
+--- a/src/common.h
++++ b/src/common.h
+@@ -178,6 +178,9 @@
+ 		ivec2 direction;
+ 		double elapsed_ms, cover_ms;
+ 	} workspace;
++	struct {
++		bool dirty, shadows_off, wobble;
++	} effects;
+ 	/// X Composite overlay window.
+ 	xcb_window_t overlay;
+ 	/// The target window for debug mode
+--- a/src/event.c
++++ b/src/event.c
+@@ -573,6 +573,9 @@
+ 	if (ps->c.screen_info->root == ev->window) {
+ 		if (ev->atom == ps->atoms->a_NET_CURRENT_DESKTOP) {
+ 			ps->workspace.desktop_dirty = true;
++		}
++		if (ev->atom == ps->atoms->a_SLAX_WINDOW_EFFECTS) {
++			ps->effects.dirty = true;
+ 		}
+ 		if (ev->atom == ps->atoms->a_SLAX_WORKSPACE_CAPTURE) {
+ 			ps->workspace.capture_dirty = true;
+--- a/src/picom.c
++++ b/src/picom.c
+@@ -1238,6 +1238,7 @@
+ 	log_debug("overlay = %#010x", ps->overlay);
+ 	if (ps->overlay && !ps->o.use_legacy_backends &&
+ 	    strcmp(backend_name(ps->o.backend), "xrender") == 0) {
++		ps->effects.dirty = true;
+ 		ps->workspace.enabled = true;
+ 		ps->workspace.desktop = UINT32_MAX;
+ 		ps->workspace.desktop_dirty = ps->workspace.capture_dirty = true;
+@@ -1771,7 +1772,37 @@
+ 	ws->start_slide = true;
+ }
+ 
++/// Read the desktop's shadow and drag preferences together, including after a restart.
++static void update_window_effects(session_t *ps) {
++	ps->effects.dirty = false;
++	auto prop = x_get_prop(&ps->c, ps->c.screen_info->root, ps->atoms->a_SLAX_WINDOW_EFFECTS,
++	                       2, XCB_ATOM_CARDINAL, 32);
++	bool shadows_off = prop.nitems == 2 && !prop.c32[0];
++	bool wobble = prop.nitems == 2 ? prop.c32[1] != 0 : ps->o.xrender_wobbly;
++	free_winprop(&prop);
++
++	// Re-evaluate the ordinary shadow rules so maximized windows and menus stay exempt.
++	wm_stack_foreach(ps->wm, cursor) {
++		auto w = wm_ref_deref(cursor);
++		if (!w || w->state != WSTATE_MAPPED) {
++			continue;
++		}
++		if (!wobble) {
++			w->wobble = (struct wobble){};
++		}
++		if (ps->effects.shadows_off != shadows_off) {
++			win_set_flags(w, WIN_FLAGS_FACTOR_CHANGED);
++			ps->pending_updates = true;
++		}
++	}
++	ps->effects.shadows_off = shadows_off;
++	ps->effects.wobble = wobble;
++}
++
+ static void handle_pending_updates(struct session *ps, double delta_t) {
++	if (ps->effects.dirty) {
++		update_window_effects(ps);
++	}
+ 	workspace_update(ps, delta_t);
+ 	// Process new windows, and maybe allocate struct managed_win for them
+ 	handle_new_windows(ps);
+--- a/src/wm/win.c
++++ b/src/wm/win.c
+@@ -1184,6 +1184,9 @@
+ 		w->opacity = win_options(w).opacity;
+ 	}
+ 
++	if (ps->effects.shadows_off) {
++		w->options.shadow = TRI_FALSE;
++	}
+ 	w->mode = win_calc_mode(w);
+ 	log_debug("Window mode changed to %d", w->mode);
+ 
+@@ -2016,7 +2019,7 @@
+ 	bool will_never_render =
+ 	    (!w->ever_damaged || w->win_image == NULL) && w->state != WSTATE_MAPPED;
+ 	auto win_ctx = win_script_context_prepare(ps, w);
+-	if (ps->o.xrender_wobbly && ps->workspace.enabled) {
++	if (ps->effects.wobble && ps->workspace.enabled) {
+ 		win_update_wobble(ps, w, delta_t);
+ 	}
+ 	bool geometry_changed = !win_geometry_eq(w->previous.g, w->g);

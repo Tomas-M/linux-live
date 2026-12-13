@@ -1,0 +1,600 @@
+Description: Bend moving XRender window layers around the pointer and damp their motion
+--- a/src/config.h
++++ b/src/config.h
+@@ -416,6 +416,7 @@
+ 	int corner_radius;
+ 	/// Round only the upper corners in the XRender backend.
+ 	bool xrender_round_top_only;
++	bool xrender_wobbly;
+ 	/// Master switch, color and native CSD radius for a one-pixel XRender outline.
+ 	bool xrender_window_outline;
+ 	struct color xrender_outline_active_color;
+--- a/src/config_libconfig.c
++++ b/src/config_libconfig.c
+@@ -833,6 +833,7 @@
+ 	// --corner-radius
+ 	config_lookup_int(&cfg, "corner-radius", &opt->corner_radius);
+ 	lcfg_lookup_bool(&cfg, "xrender-round-top-only", &opt->xrender_round_top_only);
++	lcfg_lookup_bool(&cfg, "xrender-wobbly", &opt->xrender_wobbly);
+ 	lcfg_lookup_bool(&cfg, "xrender-window-outline", &opt->xrender_window_outline);
+ 	config_lookup_int(&cfg, "xrender-outline-radius", &opt->xrender_outline_radius);
+ 	opt->xrender_outline_radius = max2(0, opt->xrender_outline_radius);
+--- a/src/wm/win.h
++++ b/src/wm/win.h
+@@ -100,6 +100,16 @@
+ 	struct win_geometry g;
+ };
+ 
++#define WOBBLE_MAX_X 80
++
++/// Displacements and velocities relative to the grabbed point on a moving frame.
++struct wobble {
++	ivec2 grip;
++	vec2 offset, velocity;
++	double idle;
++	bool active;
++};
++
+ struct win {
+ 	/// Reference back to the position of this window inside the window tree.
+ 	struct wm_ref *tree_ref;
+@@ -125,6 +135,7 @@
+ 	xcb_get_window_attributes_reply_t a;
+ 	/// The geometry of the window body, excluding the window border region.
+ 	struct win_geometry g;
++	struct wobble wobble;
+ 	/// Updated geometry received in events
+ 	struct win_geometry pending_g;
+ 	/// Window visual pict format
+--- a/src/wm/win.c
++++ b/src/wm/win.c
+@@ -1947,6 +1947,61 @@
+ 	return ws->cover || matches;
+ }
+ 
++/// Exact solution of a damped spring, independent of the compositor frame rate.
++static void wobble_axis(double *x, double *v, double delta, double limit, double dt) {
++	const double decay = exp(-9 * dt), c = cos(20 * dt), s = sin(20 * dt) / 20;
++	double pos = decay * (*x * c + (*v + 9 * *x) * s);
++	double speed = decay * (*v * c - (481 * *x + 9 * *v) * s);
++	// Move the equilibrium with the frame. Bound the kick after a large pointer jump.
++	*x = fmin(limit, fmax(-limit, pos - delta));
++	*v = fmin(24 * limit, fmax(-24 * limit, speed - 6 * (pos - *x)));
++	if (fabs(*x) < 0.45 && fabs(*v) < 8) {
++		*x = *v = 0;
++	}
++}
++
++/// Only start on a pointer drag. A click, resize or scripted move stays rigid.
++static void win_update_wobble(session_t *ps, struct win *w, double dt) {
++	auto spring = &w->wobble;
++	auto old = w->previous.g;
++	int dx = w->g.x - old.x, dy = w->g.y - old.y;
++	if (!spring->active && dx == 0 && dy == 0) {
++		return;
++	}
++	bool mapped = w->state == WSTATE_MAPPED && w->previous.state == WSTATE_MAPPED;
++	bool resized = old.width != w->g.width || old.height != w->g.height ||
++	               old.border_width != w->g.border_width;
++	bool app = w->window_types & ((1 << WINTYPE_NORMAL) | (1 << WINTYPE_DIALOG));
++	bool switching = ps->workspace.cover || ps->workspace.direction.x || ps->workspace.direction.y;
++	// Fluxbox sets override_redirect on managed frames too.
++	bool movable = app && w->is_focused && wm_ref_client_of(w->tree_ref);
++	bool maximized = w->ewmh_maximized_axes == 3 || w->previous.maximized_axes != w->ewmh_maximized_axes;
++	if (!mapped || !movable || resized || switching || w->is_fullscreen ||
++	    maximized || w->running_animation_instance || !ps->redirected) {
++		*spring = (struct wobble){};
++		return;
++	}
++	if ((dx || dy) && (!spring->active || spring->idle >= 0.04)) {
++		// Recheck the grip when motion resumes. Never poll while settling.
++		auto p = XCB_AWAIT(xcb_query_pointer, ps->c.c, ps->c.screen_info->root);
++		if (!p) {
++			return;
++		}
++		bool dragging = p->same_screen && (p->mask & XCB_BUTTON_MASK_1);
++		spring->grip = (ivec2){.x = p->root_x - w->g.x, .y = p->root_y - w->g.y};
++		free(p);
++		if (!dragging || spring->grip.x < 0 || spring->grip.x >= w->widthb ||
++		    spring->grip.y < 0 || spring->grip.y >= w->heightb) {
++			*spring = (struct wobble){};
++			return;
++		}
++	}
++	spring->idle = dx || dy ? 0 : spring->idle + dt;
++	wobble_axis(&spring->offset.x, &spring->velocity.x, dx, fmin(WOBBLE_MAX_X, w->heightb * 0.18), dt);
++	wobble_axis(&spring->offset.y, &spring->velocity.y, dy, fmin(64, w->widthb * 0.12), dt);
++	spring->active = !vec2_eq(spring->offset, (vec2){}) || !vec2_eq(spring->velocity, (vec2){});
++}
++
+ bool win_process_animation_and_state_change(struct session *ps, struct win *w, double delta_t) {
+ 	// If the window hasn't ever been damaged yet, it won't be rendered in this frame.
+ 	// Or if it doesn't have a image bound, it won't be rendered either. (This can
+@@ -1961,6 +2016,9 @@
+ 	bool will_never_render =
+ 	    (!w->ever_damaged || w->win_image == NULL) && w->state != WSTATE_MAPPED;
+ 	auto win_ctx = win_script_context_prepare(ps, w);
++	if (ps->o.xrender_wobbly && ps->workspace.enabled) {
++		win_update_wobble(ps, w, delta_t);
++	}
+ 	bool geometry_changed = !win_geometry_eq(w->previous.g, w->g);
+ 	auto old_state = w->previous.state;
+ 	auto old_maximized_axes = w->previous.maximized_axes;
+--- a/src/picom.c
++++ b/src/picom.c
+@@ -45,6 +45,7 @@
+ 
+ #include "api_internal.h"
+ #include "atom.h"
++#include "backend/xrender/xrender.h"
+ #include "backend/backend.h"
+ #include "c2.h"
+ #include "common.h"
+@@ -733,7 +734,7 @@
+  *
+  * @return whether the operation succeeded
+  */
+-static bool paint_preprocess(session_t *ps, bool *animation, struct win **out_bottom) {
++static bool paint_preprocess(session_t *ps, bool *animation, bool *wobbling, struct win **out_bottom) {
+ 	// XXX need better, more general name for `fade_running`. It really
+ 	// means if fade is still ongoing after the current frame is rendered
+ 	struct win *bottom = NULL;
+@@ -750,6 +751,7 @@
+ 		}
+ 
+ 		const winmode_t mode_old = w->mode;
++		*wobbling |= w->wobble.active;
+ 		const bool was_painted = w->to_paint;
+ 
+ 		if (w->running_animation_instance != NULL) {
+@@ -833,7 +835,8 @@
+ 		} else if (!w->ever_damaged && !win_has_workspace_image(w)) {
+ 			log_trace("|- has not received any damages");
+ 			to_paint = false;
+-		} else if (unlikely(w->g.x + w->g.width < 1 || w->g.y + w->g.height < 1 ||
++		} else if (!w->wobble.active &&
++		           unlikely(w->g.x + w->g.width < 1 || w->g.y + w->g.height < 1 ||
+ 		                    w->g.x >= ps->root_width || w->g.y >= ps->root_height)) {
+ 			log_trace("|- is positioned outside of the screen");
+ 			to_paint = false;
+@@ -1905,7 +1908,8 @@
+ 	bool animation = false;
+ 	bool was_redirected = ps->redirected;
+ 	struct win *bottom = NULL;
+-	if (!paint_preprocess(ps, &animation, &bottom)) {
++	bool wobbling = false;
++	if (!paint_preprocess(ps, &animation, &wobbling, &bottom)) {
+ 		log_fatal("Pre-render preparation has failed, exiting...");
+ 		exit(1);
+ 	}
+@@ -2053,8 +2057,13 @@
+ 
+ 	// Queue redraw if animation is running. This should be picked up by next present
+ 	// event.
+-	if (animation) {
++	if (animation || (wobbling && (ps->frame_pacing || xrender_has_vsync(ps->backend_data)))) {
+ 		queue_redraw(ps);
++	} else if (wobbling) {
++		// Without VSync, do not spin the renderer between input events.
++		ps->render_queued = true;
++		ev_timer_set(&ps->draw_timer, 1.0 / 60, 0);
++		ev_timer_start(ps->loop, &ps->draw_timer);
+ 	} else {
+ 		ps->fade_time = 0L;
+ 	}
+--- a/src/renderer/layout.h
++++ b/src/renderer/layout.h
+@@ -20,6 +20,8 @@
+ 	/// a frame has passed, windows could have been freed.
+ 	struct win *win;
+ 	struct window_options options;
++	/// The target mask includes the displaced frame and its shadow.
++	bool wobbling;
+ 	/// Damaged region of this layer, in screen coordinates
+ 	region_t damaged;
+ 	/// Window rectangle in screen coordinates, before it's scaled.
+--- a/src/renderer/damage.c
++++ b/src/renderer/damage.c
+@@ -14,6 +14,10 @@
+ static bool
+ layer_compare(const struct layer *past_layer, const struct backend_command *past_layer_cmd,
+               const struct layer *curr_layer, const struct backend_command *curr_layer_cmd) {
++	// Repaint both footprints, including the last frame after the spring settles.
++	if (past_layer->wobbling || curr_layer->wobbling) {
++		return false;
++	}
+ 	if (!ibox_eq(past_layer->window, curr_layer->window)) {
+ 		// Window moved or size changed
+ 		return false;
+--- a/src/renderer/renderer.c
++++ b/src/renderer/renderer.c
+@@ -19,6 +19,7 @@
+ 	/// Intermediate image to hold what will be presented to the back buffer.
+ 	image_handle back_image;
+ 	image_handle workspace_from;
++	struct wobble_cache *wobble;
+ 	bool workspace_covered;
+ 	/// 1x1 white image
+ 	image_handle white_image;
+@@ -50,6 +51,7 @@
+ };
+ 
+ void renderer_free(struct backend_base *backend, struct renderer *r) {
++	xrender_free_wobble(backend, &r->wobble);
+ 	if (r->white_image) {
+ 		backend->ops.release_image(backend, r->white_image);
+ 	}
+@@ -401,6 +403,7 @@
+ 
+ 	auto layer = layout->layers - 1;
+ 	auto layer_end = &layout->commands[layout->first_layer_start];
++	bool wobbling = false;
+ 	for (auto cmd = &cmds[1]; cmd != end; cmd++) {
+ 		if (cmd == layer_end) {
+ 			layer += 1;
+@@ -451,6 +454,17 @@
+ 		case BACKEND_COMMAND_COPY_AREA:
+ 		case BACKEND_COMMAND_INVALID: assert(false);
+ 		}
++		if (cmd + 1 == layer_end) {
++			layer->wobbling = false;
++			if (w->wobble.active && !wobbling) {
++				auto first = layer_end - layer->number_of_commands;
++				wobbling = xrender_prepare_wobble(backend, &r->wobble, layer, first);
++				layer->wobbling = wobbling;
++			}
++		}
++	}
++	if (r->wobble && !wobbling) {
++		xrender_free_wobble(backend, &r->wobble);
+ 	}
+ 	return true;
+ }
+@@ -584,6 +598,22 @@
+ 			log_backend_command(TRACE, *i);
+ 		}
+ 	}
++	if (xsync_fence != XCB_NONE) {
++		x_set_error_action_abort(
++		    backend->c, xcb_sync_await_fence(backend->c->c, 1, &xsync_fence));
++		// Making sure the wait is completed by receiving a response from the X
++		// server
++		xcb_aux_sync(backend->c->c);
++		x_set_error_action_abort(
++		    backend->c, xcb_sync_reset_fence(backend->c->c, xsync_fence));
++	}
++
++	// Resolve the complete layer before computing damage and occlusion.
++	if (!renderer_prepare_commands(r, backend, blur_context, root_image, layout)) {
++		log_error("Failed to prepare render commands");
++		return false;
++	}
++
+ 	region_t screen_region, damage_region;
+ 	pixman_region32_init_rect(&screen_region, 0, 0, (unsigned)r->canvas_size.width,
+ 	                          (unsigned)r->canvas_size.height);
+@@ -617,21 +647,6 @@
+ 	auto now = get_time_timespec();
+ 	*after_damage_us = (uint64_t)now.tv_sec * 1000000UL + (uint64_t)now.tv_nsec / 1000;
+ 	log_trace("Getting damage took %" PRIu64 " us", *after_damage_us - render_start_us);
+-
+-	if (!renderer_prepare_commands(r, backend, blur_context, root_image, layout)) {
+-		log_error("Failed to prepare render commands");
+-		return false;
+-	}
+-
+-	if (xsync_fence != XCB_NONE) {
+-		x_set_error_action_abort(
+-		    backend->c, xcb_sync_await_fence(backend->c->c, 1, &xsync_fence));
+-		// Making sure the wait is completed by receiving a response from the X
+-		// server
+-		xcb_aux_sync(backend->c->c);
+-		x_set_error_action_abort(
+-		    backend->c, xcb_sync_reset_fence(backend->c->c, xsync_fence));
+-	}
+ 
+ 	if (backend->ops.prepare) {
+ 		backend->ops.prepare(backend, &layout->commands[0].target_mask);
+--- a/src/backend/xrender/xrender.h
++++ b/src/backend/xrender/xrender.h
+@@ -3,6 +3,13 @@
+ 
+ #include <picom/backend.h>
+ 
++struct layer;
++struct wobble_cache;
++bool xrender_has_vsync(struct backend_base *base);
++bool xrender_prepare_wobble(struct backend_base *base, struct wobble_cache **cache,
++                             struct layer *layer, struct backend_command *first);
++void xrender_free_wobble(struct backend_base *base, struct wobble_cache **cache);
++
+ xcb_pixmap_t xrender_window_pixmap(image_handle image);
+ 
+ void xrender_copy_presented(struct backend_base *base, image_handle image, ivec2 size);
+--- a/src/renderer/layout.c
++++ b/src/renderer/layout.c
+@@ -89,7 +89,8 @@
+ 	    .size = ivec2_scale_floor(out_layer->window.size, out_layer->scale),
+ 	};
+ 	struct ibox screen = {.origin = {0, 0}, .size = size};
+-	if (!ibox_overlap(window_scaled, screen) || !ibox_overlap(out_layer->crop, screen)) {
++	if (!w->wobble.active &&
++	    (!ibox_overlap(window_scaled, screen) || !ibox_overlap(out_layer->crop, screen))) {
+ 		goto out;
+ 	}
+ 
+--- a/src/renderer/command_builder.c
++++ b/src/renderer/command_builder.c
+@@ -80,8 +80,11 @@
+ 	};
+ 	region_scale(&cmd->target_mask, layer->window.origin, layer->scale);
+ 	region_scale(&cmd->opaque_region, layer->window.origin, layer->scale);
+-	pixman_region32_intersect(&cmd->target_mask, &cmd->target_mask, &crop);
+-	pixman_region32_intersect(&cmd->opaque_region, &cmd->opaque_region, &crop);
++	// A dragged frame can uncover parts of its source that started off screen.
++	if (!w->wobble.active) {
++		pixman_region32_intersect(&cmd->target_mask, &cmd->target_mask, &crop);
++		pixman_region32_intersect(&cmd->opaque_region, &cmd->opaque_region, &crop);
++	}
+ 	cmd->op = BACKEND_COMMAND_BLIT;
+ 	cmd->source = BACKEND_COMMAND_SOURCE_WINDOW;
+ 	cmd->origin = layer->window.origin;
+@@ -202,7 +205,9 @@
+ 	}
+ 
+ 	scoped_region_t crop = region_from_box(layer->crop);
+-	pixman_region32_intersect(&cmd->target_mask, &cmd->target_mask, &crop);
++	if (!w->wobble.active) {
++		pixman_region32_intersect(&cmd->target_mask, &cmd->target_mask, &crop);
++	}
+ 
+ 	cmd->blit = (struct backend_blit_args){
+ 	    .opacity = layer->shadow_opacity,
+--- a/src/backend/xrender/xrender.c
++++ b/src/backend/xrender/xrender.c
+@@ -22,6 +22,8 @@
+ #include "config.h"
+ #include "log.h"
+ #include "picom.h"
++#include "renderer/layout.h"
++#include "wm/win.h"
+ #include "region.h"
+ #include "utils/kernel.h"
+ #include "utils/misc.h"
+@@ -40,6 +42,7 @@
+ 	xcb_render_picture_t pict;
+ 	xcb_render_pictformat_t pictfmt;
+ 	uint8_t depth;
++	struct wobble_cache *wobble;
+ 	// Whether we allocated it this pixmap.
+ 	// or not, i.e. this pixmap is passed in via xrender_bind_pixmap
+ 	bool is_pixmap_internal;
+@@ -316,6 +319,78 @@
+ 	return ret;
+ }
+ 
++/// Per-drag server-side surfaces. The source includes the frame, outline and shadow.
++struct wobble_cache {
++	struct xrender_image_data_inner *source, *rows;
++	wm_treeid key;
++	struct window_options options;
++	image_handle image, shadow, mask;
++	float opacity, shadow_opacity;
++	ivec2 grip, extent, inset;
++	vec2 offset;
++};
++
++/// The grip stays fixed. Displacement increases smoothly towards either edge.
++static int wobble_shift(int line, int grip, int start, int size, double offset) {
++	double distance = abs(line - grip) / (double)max2(grip - start, start + size - grip);
++	distance = fmin(1, distance);
++	return (int)round(offset * distance * (0.55 + 0.45 * distance));
++}
++
++/// Translate adjacent rows or columns with the same displacement in one request.
++/// Integer copies preserve sharp text and leave no seams between runs.
++static void wobble_pass(struct x_connection *c, struct wobble_cache *cache,
++                        xcb_render_picture_t src, xcb_render_picture_t dst,
++                        ivec2 origin, bool horizontal, bool intermediate) {
++	int pad = !horizontal && src != cache->source->pict ? WOBBLE_MAX_X : 0;
++	int grip = horizontal ? cache->grip.y : cache->grip.x + pad;
++	int inset = horizontal ? cache->inset.y : cache->inset.x + pad;
++	int size = horizontal ? cache->extent.height : cache->extent.width;
++	double offset = horizontal ? cache->offset.x : cache->offset.y;
++	int width = cache->source->size.width + 2 * pad, height = cache->source->size.height;
++	int count = horizontal ? height : width;
++	int first = 0, shift = wobble_shift(0, grip, inset, size, offset);
++	for (int i = 1; i <= count; i++) {
++		int next = wobble_shift(i, grip, inset, size, offset);
++		if (next == shift && i != count) {
++			continue;
++		}
++		int x = horizontal ? 0 : first, y = horizontal ? first : 0;
++		int dx = origin.x + x + (horizontal ? shift : -pad);
++		int dy = origin.y + y + (horizontal ? 0 : shift);
++		int w = horizontal ? width : i - first, h = horizontal ? i - first : height;
++		if (intermediate) {
++			// RepeatNone supplies transparent pixels outside the source. Overwrite
++			// the whole row so a previous frame can never leak through.
++			w = cache->rows->size.width;
++			x = (width - w) / 2 - shift;
++			dx = 0;
++		}
++		xcb_render_composite(c->c, intermediate ? XCB_RENDER_PICT_OP_SRC : XCB_RENDER_PICT_OP_OVER,
++		                     src, XCB_NONE, dst, to_i16_checked(x), to_i16_checked(y), 0, 0,
++		                     to_i16_checked(dx), to_i16_checked(dy), to_u16_checked(w), to_u16_checked(h));
++		first = i;
++		shift = next;
++	}
++}
++
++/// Use one pass along either axis and two separable shears for diagonal drags.
++static void xrender_draw_wobble(struct xrender_data *xd, struct wobble_cache *cache,
++                                struct xrender_image_data_inner *target, ivec2 origin,
++                                const region_t *region) {
++	auto c = xd->base.c;
++	x_set_picture_clip_region(c, target->pict, 0, 0, region);
++	if (fabs(cache->offset.x) < 0.5) {
++		wobble_pass(c, cache, cache->source->pict, target->pict, origin, false, false);
++	} else if (fabs(cache->offset.y) >= 0.5) {
++		wobble_pass(c, cache, cache->source->pict, cache->rows->pict, (ivec2){}, true, true);
++		wobble_pass(c, cache, cache->rows->pict, target->pict, origin, false, false);
++	} else {
++		wobble_pass(c, cache, cache->source->pict, target->pict, origin, true, false);
++	}
++	xrender_record_back_damage(xd, target, region);
++}
++
+ static bool xrender_blit(struct backend_base *base, ivec2 origin,
+                          image_handle target_handle, const struct backend_blit_args *args) {
+ 	auto xd = (struct xrender_data *)base;
+@@ -325,6 +400,10 @@
+ 	auto mask_pict = xd->alpha_pict[(int)(args->opacity * MAX_ALPHA)];
+ 	auto extent = *pixman_region32_extents(args->target_mask);
+ 	if (!pixman_region32_not_empty(args->target_mask)) {
++		return true;
++	}
++	if (inner->wobble) {
++		xrender_draw_wobble(xd, inner->wobble, target, origin, args->target_mask);
+ 		return true;
+ 	}
+ 	int16_t mask_pict_dst_x = 0, mask_pict_dst_y = 0;
+@@ -1071,6 +1150,126 @@
+ 	return (image_handle)img;
+ }
+ 
++/// Release both scratch pictures as soon as the drag has settled.
++void xrender_free_wobble(struct backend_base *base, struct wobble_cache **cache) {
++	auto data = *cache;
++	if (!data) {
++		return;
++	}
++	if (data->source) {
++		xrender_release_image(base, (image_handle)data->source);
++	}
++	if (data->rows) {
++		xrender_release_image(base, (image_handle)data->rows);
++	}
++	free(data);
++	*cache = NULL;
++}
++
++/// Combine the uncropped window and shadow once, reusing the result for pure moves.
++bool xrender_prepare_wobble(struct backend_base *base, struct wobble_cache **cache,
++                             struct layer *layer, struct backend_command *first) {
++	auto win = layer->win;
++	auto last = first + layer->number_of_commands - 1;
++	auto offset = win->wobble.offset;
++	int dx = (int)round(fabs(offset.x)), dy = (int)round(fabs(offset.y));
++	if (first->op != BACKEND_COMMAND_BLIT || layer->saved_image_blend ||
++	    !vec2_eq(layer->scale, SCALE_IDENTITY) || win->frame_opacity != 1) {
++		return false;
++	}
++	auto box = layer->window;
++	if (layer->options.shadow) {
++		auto edge = ivec2_add(box.origin, box.size);
++		auto shadow = ivec2_add(layer->shadow.origin, layer->shadow.size);
++		box.origin.x = min2(box.origin.x, layer->shadow.origin.x);
++		box.origin.y = min2(box.origin.y, layer->shadow.origin.y);
++		box.size.width = max2(edge.x, shadow.x) - box.origin.x;
++		box.size.height = max2(edge.y, shadow.y) - box.origin.y;
++	}
++	// Limit temporary memory for extremely large virtual windows.
++	if (box.size.width > 16000 || box.size.height > 16000 ||
++	    (int64_t)box.size.width * box.size.height > 10000000) {
++		return false;
++	}
++	if (*cache && !ivec2_eq((*cache)->source->size, box.size)) {
++		xrender_free_wobble(base, cache);
++	}
++	if (!*cache) {
++		*cache = ccalloc(1, struct wobble_cache);
++		(*cache)->source = (void *)xrender_new_image(base, BACKEND_IMAGE_FORMAT_PIXMAP, box.size);
++		if (!(*cache)->source) {
++			xrender_free_wobble(base, cache);
++			return false;
++		}
++		(*cache)->source->wobble = *cache;
++	}
++	auto data = *cache;
++	if (dx && dy && !data->rows) {
++		ivec2 size = box.size;
++		size.width += 2 * WOBBLE_MAX_X;
++		data->rows = (void *)xrender_new_image(base, BACKEND_IMAGE_FORMAT_PIXMAP, size);
++		if (!data->rows) {
++			xrender_free_wobble(base, cache);
++			return false;
++		}
++	}
++	ivec2 inset = ivec2_sub(layer->window.origin, box.origin);
++	bool changed = !wm_treeid_eq(data->key, layer->key) || !ivec2_eq(data->inset, inset) ||
++	               !ivec2_eq(data->extent, layer->window.size);
++	bool rebound = data->image != win->win_image || data->shadow != win->shadow_image ||
++	               data->mask != win->mask_image;
++	bool faded = layer->opacity != data->opacity || layer->shadow_opacity != data->shadow_opacity;
++	if (changed || rebound || faded || pixman_region32_not_empty(&layer->damaged) ||
++	    !win_options_no_damage(&layer->options, &data->options)) {
++		image_handle target = (image_handle)data->source;
++		xrender_clear(base, target, (struct color){});
++		for (auto cmd = first; cmd <= last; cmd++) {
++			auto args = cmd->blit;
++			region_t local;
++			pixman_region32_init(&local);
++			pixman_region32_copy(&local, &cmd->target_mask);
++			pixman_region32_translate(&local, -box.origin.x, -box.origin.y);
++			args.target_mask = &local;
++			xrender_blit(base, ivec2_sub(cmd->origin, box.origin), target, &args);
++			pixman_region32_fini(&local);
++		}
++		x_clear_picture_clip_region(base->c, data->source->pict);
++		data->key = layer->key;
++		data->options = layer->options;
++		data->opacity = layer->opacity;
++		data->shadow_opacity = layer->shadow_opacity;
++		data->image = win->win_image;
++		data->shadow = win->shadow_image;
++		data->mask = win->mask_image;
++		data->extent = layer->window.size;
++		data->inset = inset;
++	}
++	data->grip = ivec2_add(inset, win->wobble.grip);
++	data->offset = offset;
++
++	// Submit one warped blit at the original stack position. Keep the opaque
++	// interior, but let lower layers paint everything a bent edge can expose.
++	for (auto cmd = first; cmd <= last; cmd++) {
++		pixman_region32_clear(&cmd->target_mask);
++	}
++	int border = (int)layer->options.corner_radius;
++	int mx = dx + border, my = dy + border;
++	if (win->bounding_shaped || 2 * mx >= win->widthb || 2 * my >= win->heightb) {
++		pixman_region32_clear(&last->opaque_region);
++	} else {
++		pixman_region32_intersect_rect(&last->opaque_region, &last->opaque_region,
++		                               layer->window.origin.x + mx, layer->window.origin.y + my,
++		                               (unsigned)(win->widthb - 2 * mx), (unsigned)(win->heightb - 2 * my));
++	}
++	pixman_region32_union_rect(&last->target_mask, &last->target_mask,
++	                           box.origin.x - dx, box.origin.y - dy,
++	                           (unsigned)(box.size.width + 2 * dx), (unsigned)(box.size.height + 2 * dy));
++	last->origin = box.origin;
++	last->blit.source_image = (image_handle)data->source;
++	last->blit.opacity = 1;
++	return true;
++}
++
+ static uint32_t xrender_image_capabilities(struct backend_base *base attr_unused,
+                                            image_handle image attr_unused) {
+ 	// All of xrender's picture can be used as both a source and a destination.
+@@ -1089,6 +1288,11 @@
+ 
+ uint32_t xrender_quirks(struct backend_base *base) {
+ 	return ((struct xrender_data *)base)->quirks;
++}
++
++/// Present can be unavailable even when VSync was requested.
++bool xrender_has_vsync(struct backend_base *base) {
++	return ((struct xrender_data *)base)->vsync;
+ }
+ 
+ static int xrender_max_buffer_age(struct backend_base *base) {

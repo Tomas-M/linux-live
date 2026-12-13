@@ -1,0 +1,129 @@
+Description: Save window effects and notify the running X11 compositor
+Author: Slax <build@slax.org>
+Forwarded: no
+--- a/src/desktop.c
++++ b/src/desktop.c
+@@ -5645,6 +5645,64 @@
+     return GTK_RANGE(scale);
+ }
+ 
++static gboolean window_shadows = TRUE, wobbly_windows = FALSE;
++
++/* Publish both settings together for this desktop and any replacement compositor. */
++static void publish_window_effects(void)
++{
++    Display *display = gdk_x11_get_default_xdisplay();
++    gulong effects[] = { window_shadows, wobbly_windows };
++    XChangeProperty(display, DefaultRootWindow(display),
++                    gdk_x11_get_xatom_by_name("_SLAX_WINDOW_EFFECTS"), XA_CARDINAL, 32,
++                    PropModeReplace, (guchar *)effects, G_N_ELEMENTS(effects));
++}
++
++/* Effects are per user, independent of the file manager profile and monitor. */
++static void load_window_effects(void)
++{
++    g_autofree gchar *path = g_build_filename(g_get_user_config_dir(), "slax", "window-effects.ini", NULL);
++    g_autoptr(GKeyFile) settings = g_key_file_new();
++    if(g_key_file_load_from_file(settings, path, G_KEY_FILE_NONE, NULL))
++    {
++        fm_key_file_get_bool(settings, "Windows", "Shadows", &window_shadows);
++        fm_key_file_get_bool(settings, "Windows", "Wobbly", &wobbly_windows);
++    }
++    publish_window_effects();
++}
++
++/* Apply immediately, without committing any staged display changes. */
++static void on_window_effect_toggled(GtkToggleButton *button, gboolean *setting)
++{
++    gboolean enabled = gtk_toggle_button_get_active(button);
++    if(enabled == *setting)
++        return;
++
++    g_autofree gchar *dir = g_build_filename(g_get_user_config_dir(), "slax", NULL);
++    g_autofree gchar *path = g_build_filename(dir, "window-effects.ini", NULL);
++    g_autoptr(GKeyFile) settings = g_key_file_new();
++    g_autoptr(GError) error = NULL;
++    *setting = enabled;
++    g_key_file_set_boolean(settings, "Windows", "Shadows", window_shadows);
++    g_key_file_set_boolean(settings, "Windows", "Wobbly", wobbly_windows);
++    g_mkdir_with_parents(dir, 0700);
++    if(!g_key_file_save_to_file(settings, path, &error))
++    {
++        *setting = !enabled;
++        gtk_toggle_button_set_active(button, *setting);
++        fm_show_error(desktop_pref_dlg, _("Window effects"), error->message);
++        return;
++    }
++    publish_window_effects();
++}
++
++/* Set the saved value before connecting the write handler. */
++static void setup_window_effect(GtkBuilder *builder, const char *name, gboolean *setting)
++{
++    GtkToggleButton *button = GTK_TOGGLE_BUTTON(gtk_builder_get_object(builder, name));
++    gtk_toggle_button_set_active(button, *setting);
++    g_signal_connect(button, "toggled", G_CALLBACK(on_window_effect_toggled), setting);
++}
++
+ /* Keep controls accessible when the logical screen shrinks or the fonts grow. */
+ static void setup_appearance_scrolling(GtkBuilder *builder, GdkScreen *screen, gint monitor)
+ {
+@@ -6004,6 +6062,8 @@
+         GtkRange *text = setup_desktop_scale(builder, "desktop_text_scale", "text");
+         g_object_set_data(G_OBJECT(desktop_pref_dlg), "zoom-scale", zoom);
+         g_object_set_data(G_OBJECT(desktop_pref_dlg), "text-scale", text);
++        setup_window_effect(builder, "window_shadows", &window_shadows);
++        setup_window_effect(builder, "wobbly_windows", &wobbly_windows);
+         item = gtk_builder_get_object(builder, "wallpaper");
+         g_signal_connect(item, "file-set", G_CALLBACK(on_wallpaper_set), desktop);
+         img_preview = gtk_image_new();
+@@ -6133,6 +6193,8 @@
+     if(! win_group)
+         win_group = gtk_window_group_new();
+ 
++    load_window_effects();
++
+     /* create the ~/Desktop folder if it doesn't exist. */
+     desktop_path = g_get_user_special_dir(G_USER_DIRECTORY_DESKTOP);
+     /* FIXME: should we use a localized folder name instead? */
+--- a/data/ui/desktop-pref.glade
++++ b/data/ui/desktop-pref.glade
+@@ -253,6 +253,38 @@
+                     <property name="value_pos">right</property>
+                   </object>
+                   <packing><property name="left_attach">1</property><property name="top_attach">7</property></packing>
++                </child>
++                <child>
++                  <object class="GtkLabel" id="effects_heading">
++                    <property name="visible">True</property>
++                    <property name="xalign">0</property>
++                    <property name="margin_top">10</property>
++                    <property name="label" translatable="yes">Window effects</property>
++                    <attributes><attribute name="weight" value="bold"/></attributes>
++                  </object>
++                  <packing><property name="left_attach">0</property><property name="top_attach">8</property></packing>
++                </child>
++                <child>
++                  <object class="GtkBox" id="window_effects">
++                    <property name="visible">True</property>
++                    <property name="margin_top">10</property>
++                    <property name="spacing">16</property>
++                    <child>
++                      <object class="GtkCheckButton" id="window_shadows">
++                        <property name="visible">True</property>
++                        <property name="can_focus">True</property>
++                        <property name="label" translatable="yes">Window shadows</property>
++                      </object>
++                    </child>
++                    <child>
++                      <object class="GtkCheckButton" id="wobbly_windows">
++                        <property name="visible">True</property>
++                        <property name="can_focus">True</property>
++                        <property name="label" translatable="yes">Wobbly windows</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing><property name="left_attach">1</property><property name="top_attach">8</property></packing>
+                 </child>
+               </object>
+             </child>

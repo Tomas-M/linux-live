@@ -1,0 +1,18 @@
+# Desktop Preferences messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: pcmanfm\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Window effects"
+msgstr "ウィンドウの効果"
+
+msgid "Window shadows"
+msgstr "ウィンドウの影"
+
+msgid "Wobbly windows"
+msgstr "ウィンドウの揺れ"

@@ -93,7 +93,9 @@ cp "$CWD/patches/picom-taskbar-animation.diff" debian/patches/
 cp "$CWD/patches/picom-maximize-animation.diff" debian/patches/
 cp "$CWD/patches/picom-workspace-transitions.diff" debian/patches/
 cp "$CWD/patches/picom-workspace-preview.diff" debian/patches/
-printf 'picom-top-corners.diff\npicom-window-outline.diff\npicom-taskbar-animation.diff\npicom-maximize-animation.diff\npicom-workspace-transitions.diff\npicom-workspace-preview.diff\n' >> debian/patches/series
+cp "$CWD/patches/picom-wobbly.diff" debian/patches/
+cp "$CWD/patches/picom-window-effects.diff" debian/patches/
+printf 'picom-top-corners.diff\npicom-window-outline.diff\npicom-taskbar-animation.diff\npicom-maximize-animation.diff\npicom-workspace-transitions.diff\npicom-workspace-preview.diff\npicom-wobbly.diff\npicom-window-effects.diff\n' >> debian/patches/series
 dpkg-buildpackage -b -us -uc
 cp ../picom_*.deb "$OUTPUT/"
 

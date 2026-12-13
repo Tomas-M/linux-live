@@ -1,0 +1,18 @@
+# Desktop Preferences messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: pcmanfm\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Window effects"
+msgstr "窗口特效"
+
+msgid "Window shadows"
+msgstr "窗口阴影"
+
+msgid "Wobbly windows"
+msgstr "弹性窗口"

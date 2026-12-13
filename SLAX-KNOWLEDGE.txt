@@ -118,6 +118,10 @@ DESKTOP
   profiles follow your Slax account when you use saved changes on another computer.
 - Drag title bars to move windows and borders/corners to resize them. Double-click
   a title bar to maximize/restore; right-click it for window options.
+- To change window effects, right-click the desktop and open Desktop Preferences
+  > Appearance. Window shadows are on by default and Wobbly windows are off. Each
+  checkbox takes effect immediately and is saved for your account. Use saved
+  changes to keep your preferences across reboots.
 - Launcher > Session provides Logout, Restart and Shut down. Logout ends the
   graphical session and returns to sign-in. Save open work before using Restart
   or Shut down.

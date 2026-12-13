@@ -1397,6 +1397,9 @@ must follow the general Slax repair rules above.
   changes, and report failures.
   Keep the preferences inside the monitor's work area after resizing, and resize
   the desktop window on both monitor topology changes and screen size changes.
+  Refit Desktop Preferences on monitor, resolution and text DPI changes. Never
+  resize it in response to ordinary configure events during maximize or restore.
+  Leave maximized and fullscreen geometry to the window manager.
   Anchor the confirmation near the preferences' upper-left corner and keep its
   entire frame in the work area.
   Offer independent 75–200% zoom and text size sliders on Appearance, with
@@ -1636,6 +1639,18 @@ must follow the general Slax repair rules above.
   `xrender-round-top-only` preserves square lower corners in XRender masks.
   Use XRender without OpenGL shaders and keep `use-damage = true` for partial
   repaints. Workspace transitions and captures still render the full scene.
+  `picom-wobbly.diff` enables elastic pointer drags with `xrender-wobbly`.
+  Cache the whole moving frame and shadow on the X server, including portions
+  outside the screen. Refresh the cache on content changes and release it when
+  motion settles. Repaint both the old and new extents, including the final
+  stationary frame. Keep resize, maximize and workspace transitions independent.
+  The Appearance tab enables window shadows by default and leaves Wobbly windows
+  off. Both switches apply immediately. PCManFM loads the per-user settings from
+  `$XDG_CONFIG_HOME/slax/window-effects.ini` at desktop startup. Publish them
+  together on the root window as `_SLAX_WINDOW_EFFECTS` (two CARDINALs, shadows
+  first). Picom reads this property on startup and on changes. Disabling an
+  effect must preserve normal window eligibility rules when it is re-enabled.
+  Merge the PCManFM labels from `03-desktop/po/pcmanfm` at package build time.
   Round WM frames and opaque normal/dialog windows; opaque
   client-decorated GTK windows cannot draw transparent corners themselves.
   ARGB client-decorated windows retain their own corners. Keep frames and Chromium opaque, fade normal/dialog

@@ -23,5 +23,7 @@ patch -p1 < "$CWD/patches/pcmanfm-standalone.diff"
 # Explain successfully empty folders without covering native file-view input.
 patch -p1 < "$CWD/patches/pcmanfm-empty-folder.diff"
 patch -p1 < "$CWD/patches/pcmanfm-unavailable-location.diff"
+patch -p1 < "$CWD/patches/pcmanfm-window-effects.diff"
+sh "$CWD/merge-ui-translations" "$CWD/po/pcmanfm"
 dpkg-buildpackage -b -us -uc
 cp ../pcmanfm_*.deb "$OUTPUT/"

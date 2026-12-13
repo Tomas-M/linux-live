@@ -1,0 +1,24 @@
+# Desktop Preferences messages for Slax.
+msgid ""
+msgstr ""
+"Project-Id-Version: pcmanfm\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Window effects"
+msgstr "창 효과"
+
+msgid "Window shadows"
+msgstr "창 그림자"
+
+msgid "Wobbly windows"
+msgstr "흔들리는 창"
+
+# The upstream translation repeats a placeholder for a single argument.
+#, c-format
+msgid " (%d hidden)"
+msgid_plural " (%d hidden)"
+msgstr[0] " (%d개 숨김)"

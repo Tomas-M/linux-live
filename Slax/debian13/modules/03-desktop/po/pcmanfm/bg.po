@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: pcmanfm\n"
+"PO-Revision-Date: 2026-12-13 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Bulgarian\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Window effects"
+msgstr "Ефекти на прозорците"
+
+msgid "Window shadows"
+msgstr "Сенки на прозорците"
+
+msgid "Wobbly windows"
+msgstr "Еластични прозорци"
