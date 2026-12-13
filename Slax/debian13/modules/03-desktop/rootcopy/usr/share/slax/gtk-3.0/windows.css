@@ -1,5 +1,8 @@
 @import url("filechooser.css");
 
+/* Labels inherit the window's foreground even when the content has no backdrop state. */
+.background:backdrop { color: @theme_fg_color; }
+
 /* Match Chromium's frames while preserving each application's content theme. */
 /* GtkWindow subclasses share .background even when their CSS node has another name. */
 .background.csd, .background.csd decoration { border-radius: 8px 8px 0 0; }

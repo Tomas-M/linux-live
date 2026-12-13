@@ -25,10 +25,22 @@ static void normal_message_font(GtkLabel *label, GParamSpec *property, gpointer 
     if (gtk_label_get_attributes(label)) gtk_label_set_attributes(label, NULL);
 }
 
-/* Keep standard message dialogs spacious without expanding their action buttons. */
-static gboolean configure_message_dialog(GSignalInvocationHint *hint, guint count, const GValue *values, gpointer data)
+/* Keep the inactive frame, but remove GTK's backdrop styling from the window content. */
+static gboolean keep_content_colors(GtkWidget *window, GdkEventWindowState *event, gpointer data)
+{
+    GtkWidget *content=gtk_bin_get_child(GTK_BIN(window));
+    if (content) gtk_widget_unset_state_flags(content, GTK_STATE_FLAG_BACKDROP);
+    return FALSE;
+}
+
+/* Apply window styling once and refresh message dialog spacing on each show. */
+static gboolean configure_window(GSignalInvocationHint *hint, guint count, const GValue *values, gpointer data)
 {
     GtkWidget *widget=g_value_get_object(values);
+    if (!GTK_IS_WINDOW(widget) || gtk_window_get_window_type(GTK_WINDOW(widget))!=GTK_WINDOW_TOPLEVEL) return TRUE;
+    if (!g_signal_handler_find(widget, G_SIGNAL_MATCH_FUNC, 0, 0, NULL, G_CALLBACK(keep_content_colors), NULL))
+        g_signal_connect_after(widget, "window-state-event", G_CALLBACK(keep_content_colors), NULL);
+
     if (!GTK_IS_MESSAGE_DIALOG(widget)) return TRUE;
     G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     GtkWidget *actions=gtk_dialog_get_action_area(GTK_DIALOG(widget));
@@ -138,7 +150,7 @@ G_MODULE_EXPORT void gtk_module_init(int *argc, char ***argv)
 {
     /* GTK may load modules before GtkWidget has registered its signals. */
     gpointer widget_class=g_type_class_ref(GTK_TYPE_WIDGET);
-    g_signal_add_emission_hook(g_signal_lookup("show", GTK_TYPE_WIDGET), 0, configure_message_dialog, NULL, NULL);
+    g_signal_add_emission_hook(g_signal_lookup("show", GTK_TYPE_WIDGET), 0, configure_window, NULL, NULL);
     g_signal_add_emission_hook(g_signal_lookup("query-tooltip", GTK_TYPE_WIDGET), 0, configure_tooltip_visual, NULL, NULL);
     if (g_strcmp0(g_get_prgname(), "pcmanfm")==0)
     {

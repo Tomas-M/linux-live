@@ -1239,7 +1239,10 @@ must follow the general Slax repair rules above.
   it in `03-desktop/copy` after cleanup and enable it there. Keep native themes,
   application commands and launchers unchanged; styles must work from xlunch,
   Fluxbox and the terminal without leaking a theme environment to child apps.
-  Its shared GtkMessageDialog show hook replaces expanded action layouts with
+  Keep GTK 3 window contents in their normal theme colors when inactive. Clear
+  the backdrop flag on the content after GTK updates the window state. Preserve
+  inactive frame colors, actual keyboard focus and disabled control styling.
+  The shared show hook replaces expanded GtkMessageDialog action layouts with
   compact right-aligned buttons, separates them by at least 8 px without linked
   borders and keeps at least 14 px around the content.
   Keep the two built-in message labels in ordinary left-aligned text, including
@@ -1595,8 +1598,9 @@ must follow the general Slax repair rules above.
   foreground process supervision: restart failed exits after one second while X
   remains available, preserve clean exits and log failures to the X session log.
   Do not daemonize Picom with `-b`, which loses its exit status and diagnostics.
-  Resolution changes do not restart the compositor. Keep compositor shadows disabled: XRender's rectangular
-  shadow masks do not follow Slax's rounded window outline.
+  Resolution changes do not restart the compositor. Enable soft shadows only
+  for managed normal windows and dialogs. Keep shadows off for the panel,
+  menus, fully maximized or fullscreen windows and windows dimmed for previews.
   `picom-window-outline.diff` adds a cached one-pixel inset XRender outline.
   `xrender-window-outline` is its master switch. `xrender-outline-active-color`
   and `xrender-outline-inactive-color` select RGB hex colors from actual window
