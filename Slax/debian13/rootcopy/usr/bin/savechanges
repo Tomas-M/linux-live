@@ -1,7 +1,5 @@
 #!/bin/bash
-
-TMP=/tmp/changes$$
-EXCLUDE="^\$|/\$|[.]wh[.][.]wh[.]orph/|^[.]wh[.][.]pwd[.]lock|^[.]wh[.][.]wh[.]plnk/|^[.]wh[.][.]wh[.]aufs|^var/cache/|^var/backups/|^var/tmp/|^var/log/|^var/lib/apt/|^var/lib/dhcp/|^var/lib/systemd/|^sbin/fsck[.]aufs|^etc/resolv[.]conf|^root/[.]Xauthority|^root/[.]xsession-errors|^root/[.]fehbg|^root/[.]fluxbox/lastwallpaper|^etc/mtab|^etc/fstab|^boot/|^dev/|^mnt/|^proc/|^run/|^sys/|^tmp/"
+set -e
 
 if [ "$1" = "-h" -o "$1" = "--help" ]; then
    echo ""
@@ -13,57 +11,62 @@ if [ "$1" = "-h" -o "$1" = "--help" ]; then
    echo "        $0 [ target_file.sb ] [ changes_directory ]"
    echo ""
    echo "If changes_directory is not specified, the running writable layer is used."
-   echo "If target_file.sb is not specified, /run/initramfs/memory/data/slax/modules/99-changes-??.sb is used."
+   echo "If target_file.sb is not specified, /run/initramfs/memory/data/slax/modules/99-changes-N.sb is used."
    echo ""
    exit 1
 fi
 
 TARGET="$1"
-
 if [ "$TARGET" = "" ]; then
    TARGETDIR=/run/initramfs/memory/data/slax/modules
-   ix=$(cat /run/savechanges.session 2>/dev/null)
-   if [ "$ix" = "" ]; then
-      ix=$(cd $TARGETDIR; ls -1 | sort -V | tail -n 1 | sed -r "s/^99-changes-//" | sed -r "s/[.]sb\$//")
-      ix=$(($ix + 1))
+   if [ -s /run/savechanges.session ]; then
+      read -r ix < /run/savechanges.session
+   else
+      # Reuse one numbered module for all exports in this boot.
+      ix=1
+      for FILE in "$TARGETDIR"/99-changes-*.sb; do
+         if [[ ! ${FILE##*/} =~ ^99-changes-([0-9]+)[.]sb$ ]]; then continue; fi
+         if (( 10#${BASH_REMATCH[1]} >= ix )); then ix=$((10#${BASH_REMATCH[1]} + 1)); fi
+      done
+      echo "$ix" > /run/savechanges.session
    fi
-   echo $ix > /run/savechanges.session
    TARGET=$TARGETDIR/99-changes-$ix.sb
 fi
 
-# Read the writable layer recorded by initramfs unless the caller chose one.
-CHANGES="$2"
-if [ "$CHANGES" = "" ]; then
-   CHANGES=$(cat /run/initramfs/memory/storage/upper) || exit 1
+# Resolve the output before switching to the writable layer.
+IFS= read -r -d '' TARGET < <(realpath -z -- "$TARGET")
+if [ -e "$TARGET" ] && [ ! -f "$TARGET" ]; then
+   echo "Not a regular file: $TARGET" >&2
+   exit 1
 fi
-
-touch $TARGET || exit 1
-
-# exclude control files for automounted disk drives
-EXCLUDEDISKS=$(grep "Slax skip savechanges" /etc/systemd/system/{*,*/*} 2>/dev/null | cut -d : -f 1 | cut -b 2- | tr '\n' '|')
-if [ "$EXCLUDEDISKS" != "" ]; then
-   EXCLUDE="$EXCLUDE|^($EXCLUDEDISKS)\$"
+UPPER=""
+if [ "$2" = "" ] || [ -r /run/initramfs/memory/storage/upper ]; then
+   read -r UPPER < /run/initramfs/memory/storage/upper
 fi
+cd -P -- "${2:-$UPPER}"
 
-# exclude the save_file itself of course
-EXCLUDE="$EXCLUDE|^""$(readlink -f "$TARGET" | cut -b 2- | sed -r "s/[.]/[.]/")""\$"
+# Keep the previous module until compression succeeds. Exclude both the direct
+# paths and their counterparts in the upper layer when writing through the union.
+TMP=$(mktemp -d -- "${TARGET%/*}/.savechanges.XXXXXX")
+trap 'rm -f -- "$TMP/module.sb"; rmdir -- "$TMP"' EXIT
+EXCLUDE=("$TMP")
+if [ -f "$TARGET" ]; then EXCLUDE+=("$TARGET"); fi
+if [ . -ef "$UPPER" ]; then EXCLUDE+=("${TMP#/}" "${TARGET#/}"); fi
 
-CWD=$(pwd)
+# Skip generated mount units and let SquashFS prune excluded trees during its scan.
+mapfile -d '' -t UNITS < <(grep -lsZ -D skip "Slax skip savechanges" etc/systemd/system/{*,*/*})
+shopt -s nullglob
+EXCLUDE+=(.wh..pwd.lock* .wh..wh.plnk .wh..wh.aufs* sbin/fsck.aufs*
+   etc/resolv.conf* etc/mtab* etc/fstab* root/.Xauthority* root/.xsession-errors*
+   root/.fehbg* root/.fluxbox/lastwallpaper* "${UNITS[@]}")
 
-cd "$CHANGES" || exit
+mksquashfs . "$TMP/module.sb" -comp xz -b 1024K -Xbcj x86 -always-use-fragments \
+   -noappend -exit-on-error -action 'exclude@name(.wh..wh.orph)' -action 'empty@true' \
+   -e boot dev mnt proc run sys tmp var/{cache,backups,tmp,log,lib/{apt,dhcp,systemd}} "${EXCLUDE[@]}" >/dev/null
 
-mkdir -p $TMP
-mount -t tmpfs tmpfs $TMP
-
-find \( -type d -printf "%p/\n" , -not -type d -print \) \
-  | sed -r "s/^[.]\\///" | egrep -v "$EXCLUDE" \
-  | while read FILE; do
-    cp --parents -afr "$FILE" "$TMP"
-done
-
-cd $CWD
-
-mksquashfs $TMP "$TARGET" -comp xz -b 1024K -Xbcj x86 -always-use-fragments -noappend > /dev/null
-
-umount $TMP
-rmdir $TMP
+# Preserve access to a previously exported module when replacing it.
+if [ -f "$TARGET" ]; then
+   chown --reference="$TARGET" "$TMP/module.sb"
+   chmod --reference="$TARGET" "$TMP/module.sb"
+fi
+mv -fT -- "$TMP/module.sb" "$TARGET"

@@ -2429,7 +2429,9 @@ must follow the general Slax repair rules above.
   under the same mount. For AUFS, XFS mounts directly at `/memory/changes`.
   Keep the saved-state contents in their original XFS paths. Record the
   XFS mountpoint in `storage/changes` for the storage daemon and the writable
-  layer in `storage/upper` for `savechanges`.
+  layer in `storage/upper` for `savechanges`. Pack that layer directly with
+  SquashFS exclusions. Keep the previous export until compression succeeds
+  and exclude the output from both the upper layer and the merged root.
 - Keep HTTP FUSE storage at `$DATAMNT.httpfs` and its loop-mounted data at
   `$DATAMNT`. Local `from=ISO` uses the separate `/memory/iso` mount; failed
   searches must unmount the ISO before its source filesystem. Stop after a

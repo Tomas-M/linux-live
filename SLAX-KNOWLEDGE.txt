@@ -478,7 +478,9 @@ Filesystem/module commands run as root; quote paths containing spaces.
   slax list
     Show loaded modules and source files.
   savechanges /path/99-custom.sb [changes_directory]
-    Export changed files to a module, filtering caches/logs/runtime files.
+    Export changed files directly to a compressed module, filtering caches,
+    logs and runtime files. Keep enough free space on the destination for
+    the new module alongside any previous export until compression finishes.
     The default changes directory is /run/initramfs/memory/overlay/changes.
     Choose a new file on a writable drive. Without arguments, writes
     99-changes-N.sb into the boot data's modules folder; saves in the same boot
