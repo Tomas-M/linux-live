@@ -11,7 +11,7 @@ if [ "$(id -u)" != 0 ]; then exit 1; fi
 # $1 = saved-state identity to validate (16 hexadecimal digits)
 policy_id()
 {
-   test "${#1}" = 16 && printf '%s\n' "$1" | grep -qE '^[0-9a-f]+$'
+   test "${#1}" = 16 && test "${1##*[!0123456789abcdef]*}" != ""
 }
 
 # Reject links and special files before reading policy from writable media.
@@ -112,32 +112,70 @@ policy_next_id()
 # $2 = mounted DynFileFS directory whose obsolete guards may be deleted
 policy_cleanup()
 {
-   local PROFILE MOUNT RUN TARGET FILE ID NAME LIVE SAVED CATALOG
+   local PROFILE MOUNT RUN TARGET FILE ID NAME LIVE SAVED CATALOG GUARDS PLAN TAB
    PROFILE="$1"; MOUNT="$2"
    RUN=$(policy_run "$PROFILE") || return 1
    TARGET=$(policy_target "$PROFILE") || return 1
+   GUARDS=$(
+      for FILE in "$PROFILE"/guard.*; do
+         if [ ! -e "$FILE" ] && [ ! -L "$FILE" ]; then continue; fi
+         ID=${FILE##*/guard.}
+         if ! policy_id "$ID" || [ ! -f "$FILE" ] || [ -L "$FILE" ]; then exit 1; fi
+         printf '%s\n' "$ID"
+      done
+   ) || return 1
+   if [ "$GUARDS" = "" ]; then return 0; fi
+
+   # Index the complete catalog once, including deleted ancestors. Prefix numeric IDs
+   # to keep all 64 bits distinct in awk. Validate the plan before changing anything.
    CATALOG=$(cat "$MOUNT/snapshots.json") || return 1
-   for FILE in "$PROFILE"/guard.*; do
-      if [ ! -e "$FILE" ] && [ ! -L "$FILE" ]; then continue; fi
-      ID=${FILE##*.}
-      policy_id "$ID" || return 1
+   PLAN=$(printf '%s\n' "$CATALOG" "$GUARDS" | PROFILE="$PROFILE" awk '
+      NR==1 {
+         if (!/,"snapshots":\[/ || !/\]}$/) exit 1
+         count=split($0,records,/"id":/)
+         for (i=2;i<=count;i++) {
+            entry=records[i]
+            id=substr(entry,2,16); key="x" id
+            if (id !~ /^[0-9a-f]+$/ || substr(entry,18,1)!="\"" || key in names) exit 1
+            if (entry !~ /,"name":"[^"]+",/ || entry !~ /,"deleted":(true|false),/) exit 1
+            live[key]=(entry ~ /,"deleted":false,/)
+            sub(/.*,"name":"/,"",entry); sub(/".*/,"",entry)
+            names[key]=entry
+         }
+         next
+      }
+      length!=16 || /[^0-9a-f]/ {exit 1}
+      {
+         key="x" $0
+         # Boot has recovered the policy journal. Skip unchanged tombstones here,
+         # but always use the durable reader before deleting a point or its marker.
+         if (key in names && !live[key]) {
+            file=ENVIRON["PROFILE"] "/guard." $0
+            matchOwner=((getline owner < file)==1 && "x" owner=="x" names[key])
+            if (matchOwner && (getline owner < file)==0) {close(file); next}
+            close(file)
+         }
+         printf "%s\t%d\t%s\n",$0,live[key],names[key]
+      }
+   ') || return 1
+   if [ "$PLAN" = "" ]; then return 0; fi
+   TAB=$(printf '\t')
+   while IFS="$TAB" read -r ID LIVE SAVED; do
+      FILE="$PROFILE/guard.$ID"
       NAME=$(policy_read "$FILE") || return 1
       if [ "$ID" = "${RUN% *}" -o "$ID" = "$TARGET" ]; then continue; fi
-      LIVE=$(policy_name "$PROFILE" "$ID" "$MOUNT") || LIVE=""
-      SAVED=$(printf '%s\n' "$CATALOG" | awk -v id="$ID" '
-         BEGIN {RS="\"id\":"; FS="\""}
-         "x" $2=="x" id {name=$0; sub(/.*,"name":"/,"",name); sub(/".*/,"",name); print name}
-      ')
       # A crash before creation can leave this reserved ID to a different immutable point.
       if [ "$SAVED" = "" -o "$SAVED" != "$NAME" ]; then
          policy_clear "$FILE" || return 1
          continue
       fi
-      if [ "$LIVE" != "" ]; then
+      if [ "$LIVE" = 1 ]; then
          if ! printf 'delete %s\n' "$NAME" > "$MOUNT/snapshot"; then return 1; fi
       fi
       # Tombstones keep ancestry; retain matching ownership records so the UI can hide them.
-   done
+   done <<EOF
+$PLAN
+EOF
    sync
 }
 
