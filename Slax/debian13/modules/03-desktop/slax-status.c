@@ -17,11 +17,12 @@
 #include "slax-status-crypto.h"
 
 typedef struct { GtkWidget *window, *body; int arrow; gboolean bottom; } Bubble;
-typedef struct { JsonObject *point; int depth; gboolean path; GtkWidget *widget, *name, *size; } HistoryRow;
-typedef struct { JsonObject *request; char *op, *store, *password; gboolean mutation; } Request;
+typedef struct HistoryRow { JsonObject *point; struct HistoryRow *parent; int depth; gboolean path; GtkWidget *widget, *name, *size; } HistoryRow;
+typedef struct { JsonObject *request; char *op, *store, *password; gboolean mutation; GHashTable *points; } Request;
 typedef struct { GtkWidget *heading, *text, *icon; } Location;
 static Request *active_request; /* Borrowed from the running GTask. */
 static JsonObject *state, *history;
+static GHashTable *history_index; /* Keys and values belong to history. */
 static Request *pending_request;
 static JsonObject *history_refresh_request; /* Retain saved-state edits until refreshed history confirms them. */
 static char *selected, *selected_point, *history_store, *history_signature;
@@ -134,7 +135,7 @@ static JsonObject *find(JsonArray *items, const char *key, const char *value)
     return NULL;
 }
 static JsonObject *store(void) { return find(array(state,"stores"),"id",selected); }
-static JsonObject *point(void) { return find(array(history,"snapshots"),"id",selected_point); }
+static JsonObject *point(void) { return history_index && selected_point ? g_hash_table_lookup(history_index,selected_point) : NULL; }
 static JsonObject *run(void) { return object(state,"run"); }
 
 /* Identify a serialized operation, including an intent waiting behind a poll. */
@@ -255,13 +256,15 @@ static JsonObject *command(const char *op, gboolean with_store)
 static void request_free(gpointer data)
 {
     Request *request=data;
+    g_clear_pointer(&request->points,g_hash_table_unref);
     if (request->password) {explicit_bzero(request->password,strlen(request->password));g_free(request->password);}
     json_object_unref(request->request);g_free(request->op);g_free(request->store);g_free(request);
 }
 
 /* Reject incomplete replies before replacing confirmed data or walking external history. */
-static gboolean valid_reply(JsonObject *reply, const char *op, GError **error)
+static gboolean valid_reply(JsonObject *reply, Request *request, GError **error)
 {
+    const char *op=request->op;
     if (!status_value(reply,"ok",G_TYPE_BOOLEAN)) goto invalid;
     if (!flag(reply,"ok"))
     {
@@ -270,7 +273,7 @@ static gboolean valid_reply(JsonObject *reply, const char *op, GError **error)
     }
     JsonObject *value=object(reply,"result");
     if (!value) goto invalid;
-    if (!g_strcmp0(op,"history")) return valid_history(value,error);
+    if (!g_strcmp0(op,"history")) return valid_history(value,&request->points,error);
     if (!g_strcmp0(op,"storage.progress"))
     {
         const char *modes[]={"plain","encrypted","encrypting","decrypting",NULL};
@@ -357,7 +360,7 @@ static void request_worker(GTask *task, gpointer source, gpointer task_data, GCa
     JsonNode *root=json_parser_get_root(parser);
     if (!error && (!root || !JSON_NODE_HOLDS_OBJECT(root)))
         g_set_error_literal(&error,G_IO_ERROR,G_IO_ERROR_INVALID_DATA,_("The storage service returned an invalid reply."));
-    if (!error) valid_reply(json_node_get_object(root),request->op,&error);
+    if (!error) valid_reply(json_node_get_object(root),request,&error);
     if (error) g_task_return_error(task,error);
     else g_task_return_pointer(task,json_object_ref(json_node_get_object(root)),(GDestroyNotify)json_object_unref);
     g_object_unref(parser);
@@ -479,14 +482,16 @@ static void request_done(GObject *source, GAsyncResult *result, gpointer data)
             g_clear_pointer(&history_error,g_free);
             char *current=signature(json_object_get_member(reply,"result"));
             gboolean changed=g_strcmp0(current,history_signature) || g_strcmp0(history_store,selected);
+            g_clear_pointer(&history_index,g_hash_table_unref);
             if (history) json_object_unref(history);
             history=json_object_ref(value);
+            history_index=g_steal_pointer(&request->points);
             g_free(history_store);history_store=g_strdup(selected);
             g_free(history_signature);history_signature=current;
             /* Keep controls busy through slow reports and transient refresh failures. */
             if (history_refresh_request && !g_strcmp0(request->store,str(history_refresh_request,"storeId")))
             {
-                JsonObject *saved=find(array(history,"snapshots"),"id",str(history_refresh_request,"pointId"));
+                JsonObject *saved=g_hash_table_lookup(history_index,str(history_refresh_request,"pointId"));
                 gboolean deleting=!strcmp(str(history_refresh_request,"op"),"point.delete");
                 gboolean complete;
                 if (deleting) complete=!saved || flag(saved,"deleted");
@@ -873,14 +878,22 @@ static gint compare_points(gconstpointer first, gconstpointer second, gpointer d
 static void row_free(gpointer data) { HistoryRow *row=data;json_object_unref(row->point);g_free(row); }
 
 /* Internal lifecycle guards are not user history: collapse their ancestry before assigning lanes. */
-static const char *graph_parent(JsonObject *point)
+static const char *graph_parent(JsonObject *point, GHashTable *collapsed)
 {
-    const char *parent=str(point,"parent");JsonArray *catalog=array(history,"snapshots");
-    for (guint i=0;*parent && i<count(catalog);i++)
+    const char *first=str(point,"parent"),*parent=first;
+    while (*parent)
     {
-        JsonObject *ancestor=find(catalog,"id",parent);
-        if (!ancestor || !flag(ancestor,"hidden")) break;
+        const char *known=g_hash_table_lookup(collapsed,parent);
+        if (known) {parent=known;break;}
+        JsonObject *ancestor=g_hash_table_lookup(history_index,parent);
+        if (!flag(ancestor,"hidden")) break;
         parent=str(ancestor,"parent");
+    }
+    /* Branches can share a long chain of internal guards. Resolve each guard once. */
+    while (strcmp(first,parent) && !g_hash_table_contains(collapsed,first))
+    {
+        g_hash_table_insert(collapsed,(gpointer)first,(gpointer)parent);
+        first=str(g_hash_table_lookup(history_index,first),"parent");
     }
     return parent;
 }
@@ -889,10 +902,11 @@ static const char *graph_parent(JsonObject *point)
 static void append_history(GPtrArray *points, GHashTable *path, const char *parent, int depth)
 {
     GHashTable *branches=g_hash_table_new_full(g_str_hash,g_str_equal,NULL,(GDestroyNotify)g_ptr_array_unref);
+    g_autoptr(GHashTable) collapsed=g_hash_table_new(g_str_hash,g_str_equal);
     for (guint i=0;i<points->len;i++)
     {
         JsonObject *point=g_ptr_array_index(points,i);
-        const char *ancestor=graph_parent(point);
+        const char *ancestor=graph_parent(point,collapsed);
         GPtrArray *children=g_hash_table_lookup(branches,ancestor);
         if (!children) {children=g_ptr_array_new();g_hash_table_insert(branches,(gpointer)ancestor,children);}
         g_ptr_array_add(children,point);
@@ -911,6 +925,7 @@ static void append_history(GPtrArray *points, GHashTable *path, const char *pare
         {
             JsonObject *point=g_ptr_array_index(siblings,i-1);
             HistoryRow *row=g_new0(HistoryRow,1);row->point=json_object_ref(point);
+            if (current!=&root) row->parent=current;
             row->path=g_hash_table_contains(path,str(point,"id"));
             gboolean fork=g_hash_table_contains(path,id) || siblings->len>1;
             gboolean branch=*id && !row->path && fork;
@@ -918,25 +933,6 @@ static void append_history(GPtrArray *points, GHashTable *path, const char *pare
         }
     }
     g_hash_table_unref(branches);
-}
-
-/* Hidden guards are never UI saved states; their visible descendants retain truthful ancestry. */
-static HistoryRow *visible_parent(HistoryRow *row)
-{
-    const char *parent=graph_parent(row->point);
-    for (guint attempts=0;*parent && attempts<rows->len;attempts++)
-    {
-        HistoryRow *found=NULL;
-        for (guint i=0;i<rows->len;i++)
-        {
-            HistoryRow *candidate=g_ptr_array_index(rows,i);
-            if (!strcmp(str(candidate->point,"id"),parent)) {found=candidate;break;}
-        }
-        if (!found) return NULL;
-        if (found->widget) return found;
-        parent=graph_parent(found->point);
-    }
-    return NULL;
 }
 
 /* Draw exact parent-column elbows. Node hover/focus belongs to each real selectable GTK row. */
@@ -947,7 +943,7 @@ static gboolean draw_history(GtkWidget *widget, cairo_t *cr, gpointer data)
     cairo_set_line_join(cr,CAIRO_LINE_JOIN_MITER);cairo_set_line_cap(cr,CAIRO_LINE_CAP_BUTT);
     for (guint i=0;i<rows->len;i++)
     {
-        HistoryRow *row=g_ptr_array_index(rows,i),*parent=visible_parent(row);
+        HistoryRow *row=g_ptr_array_index(rows,i),*parent=row->parent;
         if (!row->widget || !parent) continue;
         GtkAllocation a,b;gtk_widget_get_allocation(row->widget,&a);gtk_widget_get_allocation(parent->widget,&b);
         double x=18+row->depth*22,px=18+parent->depth*22,y=a.y+a.height/2.,py=b.y+b.height/2.;
@@ -1020,7 +1016,7 @@ static void update_history_rows(void)
     for (guint i=0;rows && i<rows->len;i++)
     {
         HistoryRow *row=g_ptr_array_index(rows,i);
-        JsonObject *saved=find(array(history,"snapshots"),"id",str(row->point,"id"));
+        JsonObject *saved=g_hash_table_lookup(history_index,str(row->point,"id"));
         if (saved) {json_object_unref(row->point);row->point=json_object_ref(saved);}
         if (!row->size) continue;
         if (g_strcmp0(gtk_label_get_text(GTK_LABEL(row->name)),point_name(row->point)))
@@ -1065,12 +1061,14 @@ static void render_history(void)
     const char *parent=str(history,"currentParent");
     while (*parent && !g_hash_table_contains(path,parent))
     {
-        g_hash_table_add(path,(gpointer)parent);JsonObject *ancestor=find(catalog,"id",parent);if (!ancestor) break;parent=str(ancestor,"parent");
+        g_hash_table_add(path,(gpointer)parent);parent=str(g_hash_table_lookup(history_index,parent),"parent");
     }
     append_history(points,path,"",0);
     for (guint i=0;i<rows->len;i++)
     {
         HistoryRow *row=g_ptr_array_index(rows,i);const char *id=str(row->point,"id");
+        /* Parents precede children, so skipped rows already point to their visible ancestor. */
+        if (row->parent && !row->parent->widget) row->parent=row->parent->parent;
         /* Keep full ancestry for branch lanes; the checkbox controls deleted rows, not their records. */
         if (flag(row->point,"hidden") || (flag(row->point,"deleted") && !removed_visible)) continue;
         gboolean live=!strcmp(id,"current");
@@ -1152,7 +1150,7 @@ static void render_inspector(void)
     g_autofree char *badge=g_utf8_strup(eyebrow,-1);
     set_label(inspector_eyebrow,badge);set_label(inspector_title,saved ? point_name(saved) : _("Current changes"));
     gtk_widget_set_visible(inspector_saved,saved!=NULL);gtk_widget_set_visible(inspector_current,saved==NULL);
-    gtk_widget_set_visible(inspector_start,flag(find(array(history,"snapshots"),"id",str(history,"currentParent")),"deleted"));
+    gtk_widget_set_visible(inspector_start,history_index && flag(g_hash_table_lookup(history_index,str(history,"currentParent")),"deleted"));
     char *date=date_text(number(saved,"created"));set_label(inspector_date,date);g_free(date);
     const char *origin=_("Kept until you delete it");
     if (initial) origin=_("Start with Slax’s original apps, settings and files. Other saved states stay available.");

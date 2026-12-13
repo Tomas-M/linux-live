@@ -528,7 +528,7 @@ static JsonObject *report(Store *store, gboolean history, GError **error)
    }
    if (!output) return NULL;
    JsonObject *object=parse(output,error); g_free(output);
-   if (object && history && !valid_history(object,error)) g_clear_pointer(&object,json_object_unref);
+   if (object && history && !valid_history(object,NULL,error)) g_clear_pointer(&object,json_object_unref);
    return object;
 }
 
@@ -576,25 +576,58 @@ static gboolean active_mount(Store *store, gboolean write, GError **error)
    return TRUE;
 }
 
+/* Boot recovers and finishes guard writes before publishing the active store.
+   Read these immutable markers under one shared lock. Runtime policy still uses DynFileFS. */
+static gboolean mark_guards(Store *store, JsonArray *array, GError **error)
+{
+   int folder=store_fd(store);
+   if (folder<0) return fail(error,errno,g_strerror(errno));
+   int flags=O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_NOFOLLOW;
+   int lock=openat(folder,".persistence.txn.lock",flags);
+   struct stat st;
+   gboolean ok=lock>=0 && !fstat(lock,&st) && S_ISREG(st.st_mode);
+   if (!ok) fail(error,EINVAL,N_("Invalid storage metadata."));
+   else if (flock(lock,LOCK_SH)) ok=fail(error,errno,g_strerror(errno));
+   for (guint i=0;ok && i<json_array_get_length(array);i++)
+   {
+      JsonObject *item=json_array_get_object_element(array,i);
+      json_object_set_boolean_member(item,"hidden",FALSE);
+      char marker[sizeof("guard.")+16];
+      g_snprintf(marker,sizeof(marker),"guard.%s",string(item,"id"));
+      int fd=openat(folder,marker,flags);
+      if (fd<0 && errno==ENOENT) continue;
+      g_autofree char *owner=read_fd(fd,error);
+      if (!owner) { ok=FALSE; break; }
+      if (!strcmp(g_strchomp(owner),string(item,"name"))) json_object_set_boolean_member(item,"hidden",TRUE);
+   }
+   if (lock>=0) close(lock);
+   close(folder);
+   return ok;
+}
+
 /* Report protected identities and read-only views without inventing DynFileFS catalog fields. */
 static JsonObject *history(Store *store, GError **error)
 {
    if (!validate(store,FALSE,error)) return NULL;
    JsonObject *catalog=report(store,TRUE,error);
    if (!catalog) return NULL;
+   JsonArray *array=json_object_get_array_member(catalog,"snapshots"); const char *unformatted=NULL;
+   if (!mark_guards(store,array,error)) { json_object_unref(catalog); return NULL; }
+   g_autoptr(GHashTable) open_points=g_hash_table_new(g_str_hash,g_str_equal);
+   for (guint i=0;i<views->len;i++)
+   {
+      View *view=g_ptr_array_index(views,i);
+      if (!strcmp(view->store,store->id)) g_hash_table_add(open_points,view->point);
+   }
    char *run=store_file(store,"run.txt");
    json_object_set_boolean_member(catalog,"hasStarted",run!=NULL);
    if (run) { char *line=strchr(run,'\n'); if (line) *line=0; }
-   JsonArray *array=json_object_get_array_member(catalog,"snapshots"); const char *unformatted=NULL;
    for (guint i=0;i<json_array_get_length(array);i++)
    {
-      JsonObject *item=json_array_get_object_element(array,i); const char *id=string(item,"id"),*name=string(item,"name"); gboolean open=FALSE;
-      for (guint j=0;j<views->len;j++) { View *view=g_ptr_array_index(views,j); if (!strcmp(view->store,store->id) && !g_strcmp0(view->point,id)) open=TRUE; }
-      char *marker=identity(id) ? g_strconcat("guard.",id,NULL) : NULL,*owner=marker ? store_file(store,marker) : NULL;
-      gboolean guard=owner && !g_strcmp0(owner,name); g_free(owner); g_free(marker);
+      JsonObject *item=json_array_get_object_element(array,i); const char *id=string(item,"id");
+      gboolean guard=boolean(item,"hidden");
       if (guard && !string(item,"parent")) unformatted=id;
-      json_object_set_boolean_member(item,"filesOpen",open);
-      json_object_set_boolean_member(item,"hidden",guard);
+      json_object_set_boolean_member(item,"filesOpen",g_hash_table_contains(open_points,id));
       json_object_set_boolean_member(item,"protected",boolean(item,"protected") || guard || !g_strcmp0(run,id));
    }
    /* The initial point directly follows our recorded unformatted root, not an arbitrary name. */

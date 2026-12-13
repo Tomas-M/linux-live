@@ -28,7 +28,7 @@ static inline gboolean identity(const char *value)
 }
 
 /* Validate the complete external history before either process traverses or acts on it. */
-static inline gboolean valid_history(JsonObject *catalog, GError **error)
+static inline gboolean valid_history(JsonObject *catalog, GHashTable **points, GError **error)
 {
     JsonNode *snapshots=catalog ? json_object_get_member(catalog,"snapshots") : NULL;
     JsonNode *current=catalog ? json_object_get_member(catalog,"currentParent") : NULL;
@@ -79,7 +79,10 @@ static inline gboolean valid_history(JsonObject *catalog, GError **error)
             id=status_text(g_hash_table_lookup(index,id),"parent");
         }
     }
-    g_hash_table_unref(marks);g_hash_table_unref(index);
+    g_hash_table_unref(marks);
+    /* The caller can keep the validated index for the lifetime of this catalog. */
+    if (valid && points) *points=index;
+    else g_hash_table_unref(index);
     if (valid) return TRUE;
 invalid:
     g_set_error_literal(error,G_IO_ERROR,G_IO_ERROR_INVALID_DATA,N_("The saved-state history is incomplete or inconsistent."));
