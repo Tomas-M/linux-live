@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <winioctl.h>
 #include <setupapi.h>
+#include <cfgmgr32.h>
 #include <wincrypt.h>
 #include <sddl.h>
 #include <aclapi.h>
@@ -230,6 +231,7 @@ std::vector<Device> scanDevices(const std::string &source)
       whole.path="\\\\.\\PhysicalDrive"+std::to_string(number.DeviceNumber); whole.disk=utf8(detail->DevicePath);
       whole.bytes=whole.diskBytes=size->DiskSize.QuadPart; whole.sector=size->Geometry.BytesPerSector; whole.usb=storage->BusType==BusTypeUsb;
       whole.removable=storage->RemovableMedia;
+      whole.devInst=information.DevInst;
       // XP headers omit the later STORAGE_BUS_TYPE values Virtual (14) and FileBackedVirtual (15).
       whole.virtualDisk=storage->BusType==14 || storage->BusType==15;
       whole.system=system.count(number.DeviceNumber);
@@ -302,6 +304,26 @@ std::vector<Device> scanDevices(const std::string &source)
       result.push_back(target);
    }
    return result;
+}
+
+// Ask Plug and Play to remove the disk and all of its volumes, respecting any veto.
+void ejectDisk(const Device &device)
+{
+   DEVINST disk=device.devInst,parent,child,sibling;
+   ULONG capabilities=0,size=sizeof(capabilities);
+   if (!disk || CM_Get_DevNode_Registry_PropertyW(disk,CM_DRP_CAPABILITIES,nullptr,&capabilities,&size,0)!=CR_SUCCESS)
+      throw std::runtime_error("USB disk unavailable");
+   // USB storage often puts the removable flag on its parent. Never eject a shared reader.
+   if (!(capabilities&CM_DEVCAP_REMOVABLE))
+   {
+      wchar_t id[MAX_DEVICE_ID_LEN];
+      bool single=CM_Get_Parent(&parent,disk,0)==CR_SUCCESS && CM_Get_Child(&child,parent,0)==CR_SUCCESS && child==disk;
+      if (!single || CM_Get_Sibling(&sibling,disk,0)!=CR_NO_SUCH_DEVNODE) throw std::runtime_error("Shared USB device");
+      if (CM_Get_Device_IDW(parent,id,MAX_DEVICE_ID_LEN,0)!=CR_SUCCESS || _wcsnicmp(id,L"USB\\VID_",8)) throw std::runtime_error("Unknown USB parent");
+      disk=parent;
+   }
+   PNP_VETO_TYPE veto; wchar_t reason[MAX_PATH];
+   if (CM_Request_Device_EjectW(disk,&veto,reason,MAX_PATH,0)!=CR_SUCCESS) throw std::runtime_error("USB ejection refused");
 }
 
 // Open the source separately for each validation or copy operation.
@@ -492,7 +514,7 @@ FileTree::FileTree(const Partition &partition,bool writable):impl(new Impl)
 
 // Retained root handles remain valid until all filesystem operations finish.
 FileTree::~FileTree()=default;
-// Give the trusted verifier the pinned volume-GUID root rather than a changeable drive letter.
+// Give GRUB the pinned volume-GUID root to avoid changes in drive letters.
 std::string FileTree::rootPath() { return utf8(impl->root); }
 
 // An existing object of any kind prevents accidental replacement of an installation.
@@ -868,17 +890,17 @@ struct BiosWorkspace
    }
 };
 
-// Stage only authenticated assets, deleting a partial file before reporting a failed write.
+// Delete any partial file before reporting a failed write.
 static void stageBiosAsset(const std::wstring &path,const GrubAsset &asset,SECURITY_ATTRIBUTES &security)
 {
    HANDLE file=CreateFileW(path.c_str(),GENERIC_WRITE,0,&security,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr); DWORD done=0;
-   if (file==INVALID_HANDLE_VALUE) failed("Cannot stage the verified BIOS tools");
+   if (file==INVALID_HANDLE_VALUE) failed("Cannot stage the BIOS tools");
    bool written=WriteFile(file,asset.data.data(),asset.data.size(),&done,nullptr) && done==asset.data.size();
    DWORD error=GetLastError(); CloseHandle(file);
-   if (!written) { DeleteFileW(path.c_str()); SetLastError(error); failed("Cannot write the verified BIOS tools completely"); }
+   if (!written) { DeleteFileW(path.c_str()); SetLastError(error); failed("Cannot write the BIOS tools completely"); }
 }
 
-// Build the BIOS core from the selected source's authenticated GNU tools and matching modules.
+// Build the BIOS core from the selected source's GNU tools and matching modules.
 BiosImage buildBios(const Partition &target,bool gpt,const GrubAssets &assets)
 {
    BiosWorkspace workspace(L"slax-install-"); const std::wstring &folder=workspace.path;
@@ -904,9 +926,9 @@ BiosImage buildBios(const Partition &target,bool gpt,const GrubAssets &assets)
       STARTUPINFOW startup={}; startup.cb=sizeof(startup); startup.dwFlags=STARTF_USESTDHANDLES; startup.hStdOutput=startup.hStdError=log; startup.hStdInput=GetStdHandle(STD_INPUT_HANDLE);
       PROCESS_INFORMATION process={};
       bool started=CreateProcessW(executable.c_str(),command.data(),nullptr,nullptr,TRUE,CREATE_NO_WINDOW,nullptr,folder.c_str(),&startup,&process); CloseHandle(log);
-      if (!started) failed("Cannot start the verified BIOS image builder");
+      if (!started) failed("Cannot start the BIOS image builder");
       WaitForSingleObject(process.hProcess,INFINITE); DWORD code=1; GetExitCodeProcess(process.hProcess,&code); CloseHandle(process.hThread); CloseHandle(process.hProcess);
-      if (code) throw std::runtime_error("The verified GNU GRUB image builder failed. No disk changes were made.\n"+toolLog(folder+L"\\log"));
+      if (code) throw std::runtime_error("The GNU GRUB image builder failed. No disk changes were made.\n"+toolLog(folder+L"\\log"));
       for (int i=0; i<2; i++)
       {
          FILE *file=_wfopen((folder+(i?L"\\core":L"\\i386-pc\\boot.img")).c_str(),L"rb");

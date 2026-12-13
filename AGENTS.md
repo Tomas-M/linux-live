@@ -182,9 +182,13 @@ reporting progress.
   the approved welcome copy. Source checks stay in the background on Welcome
   without dialogs or navigation. Next opens source selection, then target
   selection. Back from source returns to Welcome without clearing the path.
-  Keep only Back and Next in the
-  wizard footer; close through the native window controls. Preserve the write-phase
-  close protection and Cancel in file/installation confirmation dialogs.
+  Keep Back and Next in the footer until Finish, which shows Back, Eject and Close.
+  Reuse the accepted source inventory while refreshing targets and preparing
+  installations. Back from Finish returns to step 3 with Erase unchanged, clears
+  the target and requires a fresh selection and confirmation. Eject only the
+  successfully installed USB disk after checking its physical identity and
+  protections again. Block closing during writes and ejection. Keep Cancel
+  in file/installation confirmation dialogs.
   Installation confirmations place Install on the left and Cancel on the right,
   with Cancel remaining the keyboard default on both platforms.
   The sidebar clover is 32 by 32 logical pixels, using slax.ico's exact 32-pixel
@@ -218,14 +222,14 @@ reporting progress.
   warning symbol, ordinary native text colors and plain recovery instructions.
   Windows must use only system DLLs; Linux may use libraries
   already installed in Slax. Do not require a browser or download fonts.
-  Rebuild both prebuilt executables with `sh Slax/debian13/installer/build`;
-  it strips both and keeps them unpacked. Maintain only the plain Linux ELF
-  as `installers/slax-install-linux`, with its checked library dependencies.
-  The Slax ISO build installs upx-ucl and packs only the media copy with
-  `upx --best --lzma`. Use `upx -t` during installer development.
-  Keep Windows unpacked to avoid unnecessary antivirus false positives.
+  Rebuild both prebuilt executables with `sh Slax/debian13/installer/build`.
+  Check Linux ELF dependencies and symbol versions before packing. Strip both
+  executables, pack them with `upx --best --lzma` and verify both with `upx -t`
+  before publishing them in `Slax/debian13/installers`. Keep timestamps and
+  absolute build paths out of the binaries. Compare builds under different
+  paths with the same toolchain when changing the packaging process.
   Windows has native product/version metadata and its ordinary administrator manifest.
-  Stage authenticated GRUB helpers under recognizable names in the system temp
+  Stage the selected source's GRUB helpers under recognizable names in the system temp
   directory and launch them through native process APIs without extra windows or
   terminals. Capture helper output for installer errors; Windows console helpers
   must use `CREATE_NO_WINDOW`. Ship the UPX copy on the medium as
@@ -241,8 +245,8 @@ reporting progress.
   directory. Skip saved changes during both manual and recovery copies.
   When incrementally changing application entries or icons, also refresh the final
   icon and xlunch caches in `04-chromium`, which override the desktop module's caches.
-  Ordinary ISO builds copy the prebuilt executables and UPX-pack only the Linux
-  media copy; they do not recompile the installers.
+  Ordinary ISO builds copy both prebuilt installers byte for byte to
+  `/slax/installer` without recompiling or repacking them.
   Installation now performs real writes after a concrete native confirmation.
   Offer partitions strictly larger than 1 GB (1,000,000,000 bytes). Hide whole
   disks when any partition exceeds this limit, and hide unformatted partitions
@@ -338,14 +342,14 @@ reporting progress.
   libraries. Use `-Os`, function/data sections and linker garbage collection.
   Link Linux libstdc++ and libgcc statically, including GCC 8's filesystem archive.
   Reject newer GLIBC imports and dynamic C++ runtimes during the build. Host build
-  prerequisites include bubblewrap, debootstrap and ubuntu-keyring.
+  prerequisites include bubblewrap, debootstrap, ubuntu-keyring and upx-ucl.
   Windows helpers target XP and import only system DLLs, using static, threadless
   liblzma from pinned and SHA256-verified XZ sources.
   Package both sets and the common modules in `installers/grub-bios.tar.xz`,
   copied onto the medium as `slax/boot/grub/bios/tools.tar.xz`.
-  Both installers authenticate the source archive against their compiled-in hash
-  before decoding it through liblzma and executing its native helpers; Windows
-  retains its static decoder.
+  Both installers trust the selected Slax source for the native helpers. Keep
+  archive digests and exact sizes out of the executables. Use bounded liblzma
+  decoding and validate the tar structure and names before staging the files.
   Never fall back to system GRUB or PATH. Rebuild both installers and the support
   archive together. Retain the archive in installed Slax and copy-to-RAM sources;
   exclude it from EFI vendor-directory copies. Signed UEFI boot stays separate.
@@ -1952,7 +1956,7 @@ must follow the general Slax repair rules above.
   `tools/grub.create` supplies the matching MBR image; `genslaxiso` must copy
   it when recreating an ISO. Raw writes to a whole disk must boot on BIOS and
   UEFI without running an installer, while the existing file-copy USB setup remains valid.
-- Both native installers use the selected source's authenticated BIOS support
+- Both native installers use the selected source's BIOS support
   archive and bundled signed EFI binaries. Neither uses host GRUB tools.
   USB setup creates the root
   `EFI/BOOT` directory from the bundled loaders.

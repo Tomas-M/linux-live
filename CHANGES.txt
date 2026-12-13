@@ -9,6 +9,9 @@ Linux Live Kit
 
 Slax
 ----
+- Make installer builds reproducible with the same toolchain and use the BIOS tools supplied by the selected Slax source without a built-in archive hash.
+- Reduce the ISO size by shipping both Windows and Linux installers compressed with UPX.
+- Reuse the selected Slax source across installations on Windows and Linux. Eject the USB drive or return to target selection with the Erase setting unchanged.
 - Speed up sign-in and fbsetkb by skipping font scans and loading only the selected keyboard layout.
 - Open Slax Assistant in the default web browser when Chromium is unavailable.
 - Restore the original Desktop Preferences window size after maximizing.

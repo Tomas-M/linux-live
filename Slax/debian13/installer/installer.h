@@ -28,6 +28,9 @@ struct Device:Partition
    uint64_t diskBytes=0,sequence=0;
    uint32_t sector=512;
    bool usb=false,removable=false,system=false,virtualDisk=false;
+#ifdef _WIN32
+   uint32_t devInst=0;
+#endif
    std::vector<Partition> partitions;
 };
 
@@ -48,7 +51,7 @@ struct Image
    std::vector<std::string> filesystems={"vfat","fat","fat16","fat32","ntfs","ext2","ext3","ext4","xfs"};
 };
 
-enum Action { None, Browse, BrowseDirectory, Back, Next, Erase, Select, CheckSource, Confirm, Close };
+enum Action { None, Browse, BrowseDirectory, Back, Next, Erase, Select, CheckSource, Confirm, Eject, Close };
 enum WizardPage { WelcomePage, SourcePage, TargetPage, InstallationPage, FinishPage, PageCount };
 // Use the same translated step names and welcome text on both platforms.
 inline std::array<const char *,PageCount> wizardSteps()
@@ -91,14 +94,15 @@ class Installer
 public:
    Image iso;
    std::vector<Device> devices;
-   std::string selected,target,targetId,error;
+   std::string selected,target,ejectId,error;
    int page=WelcomePage,percent=0;
    Action pending=None;
-   bool erase=false,confirming=false,choosing=false;
+   bool erase=false,confirming=false,choosing=false,ejected=false;
    std::atomic<bool> running{true};
    mutable std::mutex mutex;
    std::vector<Device> scanned;
    Image scannedIso;
+   std::shared_ptr<const Image> inventory;
    std::string source;
    uint64_t revision=0,scannedRevision=0;
    std::chrono::steady_clock::time_point sourceCheckAfter;
@@ -121,6 +125,9 @@ public:
    bool isSelected(const Device &device) const;
    bool indeterminate() const;
    bool busy() const;
+   bool locked() const { return page==InstallationPage || pending==Eject; }
+   bool canEject() const { return page==FinishPage && !ejectId.empty() && pending==None && !ejected; }
+   const char *errorTitle() const;
    std::string heading() const;
    std::string stepText() const;
    std::string introduction() const;

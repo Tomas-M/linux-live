@@ -1,6 +1,5 @@
 #include "grub-assets.h"
-#include "grub-assets-digest.h"
-#include "hash.h"
+#include <cstring>
 #include <lzma.h>
 #include <set>
 #include <stdexcept>
@@ -28,22 +27,37 @@ static bool assetName(const std::string &name)
    return true;
 }
 
-// Authenticate before decoding or staging executable code from the selected source.
+// Grow the output as needed without trusting the archive to declare a safe size.
+static std::vector<unsigned char> unpackGrub(const std::vector<unsigned char> &compressed)
+{
+   lzma_stream stream=LZMA_STREAM_INIT;
+   std::unique_ptr<lzma_stream,decltype(&lzma_end)> cleanup(&stream,lzma_end);
+   if (lzma_stream_decoder(&stream,128*1024*1024,0)!=LZMA_OK) throw std::runtime_error("Cannot initialize the GRUB BIOS archive decoder.");
+   stream.next_in=compressed.data(); stream.avail_in=compressed.size();
+   std::vector<unsigned char> archive;
+   lzma_ret result;
+   do
+   {
+      if (archive.size()==64*1024*1024) throw std::runtime_error("The GRUB BIOS support archive is too large.");
+      archive.resize(archive.empty()?8*1024*1024:archive.size()*2);
+      stream.next_out=archive.data()+stream.total_out; stream.avail_out=archive.size()-stream.total_out;
+      result=lzma_code(&stream,LZMA_FINISH);
+   } while (result==LZMA_OK && !stream.avail_out);
+   if (result!=LZMA_STREAM_END || stream.avail_in) throw std::runtime_error("The GRUB BIOS support archive cannot be decompressed.");
+   archive.resize(stream.total_out);
+   return archive;
+}
+
+// Use the tools and modules supplied by the selected Slax source.
 GrubAssets::GrubAssets(const Image &image)
 {
    auto entry=std::find_if(image.entries.begin(),image.entries.end(),[](const ImageEntry &e) { return e.path==grubArchivePath && !e.directory; });
    if (entry==image.entries.end()) throw std::runtime_error("The Slax source is missing its GRUB BIOS support archive. Use a complete Slax ISO or source directory.");
-   if (entry->bytes!=grubArchiveBytes || entry->bytes>32*1024*1024) throw std::runtime_error("The GRUB BIOS support archive does not match this installer. Use the installer supplied with this Slax source.");
+   if (entry->bytes>32*1024*1024) throw std::runtime_error("The GRUB BIOS support archive is too large.");
    std::vector<unsigned char> compressed(entry->bytes);
    std::unique_ptr<FILE,int (*)(FILE *)> input(openImage(image.path),fclose);
    SourceFile source(input.get(),*entry); source.read(compressed.data(),compressed.size());
-   Hash hash; hash.add(compressed.data(),compressed.size()); auto actual=hash.finish();
-   if (!std::equal(actual.begin(),actual.end(),grubArchiveSha256)) throw std::runtime_error("The GRUB BIOS support archive is damaged or does not match this installer. Use the installer supplied with this Slax source.");
-   if (grubArchiveRawBytes>64*1024*1024) throw std::runtime_error("The GRUB BIOS support archive is too large.");
-   std::vector<unsigned char> archive(grubArchiveRawBytes);
-   uint64_t memory=128*1024*1024; size_t in=0,out=0;
-   auto result=lzma_stream_buffer_decode(&memory,0,nullptr,compressed.data(),&in,compressed.size(),archive.data(),&out,archive.size());
-   if (result!=LZMA_OK || in!=compressed.size() || out!=archive.size()) throw std::runtime_error("The GRUB BIOS support archive cannot be decompressed.");
+   auto archive=unpackGrub(compressed);
    std::set<std::string> names; bool ended=false;
    for (size_t at=0; at+512<=archive.size();)
    {
@@ -83,7 +97,7 @@ GrubAssets::GrubAssets(const Image &image)
    tool("grub-mkimage"); tool("grub-fstest");
 }
 
-// Platform binaries are flattened only after their complete source package is verified.
+// Look up a native executable by its platform-independent name.
 const GrubAsset &GrubAssets::tool(const std::string &name) const
 {
    std::string native=name;

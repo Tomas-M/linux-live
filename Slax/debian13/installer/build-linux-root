@@ -17,7 +17,7 @@ chmod 755 "$ROOT/usr/sbin/policy-rc.d"
 in_root()
 {
    bwrap --bind "$ROOT" / --dev /dev --proc /proc --unshare-pid --die-with-parent \
-      --setenv PATH /usr/sbin:/usr/bin:/sbin:/bin /usr/bin/env DEBIAN_FRONTEND=noninteractive "$@"
+      --setenv TMPDIR /tmp --setenv PATH /usr/sbin:/usr/bin:/sbin:/bin /usr/bin/env DEBIAN_FRONTEND=noninteractive "$@"
 }
 in_root apt-get update
 in_root apt-get install --yes --no-install-recommends \

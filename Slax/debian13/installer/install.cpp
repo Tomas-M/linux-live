@@ -610,7 +610,7 @@ void install(const InstallPlan &approved,const Progress &progress)
    if (!source && !std::filesystem::is_directory(std::filesystem::u8path(plan.image.path))) throw std::runtime_error("The selected Slax source cannot be opened. No changes were made.");
    if (partitionSnapshot(*plan.disk,!plan.erase)!=plan.snapshot) throw std::runtime_error("The approved partition table changed. No changes were made.");
    auto reason=basicEligibility(plan.device,plan.image,plan.erase); if (!reason.empty()) throw std::runtime_error(reason);
-   progress(tr("Preparing verified boot files…"),1);
+   progress(tr("Preparing boot files…"),1);
    std::string vendor=plan.efiVendors.empty()?"EFI/Slax/"+randomId():plan.efiVendors.front();
    Layout layout;
    if (plan.erase) layout=newLayout(plan.device,mbrRequired(plan.device));

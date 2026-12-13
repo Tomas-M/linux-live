@@ -93,7 +93,7 @@ void printDevices(const std::vector<Device> &inventory)
    puts("]");
 }
 
-// Revalidate devices, ISO inventory and requested installation plans outside the GUI thread.
+// Refresh disks periodically, but read a source inventory only on an explicit source request.
 void Installer::startScan()
 {
    running=true;
@@ -102,12 +102,18 @@ void Installer::startScan()
       while (running)
       {
          std::string current,requested; uint64_t version; bool eraseRequested;
+         std::shared_ptr<const Image> image;
          std::chrono::steady_clock::time_point checkAfter;
-         { std::lock_guard<std::mutex> lock(mutex); current=source; version=revision; requested=requestId; eraseRequested=requestErase; checkAfter=sourceCheckAfter; }
+         {
+            std::lock_guard<std::mutex> lock(mutex);
+            current=source; version=revision; requested=requestId; eraseRequested=requestErase;
+            checkAfter=sourceCheckAfter; image=inventory;
+         }
          // Wait briefly after typing and reread the revision before accessing a source.
          if (std::chrono::steady_clock::now()<checkAfter) { std::this_thread::sleep_for(std::chrono::milliseconds(50)); continue; }
-         auto result=scanDevices(current); Image image;
-         if (!current.empty()) image=inspectImage(current);
+         auto result=scanDevices(requested.empty()?current:image->path);
+         Image checked;
+         if (!current.empty()) checked=inspectImage(current);
          std::shared_ptr<InstallPlan> prepared; std::string failure;
          if (!requested.empty())
          {
@@ -115,19 +121,21 @@ void Installer::startScan()
             {
                auto found=std::find_if(result.begin(),result.end(),[&](const Device &d) { return d.id==requested; });
                if (found==result.end()) throw std::runtime_error(tr("The selected target is no longer connected."));
-               prepared=std::make_shared<InstallPlan>(prepareInstall(*found,image,eraseRequested));
+               prepared=std::make_shared<InstallPlan>(prepareInstall(*found,*image,eraseRequested));
             }
             catch (const std::exception &error) { failure=error.what(); }
          }
          {
             std::lock_guard<std::mutex> lock(mutex);
-            scanned=std::move(result); scannedIso=std::move(image); scannedPlan=std::move(prepared); scanError=failure;
+            if (version!=revision) continue;
+            scanned=std::move(result); scannedIso=std::move(checked); scannedPlan=std::move(prepared); scanError=failure;
             scannedRevision=version; scanReady=true;
          }
-         for (int i=0; i<20 && running; i++)
+         for (int i=0; running; i++)
          {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
-            std::lock_guard<std::mutex> lock(mutex); if (revision!=version) break;
+            std::lock_guard<std::mutex> lock(mutex);
+            if (revision!=version || (i>=19 && !scanReady)) break;
          }
       }
    });
@@ -139,7 +147,11 @@ void Installer::refresh(Action action,bool debounce)
    pending=action;
    std::lock_guard<std::mutex> lock(mutex);
    bool checkingSource=action==Next || action==CheckSource;
-   source=page<=SourcePage && !checkingSource?"":iso.path; requestId=page==TargetPage && (action==Next || action==Confirm)?selected:"";
+   source=page<=SourcePage && checkingSource?iso.path:"";
+   requestId=page==TargetPage && (action==Next || action==Confirm)?selected:"";
+   // A worker preparing a target can outlive Back and a subsequent edit of the source.
+   if (page<=SourcePage) inventory.reset();
+   else if (!inventory) inventory=std::make_shared<const Image>(iso);
    sourceCheckAfter=debounce?std::chrono::steady_clock::now()+std::chrono::milliseconds(300):std::chrono::steady_clock::time_point{};
    requestErase=erase; revision++;
 }
@@ -164,18 +176,38 @@ bool Installer::isSelected(const Device &device) const
 // Consume worker results on the GUI thread and launch only the exact plan the user approved.
 void Installer::tick()
 {
-   if (page==InstallationPage)
+   if (locked())
    {
       bool done;
-      { std::lock_guard<std::mutex> lock(mutex); percent=writtenPercent; done=writeDone; if (done) error=writeError; }
-      if (done) { if (writer.joinable()) writer.join(); page=FinishPage; plan.reset(); }
+      { std::lock_guard<std::mutex> lock(mutex); percent=writtenPercent; done=writeDone; }
+      if (done)
+      {
+         if (writer.joinable()) writer.join();
+         if (pending==Eject)
+         {
+            pending=None; ejected=writeError.empty();
+            if (!ejected) { confirming=true; invalidate(); showInstallError(writeError); confirming=false; }
+         }
+         else
+         {
+            error=writeError;
+            const auto &disk=plan->device;
+            if (error.empty() && disk.usb && !disk.system && disk.eraseBlocked.empty()) ejectId=disk.diskId;
+            page=FinishPage; plan.reset();
+         }
+      }
       invalidate(); return;
    }
+   if (page==FinishPage) return;
    bool ready=false; Image checked; std::shared_ptr<InstallPlan> prepared; std::string failure;
    {
       std::lock_guard<std::mutex> lock(mutex);
       if (scanReady && scannedRevision==revision)
-      { devices=visibleTargets(std::move(scanned)); checked=std::move(scannedIso); prepared=std::move(scannedPlan); failure=scanError; ready=true; }
+      {
+         devices=visibleTargets(std::move(scanned)); checked=std::move(scannedIso);
+         prepared=std::move(scannedPlan); failure=scanError; ready=true;
+         requestId.clear(); source.clear();
+      }
       scanReady=false;
    }
    if (!ready) return;
@@ -184,12 +216,11 @@ void Installer::tick()
    if (pending!=None)
    {
       Action action=pending; pending=None;
-      { std::lock_guard<std::mutex> lock(mutex); requestId.clear(); }
       if (page<=SourcePage)
       {
          // Background checks update metadata without rewriting the path being edited.
          if (action==CheckSource) checked.path=iso.path;
-         iso=checked; error=iso.error;
+         iso=std::move(checked); error=iso.error;
          if (page==WelcomePage || action==CheckSource) error.clear();
          if (!error.empty())
          {
@@ -209,7 +240,7 @@ void Installer::tick()
          }
          else if (action==Next)
          {
-            plan=prepared; target=found->name+" ("+found->label+") · "+sizeText(erase?found->diskBytes:found->bytes); targetId=found->id;
+            plan=prepared; target=found->name+" ("+found->label+") · "+sizeText(erase?found->diskBytes:found->bytes);
             confirming=true; invalidate(); bool approved=confirmInstall(plan->confirmation,erase); confirming=false;
             if (approved) refresh(Confirm); else plan.reset();
          }
@@ -232,7 +263,7 @@ void Installer::tick()
                running=false;
                page=InstallationPage; percent=0;
                { std::lock_guard<std::mutex> lock(mutex); writeDone=false; writeError.clear(); writtenPercent=0; status=tr("Preparing installation…"); }
-               // Use the latest parsed ISO inventory when reopening the source for copying.
+               // Keep the accepted source inventory with the newly confirmed target.
                plan=prepared; auto approved=plan;
                writer=std::thread([this,approved]
                {
@@ -257,8 +288,39 @@ void Installer::tick()
 // Closing and navigation cannot interrupt an active writer or alter its immutable approved plan.
 void Installer::activate(Action action,const std::string &id)
 {
-   if (confirming || choosing || page==InstallationPage) return;
+   if (confirming || choosing || locked()) return;
    if (action==Close) { windowAction(Close); return; }
+   if (page==FinishPage)
+   {
+      if (action==Next) { windowAction(Close); return; }
+      if (action==Back)
+      {
+         // Retain the source and Erase choice, never the previous target or its approval.
+         devices.clear(); selected.clear(); target.clear(); ejectId.clear(); ejected=false;
+         error.clear(); status.clear(); percent=0; page=TargetPage;
+         refresh(None); startScan();
+      }
+      else if (action==Eject && canEject())
+      {
+         pending=Eject; writeDone=false; writeError.clear();
+         writer=std::thread([this]
+         {
+            std::string failure;
+            try
+            {
+               // The partition layout may have changed. Match the original physical disk only.
+               auto disks=scanDevices(iso.path);
+               auto disk=std::find_if(disks.begin(),disks.end(),[this](const Device &d) { return !d.number && d.diskId==ejectId; });
+               if (disk==disks.end()) failure=tr("The selected target is no longer connected.");
+               else if (!disk->usb || disk->system || !disk->eraseBlocked.empty()) failure=tr("This drive cannot be ejected safely.");
+               else ejectDisk(*disk);
+            }
+            catch (const std::exception &) { failure=tr("Close any files on the drive and try again."); }
+            std::lock_guard<std::mutex> lock(mutex); writeError=failure; writeDone=true;
+         });
+      }
+      invalidate(); return;
+   }
    // Welcome navigation never waits for discovery or permits a check to skip ahead.
    if (action==Next && page==WelcomePage) { page=SourcePage; invalidate(); return; }
    if (action==Back && page==SourcePage) { page=WelcomePage; invalidate(); return; }
@@ -282,22 +344,14 @@ void Installer::activate(Action action,const std::string &id)
    }
    if (action==Next)
    {
-      if (page<InstallationPage)
+      if (page==SourcePage && iso.path.size()>1 && iso.path.front()=='"' && iso.path.back()=='"') iso.path=iso.path.substr(1,iso.path.size()-2);
+      if (page==TargetPage)
       {
-         if (page==SourcePage && iso.path.size()>1 && iso.path.front()=='"' && iso.path.back()=='"') iso.path=iso.path.substr(1,iso.path.size()-2);
-         if (page==TargetPage)
-         {
-            auto device=std::find_if(devices.begin(),devices.end(),[&](const Device &d) { return d.id==selected; });
-            if (device!=devices.end()) target=device->name+" ("+device->label+") · "+sizeText(erase?device->diskBytes:device->bytes);
-            percent=0;
-         }
-         error.clear(); refresh(Next);
+         auto device=std::find_if(devices.begin(),devices.end(),[&](const Device &d) { return d.id==selected; });
+         if (device!=devices.end()) target=device->name+" ("+device->label+") · "+sizeText(erase?device->diskBytes:device->bytes);
+         percent=0;
       }
-      else if (page==FinishPage)
-      {
-         if (!error.empty()) { page=TargetPage; error.clear(); percent=0; startScan(); refresh(None); }
-         else windowAction(Close);
-      }
+      error.clear(); refresh(Next);
    }
    invalidate();
 }
@@ -315,6 +369,14 @@ bool Installer::indeterminate() const { return page==InstallationPage && percent
 
 // Show work feedback for requested checks and writes, not routine background discovery.
 bool Installer::busy() const { return (page!=WelcomePage && pending!=None) || page==InstallationPage; }
+
+// Keep an eject failure separate from the successful installation.
+const char *Installer::errorTitle() const
+{
+   if (page==FinishPage) return tr("Cannot eject the drive");
+   if (page==SourcePage) return tr("Cannot use this Slax source");
+   return tr("Cannot install Slax");
+}
 
 // Shared page headings keep both native frontends in the same workflow.
 std::string Installer::heading() const
@@ -337,6 +399,8 @@ std::string Installer::introduction() const
       tr("Select a disk or partition that will hold Slax."),tr("Keep the source and target connected. Do not turn off the computer."),
       tr("Restart and select Slax or the target disk in the boot menu.")};
    if (page==FinishPage && !error.empty()) return error;
+   if (pending==Eject) return tr("Ejecting…");
+   if (ejected) return tr("You can now safely remove the drive.");
    return text[page];
 }
 
@@ -356,10 +420,10 @@ std::string Installer::message() const
    return "";
 }
 
-// Give the last page an action appropriate to the installation result.
+// Back returns to target selection after either installation result.
 const char *Installer::nextLabel() const
 {
-   if (page==FinishPage) return error.empty()?tr("Finish"):tr("Try again");
+   if (page==FinishPage) return tr("Close");
    return tr("Next");
 }
 

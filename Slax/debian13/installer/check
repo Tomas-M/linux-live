@@ -20,12 +20,12 @@ printf 'Owned core fixture\n' > "$TEMP/tree/slax/modules/01-core.sb"
 printf 'Unicode payload\n' > "$TEMP/tree/slax/modules/module-東京-İstanbul.sb"
 xorriso -as mkisofs -quiet -R -o "$TEMP/source.iso" "$TEMP/tree" 2>/dev/null
 
-# Bind fixture helpers to the exact same support package used by the production build.
-python3 - "$SUPPORT" "$TEMP/grub-assets-digest.h" <<'PY'
+# Exercise a valid directory bundle with different compressed and uncompressed sizes.
+python3 - "$SUPPORT" "$TEMP/repacked.tar.xz" <<'PY'
 from pathlib import Path
-import hashlib,lzma,sys
-data=Path(sys.argv[1]).read_bytes()
-Path(sys.argv[2]).write_text('#pragma once\n#include <cstddef>\ninline constexpr unsigned char grubArchiveSha256[32]={'+','.join(map(str,hashlib.sha256(data).digest()))+'};\ninline constexpr size_t grubArchiveBytes='+str(len(data))+';\ninline constexpr size_t grubArchiveRawBytes='+str(len(lzma.decompress(data)))+';\n')
+import lzma,sys
+archive=lzma.decompress(Path(sys.argv[1]).read_bytes())
+Path(sys.argv[2]).write_bytes(lzma.compress(archive+bytes(10240),preset=1))
 PY
 python3 "$THIS/build-translations" "$TEMP/translations-data.h"
 g++ -std=c++17 -O1 -Wall -Wextra -Werror -pthread -DINSTALLER_TEST \

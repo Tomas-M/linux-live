@@ -5,7 +5,7 @@ inline constexpr const char *grubArchivePath="slax/boot/grub/bios/tools.tar.xz";
 
 struct GrubAsset { std::string name,data; uint32_t mode=0644; };
 
-// Keep the verified BIOS support bytes pinned across planning and installation.
+// Keep the selected BIOS tools and modules pinned across planning and installation.
 class GrubAssets
 {
    std::vector<GrubAsset> files;

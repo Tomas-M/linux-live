@@ -17,7 +17,7 @@ struct GtkUi
 {
    GtkWidget *rail,*steps[PageCount],*numbers[PageCount],*step,*heading,*intro,*stack,*path,*browse,*message,*messageBox,*sourceCheck;
    GtkWidget *devices,*deviceScroll,*empty,*erase,*target[2],*status,*percent,*progress,*result;
-   GtkWidget *back,*next,*footerLabel,*footerStatus,*content;
+   GtkWidget *back,*eject,*next,*footerLabel,*footerStatus,*content;
    GdkCursor *progressCursor=nullptr;
    bool updating=false;
 } ui;
@@ -80,7 +80,7 @@ static void updateWindow()
 {
    ui.updating=true;
    int page=app.page;
-   gtk_window_set_deletable(GTK_WINDOW(window),app.page!=InstallationPage);
+   gtk_window_set_deletable(GTK_WINDOW(window),!app.locked());
    gtk_label_set_text(GTK_LABEL(ui.step),app.stepText().c_str());
    gtk_label_set_text(GTK_LABEL(ui.heading),app.heading().c_str());
    gtk_label_set_text(GTK_LABEL(ui.intro),app.introduction().c_str());
@@ -180,7 +180,8 @@ static void updateWindow()
    gtk_widget_set_visible(ui.percent,!app.indeterminate());
    if (!app.indeterminate()) gtk_progress_bar_set_fraction(GTK_PROGRESS_BAR(ui.progress),app.percent/100.0);
    setStatusIcon(ui.result,!app.error.empty());
-   gtk_widget_set_visible(ui.back,page<FinishPage); gtk_widget_set_sensitive(ui.back,page>=SourcePage && page<=TargetPage);
+   gtk_widget_set_sensitive(ui.back,page!=WelcomePage && !app.locked());
+   gtk_widget_set_visible(ui.eject,page==FinishPage); gtk_widget_set_sensitive(ui.eject,app.canEject());
    gtk_widget_set_sensitive(ui.browse,app.pending==None || app.pending==CheckSource);
    gtk_widget_set_sensitive(ui.path,app.pending==None || app.pending==CheckSource);
    gtk_widget_set_sensitive(ui.next,app.canContinue());
@@ -258,7 +259,7 @@ void showInstallError(const std::string &message)
    auto icon=gtk_drawing_area_new(); gtk_widget_set_size_request(icon,42,42); setStatusIcon(icon,true);
    g_signal_connect(icon,"draw",G_CALLBACK(drawIcon),nullptr);
    gtk_message_dialog_set_image(GTK_MESSAGE_DIALOG(dialog),icon); gtk_widget_show(icon);
-   gtk_window_set_title(GTK_WINDOW(dialog),app.page==SourcePage?tr("Cannot use this Slax source"):tr("Cannot install Slax"));
+   gtk_window_set_title(GTK_WINDOW(dialog),app.errorTitle());
    auto actions=gtk_dialog_get_action_area(GTK_DIALOG(dialog));
    gtk_button_box_set_layout(GTK_BUTTON_BOX(actions),GTK_BUTTONBOX_END);
    gtk_container_set_border_width(GTK_CONTAINER(gtk_dialog_get_content_area(GTK_DIALOG(dialog))),14);
@@ -409,11 +410,12 @@ int runWindow()
    ui.footerStatus=label("",13); singleLine(ui.footerStatus);
    gtk_style_context_add_class(gtk_widget_get_style_context(ui.footerStatus),"installer-message");
    gtk_box_pack_start(GTK_BOX(actions),ui.footerStatus,true,true,0);
-   ui.back=gtk_button_new_with_label(tr("Back")),ui.next=gtk_button_new_with_label(tr("Next"));
+   ui.back=gtk_button_new_with_label(tr("Back")); ui.eject=gtk_button_new_with_label(tr("Eject")); ui.next=gtk_button_new_with_label(tr("Next"));
    gtk_widget_set_name(ui.next,"installer-next"); gtk_style_context_add_class(gtk_widget_get_style_context(ui.next),"suggested-action");
    gtk_widget_set_size_request(ui.next,92,35); gtk_widget_set_can_default(ui.next,true); gtk_window_set_default(GTK_WINDOW(window),ui.next);
-   gtk_box_pack_end(GTK_BOX(actions),ui.next,false,false,0); gtk_box_pack_end(GTK_BOX(actions),ui.back,false,false,0);
+   for (auto button:{ui.next,ui.eject,ui.back}) gtk_box_pack_end(GTK_BOX(actions),button,false,false,0);
    g_signal_connect(ui.next,"clicked",G_CALLBACK(+[](GtkButton *,gpointer) { app.activate(Next); }),nullptr);
+   g_signal_connect(ui.eject,"clicked",G_CALLBACK(+[](GtkButton *,gpointer) { app.activate(Eject); }),nullptr);
    g_signal_connect(ui.back,"clicked",G_CALLBACK(+[](GtkButton *,gpointer) { app.activate(Back); }),nullptr);
    g_signal_connect(ui.erase,"toggled",G_CALLBACK(+[](GtkToggleButton *button,gpointer) { if (!ui.updating && gtk_toggle_button_get_active(button)!=app.erase) app.activate(Erase); }),nullptr);
    g_signal_connect(window,"delete-event",G_CALLBACK(+[](GtkWidget *,GdkEvent *,gpointer)->gboolean { app.activate(Close); return true; }),nullptr);

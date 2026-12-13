@@ -24,9 +24,18 @@ static std::vector<Device> hardware;
 static Action native=None;
 static bool approve=false;
 static Installer *dialogWizard=nullptr;
+static std::string ejectedDisk;
+static bool ejectBusy=false;
 
 // Stub only GUI and discovery; planning, extraction, FAT, GPT and firmware code stays real.
 std::vector<Device> scanDevices(const std::string &) { return hardware; }
+// Record only a whole physical disk, and simulate an operating system veto.
+void ejectDisk(const Device &disk)
+{
+   assert(disk.usb && !disk.number);
+   if (ejectBusy) throw std::runtime_error("Disk in use");
+   ejectedDisk=disk.diskId;
+}
 std::string chooseImage(bool) { return ""; }
 bool confirmInstall(const std::string &text,bool)
 {
@@ -43,7 +52,7 @@ void showInstallError(const std::string &message)
 {
    if (dialogWizard)
    {
-      assert(dialogWizard->page<=TargetPage && dialogWizard->confirming && !dialogWizard->busy());
+      assert(dialogWizard->page!=InstallationPage && dialogWizard->confirming && !dialogWizard->busy());
       assert(dialogWizard->message().empty() && !dialogWizard->canContinue());
    }
    dialogError=message;
@@ -121,12 +130,13 @@ template<class Operation> static std::string fails(Operation operation)
 // Exercise the wizard's real versioned handoff without automating any host disk-writing GUI.
 static void deliver(Installer &wizard)
 {
-   wizard.scanned=hardware; wizard.scannedIso=inspectImage(wizard.iso.path); wizard.scanError.clear(); wizard.scannedPlan.reset();
+   wizard.scanned=hardware; wizard.scannedIso=wizard.source.empty()?Image{}:inspectImage(wizard.source);
+   wizard.scanError.clear(); wizard.scannedPlan.reset();
    if (!wizard.requestId.empty())
    {
       auto found=std::find_if(hardware.begin(),hardware.end(),[&](const Device &d) { return d.id==wizard.requestId; });
       if (found==hardware.end()) wizard.scanError="Target disconnected";
-      else try { wizard.scannedPlan=std::make_shared<InstallPlan>(prepareInstall(*found,wizard.scannedIso,wizard.requestErase)); } catch (const std::exception &e) { wizard.scanError=e.what(); }
+      else try { wizard.scannedPlan=std::make_shared<InstallPlan>(prepareInstall(*found,*wizard.inventory,wizard.requestErase)); } catch (const std::exception &e) { wizard.scanError=e.what(); }
    }
    wizard.scannedRevision=wizard.revision; wizard.scanReady=true; wizard.tick();
 }
@@ -207,20 +217,20 @@ int main(int argc,char **argv)
       assert(text(mergePartition.mount+"/slax/extra")=="user file");
       for (const auto &entry:std::filesystem::directory_iterator(mergePartition.mount)) assert(entry.path().filename()=="slax");
    }
-   // ISO and directory sources authenticate identical helpers before any disk access.
-   GrubAssets isoGrub(image),folderGrub(folder);
+   // The same tools can be packaged differently in the ISO and the source directory.
+   auto archivePath=folder.path+"/boot/grub/bios/tools.tar.xz",archive=text(archivePath);
+   std::filesystem::copy_file(fixtureRoot+"/repacked.tar.xz",archivePath,std::filesystem::copy_options::overwrite_existing);
+   GrubAssets isoGrub(image),folderGrub(inspectImage(folder.path));
    assert(isoGrub.entries().size()==folderGrub.entries().size());
    assert(isoGrub.tool("grub-mkimage").data==folderGrub.tool("grub-mkimage").data);
    assert(isoGrub.tool("grub-fstest").data==folderGrub.tool("grub-fstest").data);
-   auto archivePath=folder.path+"/boot/grub/bios/tools.tar.xz",archive=text(archivePath);
    std::ofstream(archivePath,std::ios::binary).write("!",1);
-   assert(fails([&] { GrubAssets damaged(inspectImage(folder.path)); }).find("does not match")!=std::string::npos);
-   std::ofstream(archivePath,std::ios::binary).write(archive.data(),archive.size());
+   assert(fails([&] { GrubAssets damaged(inspectImage(folder.path)); }).find("decompressed")!=std::string::npos);
    auto corrupt=archive; corrupt[corrupt.size()/2]^=1;
    std::ofstream(archivePath,std::ios::binary).write(corrupt.data(),corrupt.size());
    unsigned writesBeforeArchive=writeCalls;
    Device unopened; unopened.bytes=unopened.diskBytes=2ULL*1024*1024*1024; unopened.sector=512;
-   assert(fails([&] { prepareInstall(unopened,inspectImage(folder.path),true); }).find("damaged")!=std::string::npos);
+   assert(fails([&] { prepareInstall(unopened,inspectImage(folder.path),true); }).find("decompressed")!=std::string::npos);
    assert(writeCalls==writesBeforeArchive);
    std::filesystem::remove(archivePath); assert(!inspectImage(folder.path).error.empty());
    std::ofstream(archivePath,std::ios::binary).write(archive.data(),archive.size());
@@ -812,7 +822,57 @@ int main(int argc,char **argv)
    assert(wizard.page==InstallationPage && wizard.busy());
    wizard.activate(Close); assert(native==None);
    for (int i=0; i<1000 && wizard.page==InstallationPage; i++) { std::this_thread::sleep_for(std::chrono::milliseconds(10)); wizard.tick(); }
-   wizard.stop(); assert(wizard.page==FinishPage && wizard.error.empty() && wizard.percent==100 && !wizard.busy()); wizard.activate(Next); assert(native==Close);
+   wizard.stop(); assert(wizard.page==FinishPage && wizard.error.empty() && wizard.percent==100 && !wizard.busy());
+   assert(wizard.canEject() && !wizard.plan && wizard.ejectId==drive.diskId);
+
+   // The old partition is gone. Never eject a replacement at the same path or a protected disk.
+   auto whole=drive; static_cast<Partition &>(whole)=Partition{};
+   whole.path=whole.disk; whole.bytes=whole.diskBytes; whole.id="new-table"; whole.layout="fresh";
+   auto eject=[&]
+   {
+      dialogError.clear(); wizard.activate(Eject);
+      assert(wizard.busy() && !wizard.canContinue() && !wizard.canEject());
+      wizard.activate(Back); wizard.activate(Close); assert(native==None && wizard.page==FinishPage);
+      wizard.stop(); wizard.tick();
+      assert(wizard.error.empty() && wizard.canContinue() && wizard.canEject()==!dialogError.empty());
+   };
+   hardware={whole}; hardware[0].diskId="replacement"; eject(); assert(ejectedDisk.empty() && !dialogError.empty());
+   hardware={whole}; hardware[0].eraseBlocked="Source disk"; eject(); assert(ejectedDisk.empty() && !dialogError.empty());
+   hardware={whole}; ejectBusy=true; eject(); assert(ejectedDisk.empty() && !dialogError.empty());
+   ejectBusy=false; eject(); assert(ejectedDisk==drive.diskId && wizard.ejected && !wizard.canEject());
+
+   // Restart real discovery. Both the immediate scan and the next idle poll must skip the source.
+   auto second=fixture(101,true); hardware={second}; auto inventory=wizard.inventory;
+   wizard.activate(Back);
+   assert(wizard.page==TargetPage && wizard.erase && wizard.selected.empty() && !wizard.canContinue());
+   assert(!wizard.ejected && !wizard.canEject() && !wizard.percent && wizard.target.empty() && wizard.inventory==inventory);
+   for (int pass=0; pass<2; pass++)
+   {
+      for (int i=0; i<500; i++)
+      {
+         std::this_thread::sleep_for(std::chrono::milliseconds(10));
+         std::lock_guard<std::mutex> lock(wizard.mutex);
+         if (wizard.scanReady) break;
+      }
+      {
+         std::lock_guard<std::mutex> lock(wizard.mutex);
+         assert(wizard.scanReady && wizard.source.empty() && wizard.scannedIso.entries.empty() && wizard.scannedIso.error.empty());
+      }
+      wizard.tick(); assert(wizard.devices.size()==1 && wizard.selected.empty());
+   }
+   before=writeCalls; wizard.activate(Select,second.id); wizard.activate(Next);
+   for (int i=0; i<1500 && wizard.page!=FinishPage; i++)
+   {
+      std::this_thread::sleep_for(std::chrono::milliseconds(10)); wizard.tick();
+      if (wizard.pending==Confirm) assert(wizard.inventory==inventory && writeCalls==before);
+   }
+   wizard.stop();
+   assert(wizard.page==FinishPage && wizard.error.empty() && wizard.ejectId==second.diskId && writeCalls>before);
+   wizard.activate(Next); assert(native==Close);
+   Installer failed; failed.page=FinishPage; failed.iso=image; failed.error="Failed";
+   assert(!failed.canEject()); failed.activate(Back); failed.stop();
+   assert(failed.page==TargetPage && !failed.erase && failed.error.empty() && failed.inventory);
+   failed.activate(Back); assert(failed.page==SourcePage && !failed.inventory);
    dialogWizard=nullptr;
    puts("Installer: ISO, SHA-256, GPT/FAT32 writes, existing files, Windows multiboot, firmware rollback, disconnection and confirmation checks passed.");
 }

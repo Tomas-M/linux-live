@@ -422,6 +422,8 @@ INSTALLATION AND DISKS
   Slax data. On installation media, run /slax/installer/slax-install-linux
   as root, or run slax-install.exe from the same folder as an administrator
   on Windows XP or later.
+- Choose only a trusted Slax ISO or folder. The installer can run BIOS tools
+  from that source with administrator privileges while preparing a target.
 - Slax Installer uses the desktop language on Linux and the Windows display
   language on Windows. It offers all Slax sign-in languages and defaults to
   English when the detected language is unavailable.
@@ -449,6 +451,11 @@ INSTALLATION AND DISKS
   logical sectors require UEFI boot. After installation, restart and choose
   Slax Linux in the boot menu set up by the installer, or select the target disk
   from the computer's boot menu for a standalone installation.
+- On Finish, choose Eject to safely remove the entire USB drive, including all
+  its partitions. Wait for the safe removal message before unplugging it.
+  Back returns to target selection with the same source and Erase setting.
+  Check Erase before choosing and confirming the next drive. If the source
+  files change, go back to step 2 and select the source again.
 - In Partition Manager, select a filesystem and choose Rename to change its
   volume label. Mounted writable ext4, XFS and single-device Btrfs support this
   directly. Unmount FAT32, exFAT and NTFS first. New and formatted filesystems

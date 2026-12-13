@@ -29,7 +29,7 @@ static float scale=1;
 static UINT taskbarCreated;
 static ITaskbarList3 *taskbar=nullptr;
 
-enum { Rail=100,StepNumber=110,StepName=120,Brand=130,Wordmark,Step=140,Heading,Intro,PathLabel,Path,BrowseButton,Message,Drives,Empty,EraseButton,Target,Status,Percent,Progress,Result,Footer,BackButton,NextButton,Separator,FooterStatus,WelcomeText,SourceCheck=WelcomeText+3 };
+enum { Rail=100,StepNumber=110,StepName=120,Brand=130,Wordmark,Step=140,Heading,Intro,PathLabel,Path,BrowseButton,Message,Drives,Empty,EraseButton,Target,Status,Percent,Progress,Result,Footer,BackButton,NextButton,Separator,FooterStatus,WelcomeText,SourceCheck=WelcomeText+3,EjectButton };
 static const DWORD windowStyle=WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN;
 
 struct WinCard
@@ -508,7 +508,9 @@ static void layoutWindow()
    place(Separator,0,footer,width,1,false);
    place(Footer,15,footer+11,rail-30,35,false); ShowWindow(ui.controls[Footer],SW_SHOW);
    float next=buttonWidth(ui.controls[NextButton],92),back=buttonWidth(ui.controls[BackButton],59);
-   float buttons=width-16-next-8-back,statusWidth=buttons-rail-42;
+   float eject=app.page==FinishPage?buttonWidth(ui.controls[EjectButton],72)+8:0;
+   float buttons=width-16-next-eject-8-back,statusWidth=buttons-rail-42;
+   if (eject) place(EjectButton,buttons+back+8,footer+11,eject-8,35,false);
    place(FooterStatus,rail+30,footer+11,statusWidth,35,false); ShowWindow(ui.controls[FooterStatus],SW_SHOW);
    place(BackButton,buttons,footer+11,back,35,false); place(NextButton,width-16-next,footer+11,next,35,false);
    layoutContent();
@@ -566,17 +568,15 @@ static void updateWindow()
    EnableWindow(ui.controls[Drives],app.pending==None);
    EnableWindow(ui.controls[BrowseButton],app.pending==None || app.pending==CheckSource); EnableWindow(ui.controls[Path],app.pending==None || app.pending==CheckSource);
    EnableWindow(ui.controls[EraseButton],!app.devices.empty() && app.pending==None);
-   EnableWindow(ui.controls[NextButton],app.canContinue()); EnableWindow(ui.controls[BackButton],page>=SourcePage && page<=TargetPage);
-   ShowWindow(ui.controls[BackButton],page<FinishPage?SW_SHOW:SW_HIDE);
-   EnableMenuItem(GetSystemMenu(window,FALSE),SC_CLOSE,MF_BYCOMMAND|(app.page==InstallationPage?MF_GRAYED:MF_ENABLED));
-   if (ui.page!=page)
-   {
-      ui.page=page; ui.scroll=0;
-      HWND focus=ui.controls[NextButton];
-      if (page==TargetPage) focus=ui.controls[Drives];
-      if (page==InstallationPage) focus=window;
-      SetFocus(focus);
-   }
+   // Disabling the focused Eject button drops keyboard focus until Close becomes available again.
+   bool restoreFocus=page==FinishPage && app.canContinue() && !IsWindowEnabled(ui.controls[NextButton]);
+   EnableWindow(ui.controls[NextButton],app.canContinue()); EnableWindow(ui.controls[BackButton],page!=WelcomePage && !app.locked());
+   ShowWindow(ui.controls[BackButton],SW_SHOW);
+   ShowWindow(ui.controls[EjectButton],page==FinishPage?SW_SHOW:SW_HIDE);
+   EnableWindow(ui.controls[EjectButton],app.canEject());
+   EnableMenuItem(GetSystemMenu(window,FALSE),SC_CLOSE,MF_BYCOMMAND|(app.locked()?MF_GRAYED:MF_ENABLED));
+   bool newPage=ui.page!=page;
+   if (newPage) { ui.page=page; ui.scroll=0; }
    for (int i=0; i<PageCount; i++)
    {
       SendMessageW(ui.controls[StepName+i],WM_SETFONT,reinterpret_cast<WPARAM>(i==page?ui.bold:ui.body),TRUE);
@@ -584,6 +584,14 @@ static void updateWindow()
    }
    layoutWindow();
    layoutCards();
+   if (newPage || restoreFocus)
+   {
+      HWND focus=ui.controls[NextButton];
+      if (page==SourcePage && !app.canContinue()) focus=ui.controls[Path];
+      if (page==TargetPage) focus=ui.controls[Drives];
+      if (page==InstallationPage) focus=window;
+      SetFocus(focus);
+   }
    ui.updating=false;
    // Refresh a stationary pointer too, keeping native frame and child-control cursors.
    POINT point;
@@ -706,7 +714,7 @@ bool confirmInstall(const std::string &target,bool erase)
 // Report source and target failures using the ordinary native dialog palette.
 void showInstallError(const std::string &message)
 {
-   auto text=wide(message),title=wide(app.page==SourcePage?tr("Cannot use this Slax source"):tr("Cannot install Slax"));
+   auto text=wide(message),title=wide(app.errorTitle());
    MSGBOXPARAMSW dialog={}; dialog.cbSize=sizeof(dialog);
    dialog.hwndOwner=window; dialog.hInstance=GetModuleHandleW(nullptr); dialog.lpszText=text.c_str();
    dialog.lpszCaption=title.c_str(); dialog.dwStyle=MB_OK|MB_USERICON; dialog.lpszIcon=MAKEINTRESOURCEW(2);
@@ -804,6 +812,7 @@ static LRESULT CALLBACK events(HWND hwnd,UINT message,WPARAM wp,LPARAM lp)
          DestroyMenu(menu); if (action) app.activate(static_cast<Action>(action));
       }
       if (id==BackButton) app.activate(Back);
+      if (id==EjectButton) app.activate(Eject);
       if (id==NextButton) app.activate(Next);
       if (id==EraseButton) app.activate(Erase);
       return 0;
@@ -834,8 +843,8 @@ static LRESULT CALLBACK events(HWND hwnd,UINT message,WPARAM wp,LPARAM lp)
       SetWindowPos(hwnd,nullptr,rect->left,rect->top,rect->right-rect->left,rect->bottom-rect->top,SWP_NOZORDER|SWP_NOACTIVATE); return 0;
    }
    if (message==WM_TIMER) { app.tick(); return 0; }
-   if (message==WM_CLOSE) { if (!app.confirming && !app.choosing && app.page!=InstallationPage) DestroyWindow(hwnd); return 0; }
-   if (message==WM_QUERYENDSESSION && app.page==InstallationPage) return FALSE;
+   if (message==WM_CLOSE) { if (!app.confirming && !app.choosing && !app.locked()) DestroyWindow(hwnd); return 0; }
+   if (message==WM_QUERYENDSESSION && app.locked()) return FALSE;
    if (message==WM_DESTROY)
    {
       if (taskbar) { taskbar->SetProgressState(hwnd,TBPF_NOPROGRESS); taskbar->Release(); taskbar=nullptr; }
@@ -898,7 +907,8 @@ int runWindow()
    control(Result,L"STATIC",SS_BITMAP,ui.panel); control(Separator,L"STATIC",SS_ETCHEDHORZ,window); control(Footer,L"STATIC",SS_LEFT|SS_CENTERIMAGE|SS_ENDELLIPSIS|SS_NOPREFIX,window);
    control(SourceCheck,L"STATIC",SS_BITMAP,ui.panel);
    control(FooterStatus,L"STATIC",SS_LEFT|SS_CENTERIMAGE|SS_ENDELLIPSIS|SS_NOPREFIX,window);
-   control(BackButton,L"BUTTON",BS_PUSHBUTTON|WS_TABSTOP,window); control(NextButton,L"BUTTON",BS_DEFPUSHBUTTON|WS_TABSTOP,window);
+   control(BackButton,L"BUTTON",BS_PUSHBUTTON|WS_TABSTOP,window); control(EjectButton,L"BUTTON",BS_PUSHBUTTON|WS_TABSTOP,window);
+   control(NextButton,L"BUTTON",BS_DEFPUSHBUTTON|WS_TABSTOP,window); text(EjectButton,tr("Eject"));
    text(PathLabel,tr("Source ISO image or Slax directory")); text(BrowseButton,tr("Browse…")); text(Empty,tr("No suitable disks found. Connect a disk to continue."));
    text(EraseButton,tr("Erase entire selected disk (including all other partitions on it)")); text(Footer,tr("Slax Installer")); text(BackButton,tr("Back"));
    fonts(); branding(); updateWindow(); SetTimer(window,1,100,nullptr); ShowWindow(window,SW_SHOW); UpdateWindow(window); app.startScan();

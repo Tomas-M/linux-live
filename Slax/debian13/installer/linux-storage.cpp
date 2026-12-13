@@ -526,7 +526,7 @@ FileTree::FileTree(const Partition &partition,bool writable):impl(new Impl)
 
 // Unmount only private mounts created by this operation, keeping user mounts untouched.
 FileTree::~FileTree()=default;
-// Let the trusted verifier read through the pinned root, even if its mount name changes.
+// Let GRUB read through the pinned root, even if its mount name changes.
 std::string FileTree::rootPath() { return "/proc/"+std::to_string(getpid())+"/fd/"+std::to_string(impl->fd)+"/"; }
 
 // Existing files and links both count as occupied destinations.
@@ -667,6 +667,22 @@ void refreshDisk(const Device &device)
    if (fd>=0) { ioctl(fd,BLKRRPART); close(fd); }
 }
 
+// Pin this USB disk's SCSI removal attribute before rechecking the device. Never remove its USB hub.
+void ejectDisk(const Device &device)
+{
+   struct stat node;
+   if (stat(device.disk.c_str(),&node) || !S_ISBLK(node.st_mode)) throw std::runtime_error("USB disk unavailable");
+   auto path="/sys/dev/block/"+std::to_string(major(node.st_rdev))+":"+std::to_string(minor(node.st_rdev))+"/device/delete";
+   std::unique_ptr<FILE,int (*)(FILE *)> remove(fopen(path.c_str(),"we"),fclose);
+   if (!remove) failed("Cannot open the USB disk removal control");
+   // The whole-disk claim unmounts every sibling normally and refuses busy volumes.
+   Disk disk(device);
+   disk.claim(true);
+   disk.flush();
+   disk.verify();
+   if (write(fileno(remove.get()),"1",1)!=1) failed("Cannot eject the USB disk");
+}
+
 // Read standard UEFI boot variables through efivarfs, keeping their attributes outside the payload.
 std::vector<unsigned char> readFirmware(const std::string &name)
 {
@@ -698,7 +714,7 @@ bool firmwareAvailable()
    try { return !readFirmware("BootOrder").empty(); } catch (...) { return false; }
 }
 
-// Materialize the selected source's verified tools and modules in an owner-private directory.
+// Stage the selected source's tools and modules in an owner-private directory.
 struct GrubWorkspace
 {
    std::string folder;
@@ -726,7 +742,7 @@ struct GrubWorkspace
             auto path=std::filesystem::path(folder)/asset.name;
             std::filesystem::create_directories(path.parent_path());
             std::ofstream file(path,std::ios::binary); file.write(asset.data.data(),asset.data.size()); file.close();
-            if (!file) throw std::runtime_error("Cannot write a verified BIOS tool or module.");
+            if (!file) throw std::runtime_error("Cannot write a BIOS tool or module.");
             if (chmod(path.c_str(),asset.mode&0111?0700:0600)) failed("Cannot set BIOS tool permissions");
          }
       }
@@ -736,7 +752,7 @@ struct GrubWorkspace
    ~GrubWorkspace() { std::error_code error; std::filesystem::remove_all(folder,error); }
 };
 
-// Run the verified absolute helper without a shell, preserving bounded native diagnostics.
+// Run the helper by absolute path without a shell, preserving bounded native diagnostics.
 static void runGrub(const std::string &executable,std::vector<std::string> arguments,const std::string &failure)
 {
    std::unique_ptr<FILE,int (*)(FILE *)> log(tmpfile(),fclose);

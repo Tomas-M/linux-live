@@ -2,8 +2,8 @@
 
 `../installers/slax-install-linux` runs in Slax. `slax-install.exe` is a standalone 32-bit
 Windows executable for Windows XP and later. Both perform real installations.
-The ISO places both executables in `/slax/installer` and compresses only its
-Linux copy with UPX while preparing the medium.
+The installer build packs both executables with UPX. The ISO build copies
+them unchanged from `../installers` to `/slax/installer`.
 The desktop module installs a launcher at `/usr/bin/slax-install-linux` and
 provides a Slax Installer entry in the xlunch application menu.
 Its icon combines the original Slax clover, a hard drive, a down arrow and a USB
@@ -61,8 +61,17 @@ Missing metadata leaves the path available for manual entry.
 When launched from the installed application menu entry, Linux checks the Slax data
 under `/run/initramfs/memory/toram`, `iso/slax` and `data/slax`, using the same
 validation while keeping the source page open. Copy-to-RAM retains the complete installation source.
-The footer contains Back and Next; the native window close control exits the
-wizard. Closing remains disabled during disk writes.
+After step 2, the installer retains the accepted file list. Idle refreshes only
+scan devices. Each installation checks the new target and source disk identity
+and reads the boot helpers using the same inventory. Keep the source
+unchanged or return to step 2 to read it again.
+
+The footer contains Back and Next until Finish. Back on Finish returns to step 3
+with the Erase choice unchanged and clears the previous target and approval.
+Eject checks the physical identity of the successfully installed USB disk again.
+Linux unmounts its volumes, flushes the disk and removes it through SCSI sysfs.
+Windows asks Plug and Play to eject the device and respects any veto.
+Close exits the wizard. Closing stays disabled during writes and ejection.
 
 Discovery runs outside the GUI thread and retains the complete physical-disk
 inventory. The menu shows partitions strictly larger than 1,000,000,000 bytes.
@@ -239,7 +248,7 @@ are read-only diagnostics.
 Build both binaries as root on amd64 Debian:
 
 ```sh
-apt-get install --no-install-recommends g++ g++-mingw-w64-i686 make bison flex gettext python3 bubblewrap debootstrap ubuntu-keyring
+apt-get install --no-install-recommends g++ g++-mingw-w64-i686 make bison flex gettext python3 bubblewrap debootstrap ubuntu-keyring upx-ucl
 sh Slax/debian13/installer/build
 ```
 
@@ -247,13 +256,16 @@ sh Slax/debian13/installer/build
 under `TMPDIR` (`/tmp` by default). Bubblewrap isolates its devices and process
 filesystem; no host libraries are replaced. Linux compilation uses `-Os`,
 function/data sections and linker garbage collection to minimize size.
-The installer build strips both executables and keeps them unpacked, checking
-the Linux ELF dependencies and symbol versions. The Slax ISO build installs
-`upx-ucl` and packs only the media copy with `upx --best --lzma`.
-Use `upx -t` on the packed copy during installer development. The desktop
-launcher runs that copy from the active Slax data.
-Windows remains unpacked, with native product/version metadata and an explicit
-administrator manifest, to reduce unnecessary antivirus false positives.
+The installer build checks the Linux ELF dependencies and symbol versions
+before packing. It strips both executables, runs `upx --best --lzma` and
+verifies both with `upx -t` before publishing them in `../installers`.
+For byte-identical releases, use the same source tree, Slax version, libraries,
+compilers, binutils and UPX. The build fixes PE timestamps (including those
+written by strip), maps temporary paths to stable names and keeps the BIOS
+archive independent of both executables. To compare two clean builds, pass
+different output directories to `installer/build` and use `cmp` on each file.
+The desktop launcher runs the Linux executable from the active Slax data.
+Windows retains native product/version metadata and its administrator manifest.
 `build-translations` validates the UTF-8 JSON files in `translations/` against
 the Slax sign-in language list and the English text in `tr()` calls. Both
 executables embed the same LZMA-compressed catalog and use the existing liblzma
@@ -270,14 +282,14 @@ The helpers remain separate executables; they are compiled during our build,
 never on the user's computer.
 
 The build publishes `grub-bios.tar.xz` beside both installers. Ordinary ISO builds
-copy it to `slax/boot/grub/bios/tools.tar.xz`. Each installer reads this archive
-from the selected ISO, optical device or source directory, checks its compiled-in
-SHA-256 and sizes, and decompresses it with liblzma: the shared system library on
-Linux and the statically linked decoder on Windows.
-No system GRUB, external archive utility or PATH lookup is used. Missing or
-mismatched support files fail before writing the target. Rebuild and distribute
-the archive and both installers together. Source media retain the archive when
-copied to USB or RAM; it is not duplicated into the EFI partition. The existing
+copy it to `slax/boot/grub/bios/tools.tar.xz`. Use only trusted sources. Both
+installers can run helpers from the selected ISO, optical device or directory
+as root or administrator during planning, before write confirmation. They do
+not authenticate the archive against a built-in digest. They limit compressed
+and decoded sizes, check XZ and tar structure, and require the expected tools
+and modules. Linux uses system liblzma and Windows links it statically.
+No system GRUB, external archive utility or PATH lookup is used.
+Copies to USB and RAM retain the archive. The EFI partition excludes it. The existing
 signed UEFI loaders are independent of this BIOS support package.
 Windows stages its descriptively named helpers in a temporary directory on the
 system volume, applies private ACLs where supported, and uses normal native process
@@ -304,10 +316,11 @@ sh Slax/debian13/installer/check /path/to/slax.iso
 ```
 
 The sanitizer suite writes owned sparse files with fake firmware, exercising
-ISO parsing, hashing, authenticated BIOS assets from ISO and directory sources,
-missing or tampered support archives, GPT/MBR/FAT32, 4 KiB sectors, BIOS multiboot, preservation,
+ISO parsing, hashing, missing, repackaged or corrupt BIOS archives,
+GPT/MBR/FAT32, 4 KiB sectors, BIOS multiboot, preservation,
 new boot partitions, occupied embedding areas, rollback, encryption detection,
-UEFI entry parsing and the wizard's confirmation handoff. `test-native.cpp`
+UEFI entry parsing, repeated installation, idle refreshes and ejection with
+replacement, protected and busy disks. `test-native.cpp`
 accepts only owned Linux loop devices under `/tmp/slax-installer-native.*`.
 `check-linux` tests discovery using mocked hardware and an owned loop.
 `test-source.cpp` checks source detection, full ISO validation and remaining on

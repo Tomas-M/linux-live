@@ -1,10 +1,9 @@
 #!/bin/sh
-# Build matching native BIOS helpers and a verified media bundle from pinned GNU sources.
+# Build matching native BIOS helpers and a media bundle from pinned GNU sources.
 set -eu
-ROOT=${1:?Usage: build-grub WORK_DIRECTORY ARCHIVE DIGEST_HEADER LINUX_SYSROOT}
-ARCHIVE=${2:?Usage: build-grub WORK_DIRECTORY ARCHIVE DIGEST_HEADER}
-HEADER=${3:?Usage: build-grub WORK_DIRECTORY ARCHIVE DIGEST_HEADER}
-LINUX_ROOT=${4:?Usage: build-grub WORK_DIRECTORY ARCHIVE DIGEST_HEADER LINUX_SYSROOT}
+ROOT=${1:?Usage: build-grub WORK_DIRECTORY ARCHIVE LINUX_SYSROOT}
+ARCHIVE=${2:?Missing output archive}
+LINUX_ROOT=${3:?Missing Linux sysroot}
 mkdir -p "$ROOT/sources" "$ROOT/assets/i386-pc"
 trap 'if [ "$?" -ne 0 ] && [ -f "$ROOT/build.log" ]; then tail -40 "$ROOT/build.log"; fi' 0
 python3 - "$ROOT" <<'PY'
@@ -44,7 +43,7 @@ for PLATFORM in linux windows; do
    STRIP=strip
    if [ "$PLATFORM" = linux ]; then
       bwrap --bind "$LINUX_ROOT" / --bind "$ROOT" /build --dev /dev --proc /proc --unshare-pid --die-with-parent \
-         --chdir /build/linux/grub --setenv PATH /usr/sbin:/usr/bin:/sbin:/bin \
+         --chdir /build/linux/grub --setenv TMPDIR /tmp --setenv PATH /usr/sbin:/usr/bin:/sbin:/bin \
          --setenv CC gcc-8 --setenv CXX g++-8 --setenv CFLAGS "$FLAGS" --setenv LDFLAGS "$LINK" /bin/sh -ec '
          /build/sources/grub-2.12/configure --host=x86_64-linux-gnu --target=i386 --with-platform=pc \
             --disable-nls --disable-werror --disable-grub-mkfont --disable-grub-mount --disable-device-mapper --disable-efiemu
@@ -53,7 +52,7 @@ for PLATFORM in linux windows; do
       ' >> "$ROOT/build.log" 2>&1
    else
       HOST=i686-w64-mingw32
-      FLAGS='-Os -D_WIN32_WINNT=0x0501 -ffunction-sections -fdata-sections'
+      FLAGS="-Os -D_WIN32_WINNT=0x0501 -ffunction-sections -fdata-sections -ffile-prefix-map=$ROOT=/build"
       INCLUDES="-I$PREFIX/include"
       LINK="-L$PREFIX/lib -static -Wl,--gc-sections,--no-insert-timestamp,--major-subsystem-version,5,--minor-subsystem-version,1"
       SUFFIX=.exe
@@ -83,10 +82,10 @@ for PLATFORM in linux windows; do
 done
 
 # Keep Linux dependencies within Slax's runtime and preserve Windows XP compatibility.
-python3 - "$ROOT" "$ARCHIVE" "$HEADER" <<'PY'
+python3 - "$ROOT" "$ARCHIVE" <<'PY'
 from pathlib import Path
-import hashlib,io,lzma,re,subprocess,sys,tarfile
-root,output,header=map(Path,sys.argv[1:])
+import io,lzma,re,subprocess,sys,tarfile
+root,output=map(Path,sys.argv[1:])
 for tool in (root/'assets/linux').iterdir():
     info=subprocess.check_output(['readelf','-l','-d',str(tool)],text=True)
     needed=set(re.findall(r'\(NEEDED\).*\[(.*?)\]',info))
@@ -109,9 +108,6 @@ with tarfile.open(fileobj=sink,mode='w',format=tarfile.USTAR_FORMAT) as archive:
         data=file.read_bytes();name=file.relative_to(root/'assets').as_posix()
         entry=tarfile.TarInfo(name);entry.size=len(data);entry.mode=0o644 if name.startswith('i386-pc/') else 0o755
         archive.addfile(entry,io.BytesIO(data))
-raw=sink.getvalue();compressed=lzma.compress(raw,preset=6,check=lzma.CHECK_CRC64)
-output.write_bytes(compressed)
-digest=hashlib.sha256(compressed).digest()
-header.write_text('#pragma once\n#include <cstddef>\ninline constexpr unsigned char grubArchiveSha256[32]={'+','.join(map(str,digest))+'};\ninline constexpr size_t grubArchiveBytes='+str(len(compressed))+';\ninline constexpr size_t grubArchiveRawBytes='+str(len(raw))+';\n')
-print('GRUB BIOS bundle: '+str(len(compressed))+' bytes, SHA256 '+digest.hex(),flush=True)
+output.write_bytes(lzma.compress(sink.getvalue(),preset=6,check=lzma.CHECK_CRC64))
+print('GRUB BIOS bundle: '+str(output.stat().st_size)+' bytes',flush=True)
 PY

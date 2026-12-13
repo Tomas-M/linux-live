@@ -107,6 +107,7 @@ void readSlaxEfi(InstallPlan &plan);
 std::vector<unsigned char> readFirmware(const std::string &name);
 void writeFirmware(const std::string &name,const std::vector<unsigned char> &data);
 void refreshDisk(const Device &device);
+void ejectDisk(const Device &device);
 std::string basicEligibility(const Device &device,const Image &image,bool erase);
 InstallPlan prepareInstall(Device device,const Image &image,bool erase);
 void install(const InstallPlan &plan,const Progress &progress);
