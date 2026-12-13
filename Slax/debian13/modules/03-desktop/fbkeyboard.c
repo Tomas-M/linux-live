@@ -8,18 +8,11 @@
 #include <X11/extensions/Xfixes.h>
 #include <X11/extensions/XInput2.h>
 #include <X11/keysym.h>
-#include <fontconfig/fontconfig.h>
-#include <xkbcommon/xkbcommon.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <sys/file.h>
 #include <unistd.h>
-#include <stdio.h>
 #include <string.h>
-
-#ifndef FBKEYBOARD_PROGRAM
-#define FBKEYBOARD_PROGRAM "/usr/bin/fbkeyboard"
-#endif
 
 #ifndef FBKEYBOARD_LANGUAGES
 #define FBKEYBOARD_LANGUAGES "/usr/share/slax/greeter/languages.tsv"
@@ -30,9 +23,9 @@
 #endif
 
 #define MENU_DEFAULTS "/etc/xdg/slax/input-methods.ini"
-typedef struct { char *locale, *code, *name, *native, *translated; gboolean available; GtkWidget *entry, *check; } Layout;
+typedef struct { char *locale, *code, *name, *native, *translated; GtkWidget *entry, *check; } Layout;
 static GArray *layouts;
-static Layout *language, *startup_layout;
+static Layout *language;
 static GKeyFile *menu_labels;
 static Display *display;
 static Atom command_atom, rules_atom;
@@ -45,13 +38,12 @@ static GQueue input_history=G_QUEUE_INIT;
 static Atom tray_selection, manager_atom, method_atom, method_selection;
 static int selection_event=-1, input_opcode;
 static enum Mode mode, requested_mode=MODE_COUNT, pending_mode, alternate_method;
-static gboolean method_ready, pending_language, greeter, fonts_ready, direct_indicator;
+static gboolean method_ready, pending_language, greeter, direct_indicator;
 static GtkStyleContext *bubble_style;
 static int arrow_x;
 static gboolean arrow_bottom;
 static gboolean pressed[256], chord, cancelled, super_tap;
 static char *current_layout;
-static GSubprocess *font_process;
 
 /* Find a sign-in language, using the catalog's English entry as the default. */
 static Layout *find_language(const char *locale)
@@ -159,6 +151,7 @@ static Layout *layout_choice(const char *code)
 /* Return a stable catalog ID, including an explicit mode request awaiting XIM. */
 static const char *active_input(void)
 {
+    if (!current_layout) return NULL;
     enum Mode active=requested_mode==MODE_COUNT ? mode : requested_mode;
     if (active!=DIRECT) return input_methods[active].translation_key;
     Layout *layout=layout_choice(current_layout);
@@ -182,59 +175,6 @@ static const char *session_locale(void)
 }
 #endif
 
-#ifndef FBKEYBOARD_EMBEDDED
-/* Require font fallback for normal/Shift text; optional symbols do not hide a language. */
-static gboolean layout_has_font(struct xkb_context *context, FcCharSet *coverage, const char *code)
-{
-    struct xkb_rule_names names={.layout=code, .variant="", .options=""};
-    struct xkb_keymap *keymap=xkb_keymap_new_from_names(context, &names, XKB_KEYMAP_COMPILE_NO_FLAGS);
-    if (!keymap) return FALSE;
-    gboolean supported=TRUE;
-    for (xkb_keycode_t key=xkb_keymap_min_keycode(keymap); supported && key<=xkb_keymap_max_keycode(keymap); key++)
-        for (xkb_level_index_t level=0; supported && level<MIN(2, xkb_keymap_num_levels_for_key(keymap, key, 0)); level++)
-        {
-            const xkb_keysym_t *symbols;
-            int count=xkb_keymap_key_get_syms_by_level(keymap, key, 0, level, &symbols);
-            for (int i=0; i<count; i++)
-            {
-                gunichar character=xkb_keysym_to_utf32(symbols[i]);
-                gboolean text=g_unichar_isalnum(character) || g_unichar_ismark(character);
-                if (text && !FcCharSetHasChar(coverage, character)) supported=FALSE;
-            }
-        }
-    xkb_keymap_unref(keymap);
-    return supported;
-}
-
-/* Inspect font fallback only in the background worker or an explicit CLI request. */
-static void check_layout_fonts(void)
-{
-    FcPattern *pattern=FcPatternCreate();
-    FcObjectSet *objects=FcObjectSetBuild(FC_CHARSET, NULL);
-    FcFontSet *fonts=FcFontList(NULL, pattern, objects);
-    FcCharSet *coverage=FcCharSetCreate();
-    for (int i=0; i<fonts->nfont; i++)
-    {
-        FcCharSet *characters;
-        if (FcPatternGetCharSet(fonts->fonts[i], FC_CHARSET, 0, &characters)==FcResultMatch)
-            FcCharSetMerge(coverage, characters, NULL);
-    }
-    FcFontSetDestroy(fonts);
-    FcObjectSetDestroy(objects);
-    FcPatternDestroy(pattern);
-    struct xkb_context *context=xkb_context_new(XKB_CONTEXT_NO_ENVIRONMENT_NAMES);
-    /* A rules file may list optional maps whose symbols are not installed. */
-    xkb_context_set_log_level(context, XKB_LOG_LEVEL_CRITICAL);
-    for (guint i=0; i<layouts->len; i++)
-    {
-        Layout *layout=&g_array_index(layouts, Layout, i);
-        layout->available=layout_has_font(context, coverage, layout->code);
-    }
-    xkb_context_unref(context);
-    FcCharSetDestroy(coverage);
-}
-#endif
-
 /* Share the sign-in language list and its direct keyboard mappings. */
 static void load_layouts(void)
 {
@@ -249,10 +189,14 @@ static void load_layouts(void)
         if (!**line || **line=='#') continue;
         g_auto(GStrv) fields=g_strsplit(*line, "\t", -1);
         if (g_strv_length(fields)!=6) g_error("Invalid sign-in language catalog.");
-        Layout entry={.locale=g_strdup(fields[0]), .code=g_strdup(fields[4]), .native=g_strdup(fields[2]), .available=TRUE};
+        Layout entry={.locale=g_strdup(fields[0]), .code=g_strdup(fields[4]), .native=g_strdup(fields[2])};
         g_array_append_val(layouts, entry);
     }
 #ifndef FBKEYBOARD_EMBEDDED
+    /* Slax lacks basic glyphs for these layouts and ships no custom map. */
+    static const char *const excluded[]={
+        "bd", "bt", "custom", "et", "gn", "in", "kh", "lk", "mm", "mv", "my", "np", "pk", "th", "tz", NULL
+    };
     /* XKB's installed rules also describe keyboards without a Slax UI translation. */
     g_autofree char *rules=NULL;
     if (!g_file_get_contents("/usr/share/X11/xkb/rules/evdev.lst", &rules, NULL, &error))
@@ -267,11 +211,12 @@ static void load_layouts(void)
         char *name=code+strcspn(code, " \t");
         if (!*name) continue;
         *name++='\0';
+        if (g_strv_contains(excluded, code)) continue;
         Layout *existing=layout_choice(code);
         if (existing) existing->name=g_strdup(g_strstrip(name));
         else
         {
-            Layout entry={.code=g_strdup(code), .name=g_strdup(g_strstrip(name)), .available=TRUE};
+            Layout entry={.code=g_strdup(code), .name=g_strdup(g_strstrip(name))};
             g_array_append_val(layouts, entry);
         }
     }
@@ -304,9 +249,6 @@ static void draw_label(void)
     {
         Layout *entry=&g_array_index(layouts, Layout, i);
         if (!entry->entry) continue;
-        gboolean visible=i==0 || (fonts_ready && entry->available);
-        gtk_widget_set_no_show_all(entry->entry, !visible);
-        gtk_widget_set_visible(entry->entry, visible);
         mark_current_choice(entry->entry, entry->check, direct && !strcmp(current_layout, entry->code));
     }
     for (enum Mode item=JAPANESE; item<MODE_COUNT; item++)
@@ -315,7 +257,6 @@ static void draw_label(void)
         gtk_widget_set_visible(method_entries[item], method_ready);
         mark_current_choice(method_entries[item], method_checks[item], !direct && mode==item);
     }
-    if (picker) gtk_list_box_invalidate_filter(GTK_LIST_BOX(picker_list));
 }
 
 /* Report the physical map while a masked field has focus. */
@@ -406,7 +347,7 @@ static void read_mode(void)
     method_ready=owner && published && !remaining && value[0]==owner && value[1]<MODE_COUNT;
     mode=method_ready ? value[1] : DIRECT;
     if (!method_ready || mode==requested_mode) requested_mode=MODE_COUNT;
-    if (!startup_layout && previous!=active_input()) remember_input(previous);
+    if (previous!=active_input()) remember_input(previous);
     if (mode!=DIRECT)
     {
         alternate_method=mode;
@@ -432,7 +373,6 @@ static void show_layout(const char *code)
 /* Apply a catalog entry without shell quoting or resetting unrelated XKB options. */
 static gboolean apply_layout(Layout *entry)
 {
-    if (!entry->available) return FALSE;
     char *argv[]={"setxkbmap", "-layout", entry->code, "-variant", "", NULL};
     int status;
     g_autoptr(GError) error=NULL;
@@ -461,7 +401,6 @@ static gboolean select_layout(Layout *entry, gboolean save)
     gboolean alternate=strcmp(entry->code, "us")!=0;
     if (alternate) alternate_method=DIRECT;
     remember_alternate(entry->code);
-    startup_layout=NULL;
     request_mode(DIRECT, alternate && !greeter);
     record_selection(entry->code, previous, save);
     return TRUE;
@@ -480,7 +419,6 @@ static gboolean select_method(enum Mode next, gboolean save)
 {
     const char *previous=active_input();
     if (!method_ready || !apply_layout(&g_array_index(layouts, Layout, 0))) return FALSE;
-    startup_layout=NULL;
     request_mode(next, FALSE);
     record_selection(input_methods[next].translation_key, previous, save);
     return TRUE;
@@ -519,7 +457,6 @@ static void toggle_layout(void)
         for (char **id=menu_ids; *id; id++)
         {
             Layout *layout=layout_choice(*id);
-            if (layout && (!layout->available || (layout!=english && !fonts_ready))) continue;
             if (!layout && (!method_ready || !method_for_id(*id))) continue;
             if (has_english ? !strcmp(*id, "us") : !primary) primary=*id;
             else if (!alternate || !strcmp(*id, recent)) alternate=*id;
@@ -548,10 +485,7 @@ void fbkeyboard_set_locale(const char *locale)
     language=find_language(locale);
     alternate_method=locale_mode(language->locale);
     request_mode(alternate_method, TRUE);
-    Layout *entry=language;
-    if (!entry->available || !fonts_ready) entry=&g_array_index(layouts, Layout, 0);
-    if (strcmp(current_layout, entry->code)) apply_layout(entry);
-    startup_layout=fonts_ready ? NULL : language;
+    if (strcmp(current_layout, language->code)) apply_layout(language);
 }
 
 /* Follow external XKB changes, including changes to the active group. */
@@ -576,8 +510,7 @@ static void read_layout(void)
         if (XkbGetState(display, XkbUseCoreKbd, &state)==Success && state.group<g_strv_length(groups) &&
             strcmp(current_layout, groups[state.group]))
         {
-            const char *previous=startup_layout ? NULL : active_input();
-            startup_layout=NULL;
+            const char *previous=active_input();
             show_layout(groups[state.group]);
             if (previous!=active_input()) remember_input(previous);
         }
@@ -719,50 +652,6 @@ static void position_popup(void)
     gtk_widget_queue_draw(popup);
 }
 
-/* Apply the font results on GTK's thread and finish any pending startup selection. */
-static void fonts_checked(GObject *source, GAsyncResult *result, gpointer data)
-{
-    (void)data;
-    g_autofree char *output=NULL;
-    g_autoptr(GError) error=NULL;
-    gboolean ok=g_subprocess_communicate_utf8_finish(G_SUBPROCESS(source), result, &output, NULL, &error);
-    fonts_ready=TRUE;
-    if (ok && g_subprocess_get_successful(G_SUBPROCESS(source)))
-    {
-        if (startup_layout) read_layout();
-        g_auto(GStrv) codes=g_strsplit(output, "\n", -1);
-        for (guint i=0; i<layouts->len; i++)
-        {
-            Layout *entry=&g_array_index(layouts, Layout, i);
-            entry->available=i==0 || g_strv_contains((const char *const *)codes, entry->code);
-        }
-        if (startup_layout)
-        {
-            Layout *fallback=startup_layout;
-            if ((greeter || !restore_selection()) && strcmp(current_layout, fallback->code)) apply_layout(fallback);
-        }
-    }
-    else g_warning("Cannot check keyboard fonts: %s", error ? error->message : "worker failed");
-    startup_layout=NULL;
-    draw_label();
-    if (popup && gtk_widget_get_visible(popup)) position_popup();
-    g_clear_object(&font_process);
-}
-
-/* Start after initial GTK events; nice and idle I/O keep font work out of startup's way. */
-static gboolean start_font_filter(gpointer data)
-{
-    (void)data;
-    char *executable=greeter ? g_strdup(FBKEYBOARD_PROGRAM) : g_file_read_link("/proc/self/exe", NULL);
-    GError *error=NULL;
-    font_process=g_subprocess_new(G_SUBPROCESS_FLAGS_STDOUT_PIPE, &error,
-                                  "nice", "-n", "19", "ionice", "-c", "3", executable, "--font-layouts", NULL);
-    g_free(executable);
-    if (font_process) g_subprocess_communicate_utf8_async(font_process, NULL, NULL, fonts_checked, NULL);
-    else { g_warning("Cannot start keyboard font check: %s", error->message); g_clear_error(&error); }
-    return G_SOURCE_REMOVE;
-}
-
 /* Give the native RGBA window a transparent background before its first map. */
 static void bubble_realized(GtkWidget *widget, gpointer data)
 {
@@ -890,13 +779,8 @@ static GtkWidget *choice_button(const char *code, const char *name, GtkWidget **
 /* Match localized names, original XKB names, native language names and codes. */
 static gboolean filter_choice(GtkListBoxRow *row, gpointer search)
 {
-    GObject *item=G_OBJECT(row);
-    Layout *layout=g_object_get_data(item, "layout");
-    GtkToggleButton *check=g_object_get_data(item, "check");
-    if (layout && !gtk_toggle_button_get_active(check) && layout!=&g_array_index(layouts, Layout, 0) &&
-        (!fonts_ready || !layout->available)) return FALSE;
     const char *query=gtk_entry_get_text(GTK_ENTRY(search));
-    return !*query || g_str_match_string(query, g_object_get_data(item, "keywords"), TRUE);
+    return !*query || g_str_match_string(query, g_object_get_data(G_OBJECT(row), "keywords"), TRUE);
 }
 
 /* Restore the most recent available choice, then the sign-in language's input. */
@@ -1233,8 +1117,6 @@ static gboolean start_keyboard(GtkWidget *anchor, const char *locale)
 {
     greeter=anchor!=NULL;
     language=find_language(locale);
-    startup_layout=language;
-    if (!apply_layout(&g_array_index(layouts, Layout, 0))) return FALSE;
     Window root=DefaultRootWindow(display);
     rules_atom=XInternAtom(display, "_XKB_RULES_NAMES", False);
     XSelectInput(display, root, PropertyChangeMask|StructureNotifyMask);
@@ -1251,6 +1133,12 @@ static gboolean start_keyboard(GtkWidget *anchor, const char *locale)
                                    XFixesSelectionWindowDestroyNotifyMask|XFixesSelectionClientCloseNotifyMask);
     }
     read_mode();
+    /* Apply the saved input or the sign-in default directly, with US as a fallback. */
+    if (greeter || !restore_selection())
+    {
+        Layout *english=&g_array_index(layouts, Layout, 0);
+        if (!apply_layout(language) && (language==english || !apply_layout(english))) return FALSE;
+    }
     if (greeter)
     {
         tray=anchor;
@@ -1276,7 +1164,6 @@ static gboolean start_keyboard(GtkWidget *anchor, const char *locale)
     g_autoptr(GIOChannel) channel=g_io_channel_unix_new(ConnectionNumber(display));
     g_io_add_watch(channel, G_IO_IN|G_IO_HUP|G_IO_ERR, x_events, NULL);
     x_events(channel, G_IO_IN, NULL);
-    g_idle_add(start_font_filter, NULL);
     return TRUE;
 }
 
@@ -1298,13 +1185,6 @@ void fbkeyboard_start(GtkWidget *anchor, const char *locale)
 int main(int argc, char **argv)
 {
     load_layouts();
-    if (argc==2 && !strcmp(argv[1], "--font-layouts"))
-    {
-        check_layout_fonts();
-        for (guint i=0; i<layouts->len; i++)
-            if (g_array_index(layouts, Layout, i).available) puts(g_array_index(layouts, Layout, i).code);
-        return 0;
-    }
     display=XOpenDisplay(NULL);
     if (!display) { g_printerr("Cannot open X display.\n"); return 1; }
     g_autofree char *selection_name=g_strdup_printf("_SLAX_KEYBOARD_S%d", DefaultScreen(display));
@@ -1313,9 +1193,7 @@ int main(int argc, char **argv)
     Window owner=XGetSelectionOwner(display, selection);
     if (argc==3 && !strcmp(argv[1], "--select"))
     {
-        check_layout_fonts();
-        Layout *entry=layout_choice(argv[2]);
-        if (!entry || !entry->available || !owner) { g_printerr("This layout is unavailable in the current session.\n"); return 1; }
+        if (!owner || !layout_choice(argv[2])) { g_printerr("This layout is unavailable in the current session.\n"); return 1; }
         XEvent event={0};
         event.xclient.type=ClientMessage;
         event.xclient.window=owner;
@@ -1334,7 +1212,6 @@ int main(int argc, char **argv)
     XSetSelectionOwner(display, selection, window, CurrentTime);
     if (!start_keyboard(NULL, session_locale())) return 1;
     gtk_main();
-    if (font_process) { g_subprocess_force_exit(font_process); g_clear_object(&font_process); }
     g_clear_pointer(&menu_labels, g_key_file_unref);
     XCloseDisplay(display);
     return 0;

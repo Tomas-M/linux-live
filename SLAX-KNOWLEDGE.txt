@@ -510,7 +510,9 @@ Filesystem/module commands run as root; quote paths containing spaces.
   fbappselect / fbprintscreen / fblogout
     Open launcher / take screenshot / open session actions.
   fbsetkb us / fbsetkb cz
-    Select US English / Czech through the running tray in a Czech session.
+    Select US English or Czech through the running tray. Use the XKB code of
+    a keyboard offered in Edit input methods, even if it is unchecked.
+    Installing more fonts does not expand the list.
   fbliveapp COMMAND [ARGS...]
     Run an app as guest from the root desktop with its own D-Bus session.
   fbstartupnotify COMMAND [ARGS...]

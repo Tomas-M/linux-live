@@ -9,6 +9,7 @@ Linux Live Kit
 
 Slax
 ----
+- Speed up sign-in and fbsetkb by skipping font scans and loading only the selected keyboard layout.
 - Open Slax Assistant in the default web browser when Chromium is unavailable.
 - Restore the original Desktop Preferences window size after maximizing.
 - Add per-user switches in Desktop Preferences for window shadows (on by
