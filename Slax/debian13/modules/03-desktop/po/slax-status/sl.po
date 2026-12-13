@@ -1039,8 +1039,8 @@ msgid "Password changed."
 msgstr "Geslo je spremenjeno."
 
 #: slax-status-encryption.h
-msgid "Saved Slax changes"
-msgstr "Shranjene spremembe sistema Slax"
+msgid "Encryption for saved changes"
+msgstr "Šifriranje shranjenih sprememb"
 
 #: slax-status-encryption.h
 msgid "Status"

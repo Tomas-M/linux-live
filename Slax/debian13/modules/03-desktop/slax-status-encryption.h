@@ -267,7 +267,7 @@ static void make_encryption_window(void)
     g_signal_connect(encryption_window,"key-press-event",G_CALLBACK(crypto_key),NULL);
     GtkWidget *body=box(GTK_ORIENTATION_VERTICAL,0);gtk_widget_set_valign(body,GTK_ALIGN_START);
     gtk_style_context_add_class(gtk_widget_get_style_context(body),"crypto-body");gtk_container_add(GTK_CONTAINER(encryption_window),body);
-    pack(body,crypto_label(_("Saved Slax changes"),"title",24),FALSE);
+    pack(body,crypto_label(_("Encryption for saved changes"),"title",24),FALSE);
     crypto_scope=crypto_label("","scope",20.3);gtk_widget_set_margin_top(crypto_scope,7);pack(body,crypto_scope,FALSE);
     crypto_details=gtk_grid_new();gtk_grid_set_column_spacing(GTK_GRID(crypto_details),15);gtk_grid_set_row_spacing(GTK_GRID(crypto_details),4);
     gtk_widget_set_margin_top(crypto_details,12);pack(body,crypto_details,FALSE);

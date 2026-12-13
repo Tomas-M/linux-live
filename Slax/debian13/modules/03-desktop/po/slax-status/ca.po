@@ -1039,8 +1039,8 @@ msgid "Password changed."
 msgstr "S'ha canviat la contrasenya."
 
 #: slax-status-encryption.h
-msgid "Saved Slax changes"
-msgstr "Canvis desats del Slax"
+msgid "Encryption for saved changes"
+msgstr "Xifratge dels canvis desats"
 
 #: slax-status-encryption.h
 msgid "Status"

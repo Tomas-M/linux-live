@@ -1039,8 +1039,8 @@ msgid "Password changed."
 msgstr "密码已更改。"
 
 #: slax-status-encryption.h
-msgid "Saved Slax changes"
-msgstr "已保存的 Slax 更改"
+msgid "Encryption for saved changes"
+msgstr "已保存更改的加密设置"
 
 #: slax-status-encryption.h
 msgid "Status"

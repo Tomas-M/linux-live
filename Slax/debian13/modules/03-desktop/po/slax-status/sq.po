@@ -1040,8 +1040,8 @@ msgid "Password changed."
 msgstr "Fjalëkalimi u ndryshua."
 
 #: slax-status-encryption.h
-msgid "Saved Slax changes"
-msgstr "Ndryshimet e ruajtura të Slax-it"
+msgid "Encryption for saved changes"
+msgstr "Enkriptimi i ndryshimeve të ruajtura"
 
 #: slax-status-encryption.h
 msgid "Status"

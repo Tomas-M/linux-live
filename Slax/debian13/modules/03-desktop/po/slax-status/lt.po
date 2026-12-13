@@ -1039,8 +1039,8 @@ msgid "Password changed."
 msgstr "Slaptažodis pakeistas."
 
 #: slax-status-encryption.h
-msgid "Saved Slax changes"
-msgstr "Įrašyti „Slax“ pakeitimai"
+msgid "Encryption for saved changes"
+msgstr "Įrašytų pakeitimų šifravimas"
 
 #: slax-status-encryption.h
 msgid "Status"

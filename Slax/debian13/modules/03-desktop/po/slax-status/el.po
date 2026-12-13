@@ -1039,8 +1039,8 @@ msgid "Password changed."
 msgstr "Ο κωδικός άλλαξε."
 
 #: slax-status-encryption.h
-msgid "Saved Slax changes"
-msgstr "Αποθηκευμένες αλλαγές του Slax"
+msgid "Encryption for saved changes"
+msgstr "Κρυπτογράφηση αποθηκευμένων αλλαγών"
 
 #: slax-status-encryption.h
 msgid "Status"

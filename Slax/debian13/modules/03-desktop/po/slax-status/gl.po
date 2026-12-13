@@ -1039,8 +1039,8 @@ msgid "Password changed."
 msgstr "Cambiouse o contrasinal."
 
 #: slax-status-encryption.h
-msgid "Saved Slax changes"
-msgstr "Cambios gardados de Slax"
+msgid "Encryption for saved changes"
+msgstr "Cifrado dos cambios gardados"
 
 #: slax-status-encryption.h
 msgid "Status"

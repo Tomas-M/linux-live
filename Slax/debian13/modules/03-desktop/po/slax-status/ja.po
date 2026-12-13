@@ -1039,8 +1039,8 @@ msgid "Password changed."
 msgstr "パスワードを変更しました。"
 
 #: slax-status-encryption.h
-msgid "Saved Slax changes"
-msgstr "保存した Slax の変更"
+msgid "Encryption for saved changes"
+msgstr "保存した変更の暗号化"
 
 #: slax-status-encryption.h
 msgid "Status"

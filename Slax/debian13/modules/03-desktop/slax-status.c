@@ -1783,7 +1783,7 @@ static void load_style(void)
         " background: linear-gradient(#fff,#eaece8); color: #26302b; font-weight: normal; box-shadow: none; text-shadow: none; }"
         "#slax-status-encryption button:hover { background: #e6ece3; border-color: #879888; }"
         "#slax-status-encryption button.primary-action { background: #367a37; color: #fff; border-color: #2f6d2f; }"
-        "#slax-status-encryption button.primary-action:hover { background: #2b652c; }"
+        "#slax-status-encryption button.primary-action:hover:not(.chosen):not(:disabled) { background: #2b652c; }"
         "#slax-status-encryption button.chosen { background: #e4ede3; color: #244b2c; border-color: #648468; font-weight: 600; }"
         "#slax-status-encryption button:disabled { background: #efefed; color: #727971; border-color: #d6d8d4; opacity: 1; }"
         "#slax-status-encryption entry { min-height: 22px; padding: 3px 7px; border: 1px solid #aeb8ad; border-radius: 4px; background: #fff; color: #28312d; box-shadow: none; }"

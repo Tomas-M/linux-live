@@ -36,5 +36,5 @@ Slax
 - Restore the sign-in display mode and native scaling on logout.
 - Put background, label and shadow colors on the same row and remove desktop label font selection.
 - Clarify that the boot menu can set up saving as well as resume a saved state.
-- Show saved-changes encryption and live conversion progress in the Slax Status bubble. Its Encryption window links RAM sessions to drive setup in Saved states. With saving enabled, root or guest can encrypt, decrypt and change the password inline.
+- Show saved-changes encryption and live conversion progress in the Slax Status bubble. The Encryption window identifies what it protects and links RAM sessions to drive setup in Saved states. With saving enabled, root or guest can encrypt, decrypt and change the password inline. Selected and disabled buttons keep their colors on hover.
 - Refresh the Saved states drive list every second in RAM sessions without rebuilding existing rows. Include unmounted filesystems and mount the selected drive only after confirmation.

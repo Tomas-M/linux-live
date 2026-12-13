@@ -1039,8 +1039,8 @@ msgid "Password changed."
 msgstr "Lykilorðinu var breytt."
 
 #: slax-status-encryption.h
-msgid "Saved Slax changes"
-msgstr "Vistaðar Slax-breytingar"
+msgid "Encryption for saved changes"
+msgstr "Dulritun vistaðra breytinga"
 
 #: slax-status-encryption.h
 msgid "Status"

@@ -1039,8 +1039,8 @@ msgid "Password changed."
 msgstr "Heslo bylo změněno."
 
 #: slax-status-encryption.h
-msgid "Saved Slax changes"
-msgstr "Uložené změny Slaxu"
+msgid "Encryption for saved changes"
+msgstr "Šifrování uložených změn"
 
 #: slax-status-encryption.h
 msgid "Status"
