@@ -243,7 +243,8 @@ reporting progress.
   Ship icon sizes only up to 64 px; do not generate or retain larger variants.
   The launcher executes the first installer found in the recorded live data
   directory or in `/run/initramfs/memory/{toram,iso/slax,data/slax}`.
-  Copy-to-RAM contains the complete source and must work without the original CD.
+  Copy-to-RAM keeps the complete installation source and an empty changes
+  directory. Skip saved changes during both manual and recovery copies.
   When incrementally changing application entries or icons, also refresh the final
   icon and xlunch caches in `04-chromium`, which override the desktop module's caches.
   Ordinary ISO builds copy the prebuilt executables and UPX-pack only the Linux

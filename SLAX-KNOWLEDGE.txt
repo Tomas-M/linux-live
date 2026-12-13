@@ -312,8 +312,8 @@ BOOT AND PERSISTENCE
   RAM. Green dots mean Slax is using disk storage for changes. Red dots mean
   Slax switched to RAM because the drive for saved changes needs attention.
   The dots stay neutral while Slax is selecting and checking storage.
-- Run Slax from RAM (with no automount) copies the complete Slax source into memory,
-  allowing removal of the original medium. This entry keeps system changes in RAM;
+- Run Slax from RAM (with no automount) copies the system and installer into memory,
+  skipping slax/changes so you can remove the original medium. This entry keeps system changes in RAM;
   save files to a mounted drive to retain them after shutdown. This entry leaves
   automatic disk mounting disabled. You can still select a drive in Saved states.
 - Start Slax in text mode only (no desktop) opens a console session. Run startx

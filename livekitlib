@@ -1598,6 +1598,16 @@ user_preinit()
 }
 
 
+# Exclude the store even if the filesystem reports its name in another case.
+# $1 = source entry, $2 = standard changes directory, $3 = custom recovery path
+ram_skip_store()
+{
+   if [ "$1" = "$2" ] || [ "$1" = "$3" ]; then return 0; fi
+   if [ ! -L "$2" ] && [ "$1" -ef "$2" ]; then return 0; fi
+   return 1
+}
+
+
 # Copy data to RAM if requested
 # $1 = live data directory
 # $2 = changes directory
@@ -1606,19 +1616,18 @@ copy_to_ram()
 {
    debug_log "copy_to_ram" "$*"
 
-   local MDIR MDEV RAM CHANGES LOOP DEVICE ITEM REQUIRED AVAILABLE AUTO RELATIVE
+   local MDIR MDEV RAM RECOVERY LOOP ITEM REQUIRED AVAILABLE AUTO RELATIVE
 
    MDIR="$(mounted_dir "$1")"
    LOOP="$(mounted_device "$1")"
    MDEV="$(losetup "$LOOP" 2>/dev/null | sed 's/^[^ ]* [^ ]* //')"
    AUTO=false
-   CHANGES=""
+   RECOVERY=""
    if [ -f "$MEMORY/storage/unclean/device" ]; then
       if perch_device_blocked "$LOOP" || { [ "$MDEV" != "" ] && perch_device_blocked "$(mounted_device "$MDEV")"; }; then
          AUTO=true
-         CHANGES="$1/changes"
          RELATIVE=$(cat "$MEMORY/storage/unclean/path")
-         if [ "$RELATIVE" != "" ]; then CHANGES="$MDIR/$RELATIVE"; fi
+         if [ "$RELATIVE" != "" ]; then RECOVERY="$MDIR/$RELATIVE"; fi
       fi
    fi
    if grep -vq toram /proc/cmdline && [ "$AUTO" = false ]; then
@@ -1626,20 +1635,21 @@ copy_to_ram()
       return
    fi
 
-   # Free the affected boot filesystem for offline repair; never copy its saved changes.
+   # Free the affected boot filesystem for offline repair when memory allows.
    if [ "$AUTO" = true ]; then
       REQUIRED=0
       for ITEM in "$1"/*; do
-         if [ "$ITEM" != "$CHANGES" ]; then REQUIRED=$((REQUIRED + $(du -sk "$ITEM" | cut -f 1))); fi
+         if ram_skip_store "$ITEM" "$1/changes" "$RECOVERY"; then continue; fi
+         REQUIRED=$((REQUIRED + $(du -sk "$ITEM" | cut -f 1)))
       done
       AVAILABLE=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
       if [ "$AVAILABLE" -lt "$((REQUIRED + 262144))" ]; then echo "$1"; return; fi
    fi
    echo "* Copying $LIVEKITNAME data to RAM..." >&2
    RAM="$(dirname "$2")"/toram
-   mkdir  -p "$RAM"
+   if ! mkdir -p "$RAM/changes"; then echo "$1"; return; fi
    for ITEM in "$1"/*; do
-      if [ "$ITEM" = "$CHANGES" ]; then continue; fi
+      if ram_skip_store "$ITEM" "$1/changes" "$RECOVERY"; then continue; fi
       if ! cp -a "$ITEM" "$RAM"; then
          rm -r "$RAM"
          echo "$1"
