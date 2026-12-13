@@ -271,7 +271,7 @@ reporting progress.
   is updated by replacing source-matching files, after a short plan warning.
   Keep unmatched files and the complete existing slax/changes directory and history.
   Reject source/destination identity matches, including directory aliases and
-  hardlinked files. Verify a complete staged copy before replacing files, and
+  hardlinked files. Flush the staged copy and backups before publishing replacements, and
   retain originals for recovery until boot activation succeeds. Refresh existing
   Slax EFI kernel/initramfs copies as well as the data folder. Plan BIOS and UEFI
   independently. Preserve BIOS boot by
@@ -311,8 +311,10 @@ reporting progress.
   validate writable handles under the disk lock after approval; close every
   writable block handle before unlocking the retained read-only handle.
   Reopen the ISO between steps without comparing source file IDs, timestamps
-  or content changes. Keep normal ISO validation and destination read-back checks.
-  Verify copied files before boot activation; never force a dirty NTFS mount.
+  or content changes. Keep normal ISO validation. Stream files once without
+  computing payload hashes, reading copied files back or comparing them through
+  GRUB. Check writes, closes and batch flushes. Preserve separate checks of disk
+  structures and boot records. Never force a dirty NTFS mount.
   Mount NTFS boot and persistence sources read-only first. Allow a read-write
   remount only when hiberfil.sys is absent or its complete first 4096 bytes are
   zero; reject unreadable, short, nonregular or ambiguous headers. Never use
@@ -353,7 +355,7 @@ reporting progress.
   Never fall back to system GRUB or PATH. Rebuild both installers and the support
   archive together. Retain the archive in installed Slax and copy-to-RAM sources;
   exclude it from EFI vendor-directory copies. Signed UEFI boot stays separate.
-  Verify GRUB can read the filesystem and copied boot files before BIOS activation.
+  Probe the existing target filesystem with GRUB before offering BIOS installation.
   Do not store the downloaded archive or extracted build assets in the repository.
   Keep the packaged support archive beside the prebuilt installers, and its license
   and provenance in `bootfiles/grub`. Generic Live Kit does not include these installers. The old BAT, shell and VBS

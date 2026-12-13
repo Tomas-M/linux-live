@@ -101,7 +101,11 @@ symbols, including native error dialogs, instead of operating-system status icon
 
 ## Preserving files and existing systems
 
-The installer verifies a complete staged copy with SHA-256 before publishing it.
+The installer streams files once without computing payload checksums or reading
+the copies back. It checks writes and closes, then flushes the staged files,
+backups and replacements in separate batches. Direct FAT32 installations flush
+the file data once per partition. A successful copy cannot detect silent media
+corruption.
 If a `slax` directory already exists, the plan warns that matching source files
 will be replaced. Unmatched files and the entire existing `slax/changes` directory and its saved-state history stay untouched. Source and destination must be different, including aliases
 or hardlinked source files. File/directory conflicts are rejected before replacement.
@@ -126,9 +130,9 @@ named `slax` still needs to be moved. BIOS and UEFI are planned independently:
 
 Btrfs and exFAT additionally require an ISO advertising their initramfs drivers
 in `slax/boot/grub/filesystems.txt`. Windows can preserve only filesystems its
-own drivers expose. GRUB checks the real filesystem and compares the copied
-boot files before BIOS activation; unsupported features cannot silently replace
-a working MBR. Filesystem and partition UUIDs must be stable and unique.
+own drivers expose. Before offering BIOS installation on an existing partition,
+the installer probes its filesystem with GRUB. It does not compare the copied
+boot files through GRUB. Filesystem and partition UUIDs must be stable and unique.
 
 The small BIOS core loads matching external modules from the new Slax folder.
 Its prefix follows the disk selected by the BIOS and the approved partition

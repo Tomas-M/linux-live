@@ -428,6 +428,8 @@ INSTALLATION AND DISKS
   optical disc on Linux. On Linux you can also enter an optical device path
   such as /dev/cdrom. Press Next after the source check, then choose a target
   and press Next to review the plan.
+- The installer reports write errors but does not read back the copied files.
+  If you suspect a faulty USB drive, test the installed system before relying on it.
 - The target list shows partitions larger than 1 GB. Whole-disk entries cover
   bare disks and disks whose partitions are 1 GB or smaller. If a disk has a
   formatted partition above that size, only formatted partitions are listed for it.

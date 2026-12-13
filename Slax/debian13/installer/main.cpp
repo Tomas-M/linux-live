@@ -330,12 +330,12 @@ std::string Installer::stepText() const
    return tr("Step {1} of {2}",{std::to_string(page+1),std::to_string(PageCount)});
 }
 
-// Describe actual writes and keep the result tied to verified completion.
+// Show instructions for the current page or the installation error.
 std::string Installer::introduction() const
 {
    const char *text[]={tr("Install Slax on a USB drive or a local disk."),tr("Select a source ISO image or source folder containing Slax files."),
       tr("Select a disk or partition that will hold Slax."),tr("Keep the source and target connected. Do not turn off the computer."),
-      tr("Slax was copied and verified, and its boot files are ready. Restart and select Slax or the target disk in the boot menu.")};
+      tr("Restart and select Slax or the target disk in the boot menu.")};
    if (page==FinishPage && !error.empty()) return error;
    return text[page];
 }

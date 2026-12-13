@@ -112,19 +112,6 @@ std::string basicEligibility(const Device &device,const Image &image,bool erase)
    return "";
 }
 
-// Compute a small-file hash through the same source/destination streams used for payload verification.
-static std::array<unsigned char,32> digest(FILE *file,uint64_t bytes)
-{
-   Hash hash; unsigned char buffer[65536];
-   while (bytes)
-   {
-      size_t count=std::min<uint64_t>(sizeof(buffer),bytes);
-      if (fread(buffer,1,count,file)!=count) throw std::runtime_error("A source or destination file could not be read completely.");
-      hash.add(buffer,count); bytes-=count;
-   }
-   return hash.finish();
-}
-
 // Compare a known existing fallback with Windows Boot Manager before permitting an atomic backup.
 static std::string bootDigest(FileTree &tree,const std::string &path)
 {
@@ -231,7 +218,7 @@ InstallPlan prepareInstall(Device device,const Image &source,bool erase)
       bool gpt=!memcmp(header.data(),"EFI PART",8);
       if (device.number && device.sector==512)
       {
-         try { checkBiosFiles(device,false,*plan.grub); plan.biosImage=std::make_shared<BiosImage>(buildBios(device,gpt,*plan.grub)); }
+         try { checkBiosFilesystem(device,*plan.grub); plan.biosImage=std::make_shared<BiosImage>(buildBios(device,gpt,*plan.grub)); }
          catch (const std::exception &error) { plan.bootWarning=error.what(); }
       }
       uint64_t coreBytes=plan.biosImage?plan.biosImage->core.size():0;
@@ -479,7 +466,9 @@ static std::vector<Content> bootFiles(const InstallPlan &plan,FILE *source,const
    return ordered(std::move(files));
 }
 
-// Stream, flush and SHA-256 read-back each file before publishing the directory.
+using File=std::unique_ptr<FILE,int (*)(FILE *)>;
+
+// Stream each file once and flush the complete tree before publishing it.
 static void copyTree(FileTree &tree,const std::vector<Content> &files,FILE *source,const Progress &progress)
 {
    uint64_t total=0,completed=0; for (const auto &file:files) if (!file.entry.directory) total+=file.entry.bytes;
@@ -495,25 +484,18 @@ static void copyTree(FileTree &tree,const std::vector<Content> &files,FILE *sour
             if (!tree.exists(entry.path)) { tree.mkdir(entry.path); created.push_back({entry.path,true}); }
             continue;
          }
-         FILE *output=tree.open(entry.path,true,entry.mode); created.push_back({entry.path,false});
-         try
+         File output(tree.open(entry.path,true,entry.mode),fclose); created.push_back({entry.path,false});
+         SourceFile input(source,entry);
+         for (uint64_t copied=0; copied<entry.bytes;)
          {
-            Hash expected;
-            SourceFile input(source,entry);
-            for (uint64_t copied=0; copied<entry.bytes;)
-            {
-               size_t count=std::min<uint64_t>(sizeof(buffer),entry.bytes-copied);
-               if (entry.offset==UINT64_MAX) memcpy(buffer,file.data.data()+copied,count);
-               else input.read(buffer,count);
-               expected.add(buffer,count);
-               if (fwrite(buffer,1,count,output)!=count) throw std::runtime_error("The destination is full or stopped accepting file writes.");
-               copied+=count; progress(tr("Copying {1}",{entry.path}),total?int((completed+copied)*75/total):75);
-            }
-            flushFile(output); seekImage(output,0);
-            if (digest(output,entry.bytes)!=expected.finish()) throw std::runtime_error("Read-back verification failed for "+entry.path+". The medium may be damaged.");
+            size_t count=std::min<uint64_t>(sizeof(buffer),entry.bytes-copied);
+            if (entry.offset==UINT64_MAX) memcpy(buffer,file.data.data()+copied,count);
+            else input.read(buffer,count);
+            if (fwrite(buffer,1,count,output.get())!=count || ferror(output.get())) throw std::runtime_error("The destination is full or stopped accepting file writes.");
+            copied+=count; progress(tr("Copying {1}",{entry.path}),total?int((completed+copied)*75/total):75);
          }
-         catch (...) { fclose(output); throw; }
-         fclose(output); completed+=entry.bytes;
+         if (fclose(output.release())) throw std::runtime_error("Cannot finish writing "+entry.path);
+         completed+=entry.bytes;
       }
       tree.sync();
    }
@@ -524,7 +506,7 @@ static void copyTree(FileTree &tree,const std::vector<Content> &files,FILE *sour
    }
 }
 
-// Verify the complete replacement payload before journalling and publishing any existing files.
+// Stage replacements and flush their backups before publishing the new files.
 FileMerge::FileMerge(FileTree &target,std::vector<Content> files,FILE *source,const Progress &progress):tree(target),workspace(".slax-install-"+randomId())
 {
    files=ordered(std::move(files)); entries.reserve(files.size());
@@ -541,6 +523,7 @@ FileMerge::FileMerge(FileTree &target,std::vector<Content> files,FILE *source,co
       copyTree(tree,ordered(std::move(files)),source,[&](auto text,int percent) { replace(text,workspace+"/new/",""); progress(text,percent); });
       tree.mkdir(workspace+"/old");
       for (const auto &entry:entries) if (entry.directory) tree.mkdir(entry.backup);
+      bool backedUp=false;
       for (auto &entry:entries)
       {
          progress(tr("Updating {1}",{entry.path}),75);
@@ -551,8 +534,12 @@ FileMerge::FileMerge(FileTree &target,std::vector<Content> files,FILE *source,co
             if (!exists) { tree.mkdir(entry.path); entry.created=true; }
             continue;
          }
-         // A native rename can succeed before its flush fails; retain the intent for recovery.
-         if (exists) { entry.oldMoved=true; tree.move(entry.path,entry.backup); }
+         if (exists) { entry.oldMoved=true; tree.move(entry.path,entry.backup); backedUp=true; }
+      }
+      if (backedUp) tree.sync();
+      for (auto &entry:entries)
+      {
+         if (entry.directory) continue;
          entry.newMoved=true; tree.move(entry.staged,entry.path);
       }
       tree.sync();
@@ -619,7 +606,6 @@ void install(const InstallPlan &approved,const Progress &progress)
 {
    auto plan=approved;
    plan.recovery="slax/boot/grub/boot-backup"+std::string(plan.overwrite?"/update-"+randomId():"");
-   using File=std::unique_ptr<FILE,int (*)(FILE *)>;
    File source(openImage(plan.image.path),fclose);
    if (!source && !std::filesystem::is_directory(std::filesystem::u8path(plan.image.path))) throw std::runtime_error("The selected Slax source cannot be opened. No changes were made.");
    if (partitionSnapshot(*plan.disk,!plan.erase)!=plan.snapshot) throw std::runtime_error("The approved partition table changed. No changes were made.");
@@ -709,7 +695,6 @@ void install(const InstallPlan &approved,const Progress &progress)
             target.move(stage,"slax"); target.sync();
             mergedTarget.reset();
          }
-         if (plan.bios) checkBiosFiles(plan.device,true,*plan.grub);
          if (plan.efi.bytes && !plan.bootLayout->efi.bytes)
          {
             mergedEfi=std::make_unique<FileTree>(plan.efi,true); auto &esp=*mergedEfi;
@@ -723,11 +708,10 @@ void install(const InstallPlan &approved,const Progress &progress)
                activated=true;
             }
             else copyTree(esp,boot,source.get(),[&](const auto &,int percent) { plan.disk->verify(); progress(tr("Copying UEFI boot files…"),80+percent/6); });
-            esp.sync();
             if (replaceFallback)
             {
                activated=true; esp.move("EFI/BOOT",fallbackBackup);
-               try { esp.move(fallbackStage,"EFI/BOOT"); esp.sync(); }
+               try { esp.sync(); esp.move(fallbackStage,"EFI/BOOT"); esp.sync(); }
                catch (...) { esp.move(fallbackBackup,"EFI/BOOT"); esp.sync(); throw; }
             }
             if (!efiMerge) mergedEfi.reset();
@@ -763,7 +747,7 @@ void install(const InstallPlan &approved,const Progress &progress)
       if (efiMerge) efiMerge->commit();
       if (dataMerge) dataMerge->commit();
       efiMerge.reset(); dataMerge.reset(); mergedEfi.reset(); mergedTarget.reset();
-      plan.disk->release(); refreshDisk(plan.device); progress(tr("Installation verified and complete."),100);
+      plan.disk->release(); refreshDisk(plan.device); progress(tr("Installation complete"),100);
    }
    catch (const std::exception &error)
    {

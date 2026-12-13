@@ -204,7 +204,7 @@ void writeLayout(Disk &disk,const Layout &layout)
    partitionSnapshot(disk);
 }
 
-// Represent generated boot configuration through the same verified copy path as ISO files.
+// Copy generated boot configuration through the same path as ISO files.
 Content generated(const std::string &path,const std::string &text,bool directory)
 {
    return {{path,UINT64_MAX,uint64_t(text.size()),directory},text};
@@ -640,7 +640,7 @@ void writeFat(Disk &disk,const Partition &partition,const std::vector<Content> &
    for (const auto &item:nodes)
       for (uint32_t c=0; c<item.second.count; c++) put32(entries.data()+(item.second.first+c)*4,c+1==item.second.count?0x0fffffff:item.second.first+c+1);
    disk.write(partition.start+32*sector,entries.data(),entries.size()); disk.write(partition.start+(32ULL+fat)*sector,entries.data(),entries.size());
-   // File read-back alone cannot detect a broken BPB, allocation chain or stale free cluster.
+   // Check the FAT structures before filling the data area.
    const std::pair<uint64_t,const std::vector<unsigned char> *> records[]={
       {0,&boot},{sector,&info},{6ULL*sector,&boot},{7ULL*sector,&info},
       {32ULL*sector,&entries},{(32ULL+fat)*sector,&entries}
@@ -695,24 +695,17 @@ void writeFat(Disk &disk,const Partition &partition,const std::vector<Content> &
          std::vector<unsigned char> verify(directory.size()); disk.read(at,verify.data(),verify.size()); if (verify!=directory) throw std::runtime_error("FAT32 directory verification failed.");
          continue;
       }
-      const auto &file=*node.file; Hash expected,actual; uint64_t size=file.entry.bytes;
+      const auto &file=*node.file; uint64_t size=file.entry.bytes;
       SourceFile input(source,file.entry);
       for (uint64_t copied=0; copied<size;)
       {
          size_t bytes=std::min<uint64_t>(buffer.size(),size-copied),rounded=(bytes+sector-1)/sector*sector;
-         memset(buffer.data(),0,rounded);
+         if (rounded>bytes) memset(buffer.data()+bytes,0,rounded-bytes);
          if (file.entry.offset==UINT64_MAX) memcpy(buffer.data(),file.data.data()+copied,bytes);
          else input.read(buffer.data(),bytes);
-         expected.add(buffer.data(),bytes); disk.write(at+copied,buffer.data(),rounded); copied+=bytes;
+         disk.write(at+copied,buffer.data(),rounded); copied+=bytes;
          progress(tr("Copying {1}",{file.entry.path}),payload?int((completed+copied)*75/payload):75);
       }
-      disk.flush();
-      for (uint64_t copied=0; copied<size;)
-      {
-         size_t bytes=std::min<uint64_t>(buffer.size(),size-copied),rounded=(bytes+sector-1)/sector*sector;
-         disk.read(at+copied,buffer.data(),rounded); actual.add(buffer.data(),bytes); copied+=bytes;
-      }
-      if (actual.finish()!=expected.finish()) throw std::runtime_error("Read-back verification failed for "+file.entry.path+". The medium may be damaged.");
       completed+=size;
    }
    disk.flush();
@@ -733,7 +726,8 @@ void writeBios(Disk &disk,uint64_t start,uint64_t capacity,const BiosImage &imag
    size_t sectors=(image.core.size()+511)/512;
    if (sectors*512>capacity || sectors>65536) throw std::runtime_error("The GRUB BIOS image does not fit in the reserved embedding area.");
    auto core=biosCore(image,start);
-   disk.write(start,core.data(),core.size()); std::vector<unsigned char> verified(core.size()); disk.read(start,verified.data(),verified.size());
+   disk.write(start,core.data(),core.size()); disk.flush();
+   std::vector<unsigned char> verified(core.size()); disk.read(start,verified.data(),verified.size());
    if (verified!=core) throw std::runtime_error("BIOS core verification failed.");
    memcpy(mbr.data(),image.boot.data(),440); put64(mbr.data()+0x5c,start/512); mbr[0x64]=0xff;
 }

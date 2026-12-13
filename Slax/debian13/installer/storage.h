@@ -99,7 +99,7 @@ std::string randomId();
 bool administrator();
 bool windowsXp();
 bool mbrRequired(const Device &device);
-void checkBiosFiles(const Device &device,bool installed,const GrubAssets &assets);
+void checkBiosFilesystem(const Device &device,const GrubAssets &assets);
 bool firmwareAvailable();
 void registerFirmware(const InstallPlan &plan,const std::string &path,const std::string &journal);
 void readEfiLoaders(InstallPlan &plan);

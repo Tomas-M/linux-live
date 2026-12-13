@@ -14,7 +14,7 @@ std::map<std::string,std::vector<unsigned char>> firmware;
 int firmwareFault=0,writeFault=-1;
 int corruptWrite=-1;
 size_t corruptWriteByte=0;
-unsigned writeCalls=0;
+unsigned writeCalls=0,readCalls=0,flushCalls=0;
 bool xpHost=false;
 std::string bcdStore,bcdDirty;
 bool bcdSyncFailure=false;
@@ -38,7 +38,7 @@ void Disk::reserve() { if (flock(impl->fd,LOCK_EX|LOCK_NB)) throw std::runtime_e
 void Disk::claim(bool erase) { if (erase && !device.eraseBlocked.empty()) throw std::runtime_error(device.eraseBlocked); reserve(); impl->claimed=true; }
 void Disk::claimBoot(const std::vector<DiskRange> &ranges) { reserve(); impl->ranges=ranges; }
 void Disk::release() { impl->claimed=false; impl->ranges.clear(); flock(impl->fd,LOCK_UN); }
-void Disk::read(uint64_t offset,void *data,size_t bytes) { assert(offset+bytes<=device.diskBytes); if (pread(impl->fd,data,bytes,offset)!=ssize_t(bytes)) throw std::runtime_error("Injected disk read failure"); }
+void Disk::read(uint64_t offset,void *data,size_t bytes) { readCalls++; assert(offset+bytes<=device.diskBytes); if (pread(impl->fd,data,bytes,offset)!=ssize_t(bytes)) throw std::runtime_error("Injected disk read failure"); }
 void Disk::write(uint64_t offset,const void *data,size_t bytes)
 {
    bool approved=impl->claimed;
@@ -56,7 +56,7 @@ void Disk::write(uint64_t offset,const void *data,size_t bytes)
    }
    else if (corruptWrite>0) corruptWrite--;
 }
-void Disk::flush() { assert(!fsync(impl->fd)); }
+void Disk::flush() { flushCalls++; assert(!fsync(impl->fd)); }
 
 struct FileTree::Impl { std::string root; };
 
@@ -79,9 +79,9 @@ bool FileTree::same(const std::string &path,const std::string &external)
 void FileTree::mkdir(const std::string &path) { owned(impl->root+path); if (!std::filesystem::create_directory(impl->root+path)) throw std::runtime_error("Directory exists"); }
 FILE *FileTree::open(const std::string &path,bool write,uint32_t mode)
 {
-   owned(impl->root+path); int fd=::open((impl->root+path).c_str(),write?O_RDWR|O_CREAT|O_EXCL:O_RDONLY,mode&0777);
+   owned(impl->root+path); int fd=::open((impl->root+path).c_str(),write?O_WRONLY|O_CREAT|O_EXCL:O_RDONLY,mode&0777);
    if (fd<0) throw std::runtime_error("Cannot open test destination: "+path);
-   return fdopen(fd,write?"w+b":"rb");
+   return fdopen(fd,write?"wb":"rb");
 }
 void FileTree::move(const std::string &from,const std::string &to)
 {
@@ -119,7 +119,7 @@ bool administrator() { return true; }
 // Exercise XP's policy without writing any real Windows disk.
 bool windowsXp() { return xpHost; }
 bool mbrRequired(const Device &) { return xpHost; }
-void checkBiosFiles(const Device &,bool,const GrubAssets &) {}
+void checkBiosFilesystem(const Device &,const GrubAssets &) {}
 bool firmwareAvailable() { return !firmware["BootOrder"].empty(); }
 std::vector<unsigned char> readFirmware(const std::string &name) { auto found=firmware.find(name); return found==firmware.end()?std::vector<unsigned char>{}:found->second; }
 void writeFirmware(const std::string &name,const std::vector<unsigned char> &data)

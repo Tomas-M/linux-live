@@ -582,23 +582,22 @@ void FileTree::mkdir(const std::string &path)
 FILE *FileTree::open(const std::string &path,bool write,uint32_t mode)
 {
    std::string leaf; int directory=parent(impl->fd,path,leaf);
-   int fd=openat(directory,leaf.c_str(),(write?O_RDWR|O_CREAT|O_EXCL:O_RDONLY)|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC,mode&0777); close(directory);
+   int fd=openat(directory,leaf.c_str(),(write?O_WRONLY|O_CREAT|O_EXCL:O_RDONLY)|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC,mode&0777); close(directory);
    if (fd<0) failed("Cannot open destination file "+path);
    struct stat info;
    if (fstat(fd,&info) || !S_ISREG(info.st_mode)) { close(fd); throw std::runtime_error("The destination is not a regular file: "+path); }
-   FILE *file=fdopen(fd,write?"w+b":"rb");
+   FILE *file=fdopen(fd,write?"wb":"rb");
    if (!file) { close(fd); failed("Cannot open a destination stream"); }
    return file;
 }
 
-// Publish a verified tree atomically without replacing any pre-existing installation.
+// Rename without replacing an existing entry. The caller flushes each batch.
 void FileTree::move(const std::string &from,const std::string &to)
 {
    std::string source,destination; int a=parent(impl->fd,from,source),b;
    try { b=parent(impl->fd,to,destination); } catch (...) { close(a); throw; }
    int result=syscall(SYS_renameat2,a,source.c_str(),b,destination.c_str(),RENAME_NOREPLACE),error=errno; close(a); close(b); errno=error;
-   if (result) failed("Cannot publish the verified installation");
-   sync();
+   if (result) failed("Cannot publish the installation");
 }
 
 // Publish an approved boot configuration atomically, preserving its owner and access mode.
@@ -641,7 +640,7 @@ uint64_t FileTree::available()
 // Flush filesystem metadata before making the new boot entry active.
 void FileTree::sync() { if (syncfs(impl->fd)) failed("Cannot flush the destination filesystem"); }
 
-// Flush individual payload files before their read-back verification.
+// Boot configuration and recovery records require individual flushes.
 void flushFile(FILE *file) { if (fflush(file) || fsync(fileno(file))) failed("Cannot flush a copied file"); }
 
 // Use kernel randomness for partition GUIDs, staging directories and filesystem serials.
@@ -785,13 +784,10 @@ BiosImage buildBios(const Partition &target,bool gpt,const GrubAssets &assets)
    return result;
 }
 
-// Use the source's matching GRUB reader for filesystem features and copied boot-file comparisons.
-void checkBiosFiles(const Device &device,bool installed,const GrubAssets &assets)
+// Probe the target filesystem with the source's GRUB reader before offering BIOS.
+void checkBiosFilesystem(const Device &device,const GrubAssets &assets)
 {
-   FileTree target(device,false); GrubWorkspace work(assets);
-   std::vector<std::string> arguments={device.path};
-   if (installed) arguments.insert(arguments.end(),{"cmp","/slax/boot",target.rootPath()+"slax/boot"});
-   else arguments.push_back("xnu_uuid");
-   runGrub(work.folder+"/"+assets.tool("grub-fstest").name,std::move(arguments),
-      "GRUB cannot read this filesystem or verify its boot files. Existing BIOS boot settings will be kept.");
+   GrubWorkspace work(assets);
+   runGrub(work.folder+"/"+assets.tool("grub-fstest").name,{device.path,"xnu_uuid"},
+      "GRUB cannot read this filesystem. Existing BIOS boot settings will be kept.");
 }

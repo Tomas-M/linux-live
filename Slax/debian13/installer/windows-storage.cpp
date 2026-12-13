@@ -339,7 +339,7 @@ Disk::Disk(const Device &expected):impl(new Impl),device(expected)
    auto devices=scanDevices("");
    auto found=std::find_if(devices.begin(),devices.end(),[&](const Device &d) { return d.id==expected.id; });
    if (found==devices.end() || found->layout!=expected.layout) throw std::runtime_error("The selected disk or partition layout changed. Select it again.");
-   impl->handle=CreateFileW(wide(expected.disk).c_str(),GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_WRITE_THROUGH,nullptr);
+   impl->handle=CreateFileW(wide(expected.disk).c_str(),GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,0,nullptr);
    if (impl->handle==INVALID_HANDLE_VALUE) failed("Cannot open the physical disk; run the installer as administrator");
    unsigned char geometry[1024]={}; DWORD done=0;
    if (!DeviceIoControl(impl->handle,IOCTL_DISK_GET_DRIVE_GEOMETRY_EX,nullptr,0,geometry,sizeof(geometry),&done,nullptr)) failed("Cannot verify the approved physical disk geometry");
@@ -554,7 +554,7 @@ void FileTree::mkdir(const std::string &path)
 FILE *FileTree::open(const std::string &path,bool write,uint32_t)
 {
    Parents parents(impl->root,path);
-   HANDLE h=CreateFileW((impl->root+nativePath(path)).c_str(),GENERIC_READ|(write?GENERIC_WRITE:0),FILE_SHARE_READ,nullptr,write?CREATE_NEW:OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT|FILE_FLAG_WRITE_THROUGH,nullptr);
+   HANDLE h=CreateFileW((impl->root+nativePath(path)).c_str(),GENERIC_READ|(write?GENERIC_WRITE:0),FILE_SHARE_READ,nullptr,write?CREATE_NEW:OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr);
    if (h==INVALID_HANDLE_VALUE) failed("Cannot open destination file "+path);
    BY_HANDLE_FILE_INFORMATION info;
    if (!GetFileInformationByHandle(h,&info) || (info.dwFileAttributes&(FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DIRECTORY))) { CloseHandle(h); throw std::runtime_error("A destination file is a link or directory."); }
@@ -564,9 +564,9 @@ FILE *FileTree::open(const std::string &path,bool write,uint32_t)
       USHORT format=COMPRESSION_FORMAT_NONE; DWORD done=0;
       if (!DeviceIoControl(h,FSCTL_SET_COMPRESSION,&format,sizeof(format),nullptr,0,&done,nullptr)) { CloseHandle(h); failed("Cannot store boot files without NTFS compression"); }
    }
-   int fd=_open_osfhandle(reinterpret_cast<intptr_t>(h),_O_BINARY|(write?_O_RDWR:_O_RDONLY));
+   int fd=_open_osfhandle(reinterpret_cast<intptr_t>(h),_O_BINARY|(write?_O_WRONLY:_O_RDONLY));
    if (fd<0) { CloseHandle(h); throw std::runtime_error("Cannot open the destination file stream."); }
-   FILE *file=_fdopen(fd,write?"w+b":"rb");
+   FILE *file=_fdopen(fd,write?"wb":"rb");
    if (!file) { _close(fd); throw std::runtime_error("Cannot create the destination file stream."); }
    return file;
 }
@@ -575,7 +575,7 @@ FILE *FileTree::open(const std::string &path,bool write,uint32_t)
 void FileTree::move(const std::string &from,const std::string &to)
 {
    Parents source(impl->root,from),destination(impl->root,to);
-   if (!MoveFileExW((impl->root+nativePath(from)).c_str(),(impl->root+nativePath(to)).c_str(),MOVEFILE_WRITE_THROUGH)) failed("Cannot publish the verified installation");
+   if (!MoveFileExW((impl->root+nativePath(from)).c_str(),(impl->root+nativePath(to)).c_str(),0)) failed("Cannot publish the installation");
 }
 
 // Atomically replace an approved boot configuration while retaining its Windows attributes and ACL.
@@ -640,7 +640,7 @@ uint64_t FileTree::available()
 // Flush filesystem metadata before activating the new firmware boot entry.
 void FileTree::sync() { if (impl->volume!=INVALID_HANDLE_VALUE && !FlushFileBuffers(impl->volume)) failed("Cannot flush the destination filesystem"); }
 
-// Force file data through the operating-system write cache before verification.
+// Boot configuration and recovery records require individual flushes.
 void flushFile(FILE *file)
 {
    if (fflush(file) || !FlushFileBuffers(reinterpret_cast<HANDLE>(_get_osfhandle(_fileno(file))))) failed("Cannot flush a copied file");
@@ -921,8 +921,8 @@ BiosImage buildBios(const Partition &target,bool gpt,const GrubAssets &assets)
    return result;
 }
 
-// Verify the real filesystem with GRUB's own reader before offering BIOS or replacing its MBR.
-void checkBiosFiles(const Device &device,bool installed,const GrubAssets &assets)
+// Probe the target filesystem with the source's GRUB reader before offering BIOS.
+void checkBiosFilesystem(const Device &device,const GrubAssets &assets)
 {
    FileTree target(device,false);
    BiosWorkspace workspace(L"slax-check-"); const std::wstring &folder=workspace.path;
@@ -931,8 +931,7 @@ void checkBiosFiles(const Device &device,bool installed,const GrubAssets &assets
    {
       stageBiosAsset(executable,assets.tool("grub-fstest"),workspace.security);
       std::string volume=device.mount; if (!volume.empty() && volume.back()=='\\') volume.pop_back();
-      std::wstring command=L"grub-fstest.exe \""+wide(volume)+L"\" ";
-      command+=installed?L"cmp /slax/boot \""+wide(target.rootPath())+L"slax\\boot\"":L"xnu_uuid";
+      std::wstring command=L"grub-fstest.exe \""+wide(volume)+L"\" xnu_uuid";
       auto security=workspace.security; security.bInheritHandle=TRUE;
       HANDLE log=CreateFileW(logPath.c_str(),GENERIC_WRITE,FILE_SHARE_READ,&security,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
       if (log==INVALID_HANDLE_VALUE) failed("Cannot open the BIOS verification log");
@@ -942,7 +941,7 @@ void checkBiosFiles(const Device &device,bool installed,const GrubAssets &assets
       WaitForSingleObject(process.hProcess,INFINITE); DWORD code=1; GetExitCodeProcess(process.hProcess,&code); CloseHandle(process.hThread); CloseHandle(process.hProcess);
       if (code)
       {
-         throw std::runtime_error("GRUB cannot read this filesystem or verify its boot files. Existing BIOS boot settings will be kept.\n"+toolLog(logPath));
+         throw std::runtime_error("GRUB cannot read this filesystem. Existing BIOS boot settings will be kept.\n"+toolLog(logPath));
       }
    }
    catch (...) { DeleteFileW(logPath.c_str()); DeleteFileW(executable.c_str()); throw; }

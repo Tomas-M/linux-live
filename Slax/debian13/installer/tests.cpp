@@ -16,7 +16,7 @@ extern int firmwareFault,writeFault;
 extern int fileMoveFault,fileMoveSyncFault,fileSyncFault;
 extern int corruptWrite;
 extern size_t corruptWriteByte;
-extern unsigned writeCalls;
+extern unsigned writeCalls,readCalls,flushCalls;
 extern bool xpHost;
 extern std::string bcdStore,bcdDirty;
 extern bool bcdSyncFailure;
@@ -185,9 +185,11 @@ int main(int argc,char **argv)
       assert((std::filesystem::status(mergePartition.mount+"/slax/current").permissions()&std::filesystem::perms::owner_exec)!=std::filesystem::perms::none);
       merge.rollback(); unchanged();
    }
-   for (int fault=0; fault<5; fault++)
+   for (int fault=0; fault<7; fault++)
    {
-      fileMoveFault=fault<2?fault:-1; fileMoveSyncFault=fault==2?0:(fault==3?1:-1); fileSyncFault=fault==4?1:-1;
+      fileMoveFault=fault<2?fault:-1;
+      fileMoveSyncFault=fault==2 || fault==3 ? fault-2 : -1;
+      fileSyncFault=fault>=4 ? fault-4 : -1;
       assert(fails([&] { FileMerge merge(mergeTree,update,nullptr,[](const auto &,int) {}); }).find("Injected")!=std::string::npos);
       fileMoveFault=fileMoveSyncFault=fileSyncFault=-1; unchanged();
    }
@@ -346,7 +348,10 @@ int main(int argc,char **argv)
       corruptWrite=0; corruptWriteByte=1048575;
       assert(fails([&] { writeFat(raw,fatPartition,{generated("payload.bin","Verified payload")},nullptr,[](const auto &,int) {}); }).find("FAT32 metadata verification failed")!=std::string::npos);
       // Legal long names must stay distinct from synthetic DOS aliases in the same directory.
+      readCalls=flushCalls=0;
       writeFat(raw,fatPartition,{generated("F0000002","first file"),generated("other.txt","second file")},nullptr,[](const auto &,int) {});
+      // Only the format structures and root directory are read. Flush metadata and data once each.
+      assert(readCalls==unsigned(metadataWrites)+1 && flushCalls==2);
       std::vector<unsigned char> directory(fatTarget.sector);
       raw.read(fatPartition.start+(32ULL+2ULL*fatLayout.fat)*fatTarget.sector,directory.data(),directory.size());
       std::string firstAlias(reinterpret_cast<const char *>(directory.data()+64),8),secondAlias(reinterpret_cast<const char *>(directory.data()+128),8);
