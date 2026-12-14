@@ -4,7 +4,7 @@ Unreleased changes
 Linux Live Kit
 --------------
 - Skip saved changes when copying the live system to RAM.
-- Read the saved-state catalog once when cleaning up old session guards at boot.
+- Fix startup with saved changes on BusyBox and read the catalog once when cleaning up old session guards.
 - Unlock password-encrypted DynFileFS stores at boot for automatic resume and saved-state selection, using a branded graphical password field when a framebuffer is available.
 
 Slax

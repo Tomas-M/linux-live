@@ -142,6 +142,9 @@ reporting progress.
   Keep only Slax-specific overrides in `Slax/debian13/bootfiles`.
 - Keep shell changes portable and use POSIX syntax where the script uses
   `/bin/sh`. Existing Bash module tools can remain Bash.
+  Keep each `sed` expression on one line. Use `\` to continue long commands.
+  Avoid awk. Test persistence with the shipped BusyBox shell and its applets
+  on PATH, including a new store and a later boot from that store.
 - Match Tomas's surrounding script style: three-space indentation, spaces in
   arithmetic and expressions, and blank lines between related logical blocks.
   Inspect nearby code before changing `livekitlib` or other existing scripts.

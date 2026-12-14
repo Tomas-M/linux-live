@@ -1092,12 +1092,12 @@ perch_unlock()
 }
 
 
-# Read live saved states as timestamp, stable ID, UTF-8 name and automatic flag.
-# $1 = changes directory containing changes.dat
-# $2 = optional mounted DynFileFS directory from which to read snapshots.json
-perch_restore_points()
+# Read the ordered DynFileFS catalog as ID:parent:deleted:name, including deleted ancestors.
+# $1 = changes directory
+# $2 = optional mounted DynFileFS directory
+perch_catalog()
 {
-   local CATALOG
+   local CATALOG ROWS
 
    if [ "${2:-}" != "" ]; then
       CATALOG=$(cat "$2/snapshots.json") || return 1
@@ -1105,16 +1105,29 @@ perch_restore_points()
       if [ ! -f "$1/changes.dat" ] || [ -L "$1/changes.dat" ]; then return 1; fi
       CATALOG=$(perch_dynfilefs -f "$1/changes.dat" --snapshots --json) || return 1
    fi
-   # DynFileFS names cannot contain double quotes, backslashes or controls.
-   printf '%s\n' "$CATALOG" | awk '
-      BEGIN { RS="\"id\":"; FS="\"" }
-      /^"/ && /,"deleted":false/ {
-         id=$2; name=$0; created=$0
-         sub(/.*,"name":"/,"",name); sub(/".*/,"",name)
-         sub(/.*,"created":/,"",created); sub(/,.*/,"",created)
-         printf "%s\t%s\t%s\t%d\n",created,id,name,(/,"automatic":true/ ? 1 : 0)
-      }
-   '
+   if [ "$CATALOG" = '{"currentParent":null,"snapshots":[]}' ]; then return 0; fi
+
+   # Names cannot contain quotes, colons or controls. Commas and braces are valid.
+   ROWS=$(printf '%s\n' "$CATALOG" | \
+      LC_ALL=C sed -nE 's/^[{]"currentParent":(null|"[0-9a-f]{16}"),"snapshots":\[(.+)\][}]$/\2/p' | \
+      sed 's/,{"id":/\n{"id":/g' | \
+      LC_ALL=C sed -E -e 's/^[{]"id":"([0-9a-f]{16})","parent":(null|"([0-9a-f]{16})"),"name":"([^":[:cntrl:]]+)","created":[0-9]+,"deleted":(true|false),[^{}]+[}]$/\1:\3:\5:\4/' -e t -e 's/.*/invalid/') || return 1
+   if [ "$ROWS" = "" ] || printf '%s\n' "$ROWS" | grep -qE '^(invalid$|0000000000000000:)'; then return 1; fi
+   # Reject duplicate or unordered identities before cleanup can change any ownership records.
+   printf '%s\n' "$ROWS" | cut -d: -f1 | LC_ALL=C sort -cu || return 1
+   printf '%s\n' "$ROWS"
+}
+
+
+# Resolve only a live ID. A deleted point's name may belong to another point now.
+# $1 = changes directory, $2 = saved-state ID, $3 = optional mounted directory
+perch_restore_name()
+{
+   local ROWS NAME
+   ROWS=$(perch_catalog "$1" "${3:-}") || return 1
+   NAME=$(printf '%s\n' "$ROWS" | sed -n "s/^$2:[^:]*:false://p")
+   if [ "$NAME" = "" ]; then return 1; fi
+   printf '%s\n' "$NAME"
 }
 
 
@@ -1538,8 +1551,7 @@ persistent_changes()
    if [ "$AUTOSNAPSHOT_LIMIT" != "" ]; then set -- "$@" --auto-snapshot-limit "$AUTOSNAPSHOT_LIMIT"; fi
    if [ "$RESTORE_ID" != "" ]; then
       # Preparation can promote the selected automatic point without changing its identity.
-      T1=$(perch_restore_points "$CHANGES") || return 1
-      RESTORE=$(printf '%s\n' "$T1" | awk -F '\t' -v id="$RESTORE_ID" '"x" $2=="x" id {print $3; found=1} END {exit !found}') || return 1
+      RESTORE=$(perch_restore_name "$CHANGES" "$RESTORE_ID") || return 1
       echo "* Restoring saved changes from: $RESTORE"
       set -- "$@" --no-auto-snapshots --restore "$RESTORE" --protect "$RESTORE_ID"
    fi

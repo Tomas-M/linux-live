@@ -87,24 +87,24 @@ policy_target()
    fi
 }
 
-# Resolve a live node by identity; names are only the command argument after validation.
-# $1 = changes directory containing changes.dat
-# $2 = saved-state identity to resolve
-# $3 = optional mounted DynFileFS directory from which to read the catalog
-policy_name()
-{
-   perch_restore_points "$1" "$3" | awk -F '\t' -v id="$2" '"x" $2=="x" id {print $3; found=1} END {exit !found}'
-}
-
-# Reserve the next exact ID before creating an owned point, closing the crash-recording gap.
+# Reserve the next exact ID before creating an owned point. Increment just one hex
+# digit so even a shell with signed arithmetic can cross the 64-bit sign boundary.
 # $1 = mounted DynFileFS directory containing snapshots.json
 policy_next_id()
 {
-   cat "$1/snapshots.json" | awk 'BEGIN {RS="\"id\":"; FS="\""} /^"/ {print $2}' | sort | tail -n 1 | awk '
-      BEGIN {digits="0123456789abcdef"; carry=1}
-      {for (i=16;i>0;i--) {n=index(digits,substr($0,i,1))-1+carry; carry=(n==16); value=substr(digits,n%16+1,1) value}
-       if (carry || length(value)!=16) exit 1; print value}
-   '
+   local ROWS ID PREFIX DIGIT ZEROS
+   ROWS=$(perch_catalog "" "$1") || return 1
+   ID=$(printf '%s\n' "$ROWS" | tail -n 1 | cut -d: -f1)
+   if [ "$ID" = "" ]; then ID=0000000000000000; fi
+   ZEROS=""
+   while [ "${ID%f}" != "$ID" ]; do
+      ID=${ID%f}
+      ZEROS=0$ZEROS
+   done
+   if [ "$ID" = "" ]; then return 1; fi
+   PREFIX=${ID%?}
+   DIGIT=${ID#"$PREFIX"}
+   printf '%s%x%s\n' "$PREFIX" "$((0x$DIGIT + 1))" "$ZEROS"
 }
 
 # Only exact ID/name pairs recorded by this lifecycle may be removed automatically.
@@ -112,8 +112,8 @@ policy_next_id()
 # $2 = mounted DynFileFS directory whose obsolete guards may be deleted
 policy_cleanup()
 {
-   local PROFILE MOUNT RUN TARGET FILE ID NAME LIVE SAVED CATALOG GUARDS PLAN TAB
-   PROFILE="$1"; MOUNT="$2"
+   local PROFILE RUN TARGET FILE ID NAME DELETED SAVED CATALOG GUARDS PLAN PARENT POINT OWNER REMOVED EXTRA
+   PROFILE="$1"
    RUN=$(policy_run "$PROFILE") || return 1
    TARGET=$(policy_target "$PROFILE") || return 1
    GUARDS=$(
@@ -121,58 +121,39 @@ policy_cleanup()
          if [ ! -e "$FILE" ] && [ ! -L "$FILE" ]; then continue; fi
          ID=${FILE##*/guard.}
          if ! policy_id "$ID" || [ ! -f "$FILE" ] || [ -L "$FILE" ]; then exit 1; fi
-         printf '%s\n' "$ID"
+         printf '%s:guard\n' "$ID"
       done
    ) || return 1
    if [ "$GUARDS" = "" ]; then return 0; fi
 
-   # Index the complete catalog once, including deleted ancestors. Prefix numeric IDs
-   # to keep all 64 bits distinct in awk. Validate the plan before changing anything.
-   CATALOG=$(cat "$MOUNT/snapshots.json") || return 1
-   PLAN=$(printf '%s\n' "$CATALOG" "$GUARDS" | PROFILE="$PROFILE" awk '
-      NR==1 {
-         if (!/,"snapshots":\[/ || !/\]}$/) exit 1
-         count=split($0,records,/"id":/)
-         for (i=2;i<=count;i++) {
-            entry=records[i]
-            id=substr(entry,2,16); key="x" id
-            if (id !~ /^[0-9a-f]+$/ || substr(entry,18,1)!="\"" || key in names) exit 1
-            if (entry !~ /,"name":"[^"]+",/ || entry !~ /,"deleted":(true|false),/) exit 1
-            live[key]=(entry ~ /,"deleted":false,/)
-            sub(/.*,"name":"/,"",entry); sub(/".*/,"",entry)
-            names[key]=entry
-         }
-         next
-      }
-      length!=16 || /[^0-9a-f]/ {exit 1}
-      {
-         key="x" $0
-         # Boot has recovered the policy journal. Skip unchanged tombstones here,
-         # but always use the durable reader before deleting a point or its marker.
-         if (key in names && !live[key]) {
-            file=ENVIRON["PROFILE"] "/guard." $0
-            matchOwner=((getline owner < file)==1 && "x" owner=="x" names[key])
-            if (matchOwner && (getline owner < file)==0) {close(file); next}
-            close(file)
-         }
-         printf "%s\t%d\t%s\n",$0,live[key],names[key]
-      }
-   ') || return 1
-   if [ "$PLAN" = "" ]; then return 0; fi
-   TAB=$(printf '\t')
-   while IFS="$TAB" read -r ID LIVE SAVED; do
-      FILE="$PROFILE/guard.$ID"
-      NAME=$(policy_read "$FILE") || return 1
-      if [ "$ID" = "${RUN% *}" -o "$ID" = "$TARGET" ]; then continue; fi
-      # A crash before creation can leave this reserved ID to a different immutable point.
-      if [ "$SAVED" = "" -o "$SAVED" != "$NAME" ]; then
-         policy_clear "$FILE" || return 1
+   # The word guard sorts after an empty parent or a hex parent of the same ID.
+   CATALOG=$(perch_catalog "$PROFILE" "$2") || return 1
+   PLAN=$(printf '%s\n' "$CATALOG" "$GUARDS" | LC_ALL=C sort) || return 1
+   POINT=""; SAVED=""; REMOVED=""
+   while IFS=: read -r ID PARENT DELETED NAME; do
+      if [ "$PARENT" != guard ]; then
+         POINT=$ID
+         SAVED=$NAME
+         REMOVED=$DELETED
          continue
       fi
-      if [ "$LIVE" = 1 ]; then
-         if ! printf 'delete %s\n' "$NAME" > "$MOUNT/snapshot"; then return 1; fi
+      if [ "$ID" = "${RUN% *}" -o "$ID" = "$TARGET" ]; then continue; fi
+      FILE="$PROFILE/guard.$ID"
+      # Retain exact tombstones for ancestry without a metadata process for each one.
+      if [ "$ID" = "$POINT" -a "$REMOVED" = true ]; then
+         {
+            IFS= read -r OWNER || return 1
+            if IFS= read -r EXTRA || [ "$EXTRA" != "" ]; then return 1; fi
+            if [ "$OWNER" = "$SAVED" ]; then continue; fi
+         } < "$FILE"
       fi
-      # Tombstones keep ancestry; retain matching ownership records so the UI can hide them.
+      # Recheck ownership through the durable reader before either mutation.
+      OWNER=$(policy_read "$FILE") || return 1
+      if [ "$ID" != "$POINT" -o "$OWNER" != "$SAVED" ]; then
+         policy_clear "$FILE" || return 1
+      elif [ "$REMOVED" = false ]; then
+         printf 'delete %s\n' "$OWNER" > "$2/snapshot" || return 1
+      fi
    done <<EOF
 $PLAN
 EOF
@@ -184,12 +165,13 @@ EOF
 # $2 = mounted DynFileFS directory on which to create Initial state
 policy_initialize()
 {
-   local POINTS CREATED ID NAME AUTOMATIC
-   POINTS=$(perch_restore_points "$1" "${2:-}") || return 1
-   if ! printf '%s\n' "$POINTS" | while IFS="$(printf '\t')" read -r CREATED ID NAME AUTOMATIC; do
-      if [ "$ID" = "" ]; then continue; fi
-      policy_write "$1/guard.$ID" "$NAME" || exit 1
-   done; then return 1; fi
+   local POINTS ID PARENT DELETED NAME
+   POINTS=$(perch_catalog "$1" "$2") || return 1
+   while IFS=: read -r ID PARENT DELETED NAME; do
+      if [ "$DELETED" = false ]; then policy_write "$1/guard.$ID" "$NAME" || return 1; fi
+   done <<EOF
+$POINTS
+EOF
    printf 'create Initial state\n' > "$2/snapshot"
 }
 
@@ -198,23 +180,18 @@ policy_initialize()
 # $2 = optional mounted DynFileFS directory from which to read the catalog
 policy_initial()
 {
-   local CATALOG ROOT ID NAME OWNER
-   if [ "${2:-}" != "" ]; then CATALOG=$(cat "$2/snapshots.json") || return 1
-   else CATALOG=$(perch_dynfilefs -f "$1/changes.dat" --snapshots --json) || return 1; fi
-   ROOT=$(printf '%s\n' "$CATALOG" | awk 'BEGIN {RS="\"id\":"; FS="\""} /^"/ && /,"parent":null/ {
-      name=$0; sub(/.*,"name":"/,"",name); sub(/".*/,"",name); printf "%s\t%s\n",$2,name
-   }')
-   if [ "$ROOT" = "" ]; then return 0; fi
-   ID=$(printf '%s\n' "$ROOT" | cut -f 1)
-   NAME=$(printf '%s\n' "$ROOT" | cut -f 2-)
-   policy_id "$ID" || return 1
+   local CATALOG ROOT ID OWNER INITIAL
+   CATALOG=$(perch_catalog "$1" "${2:-}") || return 1
+   ROOT=$(printf '%s\n' "$CATALOG" | grep '^[^:]*::' | head -n 1)
+   ID=${ROOT%%:*}
+   if [ "$ID" = "" ]; then return 0; fi
    # A store without an owned unformatted root has no clean initial point.
    if [ ! -e "$1/guard.$ID" ] && [ ! -L "$1/guard.$ID" ]; then return 0; fi
    OWNER=$(policy_read "$1/guard.$ID") || return 1
-   if [ "$OWNER" != "$NAME" ]; then return 1; fi
-   printf '%s\n' "$CATALOG" | awk -v parent="$ID" 'BEGIN {RS="\"id\":"; FS="\""}
-      /^"/ && index($0,",\"parent\":\"" parent "\"") && /,"name":"Initial state",/ && /,"deleted":false/ {print $2; found=1}
-      END {exit !found}'
+   if [ "$OWNER" != "${ROOT##*:}" ]; then return 1; fi
+   INITIAL=$(printf '%s\n' "$CATALOG" | sed -n "s/^\([^:]*\):$ID:false:Initial state\$/\1/p")
+   policy_id "$INITIAL" || return 1
+   printf '%s\n' "$INITIAL"
 }
 
 
@@ -353,7 +330,7 @@ policy_select()
       policy_clear "$STORAGE/restore.txt" || return 1
    else
       policy_id "$ID" || return 1
-      policy_name "$STORAGE" "$ID" "" >/dev/null || return 1
+      perch_restore_name "$STORAGE" "$ID" "" >/dev/null || return 1
       policy_write "$STORAGE/restore.txt" "$ID" || return 1
    fi
    for FILE in "$STORAGE"/keep-current.*; do
@@ -374,7 +351,7 @@ policy_guard()
    policy_id "$ID" || return 1
    policy_write "$PROFILE/guard.$ID" "$NAME" || return 1
    if ! printf 'create %s\n' "$NAME" > "$MOUNT/snapshot"; then return 1; fi
-   LIVE=$(policy_name "$PROFILE" "$ID" "$MOUNT") || return 1
+   LIVE=$(perch_restore_name "$PROFILE" "$ID" "$MOUNT") || return 1
    if [ "$LIVE" != "$NAME" ]; then return 1; fi
    printf '%s\n' "$ID"
 }
@@ -383,15 +360,19 @@ policy_guard()
 # $1 = full label, $2 = optional collision suffix
 policy_label()
 {
-   printf '%s\n' "$1" | LC_ALL=C awk -v suffix="${2:-}" '
-      BEGIN {for (i=128;i<192;i++) continuation=continuation sprintf("%c",i)}
-      {name=$0; limit=250-length(suffix)
-       if (length(name)>limit) {
-          limit-=3; while (index(continuation,substr(name,limit+1,1))) limit--
-          name=substr(name,1,limit); sub(/[ .]+$/,"",name); name=name "…"
-       }
-       print name suffix}
-   '
+   local LC_ALL=C NAME SUFFIX LIMIT CONT
+   NAME=$1; SUFFIX=${2:-}
+   LIMIT=$((250 - ${#SUFFIX}))
+   if [ "${#NAME}" -gt "$LIMIT" ]; then
+      CONT=$(printf '[\200-\277]')
+      while [ "${#NAME}" -gt "$((LIMIT - 3))" ]; do
+         while [ "${NAME%$CONT}" != "$NAME" ]; do NAME=${NAME%?}; done
+         NAME=${NAME%?}
+      done
+      while [ "${NAME%[ .]}" != "$NAME" ]; do NAME=${NAME%?}; done
+      NAME=$NAME…
+   fi
+   printf '%s%s\n' "$NAME" "$SUFFIX"
 }
 
 # Preserve one recovered state, reusing identical history and journaling rename ownership.
@@ -406,7 +387,7 @@ policy_prepare()
    if [ ! -e "$PROFILE/restore.txt" ] && [ ! -L "$PROFILE/restore.txt" ]; then return 0; fi
    ID=$(policy_read "$PROFILE/restore.txt") || return 1
    policy_id "$ID" || return 1
-   TARGET=$(policy_name "$PROFILE" "$ID" "$MOUNT") || return 1
+   TARGET=$(perch_restore_name "$PROFILE" "$ID" "$MOUNT") || return 1
    INTENT="$PROFILE/keep-current.$ID"
    ORIGINAL=""; SAVED=""; LIVE=""
    if [ -e "$INTENT" ] || [ -L "$INTENT" ]; then
@@ -414,7 +395,7 @@ policy_prepare()
       SAVED=$(printf '%s\n' "$LABEL" | sed -n 2p)
       ORIGINAL=$(printf '%s\n' "$LABEL" | sed -n 3p)
       LABEL=$(printf '%s\n' "$LABEL" | sed -n 1p)
-      if policy_id "$SAVED"; then LIVE=$(policy_name "$PROFILE" "$SAVED" "$MOUNT") || LIVE=""; fi
+      if policy_id "$SAVED"; then LIVE=$(perch_restore_name "$PROFILE" "$SAVED" "$MOUNT") || LIVE=""; fi
       if [ "$LABEL" != "" -a "$LIVE" = "$LABEL" ]; then return 0; fi
    fi
 
@@ -426,7 +407,7 @@ policy_prepare()
       if [ "$MATCH" = true ]; then
          SAVED=$(printf '%s\n' "$STATS" | sed -n 's/.*"currentParent":"\([0-9a-f]*\)".*/\1/p')
          policy_id "$SAVED" || return 1
-         ORIGINAL=$(policy_name "$PROFILE" "$SAVED" "$MOUNT") || return 1
+         ORIGINAL=$(perch_restore_name "$PROFILE" "$SAVED" "$MOUNT") || return 1
       elif [ "$MATCH" = false ]; then
          SAVED=$(policy_next_id "$MOUNT") || return 1
       else
@@ -456,7 +437,7 @@ policy_prepare()
    elif [ "$ORIGINAL" != "$LABEL" ]; then
       if ! printf 'rename %s %s\n' "$SAVED" "$LABEL" > "$MOUNT/snapshot"; then return 1; fi
    fi
-   LIVE=$(policy_name "$PROFILE" "$SAVED" "$MOUNT") || return 1
+   LIVE=$(perch_restore_name "$PROFILE" "$SAVED" "$MOUNT") || return 1
    if [ "$LIVE" != "$LABEL" ]; then return 1; fi
 }
 
