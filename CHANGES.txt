@@ -19,7 +19,7 @@ Slax
 - Add per-user switches in Desktop Preferences for window shadows (on by
   default) and wobbly windows (off by default).
 - Keep GTK 3 controls and labels readable when a window loses focus.
-- Add soft shadows to application windows and dialogs.
+- Add soft shadows to application windows and dialogs. Shadows move, scale and fade with windows during minimization and restore.
 - Reduce desktop CPU usage by repainting only the changed areas of the screen.
 - Skip unused automatic debug packages during clean Slax builds.
 - Use fast Zstandard compression for temporary Chromium resource packages.
