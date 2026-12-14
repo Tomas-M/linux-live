@@ -4,7 +4,7 @@ cs_CZ	cs	Čeština	2	cz	Europe/Prague
 de_DE	de	Deutsch	3	de	Europe/Berlin
 es_ES	es	Español	4	es	Europe/Madrid
 fr_FR	fr	Français	5	fr	Europe/Paris
-pt_BR	pt-BR	Brasileiro	6	br	America/Sao_Paulo
+pt_PT	pt	Português	6	pt	Europe/Lisbon
 zh_CN	zh-Hans	简体中文		us	Asia/Shanghai
 zh_TW	zh-Hant	繁體中文		us	Asia/Taipei
 ja_JP	ja	日本語		us	Asia/Tokyo
@@ -20,7 +20,7 @@ sr_RS	sr	Српски		rs	Europe/Belgrade
 bg_BG	bg	Български		bg	Europe/Sofia
 ca_ES	ca	Català		es	Europe/Madrid
 gl_ES	gl	Galego		es	Europe/Madrid
-pt_PT	pt	Português		pt	Europe/Lisbon
+pt_BR	pt-BR	Português (Brasil)		br	America/Sao_Paulo
 it_IT	it	Italiano		it	Europe/Rome
 ro_RO	ro	Română		ro	Europe/Bucharest
 nl_NL	nl	Nederlands		nl	Europe/Amsterdam

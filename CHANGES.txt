@@ -9,6 +9,7 @@ Linux Live Kit
 
 Slax
 ----
+- Show Português as a sign-in shortcut and Português (Brasil) in the language list below.
 - Fix Windows error when erasing a USB drive that still has a read-only GPT partition from a hybrid ISO.
 - Make installer builds reproducible with the same toolchain and use the BIOS tools supplied by the selected Slax source without a built-in archive hash.
 - Reduce the ISO size by shipping both Windows and Linux installers compressed with UPX.
