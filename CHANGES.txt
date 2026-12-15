@@ -9,6 +9,7 @@ Linux Live Kit
 
 Slax
 ----
+- Speed up boot by preparing the shared library cache and systemd journal catalog when building Slax.
 - Show Português as a sign-in shortcut and Português (Brasil) in the language list below.
 - Fix Windows error when erasing a USB drive that still has a read-only GPT partition from a hybrid ISO.
 - Make installer builds reproducible with the same toolchain and use the BIOS tools supplied by the selected Slax source without a built-in archive hash.

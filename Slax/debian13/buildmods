@@ -99,11 +99,19 @@ in_root()
       'cd "$1"; shift; exec sh "$@"' sh "$@"
 }
 
-# Prefer installed variants of held Slax packages, including same-version rebuilds.
-pin_held_packages()
+# Complete the offline update while each runtime module is still writable.
+finish_module()
 {
+   # Prefer installed variants of held Slax packages, including same-version rebuilds.
    printf 'Package: %s\nPin: release a=now\nPin-Priority: 999\n' \
       "$(chroot "$UNION" apt-mark showhold | tr '\n' ' ')" > "$UNION/etc/apt/preferences.d/slax-held.pref"
+   chroot "$UNION" dpkg-query -W -f='${binary:Package}\t${Version}\n' > "$WORK/manifests/${BRANCH##*/}.packages"
+
+   chroot "$UNION" systemd-sysusers
+   chroot "$UNION" ldconfig -X
+   rm -f "$UNION/var/cache/ldconfig/aux-cache"
+   chroot "$UNION" journalctl --update-catalog
+   chroot "$UNION" /usr/lib/systemd/systemd-update-done
 }
 
 open_root
@@ -127,8 +135,7 @@ in_root /build cleanup
 in_root /build copy
 in_root /build prune-translations
 cp "$RUN/sources.list" "$UNION/etc/apt/sources.list"
-pin_held_packages
-chroot "$UNION" dpkg-query -W -f='${binary:Package}\t${Version}\n' > "$WORK/manifests/01-core.packages"
+finish_module
 
 for RECIPE in "$THIS"/modules/*; do
    NAME=$(basename "$RECIPE")
@@ -154,19 +161,11 @@ for RECIPE in "$THIS"/modules/*; do
       chroot "$UNION" cp -a "/build/modules/$NAME/rootcopy/." /
    fi
    in_root /build prune-translations
-   pin_held_packages
-   chroot "$UNION" dpkg-query -W -f='${binary:Package}\t${Version}\n' > "$WORK/manifests/$NAME.packages"
+   finish_module
 done
 
 # Build launcher snapshots from the final desktop files after pruning translations.
 in_root /build/modules/04-chromium cache-launcher
-
-# Complete systemd's offline update once for the final merged filesystem.
-chroot "$UNION" systemd-sysusers
-chroot "$UNION" ldconfig -X
-rm -f "$UNION/var/cache/ldconfig/aux-cache"
-chroot "$UNION" journalctl --update-catalog
-chroot "$UNION" /usr/lib/systemd/systemd-update-done
 
 # Build the initramfs against the target Debian modules, independently of the host kernel.
 KERNEL=$(basename "$RUN"/boot/vmlinuz-*)
