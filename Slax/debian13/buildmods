@@ -161,6 +161,13 @@ done
 # Build launcher snapshots from the final desktop files after pruning translations.
 in_root /build/modules/04-chromium cache-launcher
 
+# Complete systemd's offline update once for the final merged filesystem.
+chroot "$UNION" systemd-sysusers
+chroot "$UNION" ldconfig -X
+rm -f "$UNION/var/cache/ldconfig/aux-cache"
+chroot "$UNION" journalctl --update-catalog
+chroot "$UNION" /usr/lib/systemd/systemd-update-done
+
 # Build the initramfs against the target Debian modules, independently of the host kernel.
 KERNEL=$(basename "$RUN"/boot/vmlinuz-*)
 KERNEL=${KERNEL#vmlinuz-}
